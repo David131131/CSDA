@@ -1,0 +1,298 @@
+import { test, expect } from "@playwright/test";
+import { readFile } from "node:fs/promises";
+const fixture = async (name) =>
+  JSON.parse(
+    await readFile(
+      new URL("../mock/" + name + ".json", import.meta.url),
+      "utf8",
+    ),
+  );
+test.beforeEach(async ({ page }) => {
+  // Real exports can be added to the repository without changing fixture tests.
+  await page.route("**/CSMPA/data/**", (route) =>
+    route.fulfill({ status: 404 }),
+  );
+});
+test("home shows local time, mock provenance, groups and factors", async ({
+  page,
+}) => {
+  await page.goto("./");
+  await expect(
+    page.getByRole("heading", { name: "Upcoming matches" }),
+  ).toBeVisible();
+  await expect(page.locator(".match")).toHaveCount(3);
+  await expect(page.locator(".day")).toHaveCount(2);
+  await expect(page.locator(".featured time")).toHaveText("4:00 AM");
+  await expect(page.locator(".featured .factors li")).toHaveCount(3);
+  await expect(page.locator("#feed-status")).toContainText("Sample data");
+  await expect(page.locator(".featured .prob")).toContainText("56%");
+});
+test("history filters compose and chart data is accessible", async ({
+  page,
+}) => {
+  await page.goto("?view=record");
+  await page
+    .getByRole("combobox", { name: "Source", exact: true })
+    .selectOption("live");
+  await page
+    .getByRole("combobox", { name: "Outcome", exact: true })
+    .selectOption("false");
+  await expect(page.locator("#results tbody tr")).toHaveCount(4);
+  await page
+    .getByRole("combobox", { name: "Event", exact: true })
+    .selectOption("8038");
+  await expect(
+    page.getByText("No predictions match these filters."),
+  ).toBeVisible();
+  await page.locator("#calibration summary").click();
+  await expect(page.locator("#calibration table")).toBeVisible();
+});
+test("real and mock feeds can coexist and an empty real export is authoritative", async ({
+  page,
+}) => {
+  await page.route("**/data/upcoming.json", (route) =>
+    route.fulfill({
+      json: {
+        generated_at: "2026-12-01T15:00:00Z",
+        model_version: "production",
+        matches: [],
+      },
+    }),
+  );
+  await page.goto("./");
+  await expect(
+    page.getByText("No upcoming S-tier matches are scheduled."),
+  ).toBeVisible();
+  await expect(page.locator(".sample")).toHaveCount(0);
+  const metrics = await fixture("metrics");
+  metrics.live = { n: 10, accuracy: 0.9, log_loss: 0.44 };
+  await page.route("**/data/metrics.json", (route) =>
+    route.fulfill({ json: metrics }),
+  );
+  await page.goto("?view=record");
+  await expect(page.locator(".stat").last()).toContainText("90%");
+  await expect(page.locator("#feed-status")).toContainText("Sample data");
+});
+test("malformed or failing real exports show a retry state", async ({
+  page,
+}) => {
+  await page.route("**/data/upcoming.json", (route) =>
+    route.fulfill({ status: 503 }),
+  );
+  await page.goto("./");
+  await expect(page.getByRole("button", { name: "Retry" })).toBeVisible();
+  await expect(page.locator(".match")).toHaveCount(0);
+});
+test("teams, methodology and about work on a narrow screen", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("./");
+  await page.getByRole("button", { name: "Toggle navigation" }).click();
+  await page.getByRole("button", { name: /mode/ }).click();
+  const theme = await page.locator("html").getAttribute("data-theme");
+  await page.getByRole("link", { name: "Team rankings" }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
+  await page
+    .getByRole("combobox", { name: "Team", exact: true })
+    .selectOption("7020");
+  await expect(page.locator("#elo svg").first()).toHaveAttribute(
+    "aria-label",
+    "Spirit Elo history",
+  );
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBeTruthy();
+  await page.route("**/content/methodology.md", (r) =>
+    r.fulfill({
+      contentType: "text/markdown",
+      body: "### Model notes\n\nA **time-based** split.",
+    }),
+  );
+  await page.goto("?view=model");
+  await expect(
+    page.getByRole("heading", { name: "Model notes" }),
+  ).toBeVisible();
+  await expect(page.locator(".prose strong")).toHaveText("time-based");
+  await page.goto("?view=about");
+  await expect(
+    page.getByRole("link", { name: "HLTV", exact: true }),
+  ).toBeVisible();
+});
+for (const chart of ["bar", "line", "scatter", "heatmap"]) {
+  test(
+    "analysis discovers " + chart + " charts from the index",
+    async ({ page }) => {
+      await page.route("**/data/eda/index.json", (r) =>
+        r.fulfill({ json: { charts: ["new-chart"] } }),
+      );
+      const spec = {
+        id: "new-chart",
+        title: "New chart",
+        description: "Example",
+        chart,
+        x: { field: "rank", label: "Rank" },
+        y: { field: "rate", label: "Rate", format: "percent" },
+        series: [
+          {
+            name: "A",
+            points: [
+              { rank: 1, rate: 0.6, n: 4 },
+              { rank: 2, rate: 0.7, n: 6 },
+            ],
+          },
+          { name: "B", points: [{ rank: 1, rate: 0.7, n: 3 }] },
+        ],
+      };
+      await page.route("**/data/eda/new-chart.json", (r) =>
+        r.fulfill({ json: spec }),
+      );
+      await page.goto("?view=analysis");
+      await expect(
+        page.getByRole("heading", { name: "New chart" }),
+      ).toBeVisible();
+      await expect(page.locator(".plot svg").last()).toBeVisible();
+      await expect(page.locator(".sample")).toHaveCount(0);
+    },
+  );
+}
+
+test("schedule day selection and comparison preserve the featured match", async ({
+  page,
+}) => {
+  await page.goto("./");
+  const filter = page.getByRole("combobox", { name: "Filter schedule by day" });
+  await filter.selectOption({ index: 2 });
+  await expect(page.locator(".day:visible")).toHaveCount(1);
+  await expect(page.locator(".fixture:visible")).toHaveCount(1);
+  await page.getByText("Compare team ratings").click();
+  await expect(
+    page.getByRole("table", { name: "Pre-match team ratings" }),
+  ).toContainText("1712");
+  await filter.selectOption("");
+  await expect(page.locator(".day:visible")).toHaveCount(2);
+});
+test("history pagination resets when the filters change", async ({ page }) => {
+  await page.goto("?view=record");
+  await expect(page.locator("#results tbody tr")).toHaveCount(12);
+  await page.getByRole("button", { name: "Next" }).click();
+  await expect(page.locator(".paging")).toContainText("13–24 of 36");
+  await page
+    .getByRole("combobox", { name: "Source", exact: true })
+    .selectOption("live");
+  await expect(page.locator("#results tbody tr")).toHaveCount(12);
+  await expect(page.locator(".paging")).toHaveCount(0);
+});
+test("leaderboard team opens its corresponding rating history", async ({
+  page,
+}) => {
+  await page.goto("?view=teams");
+  await page.getByRole("button", { name: "MOUZ", exact: true }).click();
+  await expect(
+    page.getByRole("combobox", { name: "Team", exact: true }),
+  ).toHaveValue("4494");
+  await expect(page.locator("#elo svg").first()).toHaveAttribute(
+    "aria-label",
+    "MOUZ Elo history",
+  );
+});
+
+test("phone schedule and results remain readable without a side scroll", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("./");
+  const factors = page.locator(".featured .insight");
+  await expect(factors).not.toHaveAttribute("open", "");
+  await factors.locator("summary").click();
+  await expect(factors.locator("li").first()).toBeVisible();
+  await page.goto("?view=record");
+  const first = page.locator("#results tbody tr").first();
+  await expect(first).toHaveCSS("display", "grid");
+  await expect(first.getByText("Prediction", { exact: true })).toBeVisible();
+  expect(
+    await page
+      .locator("#results .scroll")
+      .evaluate((el) => el.scrollWidth <= el.clientWidth),
+  ).toBe(true);
+});
+
+test("Elo comparison uses a shared timeline and responds to resizing", async ({
+  page,
+}) => {
+  await page.goto("?view=teams");
+  const compare = page.getByRole("combobox", { name: "Compare with" });
+  await compare.selectOption("7020");
+  const elo = page.locator("#elo");
+  await expect(
+    elo
+      .getByRole("img", { name: /Vitality and Spirit Elo history/ })
+      .or(elo.locator('[aria-label="Vitality and Spirit Elo history"]'))
+      .first(),
+  ).toBeVisible();
+  await elo.locator("summary").click();
+  await expect(elo.locator("tbody")).toContainText("Spirit");
+  await expect(elo.locator("tbody")).toContainText("Vitality");
+  const chart = elo.locator("svg[viewBox]").last();
+  const desktop = await chart.getAttribute("width");
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(chart).not.toHaveAttribute("width", desktop);
+  await expect(elo.locator("details")).toHaveAttribute("open", "");
+  await page
+    .getByRole("combobox", { name: "Team", exact: true })
+    .selectOption("7020");
+  await expect(compare).toHaveValue("");
+});
+
+test("CSMPA handoff fields render map odds, stars, live and veto scores", async ({
+  page,
+}) => {
+  await page.goto("./");
+  await expect(page).toHaveTitle(/CSMPA/);
+  const match = page.locator(".featured");
+  await match.locator("summary").filter({ hasText: "Map forecast" }).click();
+  await expect(match.locator(".map-list li").nth(1)).toContainText("MOUZ 56%");
+  await match.locator("summary").filter({ hasText: "Player lineups" }).click();
+  await expect(
+    match.locator(".roster").first().locator("li").first(),
+  ).toContainText("donk Star");
+  await page.goto("?view=model");
+  await expect(
+    page.getByRole("table", { name: "Map veto accuracy by format" }),
+  ).toContainText("42.9%");
+  await expect(
+    page.getByRole("table", { name: "Live prediction metrics" }),
+  ).toBeVisible();
+  await page.goto("?view=teams");
+  await expect(page.locator("#team-lineups .roster")).toContainText("ZywOo");
+});
+test("legacy exports can omit maps, players and veto metrics", async ({
+  page,
+}) => {
+  const upcoming = await fixture("upcoming");
+  for (const m of upcoming.matches) {
+    delete m.maps;
+    delete m.team1.players;
+    delete m.team2.players;
+  }
+  await page.route("**/data/upcoming.json", (r) =>
+    r.fulfill({ json: upcoming }),
+  );
+  await page.goto("./");
+  const match = page.locator(".featured");
+  await match.locator("summary").filter({ hasText: "Map forecast" }).click();
+  await expect(
+    match.getByText("Not enough veto history for a forecast."),
+  ).toBeVisible();
+  const metrics = await fixture("metrics");
+  metrics.veto = null;
+  metrics.live = null;
+  await page.route("**/data/metrics.json", (r) => r.fulfill({ json: metrics }));
+  await page.goto("?view=model");
+  await expect(
+    page.getByText("Map veto evaluation is not available yet."),
+  ).toBeVisible();
+  await expect(page.getByText("No graded live predictions yet.")).toBeVisible();
+});

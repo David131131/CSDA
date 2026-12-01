@@ -1,0 +1,232 @@
+{
+  "generated_at": "2026-12-01T15:00:00Z",
+  "model_version": "logreg-2026-12-01",
+  "matches": [
+    {
+      "match_id": 2401234,
+      "start_time": "2026-12-02T09:00:00Z",
+      "event": {
+        "id": 8302,
+        "name": "PGL Major Singapore 2026",
+        "is_major": true
+      },
+      "stage": "Best of 3 (LAN) * Quarter-final",
+      "best_of": 3,
+      "lan": true,
+      "team1": {
+        "id": 7020,
+        "name": "Spirit",
+        "hltv_rank": 4,
+        "vrs_rank": 2,
+        "elo": 1712,
+        "players": [
+          {
+            "id": 21167,
+            "nick": "donk",
+            "skill": 1.31,
+            "maps": 80
+          },
+          {
+            "id": 16920,
+            "nick": "sh1ro",
+            "skill": 1.2,
+            "maps": 74
+          }
+        ]
+      },
+      "team2": {
+        "id": 4494,
+        "name": "MOUZ",
+        "hltv_rank": 2,
+        "vrs_rank": 3,
+        "elo": 1698,
+        "players": [
+          {
+            "id": 18850,
+            "nick": "Jimpphat",
+            "skill": 1.12,
+            "maps": 80
+          },
+          {
+            "id": 18053,
+            "nick": "torzsi",
+            "skill": 1.09,
+            "maps": 64
+          }
+        ]
+      },
+      "p_team1": 0.56,
+      "factors": [
+        {
+          "label": "Elo difference",
+          "value": "+14",
+          "favors": "team1"
+        },
+        {
+          "label": "Head-to-head (12 months)",
+          "value": "2–1",
+          "favors": "team1"
+        },
+        {
+          "label": "Form (last 10 maps)",
+          "value": "6–4 vs 7–3",
+          "favors": "team2"
+        }
+      ],
+      "hltv_url": "https://www.hltv.org/matches/2401234/x",
+      "maps": [
+        {
+          "map": "Mirage",
+          "p_played": 0.82,
+          "p_team1": 0.61
+        },
+        {
+          "map": "Nuke",
+          "p_played": 0.64,
+          "p_team1": 0.44
+        },
+        {
+          "map": "Ancient",
+          "p_played": 0.56,
+          "p_team1": 0.53
+        },
+        {
+          "map": "Inferno",
+          "p_played": 0.45,
+          "p_team1": 0.48
+        },
+        {
+          "map": "Dust2",
+          "p_played": 0.32,
+          "p_team1": 0.56
+        },
+        {
+          "map": "Train",
+          "p_played": 0.16,
+          "p_team1": 0.5
+        },
+        {
+          "map": "Anubis",
+          "p_played": 0.05,
+          "p_team1": 0.52
+        }
+      ]
+    },
+    {
+      "match_id": 2401235,
+      "start_time": "2026-12-02T13:00:00Z",
+      "event": {
+        "id": 8302,
+        "name": "PGL Major Singapore 2026",
+        "is_major": true
+      },
+      "stage": "Best of 3 (LAN) * Quarter-final",
+      "best_of": 3,
+      "lan": true,
+      "team1": {
+        "id": 9565,
+        "name": "Vitality",
+        "hltv_rank": 1,
+        "vrs_rank": 1,
+        "elo": 1802,
+        "players": [
+          {
+            "id": 11893,
+            "nick": "ZywOo",
+            "skill": 1.29,
+            "maps": 80
+          },
+          {
+            "id": 16693,
+            "nick": "flameZ",
+            "skill": 1.13,
+            "maps": 73
+          }
+        ]
+      },
+      "team2": {
+        "id": 4608,
+        "name": "Natus Vincere",
+        "hltv_rank": 3,
+        "vrs_rank": 4,
+        "elo": 1748,
+        "players": [
+          {
+            "id": 18815,
+            "nick": "jL",
+            "skill": 1.12,
+            "maps": 51
+          }
+        ]
+      },
+      "p_team1": 0.62,
+      "factors": [
+        {
+          "label": "Elo difference",
+          "value": "+54",
+          "favors": "team1"
+        },
+        {
+          "label": "Head-to-head (12 months)",
+          "value": "2–1",
+          "favors": "team1"
+        },
+        {
+          "label": "Form (last 10 maps)",
+          "value": "6–4 vs 7–3",
+          "favors": "team2"
+        }
+      ],
+      "hltv_url": "https://www.hltv.org/matches/2401235/x",
+      "maps": []
+    },
+    {
+      "match_id": 2401236,
+      "start_time": "2026-12-03T09:00:00Z",
+      "event": {
+        "id": 8302,
+        "name": "PGL Major Singapore 2026",
+        "is_major": true
+      },
+      "stage": "Best of 3 (LAN) * Quarter-final",
+      "best_of": 3,
+      "lan": true,
+      "team1": {
+        "id": 5995,
+        "name": "G2",
+        "hltv_rank": 6,
+        "vrs_rank": 6,
+        "elo": 1635,
+        "players": []
+      },
+      "team2": {
+        "id": 6667,
+        "name": "FaZe",
+        "hltv_rank": 5,
+        "vrs_rank": 5,
+        "elo": 1653,
+        "players": []
+      },
+      "p_team1": 0.46,
+      "factors": [
+        {
+          "label": "Elo difference",
+          "value": "-18",
+          "favors": "team2"
+        },
+        {
+          "label": "Head-to-head (12 months)",
+          "value": "2–1",
+          "favors": "team1"
+        },
+        {
+          "label": "Form (last 10 maps)",
+          "value": "6–4 vs 7–3",
+          "favors": "team2"
+        }
+      ],
+      "hltv_url": "https://www.hltv.org/matches/2401236/x",
+      "maps": []
+    }
+  ]
+}
