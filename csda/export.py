@@ -48,7 +48,11 @@ def _fmt_factor(name: str, value: float) -> str:
         return f"{value * 100:+.0f} pts"
     if name == "player_rating_diff":
         return f"{value:+.2f}"
-    if name in ("h2h_diff", "experience_diff", "standin_diff"):
+    if name == "veto_logit":
+        return f"{100 / (1 + 2.718281828 ** -value):.0f}% series win on likely maps"
+    if name == "map_adv":
+        return f"{value:+.0f} Elo"
+    if name in ("h2h_diff", "experience_diff", "standin_diff", "event_form_diff", "load_7d_diff"):
         return f"{value:+.0f}"
     if name == "rest_days_diff":
         return f"{value:+.1f} days"
@@ -101,6 +105,8 @@ def run(con: sqlite3.Connection, out_dir: Path) -> dict:
                           "vrs_rank": _rank(m.team2_vrs_rank), "elo": round(float(row.team2_elo))},
                 "p_team1": round(float(p), 4),
                 "factors": factors,
+                "maps": [{"map": d["map"], "p_played": round(d["p_played"], 3), "p_team1": round(d["p_team1"], 3)}
+                         for d in (elo.veto.get(row.match_id) or {}).get("maps", [])],
                 "hltv_url": f"https://www.hltv.org/matches/{int(row.match_id)}/x",
             })
             if row.ts > now:  # only log predictions made before the match starts
@@ -154,9 +160,11 @@ def run(con: sqlite3.Connection, out_dir: Path) -> dict:
         "calibration": evaluation.calibration,
         "live": live_metrics,
         "accuracy_by_month": [{"month": k, "n": len(v), "accuracy": float(np.mean(v))} for k, v in sorted(by_month.items())],
+        "veto": veto_accuracy(tables, elo.veto, feats[(feats.ts >= evaluation.cutoff_ts) & (feats.is_s_tier == 1)]),
     })
 
     # ---------------------------------------------------------------- teams.json
+
     recent_cut = now - 90 * 86400
     team_rows = []
     latest_rank = {}
@@ -181,6 +189,29 @@ def run(con: sqlite3.Connection, out_dir: Path) -> dict:
     summary = {"upcoming": len(upcoming), "history": len(history), "teams": len(team_rows[:50]), "models": evaluation.table}
     log.info("export: %s", {k: v for k, v in summary.items() if k != "models"})
     return summary
+
+
+def veto_accuracy(tables: dict, sims: dict, test: pd.DataFrame) -> dict | None:
+    """How well the simulated veto predicts which maps end up in the series (picks + decider).
+
+    For a best-of-n we take the n maps with the highest predicted chance and count how many
+    really were in the series. Random guessing scores n/7.
+    """
+    v = tables["vetoes"]
+    in_series = v[v.action.isin(["picked", "left_over"])].groupby("match_id")["map"].apply(set).to_dict()
+    hits, n = {1: [], 3: [], 5: []}, 0
+    for r in test.itertuples(index=False):
+        sim, actual = sims.get(r.match_id), in_series.get(r.match_id)
+        bo = None if pd.isna(r.best_of) else int(r.best_of)
+        if not sim or not actual or bo not in hits:
+            continue
+        top = {d["map"] for d in sim["maps"][:bo]}
+        hits[bo].append(len(top & actual) / min(bo, len(actual)))
+        n += 1
+    if not n:
+        return None
+    return {"n": n, **{f"bo{bo}_map_hit_rate": (float(np.mean(h)) if h else None) for bo, h in hits.items()},
+            "random_bo1": 1 / 7, "random_bo3": 3 / 7}
 
 
 def _rank(v):

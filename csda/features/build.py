@@ -15,7 +15,8 @@ from collections import defaultdict
 import numpy as np
 import pandas as pd
 
-from csda.features.elo import EloConfig, compute_elo
+from csda.features.elo import EloConfig, compute_elo, expected, series_win_prob
+from csda.features.veto import VetoModel
 
 DAY = 86400
 UNRANKED = 60  # rank used for teams outside the HLTV/VRS lists shown on the match page
@@ -23,6 +24,8 @@ UNRANKED = 60  # rank used for teams outside the HLTV/VRS lists shown on the mat
 # Name, human label (shown on the website), and whether it flips sign with team order.
 FEATURES: list[tuple[str, str]] = [
     ("elo_diff", "Elo difference"),
+    ("veto_logit", "Map pool and expected veto"),
+    ("map_adv", "Strength on the expected maps"),
     ("log_rank_ratio", "HLTV ranking"),
     ("log_vrs_ratio", "Valve (VRS) ranking"),
     ("map_winrate_diff", "Recent form (last 15 maps)"),
@@ -31,6 +34,8 @@ FEATURES: list[tuple[str, str]] = [
     ("roster_stability_diff", "Roster stability"),
     ("experience_diff", "Big-event experience (last 180 days)"),
     ("rest_days_diff", "Days since last match"),
+    ("event_form_diff", "Form at this event"),
+    ("load_7d_diff", "Maps played in the last 7 days"),
     ("standin_diff", "Stand-in"),
 ]
 FEATURE_NAMES = [f for f, _ in FEATURES]
@@ -49,6 +54,7 @@ def load_tables(con: sqlite3.Connection) -> dict[str, pd.DataFrame]:
             "JOIN matches m USING (match_id) WHERE ps.mapstats_id != 0 AND ps.rating IS NOT NULL"
         ),
         "teams": q("SELECT * FROM teams"),
+        "vetoes": q("SELECT * FROM vetoes"),
     }
 
 
@@ -67,6 +73,8 @@ def build_features(tables: dict[str, pd.DataFrame], elo_cfg: EloConfig | None = 
     elo = compute_elo(matches, maps, elo_cfg)
     df = matches.merge(elo.pre_match, on="match_id", how="left")
     events = tables["events"].set_index("event_id")
+    veto_model = VetoModel(tables["vetoes"], matches)
+    veto_out: dict[int, dict | None] = {}
 
     # --- map results per team in time order: team -> [(ts, won)]
     map_log: dict[int, list[tuple[int, int]]] = defaultdict(list)
@@ -134,6 +142,17 @@ def build_features(tables: dict[str, pd.DataFrame], elo_cfg: EloConfig | None = 
         past = prior(team_matches[team], ts)
         return min((ts - past[-1][0]) / DAY, 30.0) if past else 30.0
 
+    event_of = matches.set_index("match_id")["event_id"].to_dict()
+
+    def event_form(team, event_id, ts):
+        """Series wins minus losses earlier in the same event (momentum)."""
+        past = [x for x in prior(team_matches[team], ts) if event_of.get(x[1]) == event_id and x[3] is not None]
+        return sum(1 if x[3] else -1 for x in past)
+
+    def load_7d(team, ts):
+        log = map_log.get(team, [])
+        return bisect.bisect_left(log, (ts,)) - bisect.bisect_left(log, (ts - 7 * DAY,))
+
     rows = []
     for m in df.itertuples(index=False):
         t1, t2, ts = m.team1_id, m.team2_id, m.ts
@@ -150,6 +169,14 @@ def build_features(tables: dict[str, pd.DataFrame], elo_cfg: EloConfig | None = 
             s1, s2 = roster_stability(m.match_id, t1, ts), roster_stability(m.match_id, t2, ts)
             st1, st2 = (1, 0) if s1 < s2 else (0, 1) if s2 < s1 else (0, 0)
         ev = events.loc[m.event_id] if m.event_id in events.index else None
+        off1, off2 = elo.pre_match_offsets.get(m.match_id, ({}, {}))
+        sim = veto_model.simulate(t1, t2, ts, None if pd.isna(m.best_of) else int(m.best_of), m.team1_elo, m.team2_elo,
+                                  off1, off2, seed=int(m.match_id))
+        veto_out[m.match_id] = sim
+        bo = 3 if pd.isna(m.best_of) else int(m.best_of)
+        p_series = sim["p_series"] if sim else series_win_prob(expected(m.team1_elo, m.team2_elo), bo)
+        p_series = min(max(p_series, 1e-4), 1 - 1e-4)
+        map_adv = sum(d["p_played"] * (off1.get(d["map"], 0.0) - off2.get(d["map"], 0.0)) for d in sim["maps"]) / bo if sim else 0.0
         rows.append(
             {
                 "match_id": m.match_id,
@@ -168,6 +195,8 @@ def build_features(tables: dict[str, pd.DataFrame], elo_cfg: EloConfig | None = 
                 "team2_hltv_rank": r2,
                 "y": None if pd.isna(m.winner_id) else int(m.winner_id == t1),
                 "elo_diff": m.team1_elo - m.team2_elo,
+                "veto_logit": float(np.log(p_series / (1 - p_series))),
+                "map_adv": map_adv,
                 "log_rank_ratio": np.log(r2) - np.log(r1),
                 "log_vrs_ratio": np.log(v2) - np.log(v1),
                 "map_winrate_diff": map_winrate(t1, ts) - map_winrate(t2, ts),
@@ -178,6 +207,9 @@ def build_features(tables: dict[str, pd.DataFrame], elo_cfg: EloConfig | None = 
                 "experience_diff": experience(t1, ts) - experience(t2, ts),
                 "rest_days_diff": rest_days(t1, ts) - rest_days(t2, ts),
                 "standin_diff": st1 - st2,
+                "event_form_diff": event_form(t1, m.event_id, ts) - event_form(t2, m.event_id, ts),
+                "load_7d_diff": load_7d(t1, ts) - load_7d(t2, ts),
             }
         )
+    elo.veto = veto_out  # per-match simulated veto, used by the export
     return pd.DataFrame(rows), elo

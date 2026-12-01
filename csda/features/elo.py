@@ -23,6 +23,8 @@ class EloConfig:
     new_team_k_boost: float = 2.0  # bigger steps for a team's first maps, so new teams settle quickly
     new_team_maps: int = 10
     mov_weight: float = 0.5        # how much the round margin scales an update (0 = ignore margin)
+    k_map: float = 12.0            # step size for team-on-a-specific-map offsets
+    map_offset_cap: float = 200.0  # keep one map from drifting absurdly far from the team's overall level
 
 
 def expected(r_a: float, r_b: float) -> float:
@@ -41,6 +43,10 @@ class EloResult:
     pre_match: pd.DataFrame                      # match_id, team1_elo, team2_elo
     ratings: dict[int, float]                    # final rating per team
     history: dict[int, list[tuple[int, float]]] = field(default_factory=dict)  # team -> [(ts, rating)]
+    # Team strength on each map relative to its overall rating, before each match / at the end.
+    pre_match_offsets: dict[int, tuple[dict[str, float], dict[str, float]]] = field(default_factory=dict)
+    map_offsets: dict[int, dict[str, float]] = field(default_factory=dict)
+    veto: dict[int, dict | None] = field(default_factory=dict)  # filled in by build_features
 
 
 def seed_rating(hltv_rank: float | None) -> float:
@@ -60,6 +66,8 @@ def compute_elo(matches: pd.DataFrame, maps: pd.DataFrame, cfg: EloConfig | None
     cfg = cfg or EloConfig()
     rating: dict[int, float] = {}
     played: dict[int, int] = defaultdict(int)
+    offsets: dict[int, dict[str, float]] = defaultdict(lambda: defaultdict(float))
+    pre_offsets = {}
     history: dict[int, list[tuple[int, float]]] = defaultdict(list)
     maps_by_match = {mid: g.sort_values("map_order") for mid, g in maps.groupby("match_id")}
 
@@ -71,6 +79,7 @@ def compute_elo(matches: pd.DataFrame, maps: pd.DataFrame, cfg: EloConfig | None
         if t2 not in rating:
             rating[t2] = seed_rating(getattr(m, "team2_hltv_rank", None))
         rows.append({"match_id": m.match_id, "team1_elo": rating[t1], "team2_elo": rating[t2]})
+        pre_offsets[m.match_id] = (dict(offsets[t1]), dict(offsets[t2]))
         if m.match_id not in maps_by_match:
             continue  # upcoming, or no map data
         for mp in maps_by_match[m.match_id].itertuples(index=False):
@@ -83,6 +92,13 @@ def compute_elo(matches: pd.DataFrame, maps: pd.DataFrame, cfg: EloConfig | None
             mult = 1.0 + cfg.mov_weight * (margin * 4 - 1) * 0.5  # ~0.75x for 13-11, ~1.3x for 13-2
             k1 = cfg.k * (cfg.new_team_k_boost if played[t1] < cfg.new_team_maps else 1.0) * mult
             k2 = cfg.k * (cfg.new_team_k_boost if played[t2] < cfg.new_team_maps else 1.0) * mult
+            name = getattr(mp, "map_name", None)
+            if name:  # map offsets use the ratings from before this map
+                o1, o2 = offsets[t1][name], offsets[t2][name]
+                e_map = expected(rating[t1] + o1, rating[t2] + o2)
+                cap = cfg.map_offset_cap
+                offsets[t1][name] = max(-cap, min(cap, o1 + cfg.k_map * (s1 - e_map)))
+                offsets[t2][name] = max(-cap, min(cap, o2 - cfg.k_map * (s1 - e_map)))
             rating[t1] += k1 * (s1 - e1)
             rating[t2] -= k2 * (s1 - e1)
             played[t1] += 1
@@ -90,4 +106,5 @@ def compute_elo(matches: pd.DataFrame, maps: pd.DataFrame, cfg: EloConfig | None
         history[t1].append((int(m.ts), rating[t1]))
         history[t2].append((int(m.ts), rating[t2]))
 
-    return EloResult(pd.DataFrame(rows), dict(rating), dict(history))
+    return EloResult(pd.DataFrame(rows), dict(rating), dict(history), pre_offsets,
+                     {t: dict(o) for t, o in offsets.items()})
