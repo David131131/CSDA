@@ -64,7 +64,9 @@ def make_logreg(C: float = 0.5):
 MODEL_FEATURES = ["veto_logit", "map_adv", "player_rating_diff", "depth_diff",
                   "experience_diff", "event_form_diff", "load_7d_diff"]
 TUNED = {"C": 0.02, "half_life_days": 180, "temperature": 0.88}
-PUBLISHED_MODEL = "Logistic regression (tuned)"
+PUBLISHED_MODEL = "Logistic regression (tuned)"  # the match-level model
+ENSEMBLE = "Ensemble: match + map model"       # what the site publishes when map data is available
+MAP_MODEL_NAME = "Map model + veto simulation"
 
 
 def recency_weights(ts: np.ndarray, ref_ts: int, half_life_days: float) -> np.ndarray:
@@ -139,7 +141,8 @@ def split_cutoff(feats: pd.DataFrame, test_share: float = 0.35) -> int:
     return int(s_tier.ts.iloc[int(len(s_tier) * (1 - test_share))])
 
 
-def evaluate(feats: pd.DataFrame, cutoff_ts: int | None = None, warmup_days: int = 60) -> Evaluation:
+def evaluate(feats: pd.DataFrame, cutoff_ts: int | None = None, warmup_days: int = 60, ctx=None) -> Evaluation:
+    """`ctx` (a csmpa.model.map_model.MapContext) adds the map model and the published ensemble."""
     done = feats[feats.y.notna()].copy()
     done["y"] = done.y.astype(int)
     cutoff_ts = cutoff_ts or split_cutoff(feats)
@@ -165,8 +168,24 @@ def evaluate(feats: pd.DataFrame, cutoff_ts: int | None = None, warmup_days: int
     preds[f"p_{PUBLISHED_MODEL}"] = p
     table.append({"name": PUBLISHED_MODEL, "kind": "model", **metrics(y, p)})
 
+    published = PUBLISHED_MODEL
+    if ctx is not None:
+        from csmpa.model.map_model import fit_map_model, series_prob
+
+        rows = ctx.training_rows()
+        map_train = rows[(rows.ts < cutoff_ts) & (rows.ts >= start)]
+        if len(map_train) < 200:
+            map_train = rows[rows.ts < cutoff_ts]
+        map_model = fit_map_model(map_train, cutoff_ts)
+        pm = np.array([series_prob(ctx, map_model, mid)[0] for mid in test.match_id])
+        preds[f"p_{MAP_MODEL_NAME}"] = pm
+        table.append({"name": MAP_MODEL_NAME, "kind": "model", **metrics(y, pm)})
+        preds[f"p_{ENSEMBLE}"] = ens = (p + pm) / 2
+        table.append({"name": ENSEMBLE, "kind": "model", **metrics(y, ens)})
+        published = ENSEMBLE
+
     pred_df = pd.DataFrame(preds)
-    return Evaluation(cutoff_ts, table, pred_df, calibration(y, pred_df[f"p_{PUBLISHED_MODEL}"].to_numpy()), PUBLISHED_MODEL)
+    return Evaluation(cutoff_ts, table, pred_df, calibration(y, pred_df[f"p_{published}"].to_numpy()), published)
 
 
 def fit_final(feats: pd.DataFrame) -> SymmetricModel:

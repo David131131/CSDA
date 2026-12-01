@@ -94,6 +94,28 @@ Evaluation is time-based: models train on every finished match before a cutoff a
 
 Tuning improved validation log loss from 0.641 to 0.624, but on the test period every model lands within about two points of the rank baseline. With these features the remaining randomness in top-level CS dominates. More signal has to come from new data, not more tuning.
 
+### Walk-forward check
+
+A single train/test split leaves only a few hundred test matches, which is too few to tell a 1-point edge from luck. `python -m csmpa.model.walk_forward` retrains the models before every month from January 2025 on, predicts that month's S-tier matches, and bootstraps 95% intervals. On 1,375 matches (December 2026):
+
+| | Accuracy | 95% interval | Log loss |
+|---|---|---|---|
+| Higher HLTV rank wins | 66.2% | 63.7–68.7% | – |
+| Elo | 66.5% | 64.0–69.0% | 0.614 |
+| Match model alone | 66.9% | 64.4–69.4% | 0.612 |
+| **Published ensemble (match + map model)** | **66.8%** | 64.3–69.3% | **0.608** |
+| Ensemble minus rank | +0.6 points | −1.5 to +2.6 | |
+
+The model is not yet clearly better than the simple baselines at picking winners. The ensemble's probabilities are slightly better (log loss 0.608 vs 0.614 for Elo, 95% interval for the gap −0.014 to +0.003). The same chart is on the site's Analysis page and refreshes with every export.
+
+### Map model
+
+`csmpa/model/map_model.py` trains on one row per played map (5,058 maps vs 2,317 matches): Elo gap, the two teams' Elo offsets and 365-day records on that map, who picked the map (+1/−1/0 for the decider), and the match model's player and form features. Series probabilities come from running the veto simulation with the map model as the per-map probability, including who picked each map. The published probability is the average of this and the match model.
+
+Walk-forward on single S-tier maps, 2026: map model log loss 0.647 vs 0.660 for Elo with map offsets (accuracy 62.5% for both). Picking a map is worth about 52–53% for the picker. Once the overall Elo gap is known, the map-specific offsets and records add very little, which is a finding in itself.
+
+Also tested and not adopted: regressing a team's Elo toward the average when two or more of its five players change (`EloConfig.roster_regress`). It fires about 90 times in the data and did not change validation log loss (0.6159 without, 0.6154 to 0.6162 with), probably because Elo recovers within a few maps and the player-skill features already see the new lineup. It stays off by default.
+
 ### A leak worth knowing about
 
 HLTV match pages show a VRS rank next to each team. It is recomputed daily and already includes results from the match day, so using it directly made the model look 75.6% accurate. The pipeline only uses the VRS rank from a team's previous match day, and `tests/test_model.py::test_same_day_vrs_rank_is_not_used` guards against this.

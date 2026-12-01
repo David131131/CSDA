@@ -25,6 +25,10 @@ class EloConfig:
     mov_weight: float = 0.5        # how much the round margin scales an update (0 = ignore margin)
     k_map: float = 20.0            # step size for team-on-a-specific-map offsets
     map_offset_cap: float = 200.0  # keep one map from drifting absurdly far from the team's overall level
+    # Roster changes: when at least `roster_min_changes` of the five players differ from the team's previous
+    # match, pull the rating toward the average by roster_regress * (changed / 5) and let it move faster again.
+    roster_regress: float = 0.0
+    roster_min_changes: int = 2
 
 
 def expected(r_a: float, r_b: float) -> float:
@@ -61,10 +65,14 @@ def seed_rating(hltv_rank: float | None) -> float:
     return BASE + 60 * (math.log(30) - math.log(max(float(hltv_rank), 1.0)))
 
 
-def compute_elo(matches: pd.DataFrame, maps: pd.DataFrame, cfg: EloConfig | None = None) -> EloResult:
+def compute_elo(matches: pd.DataFrame, maps: pd.DataFrame, cfg: EloConfig | None = None,
+                lineups: dict | None = None) -> EloResult:
     """`matches`: match_id, ts, team1_id, team2_id, team1_hltv_rank, team2_hltv_rank (finished and upcoming).
-    `maps`: match_id, map_order, team1_rounds, team2_rounds (played maps only)."""
+    `maps`: match_id, map_order, team1_rounds, team2_rounds (played maps only).
+    `lineups`: optional {(match_id, team_id): [player_id, ...]}, used for roster-change regression."""
     cfg = cfg or EloConfig()
+    lineups = lineups or {}
+    last_lineup: dict[int, set] = {}
     rating: dict[int, float] = {}
     played: dict[int, int] = defaultdict(int)
     offsets: dict[int, dict[str, float]] = defaultdict(lambda: defaultdict(float))
@@ -79,6 +87,16 @@ def compute_elo(matches: pd.DataFrame, maps: pd.DataFrame, cfg: EloConfig | None
             rating[t1] = seed_rating(getattr(m, "team1_hltv_rank", None))
         if t2 not in rating:
             rating[t2] = seed_rating(getattr(m, "team2_hltv_rank", None))
+        for t in (t1, t2):
+            now = set(lineups.get((m.match_id, t), []))
+            if len(now) < 5:
+                continue
+            before = last_lineup.get(t)
+            changed = 5 - len(now & before) if before else 0
+            if cfg.roster_regress and changed >= cfg.roster_min_changes:
+                rating[t] = BASE + (rating[t] - BASE) * (1 - cfg.roster_regress * changed / 5)
+                played[t] = 0  # new-team boost: let the rating find the new roster's level quickly
+            last_lineup[t] = now
         rows.append({"match_id": m.match_id, "team1_elo": rating[t1], "team2_elo": rating[t2]})
         pre_offsets[m.match_id] = (dict(offsets[t1]), dict(offsets[t2]))
         if m.match_id not in maps_by_match:
