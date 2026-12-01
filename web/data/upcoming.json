@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-01T22:30:13Z",
+ "generated_at": "2026-12-01T22:37:58Z",
  "model_version": "logreg-2026-12-01",
  "matches": [
   {
@@ -308,7 +308,7 @@
     "name": "PGL Major Singapore 2026",
     "is_major": true
    },
-   "stage": "Veto simulation starts · 21% starts · 79% Spirit starts Astralis starts Confidence ? 1. Spirit removes Inferno 96% 2. Astralis removes Anubis 91% 3. Spirit picks Nuke 32% 4. Astralis picks Ancient 29% 5. Astralis removes Mirage 45% 6. Spirit removes Cache 36% 7. Dust2 is left over 37% Nuke, Ancient and Dust2 played in 16% of simulations 1. Astralis removes Anubis 92% 2. Spirit removes Inferno 96% 3. Astralis picks Ancient 35% 4. Spirit picks Nuke 29% 5. Spirit removes Cache 43% 6. Astralis removes Mirage 38% 7. Dust2 is left over 30% Ancient, Nuke and Dust2 played in 18% of simulations Map chances ? Ancient 82% Dust2 64% Cache 55% Nuke 50% Mirage 42% Anubis 4% Inferno 3% How often this step happens just as shown, in 1000 simulated vetoes this team starts How likely each map is to be played at all in this match, in any order: the share of simulated vetoes that play it, whichever team starts. Unlike the veto shown, it counts every way the veto can go Best of 3 (LAN) * Swiss round 1",
+   "stage": "Veto simulation starts · 21% starts · 79% Spirit starts Astralis starts Confidence ? 1. Spirit removes Inferno 96% 2. Astralis removes Anubis 91% 3. Spirit picks Nuke 32% 4. Astralis picks Ancient 29% 5. Astralis removes Mirage 46% 6. Spirit removes Cache 36% 7. Dust2 is left over 37% Nuke, Ancient and Dust2 played in 16% of simulations 1. Astralis removes Anubis 92% 2. Spirit removes Inferno 96% 3. Astralis picks Ancient 35% 4. Spirit picks Nuke 29% 5. Spirit removes Cache 43% 6. Astralis removes Mirage 38% 7. Dust2 is left over 30% Ancient, Nuke and Dust2 played in 18% of simulations Map chances ? Ancient 82% Dust2 64% Cache 55% Nuke 50% Mirage 42% Anubis 4% Inferno 3% How often this step happens just as shown, in 1000 simulated vetoes this team starts How likely each map is to be played at all in this match, in any order: the share of simulated vetoes that play it, whichever team starts. Unlike the veto shown, it counts every way the veto can go Best of 3 (LAN) * Swiss round 1",
    "best_of": 3,
    "lan": true,
    "team1": {
