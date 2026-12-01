@@ -62,3 +62,42 @@ test("Major Pick’Em shows a frozen board, disjoint picks and sortable odds on 
     ),
   ).toBe(true);
 });
+
+test("slot picker saves a phone draft and restores the pre-stage recommendations", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("./?view=pickem");
+  const first = page.locator('.team-slot[data-slot="0"]');
+  const pass = page.locator(".pick-pass");
+  await expect(first).toHaveAccessibleName(/Vitality/);
+  const modelChance = await pass.innerText();
+  await first.click();
+  const picker = page.getByRole("dialog");
+  await expect(picker.locator("[data-pick]")).toHaveCount(16);
+  await picker.locator('[data-pick="5995"]').click();
+  await expect(first).toHaveAccessibleName(/G2/);
+  await expect(pass).not.toHaveText(modelChance);
+  await page.reload();
+  await expect(first).toHaveAccessibleName(/G2/);
+  await first.click();
+  await picker.getByRole("button", { name: "Clear slot" }).click();
+  await expect(page.locator(".pick-count")).toHaveText("9 / 10 picks");
+  await page.getByRole("button", { name: "Restore model picks" }).click();
+  await expect(first).toHaveAccessibleName(/Vitality/);
+  await expect(pass).toHaveText(modelChance);
+});
+
+test("dragging a placed sticker swaps the picks and keeps both teams", async ({
+  page,
+}) => {
+  await page.goto("./?view=pickem");
+  const slots = page.locator(".team-slot");
+  await expect(slots.nth(0)).toHaveAccessibleName(/Vitality/);
+  await expect(slots.nth(1)).toHaveAccessibleName(/FURIA/);
+  await page.locator('.pool-grid [data-team="9565"]').dragTo(slots.nth(1));
+  await expect(slots.nth(1)).toHaveAccessibleName(/Vitality/);
+  await expect(slots.nth(0)).toHaveAccessibleName(/FURIA/);
+  await expect(page.locator(".pick-count")).toHaveText("10 / 10 picks");
+  await expect(page.locator(".board-mode")).toHaveText("Model recommendations");
+});
