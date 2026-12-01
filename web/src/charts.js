@@ -1,7 +1,13 @@
 import * as Plot from "@observablehq/plot";
 import { escape as e, empty, pct, table } from "./ui.js";
 
-const palette = ["#509632", "#9271d4", "#318d9a", "#c4783d", "#7995d6"];
+const palette = [
+  "var(--chart1)",
+  "var(--chart2)",
+  "#318d9a",
+  "#c4783d",
+  "#7995d6",
+];
 const display = (v, format) =>
   format === "percent" ? pct(v) : String(v ?? "—");
 
@@ -47,6 +53,7 @@ export function draw(host, spec, { diagonal = false } = {}) {
       Plot.barY(points, {
         ...options,
         fill: "group",
+        rx: 3,
         ...(groups.length > 1 ? { fx: "x", x: "group" } : {}),
       }),
       Plot.ruleY([0]),
@@ -72,11 +79,25 @@ export function draw(host, spec, { diagonal = false } = {}) {
       }),
     );
   } else if (chart === "scatter")
-    marks.push(Plot.dot(points, { ...options, fill: "group", r: 5 }));
+    marks.push(
+      Plot.dot(points, {
+        ...options,
+        fill: "group",
+        stroke: "var(--paper)",
+        strokeWidth: 1.5,
+        r: 6,
+      }),
+    );
   else if (chart === "line")
     marks.push(
       Plot.line(points, { ...options, stroke: "group", strokeWidth: 2.5 }),
-      Plot.dot(points, { ...options, fill: "group", r: 3.5 }),
+      Plot.dot(points, {
+        ...options,
+        fill: "group",
+        stroke: "var(--paper)",
+        strokeWidth: 1.5,
+        r: 4.5,
+      }),
     );
   else {
     host.innerHTML = empty("Unsupported chart type.");

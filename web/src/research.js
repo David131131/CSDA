@@ -9,6 +9,7 @@ import {
   pct,
   date,
   pill,
+  icon,
 } from "./ui.js";
 import { draw } from "./charts.js";
 import { marked } from "marked";
@@ -16,8 +17,34 @@ import DOMPurify from "dompurify";
 
 const panel = (title, body) =>
   `<section class="panel"><h2>${e(title)}</h2>${body}</section>`;
-const stat = (label, value, detail) =>
-  `<div class="stat"><span>${e(label)}</span><strong>${e(value)}</strong><small>${e(detail)}</small></div>`;
+function stat(label, value, detail) {
+  const ring = Number.isFinite(value)
+    ? `<svg class="stat-ring" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16"/><circle cx="20" cy="20" r="16" pathLength="100" stroke-dasharray="${value * 100} 100"/></svg>`
+    : "";
+  return `<div class="stat"><span>${e(label)}</span><strong>${pct(value)}</strong><small>${e(detail)}</small>${ring}</div>`;
+}
+function rateCell(value) {
+  if (!Number.isFinite(value)) return "—";
+  return `<span class="score-cell">${pct(value)}<i aria-hidden="true"><b style="width:${Math.max(0, Math.min(1, value)) * 100}%"></b></i></span>`;
+}
+function trend(history) {
+  const points = (history || [])
+    .filter((p) => Number.isFinite(p.elo))
+    .slice()
+    .sort((a, b) => a.date.localeCompare(b.date));
+  if (points.length < 2) return "—";
+  const min = Math.min(...points.map((p) => p.elo)),
+    max = Math.max(...points.map((p) => p.elo));
+  const path = points
+    .map((p, i) =>
+      [
+        2 + (66 * i) / (points.length - 1),
+        max === min ? 11 : 20 - (18 * (p.elo - min)) / (max - min),
+      ].join(","),
+    )
+    .join(" ");
+  return `<svg class="spark" viewBox="0 0 70 22" role="img" aria-label="Elo moved from ${e(points[0].elo)} to ${e(points.at(-1).elo)}"><polyline points="${path}" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>`;
+}
 const metric = (v) => (Number.isFinite(v) ? v.toFixed(3) : "—");
 const axis = (label, field, format) => ({ label, field, format });
 function graph(host, title, chart, x, y, points, settings) {
@@ -52,9 +79,9 @@ export async function record(root) {
       "Track record",
       "Compare published predictions with match results and historical backtests.",
     ) +
-    `<div class="stats">${stat("Overall accuracy", pct(overall), scored.length + " graded predictions" + (history.mock ? " · sample" : ""))}
-    ${stat("Live accuracy", pct(live?.n ? live.accuracy : null), (live?.n ?? 0) + " pre-match predictions" + (metrics.mock ? " · sample" : ""))}</div>` +
-    `<div class="charts-pair">${panel("Accuracy by month", '<div id="monthly"></div>')}${panel("Calibration", '<p>Observed win rate against predicted probability. The diagonal marks perfect calibration.</p><div id="calibration"></div>')}</div>` +
+    `<div class="stats">${stat("Overall accuracy", overall, scored.length + " graded predictions" + (history.mock ? " · sample" : ""))}
+    ${stat("Live accuracy", live?.n ? live.accuracy : null, (live?.n ?? 0) + " pre-match predictions" + (metrics.mock ? " · sample" : ""))}</div>` +
+    `<div class="charts-pair">${panel("Accuracy by month", '<p>Share of graded predictions called correctly each month. Open the data table for monthly sample sizes.</p><div id="monthly"></div>')}${panel("Calibration", '<p>Observed win rate against predicted probability. The diagonal marks perfect calibration.</p><div id="calibration"></div>')}</div>` +
     notice(metrics, "Performance metrics") +
     panel(
       "Prediction history",
@@ -89,14 +116,19 @@ export async function record(root) {
     { diagonal: true },
   );
   const val = (id) => root.querySelector("#" + id).value;
+  const pageSize = 12;
+  let pageIndex = 0;
   function update() {
+    const filters = Object.fromEntries(
+      ["event", "team", "source", "outcome"].map((id) => [id, val(id)]),
+    );
     const selected = rows.filter(
       (r) =>
-        (!val("event") || String(r.event.id) === val("event")) &&
-        (!val("team") ||
-          [r.team1.id, r.team2.id].map(String).includes(val("team"))) &&
-        (!val("source") || r.source === val("source")) &&
-        (!val("outcome") || String(r.correct) === val("outcome")),
+        (!filters.event || String(r.event.id) === filters.event) &&
+        (!filters.team ||
+          [r.team1.id, r.team2.id].map(String).includes(filters.team)) &&
+        (!filters.source || r.source === filters.source) &&
+        (!filters.outcome || String(r.correct) === filters.outcome),
     );
     root.querySelector("#results").innerHTML = selected.length
       ? table(
@@ -108,50 +140,70 @@ export async function record(root) {
             "Source",
             "Outcome",
           ],
-          selected.map((r) => {
-            const pick =
-              r.p_team1 === 0.5
-                ? "Even"
-                : (r.p_team1 > 0.5 ? r.team1 : r.team2).name;
-            return [
-              date(r.start_time, {
-                month: "short",
-                day: "numeric",
-                year: "numeric",
-              }) +
-                "<small>" +
-                e(r.event.name) +
-                "</small>",
-              e(r.team1.name) + " vs " + e(r.team2.name),
-              e(pick) +
-                "<small>" +
-                pct(Math.max(r.p_team1, 1 - r.p_team1)) +
-                "</small>",
-              e(r[r.winner]?.name ?? "Pending") +
-                "<small>" +
-                e(r.team1.name) +
-                " " +
-                e(r.score) +
-                " " +
-                e(r.team2.name) +
-                "</small>",
-              pill(r.source),
-              e(
+          selected
+            .slice(pageIndex * pageSize, (pageIndex + 1) * pageSize)
+            .map((r) => {
+              const pick =
+                r.p_team1 === 0.5
+                  ? "Even"
+                  : (r.p_team1 > 0.5 ? r.team1 : r.team2).name;
+              return [
+                date(r.start_time, {
+                  month: "short",
+                  day: "numeric",
+                  year: "numeric",
+                }) +
+                  "<small>" +
+                  e(r.event.name) +
+                  "</small>",
+                e(r.team1.name) + " vs " + e(r.team2.name),
+                e(pick) +
+                  "<small>" +
+                  pct(Math.max(r.p_team1, 1 - r.p_team1)) +
+                  "</small>",
+                e(r[r.winner]?.name ?? "Pending") +
+                  "<small>" +
+                  e(r.team1.name) +
+                  " " +
+                  e(r.score) +
+                  " " +
+                  e(r.team2.name) +
+                  "</small>",
+                pill(r.source),
                 r.correct == null
                   ? "Pending"
-                  : r.correct
-                    ? "Correct"
-                    : "Incorrect",
-              ),
-            ];
-          }),
+                  : `<span class="outcome ${r.correct ? "good" : "miss"}">${icon(r.correct ? "check" : "close")}${r.correct ? "Correct" : "Incorrect"}</span>`,
+              ];
+            }),
           "Past match predictions",
         )
       : empty("No predictions match these filters.");
+    if (selected.length > pageSize) {
+      const start = pageIndex * pageSize + 1,
+        end = Math.min(selected.length, start + pageSize - 1);
+      root
+        .querySelector("#results")
+        .insertAdjacentHTML(
+          "beforeend",
+          `<div class="paging"><span>${start}–${end} of ${selected.length} predictions</span><div><button data-step="-1" ${pageIndex === 0 ? "disabled" : ""}>Previous</button><button data-step="1" ${end === selected.length ? "disabled" : ""}>Next</button></div></div>`,
+        );
+    }
   }
-  root
-    .querySelectorAll("select")
-    .forEach((select) => (select.onchange = update));
+  root.querySelector("#results").onclick = (event) => {
+    const button = event.target.closest("button[data-step]");
+    if (button) {
+      pageIndex += Number(button.dataset.step);
+      update();
+      root.querySelector(".paging button:not(:disabled)")?.focus();
+    }
+  };
+  root.querySelectorAll(".filters select").forEach(
+    (select) =>
+      (select.onchange = () => {
+        pageIndex = 0;
+        update();
+      }),
+  );
   update();
   return history.mock || metrics.mock;
 }
@@ -192,7 +244,7 @@ export async function model(root) {
                 e(m.name),
                 pill(m.kind),
                 e(m.n),
-                pct(m.accuracy),
+                rateCell(m.accuracy),
                 metric(m.log_loss),
                 metric(m.brier),
               ]),
@@ -224,16 +276,18 @@ export async function teams(root) {
               "Team",
               "Elo",
               "HLTV rank",
+              "Elo trend",
               "Maps · 90d",
               "Map win rate · 90d",
             ],
             rows.map((t, i) => [
               String(i + 1),
-              e(t.name),
+              `<button class="team-choice" data-team="${e(t.id)}" aria-controls="elo">${e(t.name)}</button>`,
               e(t.elo ?? "—"),
               e(t.hltv_rank ?? "—"),
+              trend(t.elo_history),
               e(t.maps_played_90d ?? "—"),
-              pct(t.map_winrate_90d),
+              rateCell(t.map_winrate_90d),
             ]),
             "Teams by current Elo",
           ),
@@ -248,6 +302,14 @@ export async function teams(root) {
     const select = root.querySelector("#rating-team");
     function update() {
       const t = rows.find((t) => String(t.id) === select.value);
+      root
+        .querySelectorAll(".team-choice")
+        .forEach((b) =>
+          b.setAttribute(
+            "aria-pressed",
+            String(b.dataset.team === select.value),
+          ),
+        );
       graph(
         root.querySelector("#elo"),
         t.name + " Elo history",
@@ -257,6 +319,14 @@ export async function teams(root) {
         t.elo_history,
       );
     }
+    root.querySelector(".scroll").onclick = (event) => {
+      const button = event.target.closest("button[data-team]");
+      if (!button) return;
+      select.value = button.dataset.team;
+      update();
+      select.focus();
+      select.scrollIntoView({ block: "center" });
+    };
     select.onchange = update;
     update();
   }

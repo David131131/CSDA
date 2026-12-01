@@ -13,7 +13,16 @@ import menu from "lucide/icons/menu.svg?raw";
 import down from "lucide/icons/chevron-down.svg?raw";
 import layers from "lucide/icons/layers.svg?raw";
 
+import signal from "lucide/icons/radio.svg?raw";
+import github from "lucide/icons/github.svg?raw";
+import close from "lucide/icons/x.svg?raw";
+
+import check from "lucide/icons/check.svg?raw";
 const icons = {
+  check,
+  signal,
+  github,
+  close,
   calendar,
   history,
   model,

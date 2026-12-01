@@ -158,3 +158,43 @@ for (const chart of ["bar", "line", "scatter", "heatmap"]) {
     },
   );
 }
+
+test("schedule day selection and comparison preserve the featured match", async ({
+  page,
+}) => {
+  await page.goto("./");
+  const filter = page.getByRole("combobox", { name: "Filter schedule by day" });
+  await filter.selectOption({ index: 2 });
+  await expect(page.locator(".day:visible")).toHaveCount(1);
+  await expect(page.locator(".fixture:visible")).toHaveCount(1);
+  await page.getByText("Compare team ratings").click();
+  await expect(
+    page.getByRole("table", { name: "Pre-match team ratings" }),
+  ).toContainText("1712");
+  await filter.selectOption("");
+  await expect(page.locator(".day:visible")).toHaveCount(2);
+});
+test("history pagination resets when the filters change", async ({ page }) => {
+  await page.goto("?view=record");
+  await expect(page.locator("#results tbody tr")).toHaveCount(12);
+  await page.getByRole("button", { name: "Next" }).click();
+  await expect(page.locator(".paging")).toContainText("13–24 of 36");
+  await page
+    .getByRole("combobox", { name: "Source", exact: true })
+    .selectOption("live");
+  await expect(page.locator("#results tbody tr")).toHaveCount(12);
+  await expect(page.locator(".paging")).toHaveCount(0);
+});
+test("leaderboard team opens its corresponding rating history", async ({
+  page,
+}) => {
+  await page.goto("?view=teams");
+  await page.getByRole("button", { name: "MOUZ", exact: true }).click();
+  await expect(
+    page.getByRole("combobox", { name: "Team", exact: true }),
+  ).toHaveValue("4494");
+  await expect(page.locator("#elo svg").first()).toHaveAttribute(
+    "aria-label",
+    "MOUZ Elo history",
+  );
+});

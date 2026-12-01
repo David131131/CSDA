@@ -8,87 +8,116 @@ import {
   day,
   time,
   pct,
-  pill,
+  options,
 } from "./ui.js";
+import courtyard from "./assets/courtyard.webp";
 
 function factors(match, featured) {
   const items = (match.factors || [])
     .slice(0, 3)
     .map((item) => {
       const side = ["team1", "team2"].includes(item.favors)
-        ? match[item.favors].name
-        : "Neutral";
-      return `<li><span>${e(item.label)}</span><strong>${e(item.value)}</strong><small>${e(side)}</small></li>`;
+        ? item.favors
+        : "neutral";
+      const direction =
+        side === "neutral" ? "Neutral" : "Favors " + match[side].name;
+      return `<li class="factor ${side}"><div><span>${e(item.label)}</span><strong>${e(item.value)}</strong></div><small>${e(direction)}</small></li>`;
     })
     .join("");
-  return `<details class="factors" ${featured ? "open" : ""}><summary>${icon("layers")} Prediction factors ${icon("down")}</summary>
-    ${items ? `<ul>${items}</ul>` : empty("No factors available for this prediction.")}</details>`;
+  const body = items
+    ? "<ul>" + items + "</ul>"
+    : empty("No factors available for this prediction.");
+  return featured
+    ? `<section class="factors insight"><h3>${icon("layers")} Prediction factors</h3>${body}</section>`
+    : `<details class="factors breakdown"><summary>Prediction factors ${icon("down")}</summary>${body}</details>`;
 }
-function team(t, side, featured) {
-  const initials = t.name
-    .replace(/[^a-z0-9 ]/gi, "")
-    .split(/ +/)
-    .map((w) => w[0])
-    .join("");
-  const monogram = (
-    initials.length > 1 ? initials : t.name.slice(0, 2)
-  ).toUpperCase();
-  return `<div class="contender ${side}">
-    ${featured ? `<span class="crest" aria-hidden="true"><b>${e(monogram)}</b></span>` : ""}
-    <div><h3>${e(t.name)}</h3><small>${t.hltv_rank != null ? "HLTV #" + e(t.hltv_rank) : "Unranked"}${t.elo != null ? " · " + e(t.elo) + " Elo" : ""}</small></div>
-  </div>`;
+
+function probability(match) {
+  const p = match.p_team1;
+  if (!Number.isFinite(p) || p < 0 || p > 1)
+    return empty("Win probability pending.");
+  return `<div class="probability"><div class="prob"><b>${pct(p)} <small>${e(match.team1.name)}</small></b><span>Win probability</span><b><small>${e(match.team2.name)}</small> ${pct(1 - p)}</b></div>
+    <div class="meter" aria-hidden="true"><i style="width:${p * 100}%"></i></div></div>`;
 }
-function card(m, featured) {
-  const p = m.p_team1,
-    available = Number.isFinite(p) && p >= 0 && p <= 1;
-  const stage = (m.stage || "").split("*").at(-1).trim();
-  return `<article class="match ${featured ? "featured" : ""}">
-    <div class="match-meta"><div>${featured ? '<b class="next"><i></i> NEXT MATCH</b>' : ""}${pill("BO" + m.best_of)}${pill(m.lan ? "LAN" : "Online")} <span>${e(stage)}</span></div><time datetime="${e(m.start_time)}">${icon("clock")} ${e(time(m.start_time))}</time></div>
-    <div class="match-body">
-      <div class="versus">${team(m.team1, "left", featured)}<span class="vs">VS</span>${team(m.team2, "right", featured)}</div>
-      ${
-        available
-          ? `<div class="prob"><b>${pct(p)}</b><span>Win probability</span><b>${pct(1 - p)}</b></div>
-        <div class="meter" aria-hidden="true"><i style="width:${p * 100}%"></i></div>`
-          : empty("Win probability pending.")
-      }
-    </div>
-    ${factors(m, featured)}
-    <div class="match-foot"><a href="https://www.hltv.org/matches/${encodeURIComponent(m.match_id)}/x" target="_blank" rel="noopener noreferrer">Match on HLTV ${icon("external")}</a></div>
+function hltv(m) {
+  return `<a class="match-link" href="https://www.hltv.org/matches/${encodeURIComponent(m.match_id)}/x" target="_blank" rel="noopener noreferrer">Match on HLTV ${icon("external")}</a>`;
+}
+function stage(m) {
+  return (m.stage || "").split("*").at(-1).trim();
+}
+function tags(m) {
+  return `<span class="tag">BO${e(m.best_of)}</span><span class="tag">${m.lan ? "LAN" : "Online"}</span>`;
+}
+function ratings(m) {
+  const fields = [
+    ["elo", "Elo"],
+    ["hltv_rank", "HLTV rank"],
+    ["vrs_rank", "VRS rank"],
+  ].filter(([key]) => m.team1[key] != null || m.team2[key] != null);
+  if (!fields.length) return "";
+  return `<details class="ratings"><summary>Compare team ratings ${icon("down")}</summary><table><caption class="sr">Pre-match team ratings</caption><thead><tr><th>Rating</th><th>${e(m.team1.name)}</th><th>${e(m.team2.name)}</th></tr></thead><tbody>${fields.map(([key, label]) => `<tr><th scope="row">${label}</th><td>${e(m.team1[key] ?? "—")}</td><td>${e(m.team2[key] ?? "—")}</td></tr>`).join("")}</tbody></table></details>`;
+}
+function featuredMatch(m) {
+  return `<article class="match featured">
+    <div class="cover"><img class="cover-art" src="${courtyard}" alt="" fetchpriority="high">
+      <div class="cover-content"><div class="cover-meta"><span class="next">${icon("signal")} Next match</span>${tags(m)}</div>
+      <div class="cover-teams"><h2><span>${e(m.team1.name)}</span> <i>vs</i> <span>${e(m.team2.name)}</span></h2>
+      <p>${icon("trophy")} ${e(m.event.name)}${stage(m) ? " · " + e(stage(m)) : ""}</p></div>
+      <div class="cover-time">${icon("calendar")} ${e(day(m.start_time))} <span>·</span> <time datetime="${e(m.start_time)}">${e(time(m.start_time))}</time></div></div>
+      <div class="cover-odds">${probability(m)}</div></div>
+    <div class="feature-side">${factors(m, true)}${ratings(m)}<div class="side-foot">${hltv(m)}</div></div>
   </article>`;
+}
+function scheduleCard(m) {
+  return `<article class="match fixture">
+    <div class="fixture-main"><div class="kickoff"><time datetime="${e(m.start_time)}">${e(time(m.start_time))}</time><span>${e(stage(m))}</span></div>
+      <div class="fixture-opponents"><h4><span>${e(m.team1.name)}</span><i>vs</i><span>${e(m.team2.name)}</span></h4><div>${tags(m)}</div></div>
+      ${probability(m)}</div>
+    <div class="fixture-foot">${factors(m, false)}${hltv(m)}</div></article>`;
 }
 export async function upcoming(root) {
   const source = await feed("upcoming");
   const matches = [...source.data.matches].sort(
     (a, b) => new Date(a.start_time) - new Date(b.start_time),
   );
-  const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const [next, ...remaining] = matches;
   const groups = new Map();
-  for (const m of matches) {
-    const date = day(m.start_time);
-    if (!groups.has(date)) groups.set(date, new Map());
-    const events = groups.get(date);
+  for (const m of remaining) {
+    const d = day(m.start_time);
+    if (!groups.has(d)) groups.set(d, new Map());
+    const events = groups.get(d);
     if (!events.has(m.event.id)) events.set(m.event.id, []);
     events.get(m.event.id).push(m);
   }
+  const days = [...groups.keys()];
+  const zone = Intl.DateTimeFormat()
+    .resolvedOptions()
+    .timeZone.replaceAll("_", " ");
   root.innerHTML =
     heading(
       "Upcoming matches",
-      "Win probabilities and the factors behind each S-tier CS2 matchup.",
+      "Pre-match probabilities for the S-tier Counter-Strike 2 circuit.",
     ) +
-    `<div class="toolbar"><div class="tabline">${icon("calendar")} Match schedule <b>${matches.length}</b></div><span>${icon("clock")} ${e(zone.replaceAll("_", " "))}</span></div>` +
-    ([...groups]
-      .map(
-        ([date, events]) =>
-          `<section class="day"><h2>${e(date)}</h2>${[...events.values()]
-            .map(
-              (rows) =>
-                `<div class="event-name">${icon("trophy")} ${e(rows[0].event.name)} ${rows[0].event.is_major ? pill("Major") : ""}</div>
-      ${rows.map((m) => card(m, m === matches[0])).join("")}`,
-            )
-            .join("")}</section>`,
-      )
-      .join("") || empty("No upcoming S-tier matches are scheduled.")) +
+    (next
+      ? featuredMatch(next)
+      : empty("No upcoming S-tier matches are scheduled.")) +
+    (remaining.length
+      ? `<section class="schedule"><header class="schedule-head"><div><h2>Match schedule</h2><span class="zone">${icon("clock")} ${e(zone)}</span></div>
+      <label class="day-filter"><span class="sr">Filter schedule by day</span>${icon("calendar")}<select>${options([["", "All dates"], ...days.map((d) => [d, d])])}</select></label></header>
+      <div class="days">${[...groups].map(([d, events]) => `<section class="day" data-date="${e(d)}"><h3>${e(d)}</h3>${[...events.values()].map((rows) => `<div class="event-name">${icon("trophy")} ${e(rows[0].event.name)}</div>${rows.map(scheduleCard).join("")}`).join("")}</section>`).join("")}</div></section>`
+      : "") +
     notice(source, source.data.model_version);
+  const select = root.querySelector(".day-filter select");
+  if (select)
+    select.onchange = () => {
+      for (const section of root.querySelectorAll(".day"))
+        section.hidden = Boolean(
+          select.value && section.dataset.date !== select.value,
+        );
+    };
+  // The featured kickoff uses the same local clock even when it is the only fixture.
+  const clock = root.querySelector(".cover-time");
+  if (clock)
+    clock.insertAdjacentHTML("beforeend", "<small>" + e(zone) + "</small>");
   return source.mock;
 }
