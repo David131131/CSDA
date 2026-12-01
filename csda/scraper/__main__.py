@@ -1,0 +1,53 @@
+"""Command line entry point.
+
+    python -m csda.scraper events --since 2023-09-01   # list S-tier events
+    python -m csda.scraper backfill [--limit 3]         # scrape finished events
+    python -m csda.scraper upcoming                     # upcoming matches + new results
+    python -m csda.scraper summary                      # row counts
+"""
+
+from __future__ import annotations
+
+import argparse
+import logging
+
+from csda import db
+from csda.scraper import pipeline
+from csda.scraper.http import HltvClient
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(prog="python -m csda.scraper")
+    ap.add_argument("--db", default="data/csda.db")
+    ap.add_argument("--cache", default="data/cache")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    ev = sub.add_parser("events")
+    ev.add_argument("--since", default="2023-09-01")
+    ev.add_argument("--until")
+    bf = sub.add_parser("backfill")
+    bf.add_argument("--limit", type=int)
+    sub.add_parser("upcoming")
+    sub.add_parser("summary")
+    args = ap.parse_args()
+
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s", datefmt="%H:%M:%S")
+    con = db.connect(args.db)
+
+    if args.cmd == "summary":
+        for t in ("events", "teams", "players", "matches", "match_maps", "vetoes", "lineups", "player_stats"):
+            print(f"{t:14s} {con.execute(f'SELECT COUNT(*) FROM {t}').fetchone()[0]:>8,}")
+        print("s-tier events  ", con.execute("SELECT COUNT(*) FROM events WHERE is_s_tier=1").fetchone()[0])
+        return
+
+    client = HltvClient(cache_dir=args.cache)
+    if args.cmd == "events":
+        pipeline.scrape_events(client, con, args.since, args.until)
+    elif args.cmd == "backfill":
+        pipeline.backfill(client, con, args.limit)
+    elif args.cmd == "upcoming":
+        ids = pipeline.update_upcoming(client, con)
+        print(f"{len(ids)} upcoming S-tier matches")
+
+
+if __name__ == "__main__":
+    main()

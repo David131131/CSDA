@@ -1,0 +1,48 @@
+from pathlib import Path
+
+from csda.scraper.parse import parse_match_page
+
+FIX = Path(__file__).parent / "fixtures"
+
+
+def test_match_page_core_fields():
+    data = parse_match_page((FIX / "match_2383844_trimmed.html").read_text(), 2383844)
+    m = data["match"]
+    assert (m["team1_id"], m["team2_id"]) == (7020, 4494)
+    assert (m["team1_score"], m["team2_score"], m["winner_id"]) == (3, 0, 7020)
+    assert m["event_id"] == 8038 and m["best_of"] == 5 and m["lan"] is True
+    assert m["status"] == "finished" and m["ts"] == 1754233200
+    assert (m["team1_hltv_rank"], m["team2_hltv_rank"], m["team1_vrs_rank"]) == (4, 2, 2)
+
+
+def test_veto_and_maps():
+    data = parse_match_page((FIX / "match_2383844_trimmed.html").read_text(), 2383844)
+    assert data["veto"][0] == {"step": 1, "action": "removed", "map": "Dust2", "team_id": 4494}
+    assert data["veto"][-1] == {"step": 7, "action": "left_over", "map": "Train", "team_id": None}
+    mirage, ancient, overpass = data["maps"]
+    assert (mirage["map_name"], mirage["team1_rounds"], mirage["team2_rounds"]) == ("Mirage", 13, 7)
+    assert mirage["picked_by"] == 4494 and mirage["mapstats_id"] == 204203
+    assert mirage["team1_first_side"] == "ct" and ancient["team1_first_side"] == "t"
+    assert overpass["played"] is False and overpass["team1_rounds"] is None
+
+
+def test_player_stats_and_lineups():
+    data = parse_match_page((FIX / "match_2383844_trimmed.html").read_text(), 2383844)
+    donk_all = next(p for p in data["player_stats"] if p["player_id"] == 21167 and p["mapstats_id"] is None)
+    assert (donk_all["kills"], donk_all["deaths"], donk_all["adr"], donk_all["kast"]) == (62, 41, 99.8, 84.1)
+    assert donk_all["rating"] == 1.64 and donk_all["swing"] == 6.94 and donk_all["rating_version"] == "3.0"
+    donk_map = next(p for p in data["player_stats"] if p["player_id"] == 21167 and p["mapstats_id"] == 204203)
+    assert donk_map["kills"] == 17
+    assert len(data["lineups"]) == 10
+
+
+def test_save_match_roundtrip(tmp_path):
+    from csda import db
+
+    con = db.connect(tmp_path / "t.db")
+    db.save_match(con, parse_match_page((FIX / "match_2383844_trimmed.html").read_text(), 2383844))
+    db.save_match(con, parse_match_page((FIX / "match_2383844_trimmed.html").read_text(), 2383844))  # idempotent
+    assert con.execute("SELECT winner_id FROM matches").fetchone()[0] == 7020
+    assert con.execute("SELECT COUNT(*) FROM match_maps").fetchone()[0] == 3
+    assert con.execute("SELECT COUNT(*) FROM player_stats WHERE mapstats_id=0").fetchone()[0] == 2
+    assert con.execute("SELECT COUNT(*) FROM teams").fetchone()[0] == 2
