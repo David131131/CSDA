@@ -167,3 +167,22 @@ def test_roster_change_pulls_elo_toward_average():
     on = compute_elo(matches, maps, EloConfig(roster_regress=0.5), lineups).pre_match.set_index("match_id")
     assert off.loc[2, "team1_elo"] - BASE > on.loc[2, "team1_elo"] - BASE > 0
     assert on.loc[2, "team2_elo"] == off.loc[2, "team2_elo"]  # unchanged roster, unchanged rating
+
+
+def test_map_model_rows_and_series_probability(synthetic_db):
+    from csmpa.model.map_model import (
+        MAP_FEATURES,
+        MapContext,
+        fit_map_model,
+        series_prob,
+    )
+
+    tables = load_tables(synthetic_db)
+    feats, elo = build_features(tables)
+    ctx = MapContext(tables, feats, elo)
+    rows = ctx.training_rows()
+    played = synthetic_db.execute("SELECT COUNT(*) FROM match_maps WHERE played = 1").fetchone()[0]
+    assert len(rows) == played and not rows[MAP_FEATURES].isna().any().any()
+    model = fit_map_model(rows, int(rows.ts.max()))
+    p, _ = series_prob(ctx, model, 99999)  # weakest (team1) vs strongest
+    assert 0 < p < 0.4

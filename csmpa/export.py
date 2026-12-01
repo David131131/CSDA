@@ -18,7 +18,8 @@ import pandas as pd
 
 from csmpa import db
 from csmpa.features.build import FEATURE_LABELS, build_features, fill_missing_lineups, load_tables
-from csmpa.model.train import MODEL_FEATURES, PUBLISHED_MODEL, evaluate, explain, fit_final, metrics
+from csmpa.model.map_model import MapContext, fit_final_map_model, series_prob
+from csmpa.model.train import MODEL_FEATURES, evaluate, explain, fit_final, metrics
 
 log = logging.getLogger(__name__)
 
@@ -83,17 +84,23 @@ def run(con: sqlite3.Connection, out_dir: Path) -> dict:
             return {"id": int(eid), "name": ev["name"], "is_major": bool(ev["event_type"] == "MAJOR" or "major" in str(ev["name"]).lower())}
         return {"id": int(eid) if eid == eid else None, "name": "", "is_major": False}
 
-    evaluation = evaluate(feats)
+    ctx = MapContext(tables, feats, elo)
+    evaluation = evaluate(feats, ctx=ctx)
     final = fit_final(feats)
-    version = f"logreg-{dt.date.today().isoformat()}"
+    map_final = fit_final_map_model(ctx, feats)
+    version = f"ensemble-{dt.date.today().isoformat()}"
 
     # ---------------------------------------------------------------- upcoming.json
     up = feats[(feats.status == "upcoming") & (feats.is_s_tier == 1) & (feats.ts >= now - 3 * 3600)].sort_values("ts")
     matches = tables["matches"].set_index("match_id")
     upcoming = []
     if len(up):
-        probs = final.predict_proba(up[MODEL_FEATURES].to_numpy())
-        for (_, row), p in zip(up.iterrows(), probs):
+        match_probs = final.predict_proba(up[MODEL_FEATURES].to_numpy())
+        for (_, row), p_match in zip(up.iterrows(), match_probs):
+            # Published probability: average of the match model and the map model (see README).
+            p_map, sim = series_prob(ctx, map_final, row.match_id)
+            p = (p_match + p_map) / 2
+            sim = sim or elo.veto.get(row.match_id)
             m = matches.loc[row.match_id]
             factors = []
             for name, c in explain(final, row[MODEL_FEATURES].to_numpy(dtype=float))[:3]:
@@ -117,7 +124,7 @@ def run(con: sqlite3.Connection, out_dir: Path) -> dict:
                 "p_team1": round(float(p), 4),
                 "factors": factors,
                 "maps": [{"map": d["map"], "p_played": round(d["p_played"], 3), "p_team1": round(d["p_team1"], 3)}
-                         for d in (elo.veto.get(row.match_id) or {}).get("maps", [])],
+                         for d in (sim or {}).get("maps", [])],
                 "hltv_url": f"https://www.hltv.org/matches/{int(row.match_id)}/x",
             })
             if row.ts > now:  # only log predictions made before the match starts
@@ -128,7 +135,8 @@ def run(con: sqlite3.Connection, out_dir: Path) -> dict:
     # ---------------------------------------------------------------- history.json
     done = feats[feats.y.notna()].set_index("match_id")
     history = []
-    bt = evaluation.test_predictions[["match_id", f"p_{PUBLISHED_MODEL}"]].rename(columns={f"p_{PUBLISHED_MODEL}": "p"})
+    col = f"p_{evaluation.best_model}"
+    bt = evaluation.test_predictions[["match_id", col]].rename(columns={col: "p"})
     bt["source"] = "backtest"
     live = pd.read_sql_query("SELECT p.match_id, p.p_team1 AS p FROM predictions p JOIN matches m USING (match_id) "
                              "WHERE m.status = 'finished' AND p.made_at < m.ts", con)
@@ -204,7 +212,7 @@ def run(con: sqlite3.Connection, out_dir: Path) -> dict:
     # ---------------------------------------------------------------- eda/*.json
     from csmpa.eda import write_eda
 
-    charts = write_eda(tables, feats, final, out_dir)
+    charts = write_eda(tables, feats, final, out_dir, ctx)
 
     summary = {"upcoming": len(upcoming), "charts": len(charts), "history": len(history), "teams": len(team_rows[:50]), "models": evaluation.table}
     log.info("export: %s", {k: v for k, v in summary.items() if k != "models"})

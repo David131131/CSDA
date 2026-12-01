@@ -18,13 +18,20 @@ Twenty candidate features were built. Thirteen were dropped by backward eliminat
 
 ### Model
 
-A logistic regression, trained so that swapping team 1 and team 2 exactly flips the prediction. Recent matches count more (180-day half-life), and the output is calibrated with a temperature fitted on a validation period. Elo settings, regularisation and feature selection were all tuned on a validation period before the test period, and the test period was scored only once at the end.
+The published probability is the average of two models, both trained so that swapping team 1 and team 2 exactly flips the prediction, and both weighting recent matches more (180-day half-life).
+
+- **Match model.** A logistic regression with one row per series and the seven features above, calibrated with a temperature fitted on a validation period.
+- **Map model.** A logistic regression with one row per played map (about twice as many rows): overall Elo gap, each team's strength and record on that specific map, who picked the map, and the player and form features. To get a series probability, the veto is simulated 300 times and the map model is applied to every map that comes up, with the right picker. The map forecast on each match card comes from this model.
+
+Settings were tuned on a validation period before the test period, and the test period was scored only once at the end.
 
 ### How good is it?
 
-The table above is recomputed with every update. At launch (December 2026), on 679 S-tier test matches from December 2025 to December 2026, the model picked the winner **67.6%** of the time (log loss 0.618). Simply backing the higher HLTV-ranked team got 66.0%, and a well-tuned Elo got 66.3%. Counter-Strike is noisy: even a 150-point Elo favourite loses about one match in five, so gains over a strong baseline are small by nature.
+The table above is recomputed with every update. Counter-Strike is noisy: even a 150-point Elo favourite loses about one match in five, so gains over a strong baseline are small by nature.
 
-A single split leaves too few matches to tell a 1-point edge from luck, so the model is also checked walk-forward: retrained before every month since January 2025 and scored on that month (1,375 matches). There it reaches 66.9% against 66.2% for the HLTV ranking, an edge of +0.7 points with a 95% interval from −1.3 to +2.7. In plain words: **the model is not yet clearly better than the ranking**, and this page says so rather than hiding it. The month-by-month chart is on the Analysis page.
+A single split leaves too few matches to tell a 1-point edge from luck, so the model is also checked walk-forward: retrained before every month since January 2025 and scored on that month (1,375 matches). At launch (December 2026) the published ensemble reached 66.8% against 66.5% for Elo and 66.2% for the HLTV ranking. The edge over the ranking is +0.6 points with a 95% interval from −1.5 to +2.6. In plain words: **the model is not yet clearly better at picking winners than the ranking**, and this page says so rather than hiding it. Where it does help is in the probabilities themselves: its log loss is 0.608 against 0.614 for Elo, and on single maps the map model's log loss is 0.647 against 0.660 for Elo. The month-by-month chart is on the Analysis page.
+
+One finding from the map model: once overall strength is known, a team's "strong maps" and "weak maps" add very little. The best teams are favourites on almost every map.
 
 The live track record, built from predictions published before each match starts, is the honest number and grows over time.
 

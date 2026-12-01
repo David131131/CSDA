@@ -145,8 +145,8 @@ def model_weights(model: SymmetricModel) -> dict:
     w = lr.coef_[0] * model.temperature
     pts = [{"feature": SHORT_LABELS.get(f, FEATURE_LABELS[f]), "weight": round(float(c), 3)} for f, c in zip(MODEL_FEATURES, w)]
     pts.sort(key=lambda p: -abs(p["weight"]))
-    return _spec("model-weights", "What the published model relies on",
-                 "Weight of each feature in the published logistic regression, in log-odds per standard deviation. "
+    return _spec("model-weights", "What the match model relies on",
+                 "Weight of each feature in the match-level logistic regression (half of the published ensemble), in log-odds per standard deviation. "
                  "The veto-based map strength and the supporting cast's skill carry most of the signal. Small weights "
                  "can come out negative because they overlap with the bigger features. Thirteen other candidate "
                  "features were tested and dropped because they did not improve validation log loss.",
@@ -154,7 +154,7 @@ def model_weights(model: SymmetricModel) -> dict:
                  {"label": "Weight (log-odds per SD)", "field": "weight"}, [{"name": "Weight", "points": pts}])
 
 
-def write_eda(tables: dict, feats: pd.DataFrame, final: SymmetricModel, out_dir: Path) -> list[str]:
+def write_eda(tables: dict, feats: pd.DataFrame, final: SymmetricModel, out_dir: Path, ctx=None) -> list[str]:
     feats = feats.merge(tables["matches"][["match_id", "team1_hltv_rank", "team2_hltv_rank"]], on="match_id", how="left",
                         suffixes=("", "_m"))
     charts = [rank_gap(feats), elo_gap(feats), pick_advantage(tables), ct_side(tables), map_pool(tables)]
@@ -163,7 +163,7 @@ def write_eda(tables: dict, feats: pd.DataFrame, final: SymmetricModel, out_dir:
     from csmpa.model.walk_forward import chart as wf_chart
     from csmpa.model.walk_forward import walk_forward
 
-    wf = walk_forward(feats, "2025-01")
+    wf = walk_forward(feats, "2025-01", ctx=ctx)
     if len(wf):
         charts.insert(0, wf_chart(wf))
     eda = out_dir / "eda"

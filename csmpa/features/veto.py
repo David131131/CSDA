@@ -103,7 +103,10 @@ class VetoModel:
         return removed, picked
 
     def simulate(self, team1: int, team2: int, ts: int, best_of: int | None, elo1: float, elo2: float,
-                 off1: dict[str, float], off2: dict[str, float], seed: int = 0) -> dict | None:
+                 off1: dict[str, float], off2: dict[str, float], seed: int = 0,
+                 map_prob=None) -> dict | None:
+        """`map_prob(map, pick)` optionally replaces the Elo map probability; pick is +1 if team1 picked
+        the map, -1 if team2 did, 0 for the decider."""
         bo = best_of if best_of in DEFAULT_ORDER else 3
         pool = self.active_pool(ts)
         if len(pool) < 7:
@@ -133,7 +136,13 @@ class VetoModel:
             maps = picks + remaining[:1] if bo > 1 else remaining[:1]
             for m in maps[:bo]:
                 played_count[m] += 1
-            total += series_prob_from_maps([p_map[m] for m in maps], bo)
+            if map_prob is None:
+                probs = [p_map[m] for m in maps]
+            else:
+                pickers = [first, second] * 3
+                probs = [map_prob(m, (1 if pickers[i] == team1 else -1) if i < len(picks) else 0)
+                         for i, m in enumerate(maps)]
+            total += series_prob_from_maps(probs, bo)
         return {
             "p_series": total / cfg.sims,
             "maps": sorted(

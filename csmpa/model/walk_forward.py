@@ -22,13 +22,16 @@ import numpy as np
 import pandas as pd
 
 from csmpa.features.build import build_features, load_tables
+from csmpa.model.map_model import MapContext, fit_map_model, series_prob
 from csmpa.model.train import MODEL_FEATURES, elo_prob, fit_tuned, rank_pick
 
 DAY = 86400
 TUNING_WINDOW = ("2025-05-24", "2025-12-03")
 
 
-def walk_forward(feats: pd.DataFrame, start_month: str, warmup_days: int = 60) -> pd.DataFrame:
+def walk_forward(feats: pd.DataFrame, start_month: str, warmup_days: int = 60, ctx=None) -> pd.DataFrame:
+    """With `ctx` (MapContext), p_model is the published ensemble of the match and map models;
+    p_match and p_map hold its two halves."""
     done = feats[feats.y.notna()].copy()
     done["y"] = done.y.astype(int)
     done["month"] = pd.to_datetime(done.ts, unit="s").dt.strftime("%Y-%m")
@@ -40,14 +43,17 @@ def walk_forward(feats: pd.DataFrame, start_month: str, warmup_days: int = 60) -
         test = done[(done.month == month) & (done.is_s_tier == 1)]
         if len(test) == 0 or len(train) < 200:
             continue
-        model = fit_tuned(train, cut)
-        out.append(pd.DataFrame({
-            "match_id": test.match_id.to_numpy(), "month": month, "y": test.y.to_numpy(),
-            "p_model": model.predict_proba(test[MODEL_FEATURES].to_numpy()),
-            "p_elo": elo_prob(test), "p_rank": rank_pick(test),
-        }))
+        p_match = fit_tuned(train, cut).predict_proba(test[MODEL_FEATURES].to_numpy())
+        frame = {"match_id": test.match_id.to_numpy(), "month": month, "y": test.y.to_numpy(),
+                 "p_model": p_match, "p_match": p_match, "p_elo": elo_prob(test), "p_rank": rank_pick(test)}
+        if ctx is not None:
+            rows = ctx.training_rows()
+            map_model = fit_map_model(rows[(rows.ts >= first) & (rows.ts < cut)], cut)
+            frame["p_map"] = np.array([series_prob(ctx, map_model, mid)[0] for mid in test.match_id])
+            frame["p_model"] = (p_match + frame["p_map"]) / 2
+        out.append(pd.DataFrame(frame))
     if not out:
-        return pd.DataFrame(columns=["match_id", "month", "y", "p_model", "p_elo", "p_rank"])
+        return pd.DataFrame(columns=["match_id", "month", "y", "p_model", "p_match", "p_elo", "p_rank"])
     return pd.concat(out, ignore_index=True)
 
 
@@ -113,8 +119,9 @@ def main() -> None:
     ap.add_argument("--from", dest="start", default="2025-01")
     ap.add_argument("--out", default=None, help="write walk-forward.json chart here (e.g. web/data/eda)")
     args = ap.parse_args()
-    feats, _ = build_features(load_tables(sqlite3.connect(args.db)))
-    df = walk_forward(feats, args.start)
+    tables = load_tables(sqlite3.connect(args.db))
+    feats, elo = build_features(tables)
+    df = walk_forward(feats, args.start, ctx=MapContext(tables, feats, elo))
     lo, hi = TUNING_WINDOW
     in_tuning = (df.month >= lo[:7]) & (df.month <= hi[:7])
     report = {"all": summarize(df), "outside_tuning_window": summarize(df[~in_tuning])}
