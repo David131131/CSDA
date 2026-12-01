@@ -17,7 +17,8 @@ CREATE TABLE IF NOT EXISTS events (
     location    TEXT,
     start_ts    INTEGER,
     end_ts      INTEGER,
-    is_s_tier   INTEGER DEFAULT 1,
+    is_s_tier   INTEGER DEFAULT 0,
+    top10_teams INTEGER,       -- distinct teams ranked HLTV top 10 at match time
     results_scraped_at INTEGER
 );
 
@@ -107,6 +108,9 @@ def connect(path: str | Path = "data/csda.db") -> sqlite3.Connection:
     con = sqlite3.connect(path)
     con.row_factory = sqlite3.Row
     con.executescript(SCHEMA)
+    cols = {r[1] for r in con.execute("PRAGMA table_info(events)")}
+    if "top10_teams" not in cols:  # databases created before this column existed
+        con.execute("ALTER TABLE events ADD COLUMN top10_teams INTEGER")
     return con
 
 

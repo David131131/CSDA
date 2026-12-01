@@ -2,6 +2,6 @@ __pycache__/
 *.pyc
 .venv/
 .pytest_cache/
-data/cache/
-data/*.db-journal
 .DS_Store
+# Scraped data stays on the machine that scrapes it (see README).
+data/

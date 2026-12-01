@@ -11,7 +11,12 @@ The project runs in four stages:
 
 ## S-tier definition
 
-Every HLTV-classified Major, plus every international LAN with a prize pool of at least $250,000. Data starts at the CS2 release (September 2023).
+Prize money alone is a poor signal (a $250k regional LAN is not an IEM), so events are classified in two passes:
+
+1. **Candidates** (scraped): every HLTV Major event, including its stages, and every international LAN with a prize pool of at least $250,000.
+2. **S-tier** (prediction targets): Majors, plus candidates where at least 4 distinct teams ranked in the HLTV top 10 at match time took part.
+
+Non-S-tier candidates are kept because their matches still feed ratings and form features. Data starts at the CS2 release (September 2023).
 
 ## Running the scraper
 
@@ -27,7 +32,7 @@ python -m csda.scraper upcoming                     # upcoming S-tier matches + 
 python -m csda.scraper summary                      # row counts
 ```
 
-Pages are cached under `data/cache/` (git-ignored), so re-runs only fetch what is new. The database lives at `data/csda.db`.
+Pages are cached under `data/cache/`, so re-runs only fetch what is new. The database lives at `data/csda.db`. The whole `data/` folder is git-ignored: the database stays on the machine that scrapes, and only derived outputs (the website's JSON) are committed.
 
 ## Data model
 

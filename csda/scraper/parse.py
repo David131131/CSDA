@@ -34,6 +34,9 @@ def _text(el: Tag | None) -> str:
 
 
 def _money(text: str) -> int | None:
+    """'$1,250,000' -> 1250000. Text without a dollar sign (e.g. '2' qualifying spots) -> None."""
+    if "$" not in (text or ""):
+        return None
     digits = re.sub(r"[^\d]", "", text or "")
     return int(digits) if digits else None
 
@@ -157,7 +160,7 @@ def parse_match_page(html: str, match_id: int) -> dict:
                     veto.append({"step": step, "team_name": None, "action": "left_over", "map": m["map"]})
         else:
             format_text += " " + _text(vb)
-    format_text = format_text.strip()
+    format_text = re.sub(r"\s+", " ", format_text).strip()
     bo = re.search(r"Best of (\d+)", format_text)
     name_to_id = {t1["name"]: t1["team_id"], t2["name"]: t2["team_id"]}
     for v in veto:
