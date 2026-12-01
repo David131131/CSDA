@@ -1343,3 +1343,322 @@ figure {
     align-items: center;
   }
 }
+
+.insight summary {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font: 600 1.65rem/1.12 var(--display);
+}
+.insight summary .icon:first-child {
+  color: var(--accent);
+}
+.insight summary .icon:last-child {
+  width: 15px;
+  margin-left: auto;
+}
+.insight[open] summary .icon:last-child {
+  transform: rotate(180deg);
+}
+.factor-count {
+  font: 500 0.75rem var(--mono);
+  color: var(--muted);
+  border-radius: 4px;
+  background: var(--soft);
+  padding: 3px 6px;
+}
+.team-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.team-controls label {
+  flex: 0 1 220px;
+  min-width: 0;
+}
+.cell-label {
+  display: none;
+}
+@media (max-width: 780px) {
+  .insight summary {
+    font-size: 1.4rem;
+    min-height: 24px;
+  }
+  .feature-side {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .feature-side > .insight {
+    grid-column: 1/-1;
+  }
+  .feature-side .side-foot {
+    display: flex;
+    align-items: center;
+    border-left: 1px solid var(--line);
+  }
+  .feature-side .ratings:only-child,
+  .feature-side .ratings[open] {
+    grid-column: 1/-1;
+  }
+  .feature-side .ratings[open] + .side-foot,
+  .feature-side > .insight + .side-foot {
+    grid-column: 1/-1;
+    border-left: 0;
+  }
+}
+@media (max-width: 600px) {
+  .team-controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  #results .scroll {
+    overflow: visible;
+  }
+  .mobile-cards,
+  .mobile-cards tbody {
+    display: block;
+    width: 100%;
+  }
+  .mobile-cards thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .mobile-cards tbody {
+    display: grid;
+    gap: 10px;
+  }
+  .mobile-cards tbody tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 13px;
+    gap: 10px;
+    background: var(--paper);
+  }
+  .mobile-cards td {
+    display: block;
+    padding: 0;
+    border: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .mobile-cards td:nth-child(2) {
+    grid-column: 1/-1;
+    grid-row: 1;
+    font: 600 1.5rem/1.05 var(--display);
+  }
+  .mobile-cards td:first-child {
+    grid-column: 1/-1;
+    grid-row: 2;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 3px 7px;
+    color: var(--muted);
+    font-size: 0.8rem;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 9px;
+  }
+  .mobile-cards td:first-child small {
+    margin: 0;
+  }
+  .mobile-cards td:nth-child(3),
+  .mobile-cards td:nth-child(4) {
+    font-weight: 600;
+  }
+  .mobile-cards td small {
+    font-weight: 400;
+  }
+  .mobile-cards .cell-label {
+    display: block;
+    font: 500 0.72rem/1.4 var(--mono);
+    color: var(--muted);
+    margin-bottom: 3px;
+  }
+  .mobile-cards
+    td:is(:first-child, :nth-child(2), :nth-child(5), :nth-child(6))
+    .cell-label {
+    display: none;
+  }
+  .mobile-cards td:nth-child(6) {
+    justify-self: end;
+  }
+  .paging {
+    margin-top: 12px;
+  }
+}
+
+.scouting {
+  grid-column: 1/-1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: 12px;
+}
+.scouting details {
+  min-width: 0;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  border-radius: 9px;
+}
+.scouting summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 18px;
+}
+.scouting summary span:first-child {
+  display: grid;
+  gap: 3px;
+}
+.scouting summary b {
+  font: 600 1.35rem var(--display);
+}
+.scouting summary small,
+.skill-note {
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+.scouting summary .icon {
+  width: 15px;
+}
+.scouting details[open] summary .icon {
+  transform: rotate(180deg);
+}
+.scouting .empty {
+  margin: 0 12px 12px;
+  padding: 12px;
+}
+.fixture .scouting {
+  gap: 0;
+  border-top: 1px solid var(--line);
+}
+.fixture .scouting details {
+  border: 0;
+  border-radius: 0;
+}
+.fixture .scouting details + details {
+  border-left: 1px solid var(--line);
+}
+.scout-content {
+  padding: 0 18px 14px;
+}
+.map-list,
+.roster ul {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.map-head,
+.map-list li {
+  display: grid;
+  grid-template-columns: 0.85fr 0.85fr 1.3fr;
+  gap: 12px;
+  align-items: center;
+}
+.map-head {
+  color: var(--muted);
+  font-size: 0.79rem;
+  padding-bottom: 5px;
+}
+.map-list li,
+.roster li {
+  border-top: 1px solid var(--line);
+  padding: 8px 0;
+  font-size: 0.9rem;
+}
+.map-head span:last-child,
+.map-list li > span:last-child {
+  text-align: right;
+}
+.map-chance {
+  display: grid;
+  gap: 3px;
+  font: 500 0.78rem var(--mono);
+}
+.map-chance i {
+  height: 3px;
+  background: var(--soft);
+}
+.map-chance b {
+  display: block;
+  height: 100%;
+  background: var(--chart1);
+}
+.rosters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 165px), 1fr));
+  gap: 14px;
+}
+.roster h4 {
+  font: 600 1.2rem var(--display);
+  margin: 8px 0;
+}
+.roster li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.roster strong {
+  overflow-wrap: anywhere;
+}
+.player-numbers {
+  text-align: right;
+  display: grid;
+  font: 500 0.85rem var(--mono);
+}
+.player-numbers small {
+  color: var(--muted);
+  font:
+    400 0.75rem "DM Sans",
+    sans-serif;
+}
+.star-pick {
+  background: var(--tint);
+  color: var(--accent);
+  font-size: 0.72rem;
+  padding: 2px 5px;
+  border-radius: 3px;
+}
+#team-lineups {
+  margin-top: 18px;
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+#team-lineups h3 {
+  font: 600 1.5rem var(--display);
+  margin-bottom: 5px;
+}
+@media (max-width: 640px) {
+  .scouting {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .scouting summary {
+    padding: 9px 13px;
+  }
+  .fixture .scouting details + details {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+  .scouting summary span:first-child {
+    display: flex;
+    align-items: baseline;
+    gap: 9px;
+    flex-wrap: wrap;
+  }
+  .scout-content {
+    padding-inline: 13px;
+  }
+  .scouting summary b {
+    font-size: 1.2rem;
+  }
+}

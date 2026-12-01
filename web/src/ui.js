@@ -94,9 +94,11 @@ export const notice = (feed, label = "") =>
     : "") +
   "</div>";
 
-export function table(headers, rows, caption) {
+export function table(headers, rows, caption, { mobileCards = false } = {}) {
   return (
-    '<div class="scroll"><table><caption class="sr">' +
+    '<div class="scroll"><table' +
+    (mobileCards ? ' class="mobile-cards"' : "") +
+    '><caption class="sr">' +
     escape(caption) +
     "</caption><thead><tr>" +
     headers.map((h) => '<th scope="col">' + escape(h) + "</th>").join("") +
@@ -104,7 +106,21 @@ export function table(headers, rows, caption) {
     rows
       .map(
         (row) =>
-          "<tr>" + row.map((c) => "<td>" + c + "</td>").join("") + "</tr>",
+          "<tr>" +
+          row
+            .map(
+              (c, i) =>
+                "<td>" +
+                (mobileCards
+                  ? '<span class="cell-label" aria-hidden="true">' +
+                    escape(headers[i]) +
+                    "</span>"
+                  : "") +
+                c +
+                "</td>",
+            )
+            .join("") +
+          "</tr>",
       )
       .join("") +
     "</tbody></table></div>"

@@ -11,6 +11,7 @@ import {
   pill,
   icon,
 } from "./ui.js";
+import { lineup } from "./lineup.js";
 import { draw } from "./charts.js";
 import { marked } from "marked";
 import DOMPurify from "dompurify";
@@ -176,6 +177,7 @@ export async function record(root) {
               ];
             }),
           "Past match predictions",
+          { mobileCards: true },
         )
       : empty("No predictions match these filters.");
     if (selected.length > pageSize) {
@@ -220,7 +222,7 @@ export async function model(root) {
     methodology = DOMPurify.sanitize(marked.parse(await response.text()));
   else if (response.status === 404)
     methodology =
-      "<p>CSDA compares pre-match predictions against ranking and Elo baselines using a time-based test period. Accuracy measures correct picks. Log loss and Brier score measure the quality of the probabilities, with lower values indicating better predictions.</p>";
+      "<p>CSMPA compares pre-match predictions against ranking and Elo baselines using a time-based test period. Accuracy measures correct picks. Log loss and Brier score measure the quality of the probabilities, with lower values indicating better predictions.</p>";
   else throw new Error("Could not load the methodology.");
   root.innerHTML =
     heading(
@@ -229,7 +231,7 @@ export async function model(root) {
     ) +
     panel(
       "Benchmark results",
-      `<p>${e(data.test_period.from)} to ${e(data.test_period.to)} · ${e(data.model_version)}</p>` +
+      `<p>${e(data.test_period.from ?? "—")} to ${e(data.test_period.to ?? "—")} · ${e(data.model_version)}</p>` +
         (data.models.length
           ? table(
               [
@@ -251,6 +253,37 @@ export async function model(root) {
               "Model benchmarks",
             )
           : empty("No benchmark results yet.")),
+    ) +
+    panel(
+      "Map veto accuracy",
+      data.veto
+        ? `<p>Share of predicted maps that appeared in the series across ${e(data.veto.n)} evaluated matches.</p>` +
+            table(
+              ["Format", "Map hit rate", "Random baseline"],
+              [1, 3, 5].map((n) => [
+                "BO" + n,
+                rateCell(data.veto["bo" + n + "_map_hit_rate"]),
+                pct(data.veto["random_bo" + n]),
+              ]),
+              "Map veto accuracy by format",
+            )
+        : empty("Map veto evaluation is not available yet."),
+    ) +
+    panel(
+      "Live results",
+      data.live?.n
+        ? table(
+            ["Published picks", "Accuracy", "Log loss"],
+            [
+              [
+                e(data.live.n),
+                rateCell(data.live.accuracy),
+                metric(data.live.log_loss),
+              ],
+            ],
+            "Live prediction metrics",
+          )
+        : empty("No graded live predictions yet."),
     ) +
     panel("How it works", '<div class="prose">' + methodology + "</div>") +
     notice(source);
@@ -294,14 +327,25 @@ export async function teams(root) {
         ) +
         panel(
           "Elo history",
-          `<label class="single">Team<select id="rating-team">${options(rows.map((t) => [t.id, t.name]))}</select></label><div id="elo"></div>`,
+          `<div class="team-controls"><label>Team<select id="rating-team">${options(rows.map((t) => [t.id, t.name]))}</select></label><label>Compare with<select id="compare-team"><option value="">No comparison</option></select></label></div><div id="elo"></div><div id="team-lineups"></div>`,
         )
       : empty("Team ratings will appear after the next export.")) +
     notice(source);
   if (rows.length) {
     const select = root.querySelector("#rating-team");
+    const compare = root.querySelector("#compare-team");
     function update() {
       const t = rows.find((t) => String(t.id) === select.value);
+      const previous = compare.value;
+      compare.innerHTML = options([
+        ["", "No comparison"],
+        ...rows
+          .filter((other) => other.id !== t.id)
+          .map((other) => [other.id, other.name]),
+      ]);
+      compare.value = previous === select.value ? "" : previous;
+      const other = rows.find((team) => String(team.id) === compare.value);
+
       root
         .querySelectorAll(".team-choice")
         .forEach((b) =>
@@ -310,14 +354,22 @@ export async function teams(root) {
             String(b.dataset.team === select.value),
           ),
         );
-      graph(
-        root.querySelector("#elo"),
-        t.name + " Elo history",
-        "line",
-        axis("Date", "date"),
-        axis("Elo", "elo"),
-        t.elo_history,
-      );
+      const selection = other ? [t, other] : [t];
+      root.querySelector("#team-lineups").innerHTML =
+        '<h3>Player lineups</h3><p class="skill-note">Opponent-adjusted player rating · 1.00 is average.</p><div class="rosters">' +
+        selection.map(lineup).join("") +
+        "</div>";
+      draw(root.querySelector("#elo"), {
+        title:
+          selection.map((team) => team.name).join(" and ") + " Elo history",
+        chart: "line",
+        x: axis("Date", "date"),
+        y: axis("Elo", "elo"),
+        series: selection.map((team) => ({
+          name: team.name,
+          points: team.elo_history || [],
+        })),
+      });
     }
     root.querySelector(".scroll").onclick = (event) => {
       const button = event.target.closest("button[data-team]");
@@ -327,6 +379,7 @@ export async function teams(root) {
       select.focus();
       select.scrollIntoView({ block: "center" });
     };
+    compare.onchange = update;
     select.onchange = update;
     update();
   }

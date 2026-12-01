@@ -1,4 +1,4 @@
-# CSDA website
+# CSMPA website
 
 Use Node 24. From `web/`, run `npm ci` and `npm run dev`. To preview the deployable files, run `npm run build` and `npm run preview`.
 
@@ -10,6 +10,6 @@ The build copies `data/`, `mock/` and `content/` into the static artifact. Add m
 
 ## Tests and deployment
 
-Run `npm run build`, `npx playwright install chromium` and `npm test`. Browser tests serve the artifact at `/CSDA/` and exercise mock, live, mixed and failed exports.
+Run `npm run build`, `npx playwright install chromium` and `npm test`. Browser tests serve the artifact at `/CSMPA/` and exercise mock, live, mixed and failed exports.
 
 Select **GitHub Actions** under the repository's **Settings → Pages → Build and deployment**. Merging website changes into `main` triggers the Pages workflow. Data updates take the same path.

@@ -9,7 +9,7 @@ const fixture = async (name) =>
   );
 test.beforeEach(async ({ page }) => {
   // Real exports can be added to the repository without changing fixture tests.
-  await page.route("**/CSDA/data/**", (route) =>
+  await page.route("**/CSMPA/data/**", (route) =>
     route.fulfill({ status: 404 }),
   );
 });
@@ -197,4 +197,102 @@ test("leaderboard team opens its corresponding rating history", async ({
     "aria-label",
     "MOUZ Elo history",
   );
+});
+
+test("phone schedule and results remain readable without a side scroll", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("./");
+  const factors = page.locator(".featured .insight");
+  await expect(factors).not.toHaveAttribute("open", "");
+  await factors.locator("summary").click();
+  await expect(factors.locator("li").first()).toBeVisible();
+  await page.goto("?view=record");
+  const first = page.locator("#results tbody tr").first();
+  await expect(first).toHaveCSS("display", "grid");
+  await expect(first.getByText("Prediction", { exact: true })).toBeVisible();
+  expect(
+    await page
+      .locator("#results .scroll")
+      .evaluate((el) => el.scrollWidth <= el.clientWidth),
+  ).toBe(true);
+});
+
+test("Elo comparison uses a shared timeline and responds to resizing", async ({
+  page,
+}) => {
+  await page.goto("?view=teams");
+  const compare = page.getByRole("combobox", { name: "Compare with" });
+  await compare.selectOption("7020");
+  const elo = page.locator("#elo");
+  await expect(
+    elo
+      .getByRole("img", { name: /Vitality and Spirit Elo history/ })
+      .or(elo.locator('[aria-label="Vitality and Spirit Elo history"]'))
+      .first(),
+  ).toBeVisible();
+  await elo.locator("summary").click();
+  await expect(elo.locator("tbody")).toContainText("Spirit");
+  await expect(elo.locator("tbody")).toContainText("Vitality");
+  const chart = elo.locator("svg[viewBox]").last();
+  const desktop = await chart.getAttribute("width");
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(chart).not.toHaveAttribute("width", desktop);
+  await expect(elo.locator("details")).toHaveAttribute("open", "");
+  await page
+    .getByRole("combobox", { name: "Team", exact: true })
+    .selectOption("7020");
+  await expect(compare).toHaveValue("");
+});
+
+test("CSMPA handoff fields render map odds, stars, live and veto scores", async ({
+  page,
+}) => {
+  await page.goto("./");
+  await expect(page).toHaveTitle(/CSMPA/);
+  const match = page.locator(".featured");
+  await match.locator("summary").filter({ hasText: "Map forecast" }).click();
+  await expect(match.locator(".map-list li").nth(1)).toContainText("MOUZ 56%");
+  await match.locator("summary").filter({ hasText: "Player lineups" }).click();
+  await expect(
+    match.locator(".roster").first().locator("li").first(),
+  ).toContainText("donk Star");
+  await page.goto("?view=model");
+  await expect(
+    page.getByRole("table", { name: "Map veto accuracy by format" }),
+  ).toContainText("42.9%");
+  await expect(
+    page.getByRole("table", { name: "Live prediction metrics" }),
+  ).toBeVisible();
+  await page.goto("?view=teams");
+  await expect(page.locator("#team-lineups .roster")).toContainText("ZywOo");
+});
+test("legacy exports can omit maps, players and veto metrics", async ({
+  page,
+}) => {
+  const upcoming = await fixture("upcoming");
+  for (const m of upcoming.matches) {
+    delete m.maps;
+    delete m.team1.players;
+    delete m.team2.players;
+  }
+  await page.route("**/data/upcoming.json", (r) =>
+    r.fulfill({ json: upcoming }),
+  );
+  await page.goto("./");
+  const match = page.locator(".featured");
+  await match.locator("summary").filter({ hasText: "Map forecast" }).click();
+  await expect(
+    match.getByText("Not enough veto history for a forecast."),
+  ).toBeVisible();
+  const metrics = await fixture("metrics");
+  metrics.veto = null;
+  metrics.live = null;
+  await page.route("**/data/metrics.json", (r) => r.fulfill({ json: metrics }));
+  await page.goto("?view=model");
+  await expect(
+    page.getByText("Map veto evaluation is not available yet."),
+  ).toBeVisible();
+  await expect(page.getByText("No graded live predictions yet.")).toBeVisible();
 });

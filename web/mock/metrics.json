@@ -85,5 +85,13 @@
       "n": 5,
       "accuracy": 0.8
     }
-  ]
+  ],
+  "veto": {
+    "n": 24,
+    "bo1_map_hit_rate": 0.4,
+    "bo3_map_hit_rate": 0.66,
+    "bo5_map_hit_rate": null,
+    "random_bo1": 0.143,
+    "random_bo3": 0.429
+  }
 }

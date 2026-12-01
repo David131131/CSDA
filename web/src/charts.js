@@ -11,7 +11,10 @@ const palette = [
 const display = (v, format) =>
   format === "percent" ? pct(v) : String(v ?? "—");
 
+const observers = new WeakMap();
+
 export function draw(host, spec, { diagonal = false } = {}) {
+  observers.get(host)?.disconnect();
   const { x, y, chart } = spec;
   const points = spec.series.flatMap((s) =>
     s.points
@@ -36,7 +39,20 @@ export function draw(host, spec, { diagonal = false } = {}) {
     ": " +
     display(p.y, y.format) +
     (p.n == null ? "" : "\nObservations: " + p.n);
-  const options = { x: "x", y: "y", title };
+  // Keep export labels in the table and space ISO dates by elapsed calendar time.
+  const calendar =
+    chart === "line" &&
+    points.every(
+      (p) =>
+        typeof p.x === "string" &&
+        /^\d{4}-\d{2}(-\d{2})?$/.test(p.x) &&
+        Number.isFinite(Date.parse(p.x)),
+    );
+  if (calendar) {
+    for (const p of points) p.when = new Date(p.x);
+    points.sort((a, b) => a.when - b.when);
+  }
+  const options = { x: calendar ? "when" : "x", y: "y", title };
   const marks = [];
   if (diagonal)
     marks.push(
@@ -141,21 +157,39 @@ export function draw(host, spec, { diagonal = false } = {}) {
     config.fx = { label: x.label };
     config.x = { axis: null };
   }
-  // Dates stay literal calendar dates. Thin categorical ticks on narrow screens.
-  if (chart === "line" && typeof points[0].x === "string") {
-    const labels = [...new Set(points.map((p) => p.x))].sort();
-    config.x.domain = labels;
-    config.x.ticks = labels.filter(
-      (_, i) =>
-        i %
-          Math.ceil(
-            labels.length / Math.max(2, Math.floor(host.clientWidth / 90)),
-          ) ===
-        0,
-    );
+  if (isBar) {
+    const scale = groups.length > 1 ? config.fx : config.x;
+    scale.domain = [...new Set(points.map((p) => p.x))];
   }
-  const graph = Plot.plot(config);
-  graph.setAttribute("aria-label", spec.title);
+  if (calendar) config.x.type = "utc";
+  const labels = [...new Set(points.map((p) => p.x))];
+  function plot(width) {
+    config.width = width;
+    if (chart === "line" && typeof points[0].x === "string") {
+      const count = Math.max(2, Math.floor((width - 75) / 90));
+      const stride = Math.max(1, Math.ceil((labels.length - 1) / (count - 1)));
+      const shown = labels.filter(
+        (_, i) =>
+          (i % stride === 0 &&
+            (i === 0 || i <= labels.length - 1 - stride / 2)) ||
+          i === labels.length - 1,
+      );
+      if (calendar) {
+        config.x.ticks = shown.map((label) => new Date(label));
+        config.x.tickFormat = labels.every((v) => v.length === 7)
+          ? "%b %y"
+          : labels[0].slice(0, 4) === labels.at(-1).slice(0, 4)
+            ? "%b %d"
+            : "%b %d, %y";
+      } else {
+        config.x.domain = labels;
+        config.x.ticks = shown;
+      }
+    }
+    const graph = Plot.plot(config);
+    graph.setAttribute("aria-label", spec.title);
+    return graph;
+  }
   const rows = points.map((p) => [
     e(p.group),
     e(display(p.x, x.format)),
@@ -166,5 +200,17 @@ export function draw(host, spec, { diagonal = false } = {}) {
     '<details class="chart-data"><summary>View chart data</summary>' +
     table(["Series", x.label, y.label, "Observations"], rows, spec.title) +
     "</details>";
+  let width = Math.max(200, Math.floor(host.clientWidth));
+  let graph = plot(width);
   host.prepend(graph);
+  const observer = new ResizeObserver(([entry]) => {
+    const next = Math.floor(entry.contentRect.width);
+    if (next < 200 || next === width) return;
+    width = next;
+    const replacement = plot(width);
+    graph.replaceWith(replacement);
+    graph = replacement;
+  });
+  observer.observe(host);
+  observers.set(host, observer);
 }
