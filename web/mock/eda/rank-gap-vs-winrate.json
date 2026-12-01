@@ -1,0 +1,42 @@
+{
+  "id": "rank-gap-vs-winrate",
+  "title": "Rank gap and win rate",
+  "description": "Share of matches won by the higher-ranked team, grouped by the gap in HLTV ranking.",
+  "chart": "bar",
+  "x": {
+    "label": "Rank gap (places)",
+    "field": "gap"
+  },
+  "y": {
+    "label": "Win rate",
+    "field": "win_rate",
+    "format": "percent"
+  },
+  "series": [
+    {
+      "name": "Higher-ranked team",
+      "points": [
+        {
+          "gap": "1\u20132",
+          "win_rate": 0.52,
+          "n": 48
+        },
+        {
+          "gap": "3\u20135",
+          "win_rate": 0.59,
+          "n": 54
+        },
+        {
+          "gap": "6\u201310",
+          "win_rate": 0.66,
+          "n": 32
+        },
+        {
+          "gap": "11+",
+          "win_rate": 0.74,
+          "n": 26
+        }
+      ]
+    }
+  ]
+}

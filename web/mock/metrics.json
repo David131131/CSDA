@@ -1,0 +1,89 @@
+{
+  "generated_at": "2026-12-01T15:00:00Z",
+  "model_version": "logreg-2026-12-01",
+  "test_period": {
+    "from": "2026-07-02",
+    "to": "2026-10-02"
+  },
+  "models": [
+    {
+      "name": "Higher HLTV rank wins",
+      "kind": "baseline",
+      "n": 24,
+      "accuracy": 0.5,
+      "log_loss": null,
+      "brier": null
+    },
+    {
+      "name": "Elo",
+      "kind": "baseline",
+      "n": 24,
+      "accuracy": 0.4583333333333333,
+      "log_loss": 0.767,
+      "brier": 0.285
+    },
+    {
+      "name": "Logistic regression",
+      "kind": "model",
+      "n": 24,
+      "accuracy": 0.6666666666666666,
+      "log_loss": 0.641,
+      "brier": 0.224
+    }
+  ],
+  "calibration": [
+    {
+      "bin_low": 0.5,
+      "bin_high": 0.55,
+      "predicted": 0.54,
+      "actual": 0.6,
+      "n": 5
+    },
+    {
+      "bin_low": 0.55,
+      "bin_high": 0.6000000000000001,
+      "predicted": 0.575,
+      "actual": 0.6,
+      "n": 10
+    },
+    {
+      "bin_low": 0.6,
+      "bin_high": 0.65,
+      "predicted": 0.6266666666666666,
+      "actual": 0.7777777777777778,
+      "n": 9
+    }
+  ],
+  "live": {
+    "n": 12,
+    "accuracy": 0.6666666666666666,
+    "log_loss": 0.662
+  },
+  "accuracy_by_month": [
+    {
+      "month": "2026-07",
+      "n": 8,
+      "accuracy": 0.625
+    },
+    {
+      "month": "2026-08",
+      "n": 8,
+      "accuracy": 0.625
+    },
+    {
+      "month": "2026-09",
+      "n": 7,
+      "accuracy": 0.7142857142857143
+    },
+    {
+      "month": "2026-10",
+      "n": 8,
+      "accuracy": 0.625
+    },
+    {
+      "month": "2026-11",
+      "n": 5,
+      "accuracy": 0.8
+    }
+  ]
+}

@@ -1,0 +1,833 @@
+{
+  "generated_at": "2026-12-01T15:00:00Z",
+  "matches": [
+    {
+      "match_id": 2383844,
+      "start_time": "2026-07-02T16:00:00Z",
+      "event": {
+        "id": 8038,
+        "name": "IEM Cologne 2025",
+        "is_major": false
+      },
+      "best_of": 3,
+      "team1": {
+        "name": "Spirit",
+        "id": 7020
+      },
+      "team2": {
+        "name": "MOUZ",
+        "id": 4494
+      },
+      "p_team1": 0.54,
+      "winner": "team2",
+      "score": "1-2",
+      "correct": false,
+      "source": "backtest"
+    },
+    {
+      "match_id": 2383845,
+      "start_time": "2026-07-06T16:00:00Z",
+      "event": {
+        "id": 8038,
+        "name": "IEM Cologne 2025",
+        "is_major": false
+      },
+      "best_of": 3,
+      "team1": {
+        "name": "MOUZ",
+        "id": 4494
+      },
+      "team2": {
+        "name": "Vitality",
+        "id": 9565
+      },
+      "p_team1": 0.43,
+      "winner": "team2",
+      "score": "1-2",
+      "correct": true,
+      "source": "backtest"
+    },
+    {
+      "match_id": 2383846,
+      "start_time": "2026-07-10T16:00:00Z",
+      "event": {
+        "id": 8038,
+        "name": "IEM Cologne 2025",
+        "is_major": false
+      },
+      "best_of": 3,
+      "team1": {
+        "name": "Vitality",
+        "id": 9565
+      },
+      "team2": {
+        "name": "Natus Vincere",
+        "id": 4608
+      },
+      "p_team1": 0.64,
+      "winner": "team1",
+      "score": "2-1",
+      "correct": true,
+      "source": "backtest"
+    },
+    {
+      "match_id": 2383847,
+      "start_time": "2026-07-14T16:00:00Z",
+      "event": {
+        "id": 8038,
+        "name": "IEM Cologne 2025",
+        "is_major": false
+      },
+      "best_of": 3,
+      "team1": {
+        "name": "Natus Vincere",
+        "id": 4608
+      },
+      "team2": {
+        "name": "G2",
+        "id": 5995
+      },
+      "p_team1": 0.58,
+      "winner": "team2",
+      "score": "1-2",
+      "correct": false,
+      "source": "backtest"
+    },
+    {
+      "match_id": 2383848,
+      "start_time": "2026-07-18T16:00:00Z",
+      "event": {
+        "id": 8038,
+        "name": "IEM Cologne 2025",
+        "is_major": false
+      },
+      "best_of": 3,
+      "team1": {
+        "name": "G2",
+        "id": 5995
+      },
+      "team2": {
+        "name": "FaZe",
+        "id": 6667
+      },
+      "p_team1": 0.39,
+      "winner": "team2",
+      "score": "1-2",
+      "correct": true,
+      "source": "backtest"
+    },
+    {
+      "match_id": 2383849,
+      "start_time": "2026-07-22T16:00:00Z",
+      "event": {
+        "id": 8038,
+        "name": "IEM Cologne 2025",
+        "is_major": false
+      },
+      "best_of": 3,
+      "team1": {
+        "name": "FaZe",
+        "id": 6667
+      },
+      "team2": {
+        "name": "Spirit",
+        "id": 7020
+      },
+      "p_team1": 0.54,
+      "winner": "team1",
+      "score": "2-1",
+      "correct": true,
+      "source": "backtest"
+    },
+    {
+      "match_id": 2383850,
+      "start_time": "2026-07-26T16:00:00Z",
+      "event": {
+        "id": 8038,
+        "name": "IEM Cologne 2025",
+        "is_major": false
+      },
+      "best_of": 3,
+      "team1": {
+        "name": "Spirit",
+        "id": 7020
+      },
+      "team2": {
+        "name": "Vitality",
+        "id": 9565
+      },
+      "p_team1": 0.43,
+      "winner": "team1",
+      "score": "2-1",
+      "correct": false,
+      "source": "backtest"
+    },
+    {
+      "match_id": 2383851,
+      "start_time": "2026-07-30T16:00:00Z",
+      "event": {
+        "id": 8038,
+        "name": "IEM Cologne 2025",
+        "is_major": false
+      },
+      "best_of": 3,
+      "team1": {
+        "name": "MOUZ",
+        "id": 4494
+      },
+      "team2": {
+        "name": "Natus Vincere",
+        "id": 4608
+      },
+      "p_team1": 0.64,
+      "winner": "team1",
+      "score": "2-1",
+      "correct": true,
+      "source": "backtest"
+    },
+    {
+      "match_id": 2383852,
+      "start_time": "2026-08-03T16:00:00Z",
+      "event": {
+        "id": 8038,
+        "name": "IEM Cologne 2025",
+        "is_major": false
+      },
+      "best_of": 3,
+      "team1": {
+        "name": "Vitality",
+        "id": 9565
+      },
+      "team2": {
+        "name": "G2",
+        "id": 5995
+      },
+      "p_team1": 0.58,
+      "winner": "team1",
+      "score": "2-1",
+      "correct": true,
+      "source": "backtest"
+    },
+    {
+      "match_id": 2383853,
+      "start_time": "2026-08-07T16:00:00Z",
+      "event": {
+        "id": 8038,
+        "name": "IEM Cologne 2025",
+        "is_major": false
+      },
+      "best_of": 3,
+      "team1": {
+        "name": "Natus Vincere",
+        "id": 4608
+      },
+      "team2": {
+        "name": "FaZe",
+        "id": 6667
+      },
+      "p_team1": 0.39,
+      "winner": "team1",
+      "score": "2-1",
+      "correct": false,
+      "source": "backtest"
+    },
+    {
+      "match_id": 2383854,
+      "start_time": "2026-08-11T16:00:00Z",
+      "event": {
+        "id": 8038,
+        "name": "IEM Cologne 2025",
+        "is_major": false
+      },
+      "best_of": 3,
+      "team1": {
+        "name": "G2",
+        "id": 5995
+      },
+      "team2": {
+        "name": "Spirit",
+        "id": 7020
+      },
+      "p_team1": 0.54,
+      "winner": "team1",
+      "score": "2-1",
+      "correct": true,
+      "source": "backtest"
+    },
+    {
+      "match_id": 2383855,
+      "start_time": "2026-08-15T16:00:00Z",
+      "event": {
+        "id": 8038,
+        "name": "IEM Cologne 2025",
+        "is_major": false
+      },
+      "best_of": 3,
+      "team1": {
+        "name": "FaZe",
+        "id": 6667
+      },
+      "team2": {
+        "name": "MOUZ",
+        "id": 4494
+      },
+      "p_team1": 0.43,
+      "winner": "team2",
+      "score": "1-2",
+      "correct": true,
+      "source": "backtest"
+    },
+    {
+      "match_id": 2383856,
+      "start_time": "2026-08-19T16:00:00Z",
+      "event": {
+        "id": 8038,
+        "name": "IEM Cologne 2025",
+        "is_major": false
+      },
+      "best_of": 3,
+      "team1": {
+        "name": "Spirit",
+        "id": 7020
+      },
+      "team2": {
+        "name": "Natus Vincere",
+        "id": 4608
+      },
+      "p_team1": 0.64,
+      "winner": "team2",
+      "score": "1-2",
+      "correct": false,
+      "source": "backtest"
+    },
+    {
+      "match_id": 2383857,
+      "start_time": "2026-08-23T16:00:00Z",
+      "event": {
+        "id": 8038,
+        "name": "IEM Cologne 2025",
+        "is_major": false
+      },
+      "best_of": 3,
+      "team1": {
+        "name": "MOUZ",
+        "id": 4494
+      },
+      "team2": {
+        "name": "G2",
+        "id": 5995
+      },
+      "p_team1": 0.58,
+      "winner": "team1",
+      "score": "2-1",
+      "correct": true,
+      "source": "backtest"
+    },
+    {
+      "match_id": 2383858,
+      "start_time": "2026-08-27T16:00:00Z",
+      "event": {
+        "id": 8038,
+        "name": "IEM Cologne 2025",
+        "is_major": false
+      },
+      "best_of": 3,
+      "team1": {
+        "name": "Vitality",
+        "id": 9565
+      },
+      "team2": {
+        "name": "FaZe",
+        "id": 6667
+      },
+      "p_team1": 0.39,
+      "winner": "team2",
+      "score": "1-2",
+      "correct": true,
+      "source": "backtest"
+    },
+    {
+      "match_id": 2383859,
+      "start_time": "2026-08-31T16:00:00Z",
+      "event": {
+        "id": 8038,
+        "name": "IEM Cologne 2025",
+        "is_major": false
+      },
+      "best_of": 3,
+      "team1": {
+        "name": "Natus Vincere",
+        "id": 4608
+      },
+      "team2": {
+        "name": "Spirit",
+        "id": 7020
+      },
+      "p_team1": 0.54,
+      "winner": "team2",
+      "score": "1-2",
+      "correct": false,
+      "source": "backtest"
+    },
+    {
+      "match_id": 2383860,
+      "start_time": "2026-09-04T16:00:00Z",
+      "event": {
+        "id": 8038,
+        "name": "IEM Cologne 2025",
+        "is_major": false
+      },
+      "best_of": 3,
+      "team1": {
+        "name": "G2",
+        "id": 5995
+      },
+      "team2": {
+        "name": "MOUZ",
+        "id": 4494
+      },
+      "p_team1": 0.43,
+      "winner": "team2",
+      "score": "1-2",
+      "correct": true,
+      "source": "backtest"
+    },
+    {
+      "match_id": 2383861,
+      "start_time": "2026-09-08T16:00:00Z",
+      "event": {
+        "id": 8038,
+        "name": "IEM Cologne 2025",
+        "is_major": false
+      },
+      "best_of": 3,
+      "team1": {
+        "name": "FaZe",
+        "id": 6667
+      },
+      "team2": {
+        "name": "Vitality",
+        "id": 9565
+      },
+      "p_team1": 0.64,
+      "winner": "team1",
+      "score": "2-1",
+      "correct": true,
+      "source": "backtest"
+    },
+    {
+      "match_id": 2383862,
+      "start_time": "2026-09-12T16:00:00Z",
+      "event": {
+        "id": 8302,
+        "name": "PGL Major Singapore 2026",
+        "is_major": true
+      },
+      "best_of": 3,
+      "team1": {
+        "name": "Spirit",
+        "id": 7020
+      },
+      "team2": {
+        "name": "G2",
+        "id": 5995
+      },
+      "p_team1": 0.58,
+      "winner": "team2",
+      "score": "1-2",
+      "correct": false,
+      "source": "backtest"
+    },
+    {
+      "match_id": 2383863,
+      "start_time": "2026-09-16T16:00:00Z",
+      "event": {
+        "id": 8302,
+        "name": "PGL Major Singapore 2026",
+        "is_major": true
+      },
+      "best_of": 3,
+      "team1": {
+        "name": "MOUZ",
+        "id": 4494
+      },
+      "team2": {
+        "name": "FaZe",
+        "id": 6667
+      },
+      "p_team1": 0.39,
+      "winner": "team2",
+      "score": "1-2",
+      "correct": true,
+      "source": "backtest"
+    },
+    {
+      "match_id": 2383864,
+      "start_time": "2026-09-20T16:00:00Z",
+      "event": {
+        "id": 8302,
+        "name": "PGL Major Singapore 2026",
+        "is_major": true
+      },
+      "best_of": 3,
+      "team1": {
+        "name": "Vitality",
+        "id": 9565
+      },
+      "team2": {
+        "name": "Spirit",
+        "id": 7020
+      },
+      "p_team1": 0.54,
+      "winner": "team1",
+      "score": "2-1",
+      "correct": true,
+      "source": "backtest"
+    },
+    {
+      "match_id": 2383865,
+      "start_time": "2026-09-24T16:00:00Z",
+      "event": {
+        "id": 8302,
+        "name": "PGL Major Singapore 2026",
+        "is_major": true
+      },
+      "best_of": 3,
+      "team1": {
+        "name": "Natus Vincere",
+        "id": 4608
+      },
+      "team2": {
+        "name": "MOUZ",
+        "id": 4494
+      },
+      "p_team1": 0.43,
+      "winner": "team1",
+      "score": "2-1",
+      "correct": false,
+      "source": "backtest"
+    },
+    {
+      "match_id": 2383866,
+      "start_time": "2026-09-28T16:00:00Z",
+      "event": {
+        "id": 8302,
+        "name": "PGL Major Singapore 2026",
+        "is_major": true
+      },
+      "best_of": 3,
+      "team1": {
+        "name": "G2",
+        "id": 5995
+      },
+      "team2": {
+        "name": "Vitality",
+        "id": 9565
+      },
+      "p_team1": 0.64,
+      "winner": "team1",
+      "score": "2-1",
+      "correct": true,
+      "source": "backtest"
+    },
+    {
+      "match_id": 2383867,
+      "start_time": "2026-10-02T16:00:00Z",
+      "event": {
+        "id": 8302,
+        "name": "PGL Major Singapore 2026",
+        "is_major": true
+      },
+      "best_of": 3,
+      "team1": {
+        "name": "FaZe",
+        "id": 6667
+      },
+      "team2": {
+        "name": "Natus Vincere",
+        "id": 4608
+      },
+      "p_team1": 0.58,
+      "winner": "team1",
+      "score": "2-1",
+      "correct": true,
+      "source": "backtest"
+    },
+    {
+      "match_id": 2383868,
+      "start_time": "2026-10-06T16:00:00Z",
+      "event": {
+        "id": 8302,
+        "name": "PGL Major Singapore 2026",
+        "is_major": true
+      },
+      "best_of": 3,
+      "team1": {
+        "name": "Spirit",
+        "id": 7020
+      },
+      "team2": {
+        "name": "MOUZ",
+        "id": 4494
+      },
+      "p_team1": 0.39,
+      "winner": "team1",
+      "score": "2-1",
+      "correct": false,
+      "source": "live"
+    },
+    {
+      "match_id": 2383869,
+      "start_time": "2026-10-10T16:00:00Z",
+      "event": {
+        "id": 8302,
+        "name": "PGL Major Singapore 2026",
+        "is_major": true
+      },
+      "best_of": 3,
+      "team1": {
+        "name": "MOUZ",
+        "id": 4494
+      },
+      "team2": {
+        "name": "Vitality",
+        "id": 9565
+      },
+      "p_team1": 0.54,
+      "winner": "team1",
+      "score": "2-1",
+      "correct": true,
+      "source": "live"
+    },
+    {
+      "match_id": 2383870,
+      "start_time": "2026-10-14T16:00:00Z",
+      "event": {
+        "id": 8302,
+        "name": "PGL Major Singapore 2026",
+        "is_major": true
+      },
+      "best_of": 3,
+      "team1": {
+        "name": "Vitality",
+        "id": 9565
+      },
+      "team2": {
+        "name": "Natus Vincere",
+        "id": 4608
+      },
+      "p_team1": 0.43,
+      "winner": "team2",
+      "score": "1-2",
+      "correct": true,
+      "source": "live"
+    },
+    {
+      "match_id": 2383871,
+      "start_time": "2026-10-18T16:00:00Z",
+      "event": {
+        "id": 8302,
+        "name": "PGL Major Singapore 2026",
+        "is_major": true
+      },
+      "best_of": 3,
+      "team1": {
+        "name": "Natus Vincere",
+        "id": 4608
+      },
+      "team2": {
+        "name": "G2",
+        "id": 5995
+      },
+      "p_team1": 0.64,
+      "winner": "team2",
+      "score": "1-2",
+      "correct": false,
+      "source": "live"
+    },
+    {
+      "match_id": 2383872,
+      "start_time": "2026-10-22T16:00:00Z",
+      "event": {
+        "id": 8302,
+        "name": "PGL Major Singapore 2026",
+        "is_major": true
+      },
+      "best_of": 3,
+      "team1": {
+        "name": "G2",
+        "id": 5995
+      },
+      "team2": {
+        "name": "FaZe",
+        "id": 6667
+      },
+      "p_team1": 0.58,
+      "winner": "team1",
+      "score": "2-1",
+      "correct": true,
+      "source": "live"
+    },
+    {
+      "match_id": 2383873,
+      "start_time": "2026-10-26T16:00:00Z",
+      "event": {
+        "id": 8302,
+        "name": "PGL Major Singapore 2026",
+        "is_major": true
+      },
+      "best_of": 3,
+      "team1": {
+        "name": "FaZe",
+        "id": 6667
+      },
+      "team2": {
+        "name": "Spirit",
+        "id": 7020
+      },
+      "p_team1": 0.39,
+      "winner": "team2",
+      "score": "1-2",
+      "correct": true,
+      "source": "live"
+    },
+    {
+      "match_id": 2383874,
+      "start_time": "2026-10-30T16:00:00Z",
+      "event": {
+        "id": 8302,
+        "name": "PGL Major Singapore 2026",
+        "is_major": true
+      },
+      "best_of": 3,
+      "team1": {
+        "name": "Spirit",
+        "id": 7020
+      },
+      "team2": {
+        "name": "Vitality",
+        "id": 9565
+      },
+      "p_team1": 0.54,
+      "winner": "team2",
+      "score": "1-2",
+      "correct": false,
+      "source": "live"
+    },
+    {
+      "match_id": 2383875,
+      "start_time": "2026-11-03T16:00:00Z",
+      "event": {
+        "id": 8302,
+        "name": "PGL Major Singapore 2026",
+        "is_major": true
+      },
+      "best_of": 3,
+      "team1": {
+        "name": "MOUZ",
+        "id": 4494
+      },
+      "team2": {
+        "name": "Natus Vincere",
+        "id": 4608
+      },
+      "p_team1": 0.43,
+      "winner": "team2",
+      "score": "1-2",
+      "correct": true,
+      "source": "live"
+    },
+    {
+      "match_id": 2383876,
+      "start_time": "2026-11-07T16:00:00Z",
+      "event": {
+        "id": 8302,
+        "name": "PGL Major Singapore 2026",
+        "is_major": true
+      },
+      "best_of": 3,
+      "team1": {
+        "name": "Vitality",
+        "id": 9565
+      },
+      "team2": {
+        "name": "G2",
+        "id": 5995
+      },
+      "p_team1": 0.64,
+      "winner": "team1",
+      "score": "2-1",
+      "correct": true,
+      "source": "live"
+    },
+    {
+      "match_id": 2383877,
+      "start_time": "2026-11-11T16:00:00Z",
+      "event": {
+        "id": 8302,
+        "name": "PGL Major Singapore 2026",
+        "is_major": true
+      },
+      "best_of": 3,
+      "team1": {
+        "name": "Natus Vincere",
+        "id": 4608
+      },
+      "team2": {
+        "name": "FaZe",
+        "id": 6667
+      },
+      "p_team1": 0.58,
+      "winner": "team2",
+      "score": "1-2",
+      "correct": false,
+      "source": "live"
+    },
+    {
+      "match_id": 2383878,
+      "start_time": "2026-11-15T16:00:00Z",
+      "event": {
+        "id": 8302,
+        "name": "PGL Major Singapore 2026",
+        "is_major": true
+      },
+      "best_of": 3,
+      "team1": {
+        "name": "G2",
+        "id": 5995
+      },
+      "team2": {
+        "name": "Spirit",
+        "id": 7020
+      },
+      "p_team1": 0.39,
+      "winner": "team2",
+      "score": "1-2",
+      "correct": true,
+      "source": "live"
+    },
+    {
+      "match_id": 2383879,
+      "start_time": "2026-11-19T16:00:00Z",
+      "event": {
+        "id": 8302,
+        "name": "PGL Major Singapore 2026",
+        "is_major": true
+      },
+      "best_of": 3,
+      "team1": {
+        "name": "FaZe",
+        "id": 6667
+      },
+      "team2": {
+        "name": "MOUZ",
+        "id": 4494
+      },
+      "p_team1": 0.54,
+      "winner": "team1",
+      "score": "2-1",
+      "correct": true,
+      "source": "live"
+    }
+  ]
+}
