@@ -94,6 +94,21 @@ Evaluation is time-based: models train on every finished match before a cutoff a
 
 Tuning improved validation log loss from 0.641 to 0.624, but on the test period every model lands within about two points of the rank baseline. With these features the remaining randomness in top-level CS dominates. More signal has to come from new data, not more tuning.
 
+### Walk-forward check
+
+A single train/test split leaves only a few hundred test matches, which is too few to tell a 1-point edge from luck. `python -m csmpa.model.walk_forward` retrains the published model before every month from January 2025 on and predicts that month's S-tier matches, then bootstraps 95% intervals. On 1,375 matches (December 2026):
+
+| | Accuracy | 95% interval |
+|---|---|---|
+| Higher HLTV rank wins | 66.2% | 63.7–68.7% |
+| Elo | 66.5% | 64.0–69.0% |
+| Published model | 66.9% | 64.4–69.4% |
+| Model minus rank | +0.7 points | −1.3 to +2.7 |
+
+So the model is not yet clearly better than the simple baselines. The same chart is on the site's Analysis page and refreshes with every export.
+
+Also tested and not adopted: regressing a team's Elo toward the average when two or more of its five players change (`EloConfig.roster_regress`). It fires about 90 times in the data and did not change validation log loss (0.6159 without, 0.6154 to 0.6162 with), probably because Elo recovers within a few maps and the player-skill features already see the new lineup. It stays off by default.
+
 ### A leak worth knowing about
 
 HLTV match pages show a VRS rank next to each team. It is recomputed daily and already includes results from the match day, so using it directly made the model look 75.6% accurate. The pipeline only uses the VRS rank from a team's previous match day, and `tests/test_model.py::test_same_day_vrs_rank_is_not_used` guards against this.

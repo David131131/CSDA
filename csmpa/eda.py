@@ -160,6 +160,12 @@ def write_eda(tables: dict, feats: pd.DataFrame, final: SymmetricModel, out_dir:
     charts = [rank_gap(feats), elo_gap(feats), pick_advantage(tables), ct_side(tables), map_pool(tables)]
     if hasattr(final.model, "named_steps"):
         charts.append(model_weights(final))
+    from csmpa.model.walk_forward import chart as wf_chart
+    from csmpa.model.walk_forward import walk_forward
+
+    wf = walk_forward(feats, "2025-01")
+    if len(wf):
+        charts.insert(0, wf_chart(wf))
     eda = out_dir / "eda"
     eda.mkdir(parents=True, exist_ok=True)
     for c in charts:

@@ -110,7 +110,8 @@ def build_features(tables: dict[str, pd.DataFrame], elo_cfg: EloConfig | None = 
     """Return (features DataFrame, EloResult). One row per match, finished or upcoming."""
     matches = tables["matches"].sort_values(["ts", "match_id"]).reset_index(drop=True)
     maps = tables["maps"]
-    elo = compute_elo(matches, maps, elo_cfg)
+    roster = tables["lineups"].groupby(["match_id", "team_id"])["player_id"].apply(list).to_dict()
+    elo = compute_elo(matches, maps, elo_cfg, roster)
     df = matches.merge(elo.pre_match, on="match_id", how="left")
     events = tables["events"].set_index("event_id")
     veto_model = VetoModel(tables["vetoes"], matches)

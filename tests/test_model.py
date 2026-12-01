@@ -140,3 +140,30 @@ def test_upcoming_match_uses_last_known_lineup():
     fill_missing_lineups(matches, lineups)
     assert lineups[(2, 7)] == [70, 71, 72, 73, 74]
     assert (2, 9) not in lineups  # no earlier match, nothing to assume
+
+
+def test_walk_forward_only_uses_the_past(synthetic_db):
+    from csmpa.model.walk_forward import summarize, walk_forward
+
+    feats, _ = build_features(load_tables(synthetic_db))
+    month = __import__("pandas").to_datetime(feats.ts.median(), unit="s").strftime("%Y-%m")
+    wf = walk_forward(feats, month, warmup_days=0)
+    assert len(wf) and set(wf.columns) >= {"p_model", "p_elo", "p_rank"}
+    s = summarize(wf, n_boot=200)
+    lo, mid, hi = s["model_minus_rank_accuracy"][1], s["model_minus_rank_accuracy"][0], s["model_minus_rank_accuracy"][2]
+    assert lo <= mid <= hi
+
+
+def test_roster_change_pulls_elo_toward_average():
+    import pandas as pd
+
+    from csmpa.features.elo import BASE, EloConfig, compute_elo
+
+    matches = pd.DataFrame({"match_id": [1, 2], "ts": [0, 10], "team1_id": [7, 7], "team2_id": [8, 8],
+                            "team1_hltv_rank": [1, 1], "team2_hltv_rank": [30, 30]})
+    maps = pd.DataFrame(columns=["match_id", "map_order", "team1_rounds", "team2_rounds"])
+    lineups = {(1, 7): [1, 2, 3, 4, 5], (2, 7): [1, 2, 3, 9, 10], (1, 8): [20, 21, 22, 23, 24], (2, 8): [20, 21, 22, 23, 24]}
+    off = compute_elo(matches, maps, EloConfig(), lineups).pre_match.set_index("match_id")
+    on = compute_elo(matches, maps, EloConfig(roster_regress=0.5), lineups).pre_match.set_index("match_id")
+    assert off.loc[2, "team1_elo"] - BASE > on.loc[2, "team1_elo"] - BASE > 0
+    assert on.loc[2, "team2_elo"] == off.loc[2, "team2_elo"]  # unchanged roster, unchanged rating

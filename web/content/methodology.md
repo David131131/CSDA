@@ -24,6 +24,8 @@ A logistic regression, trained so that swapping team 1 and team 2 exactly flips 
 
 The table above is recomputed with every update. At launch (December 2026), on 679 S-tier test matches from December 2025 to December 2026, the model picked the winner **67.6%** of the time (log loss 0.618). Simply backing the higher HLTV-ranked team got 66.0%, and a well-tuned Elo got 66.3%. Counter-Strike is noisy: even a 150-point Elo favourite loses about one match in five, so gains over a strong baseline are small by nature.
 
+A single split leaves too few matches to tell a 1-point edge from luck, so the model is also checked walk-forward: retrained before every month since January 2025 and scored on that month (1,375 matches). There it reaches 66.9% against 66.2% for the HLTV ranking, an edge of +0.7 points with a 95% interval from −1.3 to +2.7. In plain words: **the model is not yet clearly better than the ranking**, and this page says so rather than hiding it. The month-by-month chart is on the Analysis page.
+
 The live track record, built from predictions published before each match starts, is the honest number and grows over time.
 
 ### A leak worth knowing about
