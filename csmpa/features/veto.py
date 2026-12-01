@@ -22,7 +22,7 @@ from dataclasses import dataclass
 
 import pandas as pd
 
-from csda.features.elo import expected
+from csmpa.features.elo import expected
 
 DAY = 86400
 

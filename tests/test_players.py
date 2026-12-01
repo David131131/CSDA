@@ -1,7 +1,7 @@
 import pandas as pd
 import pytest
 
-from csda.features.players import PlayerSkill
+from csmpa.features.players import PlayerSkill
 
 
 def _maps(player, ratings, team=1, start=0):

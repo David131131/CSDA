@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from csda.scraper.parse import parse_match_page
+from csmpa.scraper.parse import parse_match_page
 
 FIX = Path(__file__).parent / "fixtures"
 
@@ -37,7 +37,7 @@ def test_player_stats_and_lineups():
 
 
 def test_save_match_roundtrip(tmp_path):
-    from csda import db
+    from csmpa import db
 
     con = db.connect(tmp_path / "t.db")
     db.save_match(con, parse_match_page((FIX / "match_2383844_trimmed.html").read_text(), 2383844))
@@ -49,15 +49,15 @@ def test_save_match_roundtrip(tmp_path):
 
 
 def test_money_ignores_non_dollar_values():
-    from csda.scraper.parse import _money
+    from csmpa.scraper.parse import _money
 
     assert _money("$1,250,000") == 1250000
     assert _money("2") is None and _money("") is None
 
 
 def test_classify_events(tmp_path):
-    from csda import db
-    from csda.scraper.pipeline import classify_events
+    from csmpa import db
+    from csmpa.scraper.pipeline import classify_events
 
     con = db.connect(tmp_path / "t.db")
     db.upsert(con, "events", {"event_id": 1, "name": "Big LAN", "event_type": "INTLLAN", "prize_usd": 1_000_000})

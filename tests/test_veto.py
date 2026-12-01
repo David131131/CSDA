@@ -1,7 +1,7 @@
 import pandas as pd
 import pytest
 
-from csda.features.veto import VetoModel, series_prob_from_maps
+from csmpa.features.veto import VetoModel, series_prob_from_maps
 
 POOL = ["Ancient", "Anubis", "Dust2", "Inferno", "Mirage", "Nuke", "Train"]
 DAY = 86400

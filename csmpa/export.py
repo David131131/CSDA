@@ -1,6 +1,6 @@
 """Train, evaluate, predict, and write the website's JSON files (see docs/CODEX_HANDOFF.md, section 4).
 
-    python -m csda.export [--db data/csda.db] [--out web/data]
+    python -m csmpa.export [--db data/csmpa.db] [--out web/data]
 """
 
 from __future__ import annotations
@@ -16,9 +16,9 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from csda import db
-from csda.features.build import FEATURE_LABELS, FEATURE_NAMES, build_features, load_tables
-from csda.model.train import evaluate, explain, fit_final, metrics
+from csmpa import db
+from csmpa.features.build import FEATURE_LABELS, FEATURE_NAMES, build_features, load_tables
+from csmpa.model.train import evaluate, explain, fit_final, metrics
 
 log = logging.getLogger(__name__)
 PUBLISHED_MODEL = "Logistic regression"  # explainable, so the site can show why
@@ -237,8 +237,8 @@ def _int(v):
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(prog="python -m csda.export")
-    ap.add_argument("--db", default="data/csda.db")
+    ap = argparse.ArgumentParser(prog="python -m csmpa.export")
+    ap.add_argument("--db", default="data/csmpa.db")
     ap.add_argument("--out", default="web/data")
     args = ap.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s", datefmt="%H:%M:%S")

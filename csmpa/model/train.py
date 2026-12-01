@@ -16,8 +16,8 @@ from sklearn.metrics import brier_score_loss, log_loss
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
-from csda.features.build import FEATURE_NAMES
-from csda.features.elo import expected, series_win_prob
+from csmpa.features.build import FEATURE_NAMES
+from csmpa.features.elo import expected, series_win_prob
 
 EPS = 1e-6
 

@@ -1,10 +1,10 @@
 """Command line entry point.
 
-    python -m csda.scraper events --since 2023-09-01   # list S-tier events
-    python -m csda.scraper backfill [--limit 3]         # scrape finished events
-    python -m csda.scraper upcoming                     # upcoming matches + new results
-    python -m csda.scraper classify                     # recompute S-tier flags
-    python -m csda.scraper summary                      # row counts
+    python -m csmpa.scraper events --since 2023-09-01   # list S-tier events
+    python -m csmpa.scraper backfill [--limit 3]         # scrape finished events
+    python -m csmpa.scraper upcoming                     # upcoming matches + new results
+    python -m csmpa.scraper classify                     # recompute S-tier flags
+    python -m csmpa.scraper summary                      # row counts
 """
 
 from __future__ import annotations
@@ -12,14 +12,14 @@ from __future__ import annotations
 import argparse
 import logging
 
-from csda import db
-from csda.scraper import pipeline
-from csda.scraper.http import HltvClient
+from csmpa import db
+from csmpa.scraper import pipeline
+from csmpa.scraper.http import HltvClient
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(prog="python -m csda.scraper")
-    ap.add_argument("--db", default="data/csda.db")
+    ap = argparse.ArgumentParser(prog="python -m csmpa.scraper")
+    ap.add_argument("--db", default="data/csmpa.db")
     ap.add_argument("--cache", default="data/cache")
     sub = ap.add_subparsers(dest="cmd", required=True)
     ev = sub.add_parser("events")

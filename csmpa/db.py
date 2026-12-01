@@ -1,4 +1,4 @@
-"""SQLite storage. One file (data/csda.db) holds everything the scraper collects."""
+"""SQLite storage. One file (data/csmpa.db) holds everything the scraper collects."""
 
 from __future__ import annotations
 
@@ -111,7 +111,7 @@ CREATE INDEX IF NOT EXISTS idx_player_stats_player ON player_stats(player_id);
 """
 
 
-def connect(path: str | Path = "data/csda.db") -> sqlite3.Connection:
+def connect(path: str | Path = "data/csmpa.db") -> sqlite3.Connection:
     Path(path).parent.mkdir(parents=True, exist_ok=True)
     con = sqlite3.connect(path)
     con.row_factory = sqlite3.Row

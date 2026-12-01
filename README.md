@@ -1,4 +1,4 @@
-# CSDA: Counter-Strike Data Analysis
+# CSMPA: Counter-Strike Match Prediction & Analysis
 
 Predicting the winners of CS2 S-tier matches (Majors and big international LANs) from public HLTV data.
 
@@ -26,17 +26,17 @@ HLTV is behind Cloudflare and blocks most cloud/datacenter IPs, so the scraper i
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 
-python -m csda.scraper events --since 2023-09-01   # list S-tier events
-python -m csda.scraper backfill                     # scrape every finished event (slow, polite: ~3-6 s per page)
-python -m csda.scraper upcoming                     # upcoming S-tier matches + fresh results
-python -m csda.scraper summary                      # row counts
+python -m csmpa.scraper events --since 2023-09-01   # list S-tier events
+python -m csmpa.scraper backfill                     # scrape every finished event (slow, polite: ~3-6 s per page)
+python -m csmpa.scraper upcoming                     # upcoming S-tier matches + fresh results
+python -m csmpa.scraper summary                      # row counts
 ```
 
-Pages are cached under `data/cache/`, so re-runs only fetch what is new. The database lives at `data/csda.db`. The whole `data/` folder is git-ignored: the database stays on the machine that scrapes, and only derived outputs (the website's JSON) are committed.
+Pages are cached under `data/cache/`, so re-runs only fetch what is new. The database lives at `data/csmpa.db`. The whole `data/` folder is git-ignored: the database stays on the machine that scrapes, and only derived outputs (the website's JSON) are committed.
 
 ## Features and model
 
-`python -m csda.export` builds features, evaluates models and writes the website's JSON to `web/data/`.
+`python -m csmpa.export` builds features, evaluates models and writes the website's JSON to `web/data/`.
 
 Features (all team1 minus team2, computed only from information available before the match):
 

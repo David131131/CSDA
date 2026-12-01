@@ -1,15 +1,15 @@
-# CSDA: Handoff to Codex
+# CSMPA: Handoff to Codex
 
 Hi Codex. This file explains the project, what you own, what Claude owns, and the interfaces between the two, so we can work in parallel without stepping on each other. David (repo owner, `David131131`) reviews and merges all PRs.
 
 ## 1. The project in one paragraph
 
-CSDA (Counter-Strike Data Analysis) predicts the winners of CS2 **S-tier** matches (every HLTV Major + every international LAN with a prize pool of at least $250,000) from public HLTV data. It is a long-term portfolio project for internship applications, so **clarity of analysis and presentation matters as much as the model**. The end product is a public website that shows a win probability for every upcoming S-tier match, refreshes automatically when HLTV's schedule changes, and keeps a public record of how accurate past predictions were.
+CSMPA (Counter-Strike Match Prediction & Analysis) predicts the winners of CS2 **S-tier** matches (every HLTV Major + every international LAN with a prize pool of at least $250,000) from public HLTV data. It is a long-term portfolio project for internship applications, so **clarity of analysis and presentation matters as much as the model**. The end product is a public website that shows a win probability for every upcoming S-tier match, refreshes automatically when HLTV's schedule changes, and keeps a public record of how accurate past predictions were.
 
 Pipeline:
 
 ```
-HLTV ──scraper──▶ data/csda.db (SQLite) ──features+model──▶ web/data/*.json ──static site──▶ GitHub Pages
+HLTV ──scraper──▶ data/csmpa.db (SQLite) ──features+model──▶ web/data/*.json ──static site──▶ GitHub Pages
          (Claude)                            (Claude)            (contract)        (Codex)
 ```
 
@@ -17,16 +17,16 @@ HLTV ──scraper──▶ data/csda.db (SQLite) ──features+model──▶ 
 
 | Area | Owner | Paths |
 |---|---|---|
-| HLTV scraper, SQLite schema, data cleaning | Claude | `csda/scraper/`, `csda/db.py`, `data/` |
-| Exploratory analysis, feature engineering, Elo | Claude | `csda/features/`, `notebooks/` |
-| Model training, evaluation, prediction export | Claude | `csda/model/`, `csda/export.py` |
+| HLTV scraper, SQLite schema, data cleaning | Claude | `csmpa/scraper/`, `csmpa/db.py`, `data/` |
+| Exploratory analysis, feature engineering, Elo | Claude | `csmpa/features/`, `notebooks/` |
+| Model training, evaluation, prediction export | Claude | `csmpa/model/`, `csmpa/export.py` |
 | Local scheduler on David's Mac (scrape → predict → commit JSON) | Claude | `scripts/` |
 | **Website (all of it)** | **Codex** | `web/` |
 | **GitHub Pages build and deploy workflow** | **Codex** | `.github/workflows/pages.yml` |
 | **CI for Python tests and site build** | **Codex** | `.github/workflows/ci.yml` |
 | The JSON data contract (section 4) | Shared: changes need a PR touching this file, reviewed by both | `docs/CODEX_HANDOFF.md`, `web/mock/` |
 
-Rule of thumb: **Codex does not edit `csda/`, `data/`, `scripts/`, `notebooks/`. Claude does not edit `web/` or `.github/workflows/`.** If you need something from the other side, open an issue or say so in your PR description.
+Rule of thumb: **Codex does not edit `csmpa/`, `data/`, `scripts/`, `notebooks/`. Claude does not edit `web/` or `.github/workflows/`.** If you need something from the other side, open an issue or say so in your PR description.
 
 ## 3. Important constraints
 
@@ -179,7 +179,7 @@ Please render these generically from `web/data/eda/index.json` (`{ "charts": ["r
 
 ## 7. Current status (2026-12-01)
 
-- Scraper and SQLite schema are on `main` (`csda/scraper/`, `csda/db.py`), being tested on David's Mac.
+- Scraper and SQLite schema are on `main` (`csmpa/scraper/`, `csmpa/db.py`), being tested on David's Mac.
 - No real JSON exports yet. Build against `web/mock/`.
 - 2026-12-01: added `maps` (predicted veto) to upcoming matches, `veto` to metrics, and `players` (lineup with skill) to upcoming teams and teams.json. All additive.
 - Next on Claude's side: first full backfill, EDA, Elo, baseline models, then the export script that writes `web/data/`.

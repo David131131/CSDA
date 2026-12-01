@@ -18,9 +18,9 @@ import logging
 import sqlite3
 import time
 
-from csda import db
-from csda.scraper import parse
-from csda.scraper.http import HltvClient
+from csmpa import db
+from csmpa.scraper import parse
+from csmpa.scraper.http import HltvClient
 
 log = logging.getLogger(__name__)
 

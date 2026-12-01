@@ -15,9 +15,9 @@ from collections import defaultdict
 import numpy as np
 import pandas as pd
 
-from csda.features.elo import EloConfig, compute_elo, expected, series_win_prob
-from csda.features.players import PlayerSkill
-from csda.features.veto import VetoModel
+from csmpa.features.elo import EloConfig, compute_elo, expected, series_win_prob
+from csmpa.features.players import PlayerSkill
+from csmpa.features.veto import VetoModel
 
 DAY = 86400
 UNRANKED = 60  # rank used for teams outside the HLTV/VRS lists shown on the match page

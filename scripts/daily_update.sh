@@ -5,9 +5,9 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 source .venv/bin/activate
 
-python -m csda.scraper upcoming
-python -m csda.scraper backfill          # picks up events that finished since the last run
-python -m csda.export --out web/data
+python -m csmpa.scraper upcoming
+python -m csmpa.scraper backfill          # picks up events that finished since the last run
+python -m csmpa.export --out web/data
 
 if [[ -n "$(git status --porcelain web/data)" ]]; then
   git add web/data

@@ -6,10 +6,10 @@ import random
 import numpy as np
 import pytest
 
-from csda import db
-from csda.export import run
-from csda.features.build import FEATURE_NAMES, build_features, load_tables
-from csda.features.elo import series_win_prob
+from csmpa import db
+from csmpa.export import run
+from csmpa.features.build import FEATURE_NAMES, build_features, load_tables
+from csmpa.features.elo import series_win_prob
 
 DAY = 86400
 T0 = 1_700_000_000
@@ -79,7 +79,7 @@ def test_features_do_not_leak(synthetic_db):
 
 def test_feature_symmetry(synthetic_db):
     """Swapping team order flips every feature."""
-    from csda.model.train import SymmetricModel, make_logreg
+    from csmpa.model.train import SymmetricModel, make_logreg
 
     feats, _ = build_features(load_tables(synthetic_db))
     done = feats[feats.y.notna()]
