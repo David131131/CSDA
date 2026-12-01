@@ -99,6 +99,15 @@ CREATE TABLE IF NOT EXISTS player_stats (
 );
 
 -- The latest prediction published for a match before it started (the "live" track record).
+CREATE TABLE IF NOT EXISTS player_roles (
+    player_id   INTEGER PRIMARY KEY,
+    awp         INTEGER,      -- 1 if HLTV marks the player as "Main AWPer" (current snapshot)
+    igl         INTEGER,      -- 1 if HLTV marks the player as "In-game leader"
+    sniping     REAL,         -- HLTV "Sniping" attribute 0-100, only for players whose own page was fetched
+    from_page   INTEGER,      -- player whose page this came from (teammate blocks carry pills too)
+    scraped_at  INTEGER
+);
+
 CREATE TABLE IF NOT EXISTS predictions (
     match_id      INTEGER PRIMARY KEY REFERENCES matches(match_id),
     made_at       INTEGER,
