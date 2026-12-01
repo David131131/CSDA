@@ -16,6 +16,7 @@ import numpy as np
 import pandas as pd
 
 from csda.features.elo import EloConfig, compute_elo, expected, series_win_prob
+from csda.features.players import PlayerSkill
 from csda.features.veto import VetoModel
 
 DAY = 86400
@@ -30,6 +31,9 @@ FEATURES: list[tuple[str, str]] = [
     ("log_vrs_ratio", "Valve (VRS) ranking"),
     ("map_winrate_diff", "Recent form (last 15 maps)"),
     ("player_rating_diff", "Player form (avg rating, last 10 maps)"),
+    ("star_diff", "Star player (best long-term skill)"),
+    ("depth_diff", "Supporting cast (other four players)"),
+    ("weakest_diff", "Weakest link"),
     ("h2h_diff", "Head-to-head (last 12 months)"),
     ("roster_stability_diff", "Roster stability"),
     ("experience_diff", "Big-event experience (last 180 days)"),
@@ -55,6 +59,7 @@ def load_tables(con: sqlite3.Connection) -> dict[str, pd.DataFrame]:
         ),
         "teams": q("SELECT * FROM teams"),
         "vetoes": q("SELECT * FROM vetoes"),
+        "players": q("SELECT * FROM players"),
     }
 
 
@@ -90,6 +95,12 @@ def build_features(tables: dict[str, pd.DataFrame], elo_cfg: EloConfig | None = 
         log.sort()
 
     # --- player map ratings in time order: player -> ts list, rating list
+    opp_elo = {}
+    for r in df.itertuples(index=False):
+        opp_elo[(r.match_id, r.team1_id)] = r.team2_elo
+        opp_elo[(r.match_id, r.team2_id)] = r.team1_elo
+    skill = PlayerSkill(tables["player_maps"], opp_elo)
+
     pm = tables["player_maps"].sort_values("ts")
     p_ts: dict[int, list[int]] = defaultdict(list)
     p_rt: dict[int, list[float]] = defaultdict(list)
@@ -169,6 +180,8 @@ def build_features(tables: dict[str, pd.DataFrame], elo_cfg: EloConfig | None = 
             s1, s2 = roster_stability(m.match_id, t1, ts), roster_stability(m.match_id, t2, ts)
             st1, st2 = (1, 0) if s1 < s2 else (0, 1) if s2 < s1 else (0, 0)
         ev = events.loc[m.event_id] if m.event_id in events.index else None
+        prof1 = skill.team_profile(lineups.get((m.match_id, t1), []), ts)
+        prof2 = skill.team_profile(lineups.get((m.match_id, t2), []), ts)
         off1, off2 = elo.pre_match_offsets.get(m.match_id, ({}, {}))
         sim = veto_model.simulate(t1, t2, ts, None if pd.isna(m.best_of) else int(m.best_of), m.team1_elo, m.team2_elo,
                                   off1, off2, seed=int(m.match_id))
@@ -201,6 +214,9 @@ def build_features(tables: dict[str, pd.DataFrame], elo_cfg: EloConfig | None = 
                 "log_vrs_ratio": np.log(v2) - np.log(v1),
                 "map_winrate_diff": map_winrate(t1, ts) - map_winrate(t2, ts),
                 "player_rating_diff": player_form(m.match_id, t1, ts) - player_form(m.match_id, t2, ts),
+                "star_diff": prof1["star"] - prof2["star"],
+                "depth_diff": prof1["depth"] - prof2["depth"],
+                "weakest_diff": prof1["weakest"] - prof2["weakest"],
                 "h2h_diff": h_diff,
                 "h2h_n": h_n,
                 "roster_stability_diff": roster_stability(m.match_id, t1, ts) - roster_stability(m.match_id, t2, ts),
@@ -212,4 +228,5 @@ def build_features(tables: dict[str, pd.DataFrame], elo_cfg: EloConfig | None = 
             }
         )
     elo.veto = veto_out  # per-match simulated veto, used by the export
+    elo.skill = skill    # player skill model, used by the export
     return pd.DataFrame(rows), elo

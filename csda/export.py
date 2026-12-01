@@ -46,7 +46,7 @@ def _fmt_factor(name: str, value: float) -> str:
         return f"{value:+.0f}"
     if name in ("map_winrate_diff", "roster_stability_diff"):
         return f"{value * 100:+.0f} pts"
-    if name == "player_rating_diff":
+    if name in ("player_rating_diff", "star_diff", "depth_diff", "weakest_diff"):
         return f"{value:+.2f}"
     if name == "veto_logit":
         return f"{100 / (1 + 2.718281828 ** -value):.0f}% series win on likely maps"
@@ -67,6 +67,15 @@ def run(con: sqlite3.Connection, out_dir: Path) -> dict:
     teams = tables["teams"].set_index("team_id")["name"].to_dict()
     events = tables["events"].set_index("event_id")
     team_name = lambda t: teams.get(t, f"Team {t}")  # noqa: E731
+    nicks = tables["players"].set_index("player_id")["nick"].to_dict()
+    lineup_of = tables["lineups"].groupby(["match_id", "team_id"])["player_id"].apply(list).to_dict()
+
+    def players_json(player_ids, ts):
+        out = []
+        for pid in player_ids:
+            sk, n = elo.skill.skill(pid, ts)
+            out.append({"id": int(pid), "nick": nicks.get(pid, str(pid)), "skill": round(sk, 3), "maps": n})
+        return sorted(out, key=lambda p: -p["skill"])
 
     def event_info(eid):
         if eid in events.index:
@@ -100,9 +109,11 @@ def run(con: sqlite3.Connection, out_dir: Path) -> dict:
                 "best_of": None if pd.isna(row.best_of) else int(row.best_of),
                 "lan": bool(row.lan),
                 "team1": {"id": int(row.team1_id), "name": team_name(row.team1_id), "hltv_rank": _rank(m.team1_hltv_rank),
-                          "vrs_rank": _rank(m.team1_vrs_rank), "elo": round(float(row.team1_elo))},
+                          "vrs_rank": _rank(m.team1_vrs_rank), "elo": round(float(row.team1_elo)),
+                          "players": players_json(lineup_of.get((row.match_id, row.team1_id), []), row.ts)},
                 "team2": {"id": int(row.team2_id), "name": team_name(row.team2_id), "hltv_rank": _rank(m.team2_hltv_rank),
-                          "vrs_rank": _rank(m.team2_vrs_rank), "elo": round(float(row.team2_elo))},
+                          "vrs_rank": _rank(m.team2_vrs_rank), "elo": round(float(row.team2_elo)),
+                          "players": players_json(lineup_of.get((row.match_id, row.team2_id), []), row.ts)},
                 "p_team1": round(float(p), 4),
                 "factors": factors,
                 "maps": [{"map": d["map"], "p_played": round(d["p_played"], 3), "p_team1": round(d["p_team1"], 3)}
@@ -168,9 +179,11 @@ def run(con: sqlite3.Connection, out_dir: Path) -> dict:
     recent_cut = now - 90 * 86400
     team_rows = []
     latest_rank = {}
+    latest_match = {}
     for m in tables["matches"].sort_values("ts").itertuples(index=False):
         latest_rank[m.team1_id] = m.team1_hltv_rank
         latest_rank[m.team2_id] = m.team2_hltv_rank
+        latest_match[m.team1_id] = latest_match[m.team2_id] = m.match_id
     maps = tables["maps"].merge(tables["matches"][["match_id", "ts", "team1_id", "team2_id"]], on="match_id")
     maps = maps[maps.ts >= recent_cut]
     for team_id, rating in sorted(elo.ratings.items(), key=lambda t: -t[1]):
@@ -183,6 +196,7 @@ def run(con: sqlite3.Connection, out_dir: Path) -> dict:
             "id": int(team_id), "name": team_name(team_id), "elo": round(rating), "hltv_rank": _rank(latest_rank.get(team_id)),
             "maps_played_90d": int(len(mine)), "map_winrate_90d": round(float(wins.mean()), 3) if len(mine) else None,
             "elo_history": [{"date": iso(ts)[:10], "elo": round(r)} for ts, r in hist],
+            "players": players_json(lineup_of.get((latest_match.get(team_id), team_id), []), now),
         })
     _write(out_dir / "teams.json", {"generated_at": generated, "teams": team_rows[:50]})
 

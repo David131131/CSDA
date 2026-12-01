@@ -56,8 +56,10 @@ All times are ISO 8601 UTC strings (`"2026-12-02T09:00:00Z"`). Probabilities are
       "stage": "Best of 3 (LAN) * Quarter-final",
       "best_of": 3,
       "lan": true,
-      "team1": { "id": 7020, "name": "Spirit", "hltv_rank": 4, "vrs_rank": 2, "elo": 1712 },
-      "team2": { "id": 4494, "name": "MOUZ",   "hltv_rank": 2, "vrs_rank": 3, "elo": 1698 },
+      "team1": { "id": 7020, "name": "Spirit", "hltv_rank": 4, "vrs_rank": 2, "elo": 1712,
+                 "players": [ { "id": 21167, "nick": "donk", "skill": 1.31, "maps": 80 } ] },
+      "team2": { "id": 4494, "name": "MOUZ",   "hltv_rank": 2, "vrs_rank": 3, "elo": 1698,
+                 "players": [ { "id": 18850, "nick": "Jimpphat", "skill": 1.12, "maps": 80 } ] },
       "p_team1": 0.56,
       "factors": [
         { "label": "Elo difference", "value": "+14", "favors": "team1", "weight": 0.08 },
@@ -74,6 +76,8 @@ All times are ISO 8601 UTC strings (`"2026-12-02T09:00:00Z"`). Probabilities are
   ]
 }
 ```
+
+`players` is today's lineup sorted by long-term `skill` (opponent-adjusted HLTV rating, 1.00 = average; `maps` = how many maps it is based on). Highlight the first one as the team's star. It can be empty if HLTV has not announced lineups yet.
 
 `maps` is the predicted veto: every map in the active pool, sorted by `p_played` (the chance it is picked or left as the decider), with team1's chance of winning that map. It can be empty when there is not enough veto history. Show it on the match card, e.g. "Likely maps: Mirage 82% (Spirit 61%) · Nuke 64% (MOUZ 56%)".
 
@@ -133,7 +137,8 @@ All times are ISO 8601 UTC strings (`"2026-12-02T09:00:00Z"`). Probabilities are
   "generated_at": "2026-12-01T15:00:00Z",
   "teams": [
     { "id": 9565, "name": "Vitality", "elo": 1802, "hltv_rank": 1, "maps_played_90d": 54, "map_winrate_90d": 0.72,
-      "elo_history": [ { "date": "2026-11-01", "elo": 1790 } ] }
+      "elo_history": [ { "date": "2026-11-01", "elo": 1790 } ],
+      "players": [ { "id": 11893, "nick": "ZywOo", "skill": 1.29, "maps": 80 } ] }
   ]
 }
 ```
@@ -176,5 +181,5 @@ Please render these generically from `web/data/eda/index.json` (`{ "charts": ["r
 
 - Scraper and SQLite schema are on `main` (`csda/scraper/`, `csda/db.py`), being tested on David's Mac.
 - No real JSON exports yet. Build against `web/mock/`.
-- 2026-12-01: added `maps` (predicted veto) to upcoming matches and `veto` to metrics. Both are additive.
+- 2026-12-01: added `maps` (predicted veto) to upcoming matches, `veto` to metrics, and `players` (lineup with skill) to upcoming teams and teams.json. All additive.
 - Next on Claude's side: first full backfill, EDA, Elo, baseline models, then the export script that writes `web/data/`.

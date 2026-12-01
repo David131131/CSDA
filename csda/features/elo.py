@@ -47,6 +47,7 @@ class EloResult:
     pre_match_offsets: dict[int, tuple[dict[str, float], dict[str, float]]] = field(default_factory=dict)
     map_offsets: dict[int, dict[str, float]] = field(default_factory=dict)
     veto: dict[int, dict | None] = field(default_factory=dict)  # filled in by build_features
+    skill: object = None                                        # PlayerSkill, filled in by build_features
 
 
 def seed_rating(hltv_rank: float | None) -> float:

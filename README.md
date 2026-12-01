@@ -48,6 +48,9 @@ Features (all team1 minus team2, computed only from information available before
 | `log_rank_ratio`, `log_vrs_ratio` | HLTV and Valve rankings at match time (log scale: #1 vs #5 matters more than #31 vs #35) |
 | `map_winrate_diff` | win rate over each team's last 15 maps |
 | `player_rating_diff` | mean HLTV rating of today's five players over their last 10 maps |
+| `star_diff` | long-term skill of each team's best player (see below) |
+| `depth_diff` | mean long-term skill of the other four players |
+| `weakest_diff` | long-term skill of each team's weakest player |
 | `h2h_diff` | head-to-head series wins minus losses over the last 12 months |
 | `roster_stability_diff` | share of today's lineup that also played the team's previous 3 matches |
 | `experience_diff` | matches at big events in the last 180 days |
@@ -55,6 +58,15 @@ Features (all team1 minus team2, computed only from information available before
 | `standin_diff` | HLTV reports a substitute for the team |
 | `event_form_diff` | series won minus lost earlier in the same event |
 | `load_7d_diff` | maps played in the previous 7 days (fatigue) |
+
+### Player skill
+
+Short-term form (last 10 maps) is noisy, so every player also gets a long-term skill estimate: an exponentially weighted average of their per-map HLTV rating (half-life 25 maps, up to 80 maps). Two adjustments:
+
+- **Opponent strength:** +0.10 rating per 100 Elo the opponent is above 1500, so a 1.10 against Vitality is worth more than a 1.10 against a qualifier team.
+- **Shrinkage:** 8 maps of an average player (1.00) are added to every estimate, so one great event does not make a star.
+
+From today's five players the model takes the star, the supporting cast and the weakest link. A team carried by one star and a team of five solid players can have the same average, and these features tell them apart.
 
 ### Map veto model
 
