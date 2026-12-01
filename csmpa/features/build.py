@@ -164,13 +164,28 @@ def build_features(tables: dict[str, pd.DataFrame], elo_cfg: EloConfig | None = 
         log = map_log.get(team, [])
         return bisect.bisect_left(log, (ts,)) - bisect.bisect_left(log, (ts - 7 * DAY,))
 
+    # HLTV shows a VRS rank on the match page that is recomputed daily and can already include
+    # results from the match day itself. To stay leak-free we use the VRS rank shown on the
+    # team's most recent match from an earlier calendar day.
+    vrs_log: dict[int, list[tuple[int, float]]] = defaultdict(list)
+    for m in matches.itertuples(index=False):
+        day = int(m.ts) // DAY
+        for t, v in ((m.team1_id, m.team1_vrs_rank), (m.team2_id, m.team2_vrs_rank)):
+            if not pd.isna(v):
+                vrs_log[t].append((day, float(v)))
+
+    def lagged_vrs(team, ts):
+        log = vrs_log.get(team, [])
+        i = bisect.bisect_left(log, (int(ts) // DAY,))
+        return log[i - 1][1] if i else None
+
     rows = []
     for m in df.itertuples(index=False):
         t1, t2, ts = m.team1_id, m.team2_id, m.ts
         r1 = m.team1_hltv_rank if not pd.isna(m.team1_hltv_rank) else UNRANKED
         r2 = m.team2_hltv_rank if not pd.isna(m.team2_hltv_rank) else UNRANKED
-        v1 = m.team1_vrs_rank if not pd.isna(m.team1_vrs_rank) else r1
-        v2 = m.team2_vrs_rank if not pd.isna(m.team2_vrs_rank) else r2
+        v1 = lagged_vrs(t1, ts) or r1
+        v2 = lagged_vrs(t2, ts) or r2
         h_diff, h_n = h2h(t1, t2, ts)
         playoff, subs = _stage_flags(m.format_note)
         # Stand-ins: lineup of fewer than 5 known regulars is hard to detect reliably, so use the

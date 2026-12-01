@@ -106,3 +106,16 @@ def test_export_end_to_end(synthetic_db, tmp_path):
     assert {"models", "calibration", "accuracy_by_month", "test_period"} <= set(metrics)
     # the upcoming prediction is logged for the live track record
     assert synthetic_db.execute("SELECT COUNT(*) FROM predictions").fetchone()[0] == 1
+
+
+def test_same_day_vrs_rank_is_not_used(synthetic_db):
+    """HLTV's VRS badge can include the match day's results, so only earlier days may be used."""
+    con = synthetic_db
+    # Plant a perfectly leaky VRS rank: the winner of each match is shown as #1, the loser as #99.
+    con.execute("UPDATE matches SET team1_vrs_rank = CASE WHEN winner_id = team1_id THEN 1 ELSE 99 END, "
+                "team2_vrs_rank = CASE WHEN winner_id = team2_id THEN 1 ELSE 99 END WHERE status = 'finished'")
+    con.commit()
+    feats, _ = build_features(load_tables(con))
+    done = feats[feats.y.notna()]
+    leak_acc = ((done.log_vrs_ratio > 0) == (done.y == 1))[done.log_vrs_ratio != 0].mean()
+    assert leak_acc < 0.8  # with the planted values used directly this would be 1.0
