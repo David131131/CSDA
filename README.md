@@ -43,6 +43,8 @@ Features (all team1 minus team2, computed only from information available before
 | feature | meaning |
 |---|---|
 | `elo_diff` | map-level Elo, seeded from the HLTV rank at a team's first appearance |
+| `veto_logit` | series win probability from a simulated map veto (see below), as log-odds |
+| `map_adv` | each team's strength on the maps the veto is expected to produce |
 | `log_rank_ratio`, `log_vrs_ratio` | HLTV and Valve rankings at match time (log scale: #1 vs #5 matters more than #31 vs #35) |
 | `map_winrate_diff` | win rate over each team's last 15 maps |
 | `player_rating_diff` | mean HLTV rating of today's five players over their last 10 maps |
@@ -51,6 +53,18 @@ Features (all team1 minus team2, computed only from information available before
 | `experience_diff` | matches at big events in the last 180 days |
 | `rest_days_diff` | days since each team's previous match |
 | `standin_diff` | HLTV reports a substitute for the team |
+| `event_form_diff` | series won minus lost earlier in the same event |
+| `load_7d_diff` | maps played in the previous 7 days (fatigue) |
+
+### Map veto model
+
+Maps decide CS matches, so the model has a map layer:
+
+1. **Team-on-map ratings:** next to its overall Elo, every team has an offset per map (e.g. +60 on Nuke, -40 on Ancient), updated after every map it plays and capped so a few results can't dominate.
+2. **Veto habits:** from each team's vetoes over the last 180 days, how often it removes or picks each map, with first bans counted double (a permanent ban is the strongest signal).
+3. **Veto simulation:** the active seven-map pool comes from recent vetoes, so map pool rotations are handled. The Bo1/Bo3/Bo5 veto is simulated 300 times with choices drawn from those habits, nudged towards strong maps for picks and weak maps for bans. Combining the per-map win chances over the simulated map lists gives the series win probability and the chance each map is played.
+
+`metrics.json` reports how often the predicted maps match the real ones, against random guessing.
 
 Evaluation is time-based: models train on every finished match before a cutoff and are tested only on S-tier matches after it. Baselines are "higher HLTV rank wins" and pure Elo. Models are symmetric (trained on both team orders), so HLTV's team order cannot leak into predictions. The published model is logistic regression, because its per-feature contributions explain each prediction on the site.
 

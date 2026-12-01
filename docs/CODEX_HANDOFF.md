@@ -64,11 +64,18 @@ All times are ISO 8601 UTC strings (`"2026-12-02T09:00:00Z"`). Probabilities are
         { "label": "Head-to-head (last 12 months)", "value": "3-1", "favors": "team1", "weight": 0.05 },
         { "label": "Recent form (last 10 maps)", "value": "6-4 vs 8-2", "favors": "team2", "weight": -0.03 }
       ],
+      "maps": [
+        { "map": "Mirage", "p_played": 0.82, "p_team1": 0.61 },
+        { "map": "Nuke",   "p_played": 0.64, "p_team1": 0.44 },
+        { "map": "Anubis", "p_played": 0.05, "p_team1": 0.52 }
+      ],
       "hltv_url": "https://www.hltv.org/matches/2401234/x"
     }
   ]
 }
 ```
+
+`maps` is the predicted veto: every map in the active pool, sorted by `p_played` (the chance it is picked or left as the decider), with team1's chance of winning that map. It can be empty when there is not enough veto history. Show it on the match card, e.g. "Likely maps: Mirage 82% (Spirit 61%) · Nuke 64% (MOUZ 56%)".
 
 `factors` is ordered by importance and can be empty. `favors` is `"team1"`, `"team2"` or `"neutral"`. `weight` is the signed contribution towards team1 (for a bar chart); treat it as optional.
 
@@ -111,9 +118,13 @@ All times are ISO 8601 UTC strings (`"2026-12-02T09:00:00Z"`). Probabilities are
   ],
   "calibration": [ { "bin_low": 0.5, "bin_high": 0.6, "predicted": 0.55, "actual": 0.57, "n": 220 } ],
   "live": { "n": 41, "accuracy": 0.66, "log_loss": 0.62 },
-  "accuracy_by_month": [ { "month": "2026-10", "n": 64, "accuracy": 0.69 } ]
+  "accuracy_by_month": [ { "month": "2026-10", "n": 64, "accuracy": 0.69 } ],
+  "veto": { "n": 300, "bo1_map_hit_rate": 0.41, "bo3_map_hit_rate": 0.66, "bo5_map_hit_rate": null,
+            "random_bo1": 0.143, "random_bo3": 0.429 }
 }
 ```
+
+`veto` measures the map prediction: for a best-of-n, the share of the n most likely maps that really were in the series, against random guessing. `live` and `veto` can be `null`. Show it on the Model page.
 
 ### `web/data/teams.json`: current team ratings
 
@@ -165,4 +176,5 @@ Please render these generically from `web/data/eda/index.json` (`{ "charts": ["r
 
 - Scraper and SQLite schema are on `main` (`csda/scraper/`, `csda/db.py`), being tested on David's Mac.
 - No real JSON exports yet. Build against `web/mock/`.
+- 2026-12-01: added `maps` (predicted veto) to upcoming matches and `veto` to metrics. Both are additive.
 - Next on Claude's side: first full backfill, EDA, Elo, baseline models, then the export script that writes `web/data/`.
