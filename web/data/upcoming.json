@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-01T21:52:24Z",
+ "generated_at": "2026-12-01T22:30:13Z",
  "model_version": "logreg-2026-12-01",
  "matches": [
   {
@@ -29,7 +29,7 @@
      {
       "id": 24177,
       "nick": "kyousuke",
-      "skill": 1.243,
+      "skill": 1.241,
       "maps": 80
      },
      {
@@ -41,13 +41,13 @@
      {
       "id": 12018,
       "nick": "TeSeS",
-      "skill": 1.158,
+      "skill": 1.156,
       "maps": 80
      },
      {
       "id": 429,
       "nick": "karrigan",
-      "skill": 0.971,
+      "skill": 0.972,
       "maps": 80
      }
     ]
@@ -62,7 +62,7 @@
      {
       "id": 23397,
       "nick": "poiii",
-      "skill": 1.146,
+      "skill": 1.148,
       "maps": 20
      },
      {
@@ -74,7 +74,7 @@
      {
       "id": 7592,
       "nick": "device",
-      "skill": 1.127,
+      "skill": 1.128,
       "maps": 80
      },
      {
@@ -86,18 +86,18 @@
      {
       "id": 22695,
       "nick": "sirah",
-      "skill": 1.02,
+      "skill": 1.022,
       "maps": 20
      }
     ]
    },
-   "p_team1": 0.6809,
+   "p_team1": 0.6829,
    "factors": [
     {
      "label": "Map pool and expected veto",
      "value": "82% series win on likely maps",
      "favors": "team1",
-     "weight": 0.497
+     "weight": 0.498
     },
     {
      "label": "Supporting cast (other four players)",
@@ -109,7 +109,7 @@
      "label": "Maps played in the last 7 days",
      "value": "-15",
      "favors": "team1",
-     "weight": 0.119
+     "weight": 0.11
     }
    ],
    "maps": [
@@ -178,19 +178,19 @@
      {
       "id": 18506,
       "nick": "S1ren",
-      "skill": 1.205,
+      "skill": 1.203,
       "maps": 80
      },
      {
       "id": 15662,
       "nick": "zorte",
-      "skill": 1.186,
+      "skill": 1.185,
       "maps": 80
      },
      {
       "id": 20357,
       "nick": "d1Ledez",
-      "skill": 1.131,
+      "skill": 1.13,
       "maps": 80
      },
      {
@@ -211,13 +211,13 @@
      {
       "id": 23319,
       "nick": "syph0",
-      "skill": 1.18,
+      "skill": 1.179,
       "maps": 27
      },
      {
       "id": 23317,
       "nick": "khaN",
-      "skill": 1.155,
+      "skill": 1.156,
       "maps": 63
      },
      {
@@ -229,18 +229,18 @@
      {
       "id": 20387,
       "nick": "Xant3r",
-      "skill": 1.106,
+      "skill": 1.104,
       "maps": 63
      },
      {
       "id": 22864,
       "nick": "robo",
-      "skill": 1.072,
+      "skill": 1.074,
       "maps": 27
      }
     ]
    },
-   "p_team1": 0.565,
+   "p_team1": 0.5631,
    "factors": [
     {
      "label": "Map pool and expected veto",
@@ -252,13 +252,13 @@
      "label": "Supporting cast (other four players)",
      "value": "+0.03",
      "favors": "team1",
-     "weight": 0.118
+     "weight": 0.116
     },
     {
      "label": "Maps played in the last 7 days",
      "value": "-8",
      "favors": "team1",
-     "weight": 0.064
+     "weight": 0.058
     }
    ],
    "maps": [
@@ -308,7 +308,7 @@
     "name": "PGL Major Singapore 2026",
     "is_major": true
    },
-   "stage": "Veto simulation starts · 21% starts · 79% Spirit starts Astralis starts Confidence ? 1. Spirit removes Inferno 96% 2. Astralis removes Anubis 91% 3. Spirit picks Nuke 32% 4. Astralis picks Ancient 29% 5. Astralis removes Mirage 46% 6. Spirit removes Cache 36% 7. Dust2 is left over 37% Nuke, Ancient and Dust2 played in 16% of simulations 1. Astralis removes Anubis 92% 2. Spirit removes Inferno 96% 3. Astralis picks Ancient 35% 4. Spirit picks Nuke 29% 5. Spirit removes Cache 43% 6. Astralis removes Mirage 38% 7. Dust2 is left over 30% Ancient, Nuke and Dust2 played in 18% of simulations Map chances ? Ancient 82% Dust2 64% Cache 55% Nuke 50% Mirage 42% Anubis 4% Inferno 3% How often this step happens just as shown, in 1000 simulated vetoes this team starts How likely each map is to be played at all in this match, in any order: the share of simulated vetoes that play it, whichever team starts. Unlike the veto shown, it counts every way the veto can go Best of 3 (LAN) * Swiss round 1",
+   "stage": "Veto simulation starts · 21% starts · 79% Spirit starts Astralis starts Confidence ? 1. Spirit removes Inferno 96% 2. Astralis removes Anubis 91% 3. Spirit picks Nuke 32% 4. Astralis picks Ancient 29% 5. Astralis removes Mirage 45% 6. Spirit removes Cache 36% 7. Dust2 is left over 37% Nuke, Ancient and Dust2 played in 16% of simulations 1. Astralis removes Anubis 92% 2. Spirit removes Inferno 96% 3. Astralis picks Ancient 35% 4. Spirit picks Nuke 29% 5. Spirit removes Cache 43% 6. Astralis removes Mirage 38% 7. Dust2 is left over 30% Ancient, Nuke and Dust2 played in 18% of simulations Map chances ? Ancient 82% Dust2 64% Cache 55% Nuke 50% Mirage 42% Anubis 4% Inferno 3% How often this step happens just as shown, in 1000 simulated vetoes this team starts How likely each map is to be played at all in this match, in any order: the share of simulated vetoes that play it, whichever team starts. Unlike the veto shown, it counts every way the veto can go Best of 3 (LAN) * Swiss round 1",
    "best_of": 3,
    "lan": true,
    "team1": {
@@ -321,7 +321,7 @@
      {
       "id": 21167,
       "nick": "donk",
-      "skill": 1.363,
+      "skill": 1.365,
       "maps": 80
      },
      {
@@ -333,19 +333,19 @@
      {
       "id": 19808,
       "nick": "tN1R",
-      "skill": 1.151,
+      "skill": 1.153,
       "maps": 80
      },
      {
       "id": 18317,
       "nick": "magixx",
-      "skill": 1.133,
+      "skill": 1.134,
       "maps": 80
      },
      {
       "id": 20423,
       "nick": "zont1x",
-      "skill": 1.129,
+      "skill": 1.13,
       "maps": 80
      }
     ]
@@ -366,7 +366,7 @@
      {
       "id": 21217,
       "nick": "ryu",
-      "skill": 1.159,
+      "skill": 1.157,
       "maps": 80
      },
      {
@@ -384,30 +384,30 @@
      {
       "id": 16820,
       "nick": "siuhy",
-      "skill": 0.94,
+      "skill": 0.941,
       "maps": 80
      }
     ]
    },
-   "p_team1": 0.7003,
+   "p_team1": 0.6991,
    "factors": [
     {
      "label": "Map pool and expected veto",
      "value": "83% series win on likely maps",
      "favors": "team1",
-     "weight": 0.525
+     "weight": 0.526
     },
     {
      "label": "Supporting cast (other four players)",
-     "value": "+0.08",
+     "value": "+0.09",
      "favors": "team1",
-     "weight": 0.285
+     "weight": 0.298
     },
     {
      "label": "Maps played in the last 7 days",
      "value": "-7",
      "favors": "team1",
-     "weight": 0.056
+     "weight": 0.051
     }
    ],
    "maps": [
@@ -474,15 +474,15 @@
       "maps": 80
      },
      {
-      "id": 20312,
-      "nick": "xertioN",
+      "id": 22279,
+      "nick": "PR",
       "skill": 1.259,
       "maps": 80
      },
      {
-      "id": 22279,
-      "nick": "PR",
-      "skill": 1.259,
+      "id": 20312,
+      "nick": "xertioN",
+      "skill": 1.257,
       "maps": 80
      },
      {
@@ -494,7 +494,7 @@
      {
       "id": 18072,
       "nick": "torzsi",
-      "skill": 1.233,
+      "skill": 1.232,
       "maps": 80
      }
     ]
@@ -509,13 +509,13 @@
      {
       "id": 20584,
       "nick": "dem0n",
-      "skill": 1.29,
+      "skill": 1.292,
       "maps": 80
      },
      {
       "id": 19164,
       "nick": "SunPayus",
-      "skill": 1.232,
+      "skill": 1.233,
       "maps": 80
      },
      {
@@ -533,12 +533,12 @@
      {
       "id": 22203,
       "nick": "Krabeni",
-      "skill": 1.158,
+      "skill": 1.155,
       "maps": 80
      }
     ]
    },
-   "p_team1": 0.6312,
+   "p_team1": 0.633,
    "factors": [
     {
      "label": "Map pool and expected veto",
@@ -550,13 +550,13 @@
      "label": "Supporting cast (other four players)",
      "value": "+0.06",
      "favors": "team1",
-     "weight": 0.219
+     "weight": 0.224
     },
     {
      "label": "Maps played in the last 7 days",
      "value": "-4",
      "favors": "team1",
-     "weight": 0.032
+     "weight": 0.029
     }
    ],
    "maps": [
@@ -625,25 +625,25 @@
      {
       "id": 11816,
       "nick": "ropz",
-      "skill": 1.302,
+      "skill": 1.303,
       "maps": 80
      },
      {
       "id": 16693,
       "nick": "flameZ",
-      "skill": 1.29,
+      "skill": 1.288,
       "maps": 80
      },
      {
       "id": 18462,
       "nick": "mezii",
-      "skill": 1.214,
+      "skill": 1.213,
       "maps": 80
      },
      {
       "id": 7322,
       "nick": "apEX",
-      "skill": 1.058,
+      "skill": 1.057,
       "maps": 80
      }
     ]
@@ -658,7 +658,7 @@
      {
       "id": 9436,
       "nick": "NertZ",
-      "skill": 1.216,
+      "skill": 1.217,
       "maps": 80
      },
      {
@@ -682,30 +682,30 @@
      {
       "id": 3972,
       "nick": "huNter-",
-      "skill": 1.01,
+      "skill": 1.009,
       "maps": 80
      }
     ]
    },
-   "p_team1": 0.6963,
+   "p_team1": 0.7028,
    "factors": [
     {
      "label": "Map pool and expected veto",
      "value": "83% series win on likely maps",
      "favors": "team1",
-     "weight": 0.519
+     "weight": 0.52
     },
     {
      "label": "Supporting cast (other four players)",
      "value": "+0.10",
      "favors": "team1",
-     "weight": 0.337
+     "weight": 0.345
     },
     {
-     "label": "Player form (avg rating, last 10 maps)",
-     "value": "-0.06",
-     "favors": "team2",
-     "weight": -0.05
+     "label": "Maps played in the last 7 days",
+     "value": "-4",
+     "favors": "team1",
+     "weight": 0.029
     }
    ],
    "maps": [
@@ -755,7 +755,7 @@
     "name": "PGL Major Singapore 2026",
     "is_major": true
    },
-   "stage": "Veto simulation starts · 79% starts · 21% Legacy starts Natus Vincere starts Confidence ? 1. Legacy removes Anubis 85% 2. Natus Vincere removes Dust2 62% 3. Legacy picks Mirage 61% 4. Natus Vincere picks Ancient 40% 5. Natus Vincere removes Nuke 43% 6. Legacy removes Cache 21% 7. Inferno is left over 20% Mirage, Ancient and Inferno played in 22% of simulations 1. Natus Vincere removes Dust2 62% 2. Legacy removes Anubis 86% 3. Natus Vincere picks Ancient 42% 4. Legacy picks Mirage 56% 5. Legacy removes Cache 27% 6. Natus Vincere removes Nuke 37% 7. Inferno is left over 25% Ancient, Mirage and Inferno played in 28% of simulations Map chances ? Mirage 80% Inferno 66% Ancient 63% Cache 36% Nuke 26% Dust2 25% Anubis 4% How often this step happens just as shown, in 1000 simulated vetoes this team starts How likely each map is to be played at all in this match, in any order: the share of simulated vetoes that play it, whichever team starts. Unlike the veto shown, it counts every way the veto can go Best of 3 (LAN) * Swiss round 1",
+   "stage": "Veto simulation starts · 79% starts · 21% Legacy starts Natus Vincere starts Confidence ? 1. Legacy removes Anubis 85% 2. Natus Vincere removes Dust2 62% 3. Legacy picks Mirage 61% 4. Natus Vincere picks Ancient 40% 5. Natus Vincere removes Nuke 43% 6. Legacy removes Cache 21% 7. Inferno is left over 20% Mirage, Ancient and Inferno played in 23% of simulations 1. Natus Vincere removes Dust2 62% 2. Legacy removes Anubis 86% 3. Natus Vincere picks Ancient 42% 4. Legacy picks Mirage 56% 5. Legacy removes Cache 27% 6. Natus Vincere removes Nuke 37% 7. Inferno is left over 25% Ancient, Mirage and Inferno played in 28% of simulations Map chances ? Mirage 80% Inferno 66% Ancient 63% Cache 36% Nuke 26% Dust2 25% Anubis 4% How often this step happens just as shown, in 1000 simulated vetoes this team starts How likely each map is to be played at all in this match, in any order: the share of simulated vetoes that play it, whichever team starts. Unlike the veto shown, it counts every way the veto can go Best of 3 (LAN) * Swiss round 1",
    "best_of": 3,
    "lan": true,
    "team1": {
@@ -768,31 +768,31 @@
      {
       "id": 19045,
       "nick": "latto",
-      "skill": 1.216,
+      "skill": 1.215,
       "maps": 80
      },
      {
       "id": 19869,
       "nick": "try",
-      "skill": 1.147,
+      "skill": 1.148,
       "maps": 80
      },
      {
       "id": 15698,
       "nick": "dumau",
-      "skill": 1.125,
+      "skill": 1.124,
       "maps": 80
      },
      {
       "id": 22182,
       "nick": "ksloks",
-      "skill": 1.081,
+      "skill": 1.08,
       "maps": 22
      },
      {
       "id": 12521,
       "nick": "arT",
-      "skill": 0.962,
+      "skill": 0.963,
       "maps": 80
      }
     ]
@@ -807,13 +807,13 @@
      {
       "id": 20127,
       "nick": "w0nderful",
-      "skill": 1.327,
+      "skill": 1.325,
       "maps": 80
      },
      {
       "id": 18987,
       "nick": "b1t",
-      "skill": 1.309,
+      "skill": 1.307,
       "maps": 80
      },
      {
@@ -831,30 +831,30 @@
      {
       "id": 9816,
       "nick": "Aleksib",
-      "skill": 1.083,
+      "skill": 1.081,
       "maps": 80
      }
     ]
    },
-   "p_team1": 0.3018,
+   "p_team1": 0.3048,
    "factors": [
     {
      "label": "Supporting cast (other four players)",
      "value": "-0.11",
      "favors": "team2",
-     "weight": -0.381
+     "weight": -0.386
     },
     {
      "label": "Map pool and expected veto",
      "value": "24% series win on likely maps",
      "favors": "team2",
-     "weight": -0.38
+     "weight": -0.381
     },
     {
      "label": "Player form (avg rating, last 10 maps)",
-     "value": "-0.20",
+     "value": "-0.19",
      "favors": "team2",
-     "weight": -0.152
+     "weight": -0.126
     }
    ],
    "maps": [
@@ -904,7 +904,7 @@
     "name": "PGL Major Singapore 2026",
     "is_major": true
    },
-   "stage": "Veto simulation starts · 21% starts · 79% FURIA starts Ninjas in Pyjamas starts Confidence ? 1. FURIA removes Ancient 26% 2. Ninjas in Pyjamas removes Anubis 25% 3. FURIA picks Dust2 40% 4. Ninjas in Pyjamas picks Nuke 25% 5. Ninjas in Pyjamas removes Inferno 27% 6. FURIA removes Cache 21% 7. Mirage is left over 33% Dust2, Nuke and Mirage played in 10% of simulations 1. Ninjas in Pyjamas removes Anubis 46% 2. FURIA removes Ancient 39% 3. Ninjas in Pyjamas picks Nuke 30% 4. FURIA picks Dust2 44% 5. FURIA removes Cache 24% 6. Ninjas in Pyjamas removes Inferno 29% 7. Mirage is left over 34% Nuke, Dust2 and Mirage played in 12% of simulations Map chances ? Nuke 58% Mirage 57% Ancient 47% Dust2 46% Inferno 45% Cache 40% Anubis 5% How often this step happens just as shown, in 1000 simulated vetoes this team starts How likely each map is to be played at all in this match, in any order: the share of simulated vetoes that play it, whichever team starts. Unlike the veto shown, it counts every way the veto can go Best of 3 (LAN) * Swiss round 1",
+   "stage": "Veto simulation starts · 21% starts · 79% FURIA starts Ninjas in Pyjamas starts Confidence ? 1. FURIA removes Ancient 26% 2. Ninjas in Pyjamas removes Anubis 25% 3. FURIA picks Dust2 40% 4. Ninjas in Pyjamas picks Nuke 25% 5. Ninjas in Pyjamas removes Inferno 27% 6. FURIA removes Cache 21% 7. Mirage is left over 33% Dust2, Nuke and Mirage played in 10% of simulations 1. Ninjas in Pyjamas removes Anubis 46% 2. FURIA removes Ancient 39% 3. Ninjas in Pyjamas picks Nuke 29% 4. FURIA picks Dust2 44% 5. FURIA removes Cache 24% 6. Ninjas in Pyjamas removes Inferno 29% 7. Mirage is left over 34% Nuke, Dust2 and Mirage played in 13% of simulations Map chances ? Nuke 58% Mirage 57% Ancient 48% Dust2 46% Inferno 45% Cache 40% Anubis 5% How often this step happens just as shown, in 1000 simulated vetoes this team starts How likely each map is to be played at all in this match, in any order: the share of simulated vetoes that play it, whichever team starts. Unlike the veto shown, it counts every way the veto can go Best of 3 (LAN) * Swiss round 1",
    "best_of": 3,
    "lan": true,
    "team1": {
@@ -917,25 +917,25 @@
      {
       "id": 15631,
       "nick": "KSCERATO",
-      "skill": 1.357,
+      "skill": 1.356,
       "maps": 80
      },
      {
       "id": 24144,
       "nick": "molodoy",
-      "skill": 1.315,
+      "skill": 1.313,
       "maps": 80
      },
      {
       "id": 13915,
       "nick": "YEKINDAR",
-      "skill": 1.275,
+      "skill": 1.273,
       "maps": 80
      },
      {
       "id": 12553,
       "nick": "yuurih",
-      "skill": 1.165,
+      "skill": 1.167,
       "maps": 80
      },
      {
@@ -956,19 +956,19 @@
      {
       "id": 23372,
       "nick": "xKacpersky",
-      "skill": 1.161,
+      "skill": 1.159,
       "maps": 80
      },
      {
       "id": 20878,
       "nick": "adamb",
-      "skill": 1.114,
+      "skill": 1.113,
       "maps": 28
      },
      {
       "id": 10994,
       "nick": "stavn",
-      "skill": 1.109,
+      "skill": 1.108,
       "maps": 80
      },
      {
@@ -980,30 +980,30 @@
      {
       "id": 14148,
       "nick": "sjuush",
-      "skill": 1.079,
+      "skill": 1.08,
       "maps": 80
      }
     ]
    },
-   "p_team1": 0.7698,
+   "p_team1": 0.768,
    "factors": [
     {
      "label": "Map pool and expected veto",
      "value": "89% series win on likely maps",
      "favors": "team1",
-     "weight": 0.697
+     "weight": 0.698
     },
     {
      "label": "Supporting cast (other four players)",
      "value": "+0.12",
      "favors": "team1",
-     "weight": 0.401
+     "weight": 0.411
     },
     {
      "label": "Player form (avg rating, last 10 maps)",
      "value": "+0.12",
      "favors": "team1",
-     "weight": 0.093
+     "weight": 0.077
     }
    ],
    "maps": [
@@ -1072,13 +1072,13 @@
      {
       "id": 21243,
       "nick": "Wicadia",
-      "skill": 1.152,
+      "skill": 1.151,
       "maps": 80
      },
      {
       "id": 8574,
       "nick": "woxic",
-      "skill": 1.121,
+      "skill": 1.118,
       "maps": 80
      },
      {
@@ -1090,7 +1090,7 @@
      {
       "id": 19677,
       "nick": "kyxsan",
-      "skill": 1.041,
+      "skill": 1.042,
       "maps": 80
      }
     ]
@@ -1111,7 +1111,7 @@
      {
       "id": 16555,
       "nick": "Ax1Le",
-      "skill": 1.168,
+      "skill": 1.164,
       "maps": 80
      },
      {
@@ -1123,7 +1123,7 @@
      {
       "id": 19235,
       "nick": "BELCHONOKK",
-      "skill": 1.079,
+      "skill": 1.077,
       "maps": 80
      },
      {
@@ -1134,25 +1134,25 @@
      }
     ]
    },
-   "p_team1": 0.5217,
+   "p_team1": 0.5262,
    "factors": [
     {
      "label": "Map pool and expected veto",
      "value": "67% series win on likely maps",
      "favors": "team1",
-     "weight": 0.238
+     "weight": 0.239
     },
     {
      "label": "Player form (avg rating, last 10 maps)",
-     "value": "-0.21",
+     "value": "-0.22",
      "favors": "team2",
-     "weight": -0.162
+     "weight": -0.141
     },
     {
      "label": "Maps played in the last 7 days",
      "value": "-7",
      "favors": "team1",
-     "weight": 0.056
+     "weight": 0.051
     }
    ],
    "maps": [
