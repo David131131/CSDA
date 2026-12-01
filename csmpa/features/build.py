@@ -39,6 +39,9 @@ FEATURES: list[tuple[str, str]] = [
     ("experience_diff", "Big-event experience (last 180 days)"),
     ("rest_days_diff", "Days since last match"),
     ("event_form_diff", "Form at this event"),
+    ("round_share_diff", "Share of rounds won (last 30 maps)"),
+    ("ct_share_diff", "CT-side round win rate"),
+    ("t_share_diff", "T-side round win rate"),
     ("load_7d_diff", "Maps played in the last 7 days"),
     ("standin_diff", "Stand-in"),
 ]
@@ -61,6 +64,25 @@ def load_tables(con: sqlite3.Connection) -> dict[str, pd.DataFrame]:
         "vetoes": q("SELECT * FROM vetoes"),
         "players": q("SELECT * FROM players"),
     }
+
+
+HALVES_RE = re.compile(r"\(\s*(\d+)\s*:\s*(\d+)\s*;\s*(\d+)\s*:\s*(\d+)\s*\)")
+
+
+def parse_halves(half_scores: str | None, team1_first_side: str | None):
+    """'( 10 : 2 ; 3 : 5 )' + 'ct' -> ((t1 CT won, CT played, t1 T won, T played), same for team2), or None."""
+    m = HALVES_RE.search(half_scores or "")
+    if not m or team1_first_side not in ("ct", "t"):
+        return None
+    a, b, c, d = map(int, m.groups())  # half 1: team1 a, team2 b; half 2: team1 c, team2 d
+    h1, h2 = a + b, c + d
+    if team1_first_side == "ct":
+        t1 = (a, h1, c, h2)   # CT won, CT played, T won, T played
+        t2 = (d, h2, b, h1)
+    else:
+        t1 = (c, h2, a, h1)
+        t2 = (b, h1, d, h2)
+    return t1, t2
 
 
 def _stage_flags(note: str) -> tuple[int, int]:
@@ -93,6 +115,27 @@ def build_features(tables: dict[str, pd.DataFrame], elo_cfg: EloConfig | None = 
         map_log[t2].append((ts, 1 - won1))
     for log in map_log.values():
         log.sort()
+
+    # --- round-level log per team: team -> [(ts, rounds won, rounds played, ct won, ct played, t won, t played)]
+    round_log: dict[int, list[tuple]] = defaultdict(list)
+    for mp in maps.itertuples(index=False):
+        if mp.match_id not in info or pd.isna(mp.team1_rounds) or pd.isna(mp.team2_rounds):
+            continue
+        ts, t1, t2 = info[mp.match_id]
+        sides = parse_halves(mp.half_scores, mp.team1_first_side)
+        r1, r2 = int(mp.team1_rounds), int(mp.team2_rounds)
+        s1, s2 = sides if sides else ((0, 0, 0, 0), (0, 0, 0, 0))
+        round_log[t1].append((ts, r1, r1 + r2, *s1))
+        round_log[t2].append((ts, r2, r1 + r2, *s2))
+    for log in round_log.values():
+        log.sort()
+
+    def round_stats(team, ts, n=30):
+        """Smoothed shares of rounds won overall, on CT and on T over the last n maps."""
+        past = prior(round_log.get(team, []), ts)[-n:]
+        tot = np.sum([x[1:] for x in past], axis=0) if past else np.zeros(6)
+        share = lambda won, played: (won + 10) / (played + 20)  # noqa: E731  shrink toward 50%
+        return share(tot[0], tot[1]), share(tot[2], tot[3]), share(tot[4], tot[5])
 
     # --- player map ratings in time order: player -> ts list, rating list
     opp_elo = {}
@@ -239,6 +282,8 @@ def build_features(tables: dict[str, pd.DataFrame], elo_cfg: EloConfig | None = 
                 "rest_days_diff": rest_days(t1, ts) - rest_days(t2, ts),
                 "standin_diff": st1 - st2,
                 "event_form_diff": event_form(t1, m.event_id, ts) - event_form(t2, m.event_id, ts),
+                **dict(zip(("round_share_diff", "ct_share_diff", "t_share_diff"),
+                           np.subtract(round_stats(t1, ts), round_stats(t2, ts)))),
                 "load_7d_diff": load_7d(t1, ts) - load_7d(t2, ts),
             }
         )

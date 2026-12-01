@@ -119,3 +119,12 @@ def test_same_day_vrs_rank_is_not_used(synthetic_db):
     done = feats[feats.y.notna()]
     leak_acc = ((done.log_vrs_ratio > 0) == (done.y == 1))[done.log_vrs_ratio != 0].mean()
     assert leak_acc < 0.8  # with the planted values used directly this would be 1.0
+
+
+def test_parse_halves():
+    from csmpa.features.build import parse_halves
+
+    # team1 starts CT: 10 of 12 CT rounds, then 3 of 8 T rounds
+    assert parse_halves("( 10 : 2 ; 3 : 5 )", "ct") == ((10, 12, 3, 8), (5, 8, 2, 12))
+    assert parse_halves("( 3 : 9 ; 9 : 3 ) ( 4 : 7 )", "t") == ((9, 12, 3, 12), (9, 12, 3, 12))
+    assert parse_halves("", "ct") is None
