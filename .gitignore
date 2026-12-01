@@ -4,4 +4,4 @@ __pycache__/
 .pytest_cache/
 .DS_Store
 # Scraped data stays on the machine that scrapes it (see README).
-data/
+/data/

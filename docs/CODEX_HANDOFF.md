@@ -124,7 +124,7 @@ All times are ISO 8601 UTC strings (`"2026-12-02T09:00:00Z"`). Probabilities are
   "live": { "n": 41, "accuracy": 0.66, "log_loss": 0.62 },
   "accuracy_by_month": [ { "month": "2026-10", "n": 64, "accuracy": 0.69 } ],
   "veto": { "n": 300, "bo1_map_hit_rate": 0.41, "bo3_map_hit_rate": 0.66, "bo5_map_hit_rate": null,
-            "random_bo1": 0.143, "random_bo3": 0.429 }
+            "random_bo1": 0.143, "random_bo3": 0.429, "random_bo5": 0.714 }
 }
 ```
 
@@ -182,4 +182,4 @@ Please render these generically from `web/data/eda/index.json` (`{ "charts": ["r
 - Scraper and SQLite schema are on `main` (`csmpa/scraper/`, `csmpa/db.py`), being tested on David's Mac.
 - No real JSON exports yet. Build against `web/mock/`.
 - 2026-12-01: added `maps` (predicted veto) to upcoming matches, `veto` to metrics, and `players` (lineup with skill) to upcoming teams and teams.json. All additive.
-- Next on Claude's side: first full backfill, EDA, Elo, baseline models, then the export script that writes `web/data/`.
+- 2026-12-01: first real export. `web/data/` now holds real JSON (including `web/data/eda/`), `web/content/methodology.md` exists, and `metrics.veto.random_bo5` was added (additive). The site now runs on real data; `web/mock/` stays for tests and as a fallback.

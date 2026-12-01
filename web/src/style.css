@@ -963,7 +963,13 @@ figure {
   overflow: auto;
 }
 .prose h3 {
-  margin-bottom: 8px;
+  margin: 28px 0 8px;
+}
+.prose h3:first-child {
+  margin-top: 0;
+}
+.prose ul {
+  margin: 10px 0;
 }
 .about-cover {
   position: relative;

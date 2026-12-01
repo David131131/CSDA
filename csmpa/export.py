@@ -17,7 +17,7 @@ import numpy as np
 import pandas as pd
 
 from csmpa import db
-from csmpa.features.build import FEATURE_LABELS, build_features, load_tables
+from csmpa.features.build import FEATURE_LABELS, build_features, fill_missing_lineups, load_tables
 from csmpa.model.train import MODEL_FEATURES, PUBLISHED_MODEL, evaluate, explain, fit_final, metrics
 
 log = logging.getLogger(__name__)
@@ -68,6 +68,7 @@ def run(con: sqlite3.Connection, out_dir: Path) -> dict:
     team_name = lambda t: teams.get(t, f"Team {t}")  # noqa: E731
     nicks = tables["players"].set_index("player_id")["nick"].to_dict()
     lineup_of = tables["lineups"].groupby(["match_id", "team_id"])["player_id"].apply(list).to_dict()
+    fill_missing_lineups(tables["matches"].sort_values(["ts", "match_id"]), lineup_of)
 
     def players_json(player_ids, ts):
         out = []
@@ -169,7 +170,8 @@ def run(con: sqlite3.Connection, out_dir: Path) -> dict:
         "models": evaluation.table,
         "calibration": evaluation.calibration,
         "live": live_metrics,
-        "accuracy_by_month": [{"month": k, "n": len(v), "accuracy": float(np.mean(v))} for k, v in sorted(by_month.items())],
+        "accuracy_by_month": [{"month": k, "n": len(v), "accuracy": float(np.mean(v))} for k, v in sorted(by_month.items())
+                              if len(v) >= 10],  # a month with a handful of matches is noise
         "veto": veto_accuracy(tables, elo.veto, feats[(feats.ts >= evaluation.cutoff_ts) & (feats.is_s_tier == 1)]),
     })
 
@@ -199,7 +201,12 @@ def run(con: sqlite3.Connection, out_dir: Path) -> dict:
         })
     _write(out_dir / "teams.json", {"generated_at": generated, "teams": team_rows[:50]})
 
-    summary = {"upcoming": len(upcoming), "history": len(history), "teams": len(team_rows[:50]), "models": evaluation.table}
+    # ---------------------------------------------------------------- eda/*.json
+    from csmpa.eda import write_eda
+
+    charts = write_eda(tables, feats, final, out_dir)
+
+    summary = {"upcoming": len(upcoming), "charts": len(charts), "history": len(history), "teams": len(team_rows[:50]), "models": evaluation.table}
     log.info("export: %s", {k: v for k, v in summary.items() if k != "models"})
     return summary
 
@@ -224,7 +231,7 @@ def veto_accuracy(tables: dict, sims: dict, test: pd.DataFrame) -> dict | None:
     if not n:
         return None
     return {"n": n, **{f"bo{bo}_map_hit_rate": (float(np.mean(h)) if h else None) for bo, h in hits.items()},
-            "random_bo1": 1 / 7, "random_bo3": 3 / 7}
+            "random_bo1": 1 / 7, "random_bo3": 3 / 7, "random_bo5": 5 / 7}
 
 
 def _rank(v):

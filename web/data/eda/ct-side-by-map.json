@@ -1,0 +1,72 @@
+{
+ "id": "ct-side-by-map",
+ "title": "Which maps favour the CT side?",
+ "description": "Share of regulation rounds won by the CT side on each map, from the half-time scores. Most maps lean slightly CT; Anubis is the one clearly T-sided map, and Dust2 and Inferno are close to even.",
+ "chart": "bar",
+ "x": {
+  "label": "Map",
+  "field": "map"
+ },
+ "y": {
+  "label": "CT round win rate",
+  "field": "ct_share",
+  "format": "percent"
+ },
+ "series": [
+  {
+   "name": "CT side",
+   "points": [
+    {
+     "map": "Overpass",
+     "ct_share": 0.558,
+     "n": 239
+    },
+    {
+     "map": "Train",
+     "ct_share": 0.553,
+     "n": 165
+    },
+    {
+     "map": "Nuke",
+     "ct_share": 0.552,
+     "n": 794
+    },
+    {
+     "map": "Mirage",
+     "ct_share": 0.542,
+     "n": 888
+    },
+    {
+     "map": "Cache",
+     "ct_share": 0.518,
+     "n": 99
+    },
+    {
+     "map": "Ancient",
+     "ct_share": 0.509,
+     "n": 781
+    },
+    {
+     "map": "Inferno",
+     "ct_share": 0.505,
+     "n": 767
+    },
+    {
+     "map": "Dust2",
+     "ct_share": 0.501,
+     "n": 771
+    },
+    {
+     "map": "Vertigo",
+     "ct_share": 0.492,
+     "n": 135
+    },
+    {
+     "map": "Anubis",
+     "ct_share": 0.46,
+     "n": 419
+    }
+   ]
+  }
+ ]
+}

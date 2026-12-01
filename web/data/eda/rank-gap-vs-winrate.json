@@ -1,0 +1,77 @@
+{
+ "id": "rank-gap-vs-winrate",
+ "title": "The bigger the ranking gap, the safer the favourite",
+ "description": "How often the higher HLTV-ranked team won an S-tier match, by the gap between the two ranks. Best of 1 is noticeably more upset-prone than best of 3 at every gap, which is why the model converts map win chances into series chances by format.",
+ "chart": "bar",
+ "x": {
+  "label": "Rank gap (places)",
+  "field": "gap"
+ },
+ "y": {
+  "label": "Favourite win rate",
+  "field": "win_rate",
+  "format": "percent"
+ },
+ "series": [
+  {
+   "name": "Best of 1",
+   "points": [
+    {
+     "gap": "1–2",
+     "win_rate": 0.4,
+     "n": 20
+    },
+    {
+     "gap": "3–5",
+     "win_rate": 0.514,
+     "n": 37
+    },
+    {
+     "gap": "6–10",
+     "win_rate": 0.548,
+     "n": 73
+    },
+    {
+     "gap": "11–20",
+     "win_rate": 0.679,
+     "n": 112
+    },
+    {
+     "gap": "21+",
+     "win_rate": 0.713,
+     "n": 101
+    }
+   ]
+  },
+  {
+   "name": "Best of 3",
+   "points": [
+    {
+     "gap": "1–2",
+     "win_rate": 0.556,
+     "n": 261
+    },
+    {
+     "gap": "3–5",
+     "win_rate": 0.595,
+     "n": 296
+    },
+    {
+     "gap": "6–10",
+     "win_rate": 0.654,
+     "n": 353
+    },
+    {
+     "gap": "11–20",
+     "win_rate": 0.74,
+     "n": 365
+    },
+    {
+     "gap": "21+",
+     "win_rate": 0.759,
+     "n": 274
+    }
+   ]
+  }
+ ]
+}

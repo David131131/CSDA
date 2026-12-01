@@ -93,6 +93,19 @@ def _stage_flags(note: str) -> tuple[int, int]:
     return playoff, standin_text
 
 
+def fill_missing_lineups(matches: pd.DataFrame, lineups: dict) -> None:
+    """HLTV lists lineups for upcoming matches only shortly before they start. Until then, assume each team
+    plays with the lineup of its most recent earlier match, so player features are not silently zero."""
+    last: dict[int, list[int]] = {}
+    for m in matches.itertuples(index=False):  # sorted by time
+        for team in (m.team1_id, m.team2_id):
+            key = (m.match_id, team)
+            if lineups.get(key):
+                last[team] = lineups[key]
+            elif team in last:
+                lineups[key] = last[team]
+
+
 def build_features(tables: dict[str, pd.DataFrame], elo_cfg: EloConfig | None = None) -> tuple[pd.DataFrame, object]:
     """Return (features DataFrame, EloResult). One row per match, finished or upcoming."""
     matches = tables["matches"].sort_values(["ts", "match_id"]).reset_index(drop=True)
@@ -152,6 +165,7 @@ def build_features(tables: dict[str, pd.DataFrame], elo_cfg: EloConfig | None = 
         p_rt[r.player_id].append(r.rating)
 
     lineups = tables["lineups"].groupby(["match_id", "team_id"])["player_id"].apply(list).to_dict()
+    fill_missing_lineups(matches, lineups)
 
     # --- match log per team: team -> [(ts, match_id, opponent, won)]
     team_matches: dict[int, list[tuple[int, int, int, int | None]]] = defaultdict(list)

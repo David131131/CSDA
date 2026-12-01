@@ -80,8 +80,8 @@ export async function record(root) {
       "Track record",
       "Compare published predictions with match results and historical backtests.",
     ) +
-    `<div class="stats">${stat("Overall accuracy", overall, scored.length + " graded predictions" + (history.mock ? " · sample" : ""))}
-    ${stat("Live accuracy", live?.n ? live.accuracy : null, (live?.n ?? 0) + " pre-match predictions" + (metrics.mock ? " · sample" : ""))}</div>` +
+    `<div class="stats">${stat("Overall accuracy", overall, scored.length + " graded predictions, including backtest" + (history.mock ? " · sample" : ""))}
+    ${stat("Live accuracy", live?.n ? live.accuracy : null, (live?.n ? live.n + " pre-match predictions" : "Tracking starts with the next graded S-tier match") + (metrics.mock ? " · sample" : ""))}</div>` +
     `<div class="charts-pair">${panel("Accuracy by month", '<p>Share of graded predictions called correctly each month. Open the data table for monthly sample sizes.</p><div id="monthly"></div>')}${panel("Calibration", '<p>Observed win rate against predicted probability. The diagonal marks perfect calibration.</p><div id="calibration"></div>')}</div>` +
     notice(metrics, "Performance metrics") +
     panel(

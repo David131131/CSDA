@@ -7,6 +7,8 @@ const palette = [
   "#318d9a",
   "#c4783d",
   "#7995d6",
+  "#b8486b",
+  "#8c8a2e",
 ];
 const display = (v, format) =>
   format === "percent" ? pct(v) : String(v ?? "—");
@@ -185,6 +187,17 @@ export function draw(host, spec, { diagonal = false } = {}) {
         config.x.domain = labels;
         config.x.ticks = shown;
       }
+    }
+    if (isBar) {
+      // Tilt category labels when they would collide, e.g. map names on a phone.
+      const scale = groups.length > 1 ? config.fx : config.x;
+      const longest = Math.max(...labels.map((l) => String(l).length));
+      const slot = (width - config.marginLeft - config.marginRight) / labels.length;
+      const tilt = longest * 6.5 > slot - 6;
+      scale.tickRotate = tilt ? -35 : 0;
+      scale.textAnchor = tilt ? "end" : undefined;
+      config.marginBottom = tilt ? Math.min(130, 30 + longest * 5.5) : 52;
+      config.height = 208 + config.marginBottom;
     }
     const graph = Plot.plot(config);
     graph.setAttribute("aria-label", spec.title);

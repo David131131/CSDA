@@ -128,3 +128,15 @@ def test_parse_halves():
     assert parse_halves("( 10 : 2 ; 3 : 5 )", "ct") == ((10, 12, 3, 8), (5, 8, 2, 12))
     assert parse_halves("( 3 : 9 ; 9 : 3 ) ( 4 : 7 )", "t") == ((9, 12, 3, 12), (9, 12, 3, 12))
     assert parse_halves("", "ct") is None
+
+
+def test_upcoming_match_uses_last_known_lineup():
+    import pandas as pd
+
+    from csmpa.features.build import fill_missing_lineups
+
+    matches = pd.DataFrame({"match_id": [1, 2], "ts": [10, 20], "team1_id": [7, 7], "team2_id": [8, 9]})
+    lineups = {(1, 7): [70, 71, 72, 73, 74], (1, 8): [80, 81, 82, 83, 84]}
+    fill_missing_lineups(matches, lineups)
+    assert lineups[(2, 7)] == [70, 71, 72, 73, 74]
+    assert (2, 9) not in lineups  # no earlier match, nothing to assume

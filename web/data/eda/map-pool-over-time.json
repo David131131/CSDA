@@ -1,0 +1,437 @@
+{
+ "id": "map-pool-over-time",
+ "title": "Maps rotate in and out of the pool",
+ "description": "Share of all played maps per quarter, for the maps that left Valve's active duty pool at some point. Vertigo and Train left, Anubis was out in late 2025, Overpass came and went twice, and Dust2 and Cache came in. The always-present maps (Mirage, Nuke, Ancient, Inferno) are left out to keep the chart readable. Because the pool keeps changing, the veto model only uses maps seen in the last 75 days.",
+ "chart": "line",
+ "x": {
+  "label": "Quarter",
+  "field": "quarter"
+ },
+ "y": {
+  "label": "Share of maps played",
+  "field": "share",
+  "format": "percent"
+ },
+ "series": [
+  {
+   "name": "Anubis",
+   "points": [
+    {
+     "quarter": "2023-10",
+     "share": 0.156,
+     "n": 28
+    },
+    {
+     "quarter": "2024-01",
+     "share": 0.128,
+     "n": 25
+    },
+    {
+     "quarter": "2024-04",
+     "share": 0.118,
+     "n": 49
+    },
+    {
+     "quarter": "2024-07",
+     "share": 0.146,
+     "n": 59
+    },
+    {
+     "quarter": "2024-10",
+     "share": 0.133,
+     "n": 35
+    },
+    {
+     "quarter": "2025-01",
+     "share": 0.102,
+     "n": 36
+    },
+    {
+     "quarter": "2025-04",
+     "share": 0.117,
+     "n": 68
+    },
+    {
+     "quarter": "2025-07",
+     "share": 0.021,
+     "n": 7
+    },
+    {
+     "quarter": "2025-10",
+     "share": 0.0,
+     "n": 0
+    },
+    {
+     "quarter": "2026-01",
+     "share": 0.056,
+     "n": 16
+    },
+    {
+     "quarter": "2026-04",
+     "share": 0.049,
+     "n": 31
+    },
+    {
+     "quarter": "2026-07",
+     "share": 0.068,
+     "n": 26
+    },
+    {
+     "quarter": "2026-10",
+     "share": 0.087,
+     "n": 39
+    }
+   ]
+  },
+  {
+   "name": "Cache",
+   "points": [
+    {
+     "quarter": "2023-10",
+     "share": 0.0,
+     "n": 0
+    },
+    {
+     "quarter": "2024-01",
+     "share": 0.0,
+     "n": 0
+    },
+    {
+     "quarter": "2024-04",
+     "share": 0.0,
+     "n": 0
+    },
+    {
+     "quarter": "2024-07",
+     "share": 0.0,
+     "n": 0
+    },
+    {
+     "quarter": "2024-10",
+     "share": 0.0,
+     "n": 0
+    },
+    {
+     "quarter": "2025-01",
+     "share": 0.0,
+     "n": 0
+    },
+    {
+     "quarter": "2025-04",
+     "share": 0.0,
+     "n": 0
+    },
+    {
+     "quarter": "2025-07",
+     "share": 0.0,
+     "n": 0
+    },
+    {
+     "quarter": "2025-10",
+     "share": 0.0,
+     "n": 0
+    },
+    {
+     "quarter": "2026-01",
+     "share": 0.0,
+     "n": 0
+    },
+    {
+     "quarter": "2026-04",
+     "share": 0.0,
+     "n": 0
+    },
+    {
+     "quarter": "2026-07",
+     "share": 0.108,
+     "n": 41
+    },
+    {
+     "quarter": "2026-10",
+     "share": 0.13,
+     "n": 58
+    }
+   ]
+  },
+  {
+   "name": "Dust2",
+   "points": [
+    {
+     "quarter": "2023-10",
+     "share": 0.0,
+     "n": 0
+    },
+    {
+     "quarter": "2024-01",
+     "share": 0.0,
+     "n": 0
+    },
+    {
+     "quarter": "2024-04",
+     "share": 0.07,
+     "n": 29
+    },
+    {
+     "quarter": "2024-07",
+     "share": 0.148,
+     "n": 60
+    },
+    {
+     "quarter": "2024-10",
+     "share": 0.125,
+     "n": 33
+    },
+    {
+     "quarter": "2025-01",
+     "share": 0.175,
+     "n": 62
+    },
+    {
+     "quarter": "2025-04",
+     "share": 0.191,
+     "n": 111
+    },
+    {
+     "quarter": "2025-07",
+     "share": 0.143,
+     "n": 48
+    },
+    {
+     "quarter": "2025-10",
+     "share": 0.156,
+     "n": 91
+    },
+    {
+     "quarter": "2026-01",
+     "share": 0.216,
+     "n": 62
+    },
+    {
+     "quarter": "2026-04",
+     "share": 0.204,
+     "n": 129
+    },
+    {
+     "quarter": "2026-07",
+     "share": 0.163,
+     "n": 62
+    },
+    {
+     "quarter": "2026-10",
+     "share": 0.188,
+     "n": 84
+    }
+   ]
+  },
+  {
+   "name": "Overpass",
+   "points": [
+    {
+     "quarter": "2023-10",
+     "share": 0.162,
+     "n": 29
+    },
+    {
+     "quarter": "2024-01",
+     "share": 0.149,
+     "n": 29
+    },
+    {
+     "quarter": "2024-04",
+     "share": 0.048,
+     "n": 20
+    },
+    {
+     "quarter": "2024-07",
+     "share": 0.0,
+     "n": 0
+    },
+    {
+     "quarter": "2024-10",
+     "share": 0.0,
+     "n": 0
+    },
+    {
+     "quarter": "2025-01",
+     "share": 0.0,
+     "n": 0
+    },
+    {
+     "quarter": "2025-04",
+     "share": 0.0,
+     "n": 0
+    },
+    {
+     "quarter": "2025-07",
+     "share": 0.048,
+     "n": 16
+    },
+    {
+     "quarter": "2025-10",
+     "share": 0.098,
+     "n": 57
+    },
+    {
+     "quarter": "2026-01",
+     "share": 0.105,
+     "n": 30
+    },
+    {
+     "quarter": "2026-04",
+     "share": 0.092,
+     "n": 58
+    },
+    {
+     "quarter": "2026-07",
+     "share": 0.0,
+     "n": 0
+    },
+    {
+     "quarter": "2026-10",
+     "share": 0.0,
+     "n": 0
+    }
+   ]
+  },
+  {
+   "name": "Train",
+   "points": [
+    {
+     "quarter": "2023-10",
+     "share": 0.0,
+     "n": 0
+    },
+    {
+     "quarter": "2024-01",
+     "share": 0.0,
+     "n": 0
+    },
+    {
+     "quarter": "2024-04",
+     "share": 0.0,
+     "n": 0
+    },
+    {
+     "quarter": "2024-07",
+     "share": 0.0,
+     "n": 0
+    },
+    {
+     "quarter": "2024-10",
+     "share": 0.0,
+     "n": 0
+    },
+    {
+     "quarter": "2025-01",
+     "share": 0.054,
+     "n": 19
+    },
+    {
+     "quarter": "2025-04",
+     "share": 0.081,
+     "n": 47
+    },
+    {
+     "quarter": "2025-07",
+     "share": 0.099,
+     "n": 33
+    },
+    {
+     "quarter": "2025-10",
+     "share": 0.113,
+     "n": 66
+    },
+    {
+     "quarter": "2026-01",
+     "share": 0.0,
+     "n": 0
+    },
+    {
+     "quarter": "2026-04",
+     "share": 0.0,
+     "n": 0
+    },
+    {
+     "quarter": "2026-07",
+     "share": 0.0,
+     "n": 0
+    },
+    {
+     "quarter": "2026-10",
+     "share": 0.0,
+     "n": 0
+    }
+   ]
+  },
+  {
+   "name": "Vertigo",
+   "points": [
+    {
+     "quarter": "2023-10",
+     "share": 0.067,
+     "n": 12
+    },
+    {
+     "quarter": "2024-01",
+     "share": 0.133,
+     "n": 26
+    },
+    {
+     "quarter": "2024-04",
+     "share": 0.12,
+     "n": 50
+    },
+    {
+     "quarter": "2024-07",
+     "share": 0.077,
+     "n": 31
+    },
+    {
+     "quarter": "2024-10",
+     "share": 0.061,
+     "n": 16
+    },
+    {
+     "quarter": "2025-01",
+     "share": 0.0,
+     "n": 0
+    },
+    {
+     "quarter": "2025-04",
+     "share": 0.0,
+     "n": 0
+    },
+    {
+     "quarter": "2025-07",
+     "share": 0.0,
+     "n": 0
+    },
+    {
+     "quarter": "2025-10",
+     "share": 0.0,
+     "n": 0
+    },
+    {
+     "quarter": "2026-01",
+     "share": 0.0,
+     "n": 0
+    },
+    {
+     "quarter": "2026-04",
+     "share": 0.0,
+     "n": 0
+    },
+    {
+     "quarter": "2026-07",
+     "share": 0.0,
+     "n": 0
+    },
+    {
+     "quarter": "2026-10",
+     "share": 0.0,
+     "n": 0
+    }
+   ]
+  }
+ ]
+}

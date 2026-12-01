@@ -1,0 +1,10 @@
+{
+ "charts": [
+  "rank-gap-vs-winrate",
+  "elo-gap-vs-winrate",
+  "pick-advantage",
+  "ct-side-by-map",
+  "map-pool-over-time",
+  "model-weights"
+ ]
+}
