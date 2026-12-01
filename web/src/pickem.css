@@ -1,0 +1,227 @@
+.pick-cover {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 12px;
+  color: #f8f9ee;
+  background: #192824 url("./assets/courtyard.webp") 73% 47% / cover;
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 22px;
+  padding: clamp(20px, 3vw, 42px);
+  min-height: 165px;
+}
+.pick-cover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, #10201ef5, #10201e9a 56%, #10201e38),
+    linear-gradient(0deg, #14231fcc, transparent 65%);
+}
+.pick-cover p,
+.pick-cover-inner > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.pick-cover p {
+  color: #d0ef92;
+  font: 500 0.82rem var(--mono);
+}
+.pick-cover h2 {
+  font: 700 clamp(2rem, 4vw, 3.6rem)/1 var(--display);
+  margin: 10px 0;
+}
+.pick-cover-inner > div,
+.pick-time {
+  font-size: 0.88rem;
+}
+.pick-cover-inner i {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #d4e0ce;
+}
+.pick-time {
+  display: grid;
+  gap: 4px;
+  padding: 8px 10px;
+  background: #13231de6;
+  border-radius: 5px;
+}
+.pick-time span {
+  color: #c4d0c4;
+  font-size: 0.78rem;
+}
+.pick-board {
+  margin: 26px 0;
+}
+.pick-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.pick-heading h2,
+.pick-method h2 {
+  font: 600 2rem var(--display);
+  margin: 0;
+}
+.pick-heading p,
+.pick-method p {
+  color: var(--muted);
+  line-height: 1.55;
+  margin: 5px 0;
+}
+.pick-cards {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr 1fr;
+  gap: 12px;
+  align-items: start;
+}
+.pick-card {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+  box-shadow: var(--shadow);
+}
+.pick-card header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 16px;
+  background: var(--soft);
+  border-top: 3px solid var(--side2);
+}
+.pick-unbeaten header {
+  background: var(--tint);
+  border-color: var(--accent);
+}
+.pick-winless header {
+  border-color: var(--risk);
+}
+.pick-card header span,
+.pick-card header small {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+.pick-card header h3 {
+  font: 600 2rem/1 var(--display);
+  margin-top: 3px;
+}
+.pick-card ul {
+  list-style: none;
+  margin: 0;
+  padding: 0 16px;
+}
+.pick-card li {
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+  padding: 8px 0;
+  font-weight: 600;
+}
+.pick-card li + li {
+  border-top: 1px solid var(--line);
+}
+.pick-card li b {
+  font: 500 0.85rem var(--mono);
+  align-self: center;
+}
+.selected-odds {
+  color: var(--accent);
+  background: var(--tint);
+  border-radius: 4px;
+  padding: 3px 5px;
+}
+.pick-sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-top: 12px;
+}
+.pick-sources a {
+  color: var(--accent);
+  font-size: 0.88rem;
+}
+.pick-method p {
+  max-width: 88ch;
+}
+@media (max-width: 780px) {
+  .pick-cards {
+    grid-template-columns: 1fr 1fr;
+  }
+  .pick-advance {
+    grid-column: 1/-1;
+    grid-row: 2;
+  }
+  .pick-advance ul {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 16px;
+  }
+  .pick-advance li:nth-child(2) {
+    border-top: 0;
+  }
+  .pick-cover {
+    flex-wrap: wrap;
+  }
+  .pick-field th:first-child,
+  .pick-field td:first-child {
+    position: sticky;
+    left: 0;
+    background: var(--paper);
+    box-shadow: 1px 0 var(--line);
+  }
+}
+@media (max-width: 440px) {
+  .pick-cards {
+    gap: 7px;
+  }
+  .pick-card header {
+    padding: 10px;
+  }
+  .pick-card ul {
+    padding: 0 10px;
+  }
+  .pick-card li {
+    font-size: 0.85rem;
+    flex-wrap: wrap;
+    gap: 3px 6px;
+  }
+  .pick-card header small {
+    display: none;
+  }
+  .pick-cover {
+    gap: 12px;
+  }
+  .pick-time {
+    background: transparent;
+    padding: 0;
+  }
+  .pick-heading h2 {
+    font-size: 1.7rem;
+  }
+}
+.pick-pass {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 7px;
+  background: var(--tint);
+  color: var(--accent);
+}
+.pick-pass b {
+  font: 600 1.5rem/1 var(--display);
+}
+.pick-pass span {
+  font-size: 0.85rem;
+}

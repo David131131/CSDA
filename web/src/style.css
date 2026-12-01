@@ -1054,7 +1054,7 @@ figure {
     height: 48px;
   }
 }
-@media (max-width: 780px) {
+@media (max-width: 900px) {
   .nav-inner,
   main {
     padding-inline: 16px;
@@ -1116,6 +1116,8 @@ figure {
     display: inline;
     font-size: 0.87rem;
   }
+}
+@media (max-width: 780px) {
   .page-head {
     padding: 26px 0 18px;
   }

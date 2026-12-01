@@ -1,0 +1,122 @@
+{
+  "event": "PGL Major Singapore 2026",
+  "stage": "Stage 3",
+  "firstMatch": "2026-12-02T04:00:00Z",
+  "asOf": "2026-12-01T22:30:13Z",
+  "model": "logreg-2026-12-01",
+  "commit": "abd7f2f75c467f9dca38e7ad08d20e3fa4c3c12c",
+  "openers": [
+    {
+      "higherSeed": {
+        "id": 4494,
+        "name": "MOUZ",
+        "elo": 1773
+      },
+      "lowerSeed": {
+        "id": 13286,
+        "name": "FUT",
+        "elo": 1654
+      },
+      "winProbability": 0.633,
+      "matchId": 2400759
+    },
+    {
+      "higherSeed": {
+        "id": 9565,
+        "name": "Vitality",
+        "elo": 1777
+      },
+      "lowerSeed": {
+        "id": 5995,
+        "name": "G2",
+        "elo": 1608
+      },
+      "winProbability": 0.7028,
+      "matchId": 2400760
+    },
+    {
+      "higherSeed": {
+        "id": 8297,
+        "name": "FURIA",
+        "elo": 1743
+      },
+      "lowerSeed": {
+        "id": 4411,
+        "name": "Ninjas in Pyjamas",
+        "elo": 1513
+      },
+      "winProbability": 0.768,
+      "matchId": 2400762
+    },
+    {
+      "higherSeed": {
+        "id": 11861,
+        "name": "Aurora",
+        "elo": 1633
+      },
+      "lowerSeed": {
+        "id": 10621,
+        "name": "1win",
+        "elo": 1564
+      },
+      "winProbability": 0.5262,
+      "matchId": 2400763
+    },
+    {
+      "higherSeed": {
+        "id": 7020,
+        "name": "Spirit",
+        "elo": 1727
+      },
+      "lowerSeed": {
+        "id": 6665,
+        "name": "Astralis",
+        "elo": 1552
+      },
+      "winProbability": 0.6991,
+      "matchId": 2400758
+    },
+    {
+      "higherSeed": {
+        "id": 12394,
+        "name": "BETBOOM",
+        "elo": 1614
+      },
+      "lowerSeed": {
+        "id": 7969,
+        "name": "Nemiga",
+        "elo": 1579
+      },
+      "winProbability": 0.5631,
+      "matchId": 2400757
+    },
+    {
+      "higherSeed": {
+        "id": 11283,
+        "name": "Falcons",
+        "elo": 1688
+      },
+      "lowerSeed": {
+        "id": 8474,
+        "name": "100 Thieves",
+        "elo": 1517
+      },
+      "winProbability": 0.6829,
+      "matchId": 2400756
+    },
+    {
+      "higherSeed": {
+        "id": 12468,
+        "name": "Legacy",
+        "elo": 1558
+      },
+      "lowerSeed": {
+        "id": 4608,
+        "name": "Natus Vincere",
+        "elo": 1688
+      },
+      "winProbability": 0.3048,
+      "matchId": 2400761
+    }
+  ]
+}
