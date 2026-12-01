@@ -19,11 +19,11 @@ BASE = 1500.0
 
 @dataclass
 class EloConfig:
-    k: float = 24.0
+    k: float = 12.0              # tuned on the validation period (scripts/tune.py)
     new_team_k_boost: float = 2.0  # bigger steps for a team's first maps, so new teams settle quickly
     new_team_maps: int = 10
     mov_weight: float = 0.5        # how much the round margin scales an update (0 = ignore margin)
-    k_map: float = 12.0            # step size for team-on-a-specific-map offsets
+    k_map: float = 20.0            # step size for team-on-a-specific-map offsets
     map_offset_cap: float = 200.0  # keep one map from drifting absurdly far from the team's overall level
 
 

@@ -80,6 +80,24 @@ Maps decide CS matches, so the model has a map layer:
 
 Evaluation is time-based: models train on every finished match before a cutoff and are tested only on S-tier matches after it. Baselines are "higher HLTV rank wins" and pure Elo. Models are symmetric (trained on both team orders), so HLTV's team order cannot leak into predictions. The published model is logistic regression, because its per-feature contributions explain each prediction on the site.
 
+### Tuning
+
+`python scripts/tune.py` tunes on a validation period (the last 30% of S-tier matches before the test cutoff) and scores the test period exactly once at the end. It searches Elo step sizes, regularisation, recency weighting and S-tier weighting, runs backward feature elimination, and fits a calibration temperature. Results on the test period (668 S-tier matches, Dec 2025 to Nov 2026):
+
+| model | accuracy | log loss |
+|---|---|---|
+| Higher HLTV rank wins | 66.5% | - |
+| Elo (k=12) | 67.5% | 0.616 |
+| Logistic regression, all features | 67.8% | 0.610 |
+| Gradient boosting | 66.0% | 0.611 |
+| **Logistic regression, tuned (published)** | **68.0%** | **0.614** |
+
+Tuning improved validation log loss from 0.641 to 0.624, but on the test period every model lands within about two points of the rank baseline. With these features the remaining randomness in top-level CS dominates. More signal has to come from new data, not more tuning.
+
+### A leak worth knowing about
+
+HLTV match pages show a VRS rank next to each team. It is recomputed daily and already includes results from the match day, so using it directly made the model look 75.6% accurate. The pipeline only uses the VRS rank from a team's previous match day, and `tests/test_model.py::test_same_day_vrs_rank_is_not_used` guards against this.
+
 `scripts/daily_update.sh` runs the whole loop on the scraping machine: upcoming matches, new results, export, and a commit of `web/data/`.
 
 ## Data model

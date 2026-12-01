@@ -31,29 +31,57 @@ class SymmetricModel:
     Trained on both orientations of every match; predictions average the two.
     """
 
-    def __init__(self, make):
+    def __init__(self, make, temperature: float = 1.0):
         self.make = make
         self.model = None
+        self.temperature = temperature  # < 1 pulls probabilities toward 50% (fixes overconfidence)
 
-    def fit(self, X: np.ndarray, y: np.ndarray) -> "SymmetricModel":
-        self.model = self.make().fit(np.vstack([X, -X]), np.concatenate([y, 1 - y]))
+    def fit(self, X: np.ndarray, y: np.ndarray, sample_weight: np.ndarray | None = None) -> "SymmetricModel":
+        self.model = self.make()
+        kw = {}
+        if sample_weight is not None:
+            w = np.concatenate([sample_weight, sample_weight])
+            step = self.model.steps[-1][0] if hasattr(self.model, "steps") else None
+            kw = {f"{step}__sample_weight": w} if step else {"sample_weight": w}
+        self.model.fit(np.vstack([X, -X]), np.concatenate([y, 1 - y]), **kw)
         return self
 
     def predict_proba(self, X: np.ndarray) -> np.ndarray:
         p = self.model.predict_proba(X)[:, 1]
         q = self.model.predict_proba(-X)[:, 1]
-        return (p + (1 - q)) / 2
+        p = np.clip((p + (1 - q)) / 2, 1e-6, 1 - 1e-6)
+        if self.temperature != 1.0:
+            p = 1 / (1 + np.exp(-np.log(p / (1 - p)) * self.temperature))
+        return p
 
 
-def make_logreg():
-    return make_pipeline(StandardScaler(with_mean=False), LogisticRegression(C=0.5, fit_intercept=False, max_iter=1000))
+def make_logreg(C: float = 0.5):
+    return make_pipeline(StandardScaler(with_mean=False), LogisticRegression(C=C, fit_intercept=False, max_iter=2000))
+
+
+# Published model, chosen by scripts/tune.py on the validation period (2025-05-24 to 2025-12-03),
+# never on the test period. Backward elimination kept these seven features.
+MODEL_FEATURES = ["veto_logit", "map_adv", "player_rating_diff", "depth_diff",
+                  "experience_diff", "event_form_diff", "load_7d_diff"]
+TUNED = {"C": 0.02, "half_life_days": 180, "temperature": 0.88}
+PUBLISHED_MODEL = "Logistic regression (tuned)"
+
+
+def recency_weights(ts: np.ndarray, ref_ts: int, half_life_days: float) -> np.ndarray:
+    return 0.5 ** ((ref_ts - ts) / (half_life_days * 86400))
+
+
+def fit_tuned(train: pd.DataFrame, ref_ts: int) -> SymmetricModel:
+    model = SymmetricModel(lambda: make_logreg(TUNED["C"]), temperature=TUNED["temperature"])
+    w = recency_weights(train.ts.to_numpy(), ref_ts, TUNED["half_life_days"])
+    return model.fit(train[MODEL_FEATURES].to_numpy(), train.y.astype(int).to_numpy(), w)
 
 
 def make_gbm():
     return HistGradientBoostingClassifier(max_depth=3, learning_rate=0.05, max_iter=200, min_samples_leaf=30, l2_regularization=1.0)
 
 
-MODELS = {"Logistic regression": make_logreg, "Gradient boosting": make_gbm}
+MODELS = {"Logistic regression (all features)": make_logreg, "Gradient boosting": make_gbm}
 
 
 def elo_prob(df: pd.DataFrame) -> np.ndarray:
@@ -133,25 +161,27 @@ def evaluate(feats: pd.DataFrame, cutoff_ts: int | None = None, warmup_days: int
         p = model.predict_proba(test[FEATURE_NAMES].to_numpy())
         preds[f"p_{name}"] = p
         table.append({"name": name, "kind": "model", **metrics(y, p)})
+    p = fit_tuned(train, cutoff_ts).predict_proba(test[MODEL_FEATURES].to_numpy())
+    preds[f"p_{PUBLISHED_MODEL}"] = p
+    table.append({"name": PUBLISHED_MODEL, "kind": "model", **metrics(y, p)})
 
-    models = [r for r in table if r["kind"] == "model" and r["log_loss"] is not None]
-    best = min(models, key=lambda r: r["log_loss"])["name"] if models else "Logistic regression"
     pred_df = pd.DataFrame(preds)
-    return Evaluation(cutoff_ts, table, pred_df, calibration(y, pred_df[f"p_{best}"].to_numpy()), best)
+    return Evaluation(cutoff_ts, table, pred_df, calibration(y, pred_df[f"p_{PUBLISHED_MODEL}"].to_numpy()), PUBLISHED_MODEL)
 
 
-def fit_final(feats: pd.DataFrame, name: str = "Logistic regression") -> SymmetricModel:
+def fit_final(feats: pd.DataFrame) -> SymmetricModel:
+    """The published model, trained on every finished match (after the warm-up)."""
     done = feats[feats.y.notna()]
     start = done.ts.min() + 60 * 86400
     train = done[done.ts >= start] if (done.ts >= start).sum() >= 50 else done
-    return SymmetricModel(MODELS[name]).fit(train[FEATURE_NAMES].to_numpy(), train.y.astype(int).to_numpy())
+    return fit_tuned(train, int(done.ts.max()))
 
 
-def explain(model: SymmetricModel, x: np.ndarray) -> list[tuple[str, float]]:
+def explain(model: SymmetricModel, x: np.ndarray, cols: list[str] = MODEL_FEATURES) -> list[tuple[str, float]]:
     """Per-feature contribution to the log-odds of team1 winning (logistic regression only)."""
     pipe = model.model
     if not hasattr(pipe, "named_steps"):
         return []
     scaler, lr = pipe.named_steps["standardscaler"], pipe.named_steps["logisticregression"]
-    contrib = (x / scaler.scale_) * lr.coef_[0]
-    return sorted(zip(FEATURE_NAMES, contrib), key=lambda t: -abs(t[1]))
+    contrib = (x / scaler.scale_) * lr.coef_[0] * model.temperature
+    return sorted(zip(cols, contrib), key=lambda t: -abs(t[1]))

@@ -92,7 +92,7 @@ def test_export_end_to_end(synthetic_db, tmp_path):
     out = tmp_path / "web"
     summary = run(synthetic_db, out)
     by_name = {m["name"]: m for m in summary["models"]}
-    assert by_name["Logistic regression"]["accuracy"] > 0.6  # strengths are real, the model should find them
+    assert by_name["Logistic regression (tuned)"]["accuracy"] > 0.6  # strengths are real, the model should find them
 
     up = json.loads((out / "upcoming.json").read_text())
     assert len(up["matches"]) == 1

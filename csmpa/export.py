@@ -17,11 +17,10 @@ import numpy as np
 import pandas as pd
 
 from csmpa import db
-from csmpa.features.build import FEATURE_LABELS, FEATURE_NAMES, build_features, load_tables
-from csmpa.model.train import evaluate, explain, fit_final, metrics
+from csmpa.features.build import FEATURE_LABELS, build_features, load_tables
+from csmpa.model.train import MODEL_FEATURES, PUBLISHED_MODEL, evaluate, explain, fit_final, metrics
 
 log = logging.getLogger(__name__)
-PUBLISHED_MODEL = "Logistic regression"  # explainable, so the site can show why
 
 
 def iso(ts: float | int) -> str:
@@ -84,7 +83,7 @@ def run(con: sqlite3.Connection, out_dir: Path) -> dict:
         return {"id": int(eid) if eid == eid else None, "name": "", "is_major": False}
 
     evaluation = evaluate(feats)
-    final = fit_final(feats, PUBLISHED_MODEL)
+    final = fit_final(feats)
     version = f"logreg-{dt.date.today().isoformat()}"
 
     # ---------------------------------------------------------------- upcoming.json
@@ -92,11 +91,11 @@ def run(con: sqlite3.Connection, out_dir: Path) -> dict:
     matches = tables["matches"].set_index("match_id")
     upcoming = []
     if len(up):
-        probs = final.predict_proba(up[FEATURE_NAMES].to_numpy())
+        probs = final.predict_proba(up[MODEL_FEATURES].to_numpy())
         for (_, row), p in zip(up.iterrows(), probs):
             m = matches.loc[row.match_id]
             factors = []
-            for name, c in explain(final, row[FEATURE_NAMES].to_numpy(dtype=float))[:3]:
+            for name, c in explain(final, row[MODEL_FEATURES].to_numpy(dtype=float))[:3]:
                 if abs(c) < 0.02:
                     continue
                 factors.append({"label": FEATURE_LABELS[name], "value": _fmt_factor(name, row[name]),
