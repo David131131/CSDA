@@ -34,6 +34,28 @@ python -m csda.scraper summary                      # row counts
 
 Pages are cached under `data/cache/`, so re-runs only fetch what is new. The database lives at `data/csda.db`. The whole `data/` folder is git-ignored: the database stays on the machine that scrapes, and only derived outputs (the website's JSON) are committed.
 
+## Features and model
+
+`python -m csda.export` builds features, evaluates models and writes the website's JSON to `web/data/`.
+
+Features (all team1 minus team2, computed only from information available before the match):
+
+| feature | meaning |
+|---|---|
+| `elo_diff` | map-level Elo, seeded from the HLTV rank at a team's first appearance |
+| `log_rank_ratio`, `log_vrs_ratio` | HLTV and Valve rankings at match time (log scale: #1 vs #5 matters more than #31 vs #35) |
+| `map_winrate_diff` | win rate over each team's last 15 maps |
+| `player_rating_diff` | mean HLTV rating of today's five players over their last 10 maps |
+| `h2h_diff` | head-to-head series wins minus losses over the last 12 months |
+| `roster_stability_diff` | share of today's lineup that also played the team's previous 3 matches |
+| `experience_diff` | matches at big events in the last 180 days |
+| `rest_days_diff` | days since each team's previous match |
+| `standin_diff` | HLTV reports a substitute for the team |
+
+Evaluation is time-based: models train on every finished match before a cutoff and are tested only on S-tier matches after it. Baselines are "higher HLTV rank wins" and pure Elo. Models are symmetric (trained on both team orders), so HLTV's team order cannot leak into predictions. The published model is logistic regression, because its per-feature contributions explain each prediction on the site.
+
+`scripts/daily_update.sh` runs the whole loop on the scraping machine: upcoming matches, new results, export, and a commit of `web/data/`.
+
 ## Data model
 
 | table | one row per |

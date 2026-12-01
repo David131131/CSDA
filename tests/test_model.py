@@ -1,0 +1,108 @@
+"""End-to-end checks of features, models and export on synthetic data with known team strengths."""
+
+import json
+import random
+
+import numpy as np
+import pytest
+
+from csda import db
+from csda.export import run
+from csda.features.build import FEATURE_NAMES, build_features, load_tables
+from csda.features.elo import series_win_prob
+
+DAY = 86400
+T0 = 1_700_000_000
+
+
+@pytest.fixture()
+def synthetic_db(tmp_path):
+    rng = random.Random(0)
+    con = db.connect(tmp_path / "s.db")
+    strength = {100 + i: 1700 - 25 * i for i in range(16)}  # team 100 strongest
+    rank = {t: i + 1 for i, t in enumerate(strength)}
+    for e in range(10):
+        db.upsert(con, "events", {"event_id": e, "name": f"Event {e}", "event_type": "INTLLAN", "prize_usd": 1_000_000,
+                                  "start_ts": T0 + e * 30 * DAY, "end_ts": T0 + e * 30 * DAY + 7 * DAY, "is_s_tier": 1})
+    for t in strength:
+        db.upsert(con, "teams", {"team_id": t, "name": f"T{t}"})
+        for k in range(5):
+            db.upsert(con, "players", {"player_id": t * 10 + k, "nick": f"p{t}{k}"})
+    mid = 1
+    for e in range(10):
+        for _ in range(40):
+            t1, t2 = rng.sample(list(strength), 2)
+            ts = T0 + e * 30 * DAY + rng.randrange(7 * DAY)
+            p_map = 1 / (1 + 10 ** ((strength[t2] - strength[t1]) / 400))
+            w1 = w2 = 0
+            maps = []
+            while max(w1, w2) < 2:
+                won = rng.random() < p_map
+                w1, w2 = w1 + won, w2 + (not won)
+                maps.append((13, rng.randrange(3, 12)) if won else (rng.randrange(3, 12), 13))
+            db.upsert(con, "matches", {"match_id": mid, "event_id": e, "ts": ts, "team1_id": t1, "team2_id": t2,
+                                       "team1_score": w1, "team2_score": w2, "winner_id": t1 if w1 > w2 else t2,
+                                       "best_of": 3, "lan": 1, "format_note": "Best of 3 (LAN)", "status": "finished",
+                                       "team1_hltv_rank": rank[t1], "team2_hltv_rank": rank[t2]})
+            for i, (r1, r2) in enumerate(maps, 1):
+                db.upsert(con, "match_maps", {"match_id": mid, "map_order": i, "map_name": "Mirage", "played": 1,
+                                              "team1_rounds": r1, "team2_rounds": r2})
+                for t, won in ((t1, r1 > r2), (t2, r2 > r1)):
+                    for k in range(5):
+                        db.upsert(con, "player_stats", {"match_id": mid, "mapstats_id": mid * 10 + i, "team_id": t,
+                                                        "player_id": t * 10 + k, "rating": 1.1 if won else 0.9})
+            for t in (t1, t2):
+                for k in range(5):
+                    db.upsert(con, "lineups", {"match_id": mid, "team_id": t, "player_id": t * 10 + k})
+            mid += 1
+    # one upcoming match far in the future: strongest vs weakest
+    db.upsert(con, "matches", {"match_id": 99999, "event_id": 9, "ts": 4_000_000_000, "team1_id": 115, "team2_id": 100,
+                               "best_of": 3, "lan": 1, "format_note": "Best of 3 (LAN) * Grand final", "status": "upcoming",
+                               "team1_hltv_rank": 16, "team2_hltv_rank": 1})
+    con.commit()
+    return con
+
+
+def test_series_win_prob():
+    assert series_win_prob(0.6, 1) == pytest.approx(0.6)
+    assert series_win_prob(0.6, 3) == pytest.approx(0.6**2 * (3 - 2 * 0.6))
+    assert series_win_prob(0.5, 5) == pytest.approx(0.5)
+
+
+def test_features_do_not_leak(synthetic_db):
+    feats, _ = build_features(load_tables(synthetic_db))
+    first = feats.sort_values("ts").iloc[0]
+    # Before any match is played: no form, no head-to-head, no experience.
+    assert first.h2h_diff == 0 and first.experience_diff == 0 and first.map_winrate_diff == 0
+    assert not feats[FEATURE_NAMES].isna().any().any()
+
+
+def test_feature_symmetry(synthetic_db):
+    """Swapping team order flips every feature."""
+    from csda.model.train import SymmetricModel, make_logreg
+
+    feats, _ = build_features(load_tables(synthetic_db))
+    done = feats[feats.y.notna()]
+    model = SymmetricModel(make_logreg).fit(done[FEATURE_NAMES].to_numpy(), done.y.astype(int).to_numpy())
+    X = done[FEATURE_NAMES].to_numpy()[:20]
+    assert np.allclose(model.predict_proba(X), 1 - model.predict_proba(-X))
+
+
+def test_export_end_to_end(synthetic_db, tmp_path):
+    out = tmp_path / "web"
+    summary = run(synthetic_db, out)
+    by_name = {m["name"]: m for m in summary["models"]}
+    assert by_name["Logistic regression"]["accuracy"] > 0.6  # strengths are real, the model should find them
+
+    up = json.loads((out / "upcoming.json").read_text())
+    assert len(up["matches"]) == 1
+    m = up["matches"][0]
+    assert m["team2"]["id"] == 100 and m["p_team1"] < 0.3  # weakest vs strongest
+    assert m["factors"] and all(f["favors"] in ("team1", "team2") for f in m["factors"])
+
+    hist = json.loads((out / "history.json").read_text())
+    assert hist["matches"] and {"backtest"} == {h["source"] for h in hist["matches"]}
+    metrics = json.loads((out / "metrics.json").read_text())
+    assert {"models", "calibration", "accuracy_by_month", "test_period"} <= set(metrics)
+    # the upcoming prediction is logged for the live track record
+    assert synthetic_db.execute("SELECT COUNT(*) FROM predictions").fetchone()[0] == 1

@@ -98,6 +98,14 @@ CREATE TABLE IF NOT EXISTS player_stats (
     PRIMARY KEY (match_id, mapstats_id, player_id)
 );
 
+-- The latest prediction published for a match before it started (the "live" track record).
+CREATE TABLE IF NOT EXISTS predictions (
+    match_id      INTEGER PRIMARY KEY REFERENCES matches(match_id),
+    made_at       INTEGER,
+    model_version TEXT,
+    p_team1       REAL
+);
+
 CREATE INDEX IF NOT EXISTS idx_matches_ts ON matches(ts);
 CREATE INDEX IF NOT EXISTS idx_player_stats_player ON player_stats(player_id);
 """

@@ -1,0 +1,183 @@
+"""Build one feature row per match, using only information available before it starts.
+
+Features are written as (team1 - team2) differences, so flipping the two teams
+flips the sign of every feature. That lets the model be trained on both
+orientations and keeps predictions independent of HLTV's team order.
+"""
+
+from __future__ import annotations
+
+import bisect
+import re
+import sqlite3
+from collections import defaultdict
+
+import numpy as np
+import pandas as pd
+
+from csda.features.elo import EloConfig, compute_elo
+
+DAY = 86400
+UNRANKED = 60  # rank used for teams outside the HLTV/VRS lists shown on the match page
+
+# Name, human label (shown on the website), and whether it flips sign with team order.
+FEATURES: list[tuple[str, str]] = [
+    ("elo_diff", "Elo difference"),
+    ("log_rank_ratio", "HLTV ranking"),
+    ("log_vrs_ratio", "Valve (VRS) ranking"),
+    ("map_winrate_diff", "Recent form (last 15 maps)"),
+    ("player_rating_diff", "Player form (avg rating, last 10 maps)"),
+    ("h2h_diff", "Head-to-head (last 12 months)"),
+    ("roster_stability_diff", "Roster stability"),
+    ("experience_diff", "Big-event experience (last 180 days)"),
+    ("rest_days_diff", "Days since last match"),
+    ("standin_diff", "Stand-in"),
+]
+FEATURE_NAMES = [f for f, _ in FEATURES]
+FEATURE_LABELS = dict(FEATURES)
+
+
+def load_tables(con: sqlite3.Connection) -> dict[str, pd.DataFrame]:
+    q = lambda sql: pd.read_sql_query(sql, con)  # noqa: E731
+    return {
+        "events": q("SELECT * FROM events"),
+        "matches": q("SELECT * FROM matches WHERE team1_id IS NOT NULL AND team2_id IS NOT NULL AND ts IS NOT NULL"),
+        "maps": q("SELECT * FROM match_maps WHERE played = 1"),
+        "lineups": q("SELECT * FROM lineups"),
+        "player_maps": q(
+            "SELECT ps.match_id, ps.player_id, ps.team_id, ps.rating, m.ts FROM player_stats ps "
+            "JOIN matches m USING (match_id) WHERE ps.mapstats_id != 0 AND ps.rating IS NOT NULL"
+        ),
+        "teams": q("SELECT * FROM teams"),
+    }
+
+
+def _stage_flags(note: str) -> tuple[int, int]:
+    note = (note or "").lower()
+    playoff = int(bool(re.search(r"grand final|semi-final|quarter-final|playoff|final\b", note)) and "group" not in note
+                  and "upper bracket" not in note and "lower bracket" not in note)
+    standin_text = note.count("substitutes")
+    return playoff, standin_text
+
+
+def build_features(tables: dict[str, pd.DataFrame], elo_cfg: EloConfig | None = None) -> tuple[pd.DataFrame, object]:
+    """Return (features DataFrame, EloResult). One row per match, finished or upcoming."""
+    matches = tables["matches"].sort_values(["ts", "match_id"]).reset_index(drop=True)
+    maps = tables["maps"]
+    elo = compute_elo(matches, maps, elo_cfg)
+    df = matches.merge(elo.pre_match, on="match_id", how="left")
+    events = tables["events"].set_index("event_id")
+
+    # --- map results per team in time order: team -> [(ts, won)]
+    map_log: dict[int, list[tuple[int, int]]] = defaultdict(list)
+    info = {m.match_id: (m.ts, m.team1_id, m.team2_id) for m in matches.itertuples(index=False)}
+    for mp in maps.itertuples(index=False):
+        if mp.match_id not in info or pd.isna(mp.team1_rounds) or pd.isna(mp.team2_rounds):
+            continue
+        ts, t1, t2 = info[mp.match_id]
+        won1 = int(mp.team1_rounds > mp.team2_rounds)
+        map_log[t1].append((ts, won1))
+        map_log[t2].append((ts, 1 - won1))
+    for log in map_log.values():
+        log.sort()
+
+    # --- player map ratings in time order: player -> ts list, rating list
+    pm = tables["player_maps"].sort_values("ts")
+    p_ts: dict[int, list[int]] = defaultdict(list)
+    p_rt: dict[int, list[float]] = defaultdict(list)
+    for r in pm.itertuples(index=False):
+        p_ts[r.player_id].append(r.ts)
+        p_rt[r.player_id].append(r.rating)
+
+    lineups = tables["lineups"].groupby(["match_id", "team_id"])["player_id"].apply(list).to_dict()
+
+    # --- match log per team: team -> [(ts, match_id, opponent, won)]
+    team_matches: dict[int, list[tuple[int, int, int, int | None]]] = defaultdict(list)
+    for m in matches.itertuples(index=False):
+        w1 = None if pd.isna(m.winner_id) else int(m.winner_id == m.team1_id)
+        team_matches[m.team1_id].append((m.ts, m.match_id, m.team2_id, w1))
+        team_matches[m.team2_id].append((m.ts, m.match_id, m.team1_id, None if w1 is None else 1 - w1))
+
+    def prior(log, ts):
+        return log[: bisect.bisect_left(log, (ts,))]
+
+    def map_winrate(team, ts, n=15):
+        past = prior(map_log.get(team, []), ts)[-n:]
+        return (sum(w for _, w in past) + 1) / (len(past) + 2)  # Laplace smoothing toward 50%
+
+    def player_form(match_id, team, ts, n=10):
+        vals = []
+        for pid in lineups.get((match_id, team), []):
+            i = bisect.bisect_left(p_ts.get(pid, []), ts)
+            recent = p_rt.get(pid, [])[max(0, i - n): i]
+            if recent:
+                vals.append(np.mean(recent))
+        return float(np.mean(vals)) if vals else 1.0
+
+    def h2h(team, opp, ts):
+        past = [x for x in prior(team_matches[team], ts) if x[2] == opp and x[0] >= ts - 365 * DAY and x[3] is not None]
+        return sum(x[3] for x in past) - sum(1 - x[3] for x in past), len(past)
+
+    def roster_stability(match_id, team, ts):
+        """Share of today's lineup that also played the team's previous 3 matches."""
+        now = set(lineups.get((match_id, team), []))
+        prev = [x[1] for x in prior(team_matches[team], ts)][-3:]
+        if not now or not prev:
+            return 0.6
+        overlap = [len(now & set(lineups.get((pmid, team), []))) / 5 for pmid in prev]
+        return float(np.mean(overlap))
+
+    def experience(team, ts):
+        return len([x for x in prior(team_matches[team], ts) if x[0] >= ts - 180 * DAY])
+
+    def rest_days(team, ts):
+        past = prior(team_matches[team], ts)
+        return min((ts - past[-1][0]) / DAY, 30.0) if past else 30.0
+
+    rows = []
+    for m in df.itertuples(index=False):
+        t1, t2, ts = m.team1_id, m.team2_id, m.ts
+        r1 = m.team1_hltv_rank if not pd.isna(m.team1_hltv_rank) else UNRANKED
+        r2 = m.team2_hltv_rank if not pd.isna(m.team2_hltv_rank) else UNRANKED
+        v1 = m.team1_vrs_rank if not pd.isna(m.team1_vrs_rank) else r1
+        v2 = m.team2_vrs_rank if not pd.isna(m.team2_vrs_rank) else r2
+        h_diff, h_n = h2h(t1, t2, ts)
+        playoff, subs = _stage_flags(m.format_note)
+        # Stand-ins: lineup of fewer than 5 known regulars is hard to detect reliably, so use the
+        # HLTV note ("X substitutes Y"); it does not say which team, so attribute by lineup overlap.
+        st1 = st2 = 0
+        if subs:
+            s1, s2 = roster_stability(m.match_id, t1, ts), roster_stability(m.match_id, t2, ts)
+            st1, st2 = (1, 0) if s1 < s2 else (0, 1) if s2 < s1 else (0, 0)
+        ev = events.loc[m.event_id] if m.event_id in events.index else None
+        rows.append(
+            {
+                "match_id": m.match_id,
+                "ts": ts,
+                "event_id": m.event_id,
+                "is_s_tier": int(ev["is_s_tier"]) if ev is not None and not pd.isna(ev["is_s_tier"]) else 0,
+                "status": m.status,
+                "best_of": m.best_of,
+                "lan": m.lan,
+                "playoff": playoff,
+                "team1_id": t1,
+                "team2_id": t2,
+                "team1_elo": m.team1_elo,
+                "team2_elo": m.team2_elo,
+                "team1_hltv_rank": r1,
+                "team2_hltv_rank": r2,
+                "y": None if pd.isna(m.winner_id) else int(m.winner_id == t1),
+                "elo_diff": m.team1_elo - m.team2_elo,
+                "log_rank_ratio": np.log(r2) - np.log(r1),
+                "log_vrs_ratio": np.log(v2) - np.log(v1),
+                "map_winrate_diff": map_winrate(t1, ts) - map_winrate(t2, ts),
+                "player_rating_diff": player_form(m.match_id, t1, ts) - player_form(m.match_id, t2, ts),
+                "h2h_diff": h_diff,
+                "h2h_n": h_n,
+                "roster_stability_diff": roster_stability(m.match_id, t1, ts) - roster_stability(m.match_id, t2, ts),
+                "experience_diff": experience(t1, ts) - experience(t2, ts),
+                "rest_days_diff": rest_days(t1, ts) - rest_days(t2, ts),
+                "standin_diff": st1 - st2,
+            }
+        )
+    return pd.DataFrame(rows), elo
