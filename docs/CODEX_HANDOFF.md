@@ -1,15 +1,15 @@
-# CSDA: Handoff to Codex
+# CSMPA: Handoff to Codex
 
 Hi Codex. This file explains the project, what you own, what Claude owns, and the interfaces between the two, so we can work in parallel without stepping on each other. David (repo owner, `David131131`) reviews and merges all PRs.
 
 ## 1. The project in one paragraph
 
-CSDA (Counter-Strike Data Analysis) predicts the winners of CS2 **S-tier** matches (every HLTV Major + every international LAN with a prize pool of at least $250,000) from public HLTV data. It is a long-term portfolio project for internship applications, so **clarity of analysis and presentation matters as much as the model**. The end product is a public website that shows a win probability for every upcoming S-tier match, refreshes automatically when HLTV's schedule changes, and keeps a public record of how accurate past predictions were.
+CSMPA (Counter-Strike Match Prediction & Analysis) predicts the winners of CS2 **S-tier** matches (every HLTV Major + every international LAN with a prize pool of at least $250,000) from public HLTV data. It is a long-term portfolio project for internship applications, so **clarity of analysis and presentation matters as much as the model**. The end product is a public website that shows a win probability for every upcoming S-tier match, refreshes automatically when HLTV's schedule changes, and keeps a public record of how accurate past predictions were.
 
 Pipeline:
 
 ```
-HLTV ──scraper──▶ data/csda.db (SQLite) ──features+model──▶ web/data/*.json ──static site──▶ GitHub Pages
+HLTV ──scraper──▶ data/csmpa.db (SQLite) ──features+model──▶ web/data/*.json ──static site──▶ GitHub Pages
          (Claude)                            (Claude)            (contract)        (Codex)
 ```
 
@@ -17,16 +17,16 @@ HLTV ──scraper──▶ data/csda.db (SQLite) ──features+model──▶ 
 
 | Area | Owner | Paths |
 |---|---|---|
-| HLTV scraper, SQLite schema, data cleaning | Claude | `csda/scraper/`, `csda/db.py`, `data/` |
-| Exploratory analysis, feature engineering, Elo | Claude | `csda/features/`, `notebooks/` |
-| Model training, evaluation, prediction export | Claude | `csda/model/`, `csda/export.py` |
+| HLTV scraper, SQLite schema, data cleaning | Claude | `csmpa/scraper/`, `csmpa/db.py`, `data/` |
+| Exploratory analysis, feature engineering, Elo | Claude | `csmpa/features/`, `notebooks/` |
+| Model training, evaluation, prediction export | Claude | `csmpa/model/`, `csmpa/export.py` |
 | Local scheduler on David's Mac (scrape → predict → commit JSON) | Claude | `scripts/` |
 | **Website (all of it)** | **Codex** | `web/` |
 | **GitHub Pages build and deploy workflow** | **Codex** | `.github/workflows/pages.yml` |
 | **CI for Python tests and site build** | **Codex** | `.github/workflows/ci.yml` |
 | The JSON data contract (section 4) | Shared: changes need a PR touching this file, reviewed by both | `docs/CODEX_HANDOFF.md`, `web/mock/` |
 
-Rule of thumb: **Codex does not edit `csda/`, `data/`, `scripts/`, `notebooks/`. Claude does not edit `web/` or `.github/workflows/`.** If you need something from the other side, open an issue or say so in your PR description.
+Rule of thumb: **Codex does not edit `csmpa/`, `data/`, `scripts/`, `notebooks/`. Claude does not edit `web/` or `.github/workflows/`.** If you need something from the other side, open an issue or say so in your PR description.
 
 ## 3. Important constraints
 
@@ -56,19 +56,30 @@ All times are ISO 8601 UTC strings (`"2026-12-02T09:00:00Z"`). Probabilities are
       "stage": "Best of 3 (LAN) * Quarter-final",
       "best_of": 3,
       "lan": true,
-      "team1": { "id": 7020, "name": "Spirit", "hltv_rank": 4, "vrs_rank": 2, "elo": 1712 },
-      "team2": { "id": 4494, "name": "MOUZ",   "hltv_rank": 2, "vrs_rank": 3, "elo": 1698 },
+      "team1": { "id": 7020, "name": "Spirit", "hltv_rank": 4, "vrs_rank": 2, "elo": 1712,
+                 "players": [ { "id": 21167, "nick": "donk", "skill": 1.31, "maps": 80 } ] },
+      "team2": { "id": 4494, "name": "MOUZ",   "hltv_rank": 2, "vrs_rank": 3, "elo": 1698,
+                 "players": [ { "id": 18850, "nick": "Jimpphat", "skill": 1.12, "maps": 80 } ] },
       "p_team1": 0.56,
       "factors": [
         { "label": "Elo difference", "value": "+14", "favors": "team1", "weight": 0.08 },
         { "label": "Head-to-head (last 12 months)", "value": "3-1", "favors": "team1", "weight": 0.05 },
         { "label": "Recent form (last 10 maps)", "value": "6-4 vs 8-2", "favors": "team2", "weight": -0.03 }
       ],
+      "maps": [
+        { "map": "Mirage", "p_played": 0.82, "p_team1": 0.61 },
+        { "map": "Nuke",   "p_played": 0.64, "p_team1": 0.44 },
+        { "map": "Anubis", "p_played": 0.05, "p_team1": 0.52 }
+      ],
       "hltv_url": "https://www.hltv.org/matches/2401234/x"
     }
   ]
 }
 ```
+
+`players` is today's lineup sorted by long-term `skill` (opponent-adjusted HLTV rating, 1.00 = average; `maps` = how many maps it is based on). Highlight the first one as the team's star. It can be empty if HLTV has not announced lineups yet.
+
+`maps` is the predicted veto: every map in the active pool, sorted by `p_played` (the chance it is picked or left as the decider), with team1's chance of winning that map. It can be empty when there is not enough veto history. Show it on the match card, e.g. "Likely maps: Mirage 82% (Spirit 61%) · Nuke 64% (MOUZ 56%)".
 
 `factors` is ordered by importance and can be empty. `favors` is `"team1"`, `"team2"` or `"neutral"`. `weight` is the signed contribution towards team1 (for a bar chart); treat it as optional.
 
@@ -111,9 +122,13 @@ All times are ISO 8601 UTC strings (`"2026-12-02T09:00:00Z"`). Probabilities are
   ],
   "calibration": [ { "bin_low": 0.5, "bin_high": 0.6, "predicted": 0.55, "actual": 0.57, "n": 220 } ],
   "live": { "n": 41, "accuracy": 0.66, "log_loss": 0.62 },
-  "accuracy_by_month": [ { "month": "2026-10", "n": 64, "accuracy": 0.69 } ]
+  "accuracy_by_month": [ { "month": "2026-10", "n": 64, "accuracy": 0.69 } ],
+  "veto": { "n": 300, "bo1_map_hit_rate": 0.41, "bo3_map_hit_rate": 0.66, "bo5_map_hit_rate": null,
+            "random_bo1": 0.143, "random_bo3": 0.429, "random_bo5": 0.714 }
 }
 ```
+
+`veto` measures the map prediction: for a best-of-n, the share of the n most likely maps that really were in the series, against random guessing. `live` and `veto` can be `null`. Show it on the Model page.
 
 ### `web/data/teams.json`: current team ratings
 
@@ -122,7 +137,8 @@ All times are ISO 8601 UTC strings (`"2026-12-02T09:00:00Z"`). Probabilities are
   "generated_at": "2026-12-01T15:00:00Z",
   "teams": [
     { "id": 9565, "name": "Vitality", "elo": 1802, "hltv_rank": 1, "maps_played_90d": 54, "map_winrate_90d": 0.72,
-      "elo_history": [ { "date": "2026-11-01", "elo": 1790 } ] }
+      "elo_history": [ { "date": "2026-11-01", "elo": 1790 } ],
+      "players": [ { "id": 11893, "nick": "ZywOo", "skill": 1.29, "maps": 80 } ] }
   ]
 }
 ```
@@ -163,6 +179,7 @@ Please render these generically from `web/data/eda/index.json` (`{ "charts": ["r
 
 ## 7. Current status (2026-12-01)
 
-- Scraper and SQLite schema are on `main` (`csda/scraper/`, `csda/db.py`), being tested on David's Mac.
+- Scraper and SQLite schema are on `main` (`csmpa/scraper/`, `csmpa/db.py`), being tested on David's Mac.
 - No real JSON exports yet. Build against `web/mock/`.
-- Next on Claude's side: first full backfill, EDA, Elo, baseline models, then the export script that writes `web/data/`.
+- 2026-12-01: added `maps` (predicted veto) to upcoming matches, `veto` to metrics, and `players` (lineup with skill) to upcoming teams and teams.json. All additive.
+- 2026-12-01: first real export. `web/data/` now holds real JSON (including `web/data/eda/`), `web/content/methodology.md` exists, and `metrics.veto.random_bo5` was added (additive). The site now runs on real data; `web/mock/` stays for tests and as a fallback.

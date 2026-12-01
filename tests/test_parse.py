@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from csda.scraper.parse import parse_match_page
+from csmpa.scraper.parse import parse_match_page
 
 FIX = Path(__file__).parent / "fixtures"
 
@@ -37,7 +37,7 @@ def test_player_stats_and_lineups():
 
 
 def test_save_match_roundtrip(tmp_path):
-    from csda import db
+    from csmpa import db
 
     con = db.connect(tmp_path / "t.db")
     db.save_match(con, parse_match_page((FIX / "match_2383844_trimmed.html").read_text(), 2383844))
@@ -46,3 +46,26 @@ def test_save_match_roundtrip(tmp_path):
     assert con.execute("SELECT COUNT(*) FROM match_maps").fetchone()[0] == 3
     assert con.execute("SELECT COUNT(*) FROM player_stats WHERE mapstats_id=0").fetchone()[0] == 2
     assert con.execute("SELECT COUNT(*) FROM teams").fetchone()[0] == 2
+
+
+def test_money_ignores_non_dollar_values():
+    from csmpa.scraper.parse import _money
+
+    assert _money("$1,250,000") == 1250000
+    assert _money("2") is None and _money("") is None
+
+
+def test_classify_events(tmp_path):
+    from csmpa import db
+    from csmpa.scraper.pipeline import classify_events
+
+    con = db.connect(tmp_path / "t.db")
+    db.upsert(con, "events", {"event_id": 1, "name": "Big LAN", "event_type": "INTLLAN", "prize_usd": 1_000_000})
+    db.upsert(con, "events", {"event_id": 2, "name": "Regional LAN", "event_type": "INTLLAN", "prize_usd": 250_000})
+    db.upsert(con, "events", {"event_id": 3, "name": "Some Major Stage 1", "event_type": "MAJOR", "prize_usd": None})
+    for i, (ev, r1, r2) in enumerate([(1, 1, 2), (1, 3, 4), (2, 5, 40), (2, 60, 70)]):
+        db.upsert(con, "matches", {"match_id": i, "event_id": ev, "team1_id": 10 * i + 1, "team2_id": 10 * i + 2,
+                                   "team1_hltv_rank": r1, "team2_hltv_rank": r2})
+    classify_events(con)
+    flags = dict(con.execute("SELECT event_id, is_s_tier FROM events").fetchall())
+    assert flags == {1: 1, 2: 0, 3: 1}

@@ -1,0 +1,52 @@
+{
+ "id": "elo-gap-vs-winrate",
+ "title": "Elo gap and how often the favourite wins",
+ "description": "Pre-match Elo difference between the two teams (map-level Elo, before the match is played) against how often the Elo favourite won. Even a 150+ point edge loses about one match in five.",
+ "chart": "bar",
+ "x": {
+  "label": "Elo gap (points)",
+  "field": "gap"
+ },
+ "y": {
+  "label": "Favourite win rate",
+  "field": "win_rate",
+  "format": "percent"
+ },
+ "series": [
+  {
+   "name": "Elo favourite",
+   "points": [
+    {
+     "gap": "0–25",
+     "win_rate": 0.507,
+     "n": 347
+    },
+    {
+     "gap": "25–50",
+     "win_rate": 0.557,
+     "n": 282
+    },
+    {
+     "gap": "50–100",
+     "win_rate": 0.612,
+     "n": 505
+    },
+    {
+     "gap": "100–150",
+     "win_rate": 0.742,
+     "n": 372
+    },
+    {
+     "gap": "150–250",
+     "win_rate": 0.804,
+     "n": 336
+    },
+    {
+     "gap": "250+",
+     "win_rate": 0.825,
+     "n": 97
+    }
+   ]
+  }
+ ]
+}

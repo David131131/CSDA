@@ -1,0 +1,77 @@
+{
+ "id": "pick-advantage",
+ "title": "Does picking a map help?",
+ "description": "Share of maps won by the team that picked the map (deciders excluded), across every scraped match. A value above 50% is the home-map edge the veto model tries to capture.",
+ "chart": "bar",
+ "x": {
+  "label": "Map",
+  "field": "map"
+ },
+ "y": {
+  "label": "Picker win rate",
+  "field": "win_rate",
+  "format": "percent"
+ },
+ "series": [
+  {
+   "name": "Team that picked",
+   "points": [
+    {
+     "map": "All maps",
+     "win_rate": 0.531,
+     "n": 3858
+    },
+    {
+     "map": "Mirage",
+     "win_rate": 0.526,
+     "n": 683
+    },
+    {
+     "map": "Dust2",
+     "win_rate": 0.547,
+     "n": 601
+    },
+    {
+     "map": "Inferno",
+     "win_rate": 0.5,
+     "n": 586
+    },
+    {
+     "map": "Nuke",
+     "win_rate": 0.522,
+     "n": 581
+    },
+    {
+     "map": "Ancient",
+     "win_rate": 0.544,
+     "n": 575
+    },
+    {
+     "map": "Anubis",
+     "win_rate": 0.508,
+     "n": 323
+    },
+    {
+     "map": "Overpass",
+     "win_rate": 0.617,
+     "n": 193
+    },
+    {
+     "map": "Train",
+     "win_rate": 0.562,
+     "n": 128
+    },
+    {
+     "map": "Vertigo",
+     "win_rate": 0.527,
+     "n": 110
+    },
+    {
+     "map": "Cache",
+     "win_rate": 0.474,
+     "n": 78
+    }
+   ]
+  }
+ ]
+}

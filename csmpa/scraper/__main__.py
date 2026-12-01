@@ -1,9 +1,10 @@
 """Command line entry point.
 
-    python -m csda.scraper events --since 2023-09-01   # list S-tier events
-    python -m csda.scraper backfill [--limit 3]         # scrape finished events
-    python -m csda.scraper upcoming                     # upcoming matches + new results
-    python -m csda.scraper summary                      # row counts
+    python -m csmpa.scraper events --since 2023-09-01   # list S-tier events
+    python -m csmpa.scraper backfill [--limit 3]         # scrape finished events
+    python -m csmpa.scraper upcoming                     # upcoming matches + new results
+    python -m csmpa.scraper classify                     # recompute S-tier flags
+    python -m csmpa.scraper summary                      # row counts
 """
 
 from __future__ import annotations
@@ -11,14 +12,14 @@ from __future__ import annotations
 import argparse
 import logging
 
-from csda import db
-from csda.scraper import pipeline
-from csda.scraper.http import HltvClient
+from csmpa import db
+from csmpa.scraper import pipeline
+from csmpa.scraper.http import HltvClient
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(prog="python -m csda.scraper")
-    ap.add_argument("--db", default="data/csda.db")
+    ap = argparse.ArgumentParser(prog="python -m csmpa.scraper")
+    ap.add_argument("--db", default="data/csmpa.db")
     ap.add_argument("--cache", default="data/cache")
     sub = ap.add_subparsers(dest="cmd", required=True)
     ev = sub.add_parser("events")
@@ -28,6 +29,7 @@ def main() -> None:
     bf.add_argument("--limit", type=int)
     sub.add_parser("upcoming")
     sub.add_parser("summary")
+    sub.add_parser("classify")
     args = ap.parse_args()
 
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s", datefmt="%H:%M:%S")
@@ -37,6 +39,12 @@ def main() -> None:
         for t in ("events", "teams", "players", "matches", "match_maps", "vetoes", "lineups", "player_stats"):
             print(f"{t:14s} {con.execute(f'SELECT COUNT(*) FROM {t}').fetchone()[0]:>8,}")
         print("s-tier events  ", con.execute("SELECT COUNT(*) FROM events WHERE is_s_tier=1").fetchone()[0])
+        return
+
+    if args.cmd == "classify":
+        pipeline.classify_events(con)
+        for r in con.execute("SELECT name, prize_usd, top10_teams, is_s_tier FROM events ORDER BY start_ts"):
+            print(f"{'S' if r[3] else '-'} top10={r[2]!s:>4} ${r[1] or 0:>9,} {r[0]}")
         return
 
     client = HltvClient(cache_dir=args.cache)

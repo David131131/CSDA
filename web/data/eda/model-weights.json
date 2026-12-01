@@ -1,0 +1,49 @@
+{
+ "id": "model-weights",
+ "title": "What the published model relies on",
+ "description": "Weight of each feature in the published logistic regression, in log-odds per standard deviation. The veto-based map strength and the supporting cast's skill carry most of the signal. Small weights can come out negative because they overlap with the bigger features. Thirteen other candidate features were tested and dropped because they did not improve validation log loss.",
+ "chart": "bar",
+ "x": {
+  "label": "Feature",
+  "field": "feature"
+ },
+ "y": {
+  "label": "Weight (log-odds per SD)",
+  "field": "weight"
+ },
+ "series": [
+  {
+   "name": "Weight",
+   "points": [
+    {
+     "feature": "Veto & map pool",
+     "weight": 0.358
+    },
+    {
+     "feature": "Supporting cast",
+     "weight": 0.263
+    },
+    {
+     "feature": "Player form",
+     "weight": 0.084
+    },
+    {
+     "feature": "Event form",
+     "weight": -0.038
+    },
+    {
+     "feature": "Maps last 7d",
+     "weight": -0.025
+    },
+    {
+     "feature": "Map strength",
+     "weight": -0.016
+    },
+    {
+     "feature": "Experience",
+     "weight": -0.009
+    }
+   ]
+  }
+ ]
+}

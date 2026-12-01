@@ -1,4 +1,4 @@
-"""SQLite storage. One file (data/csda.db) holds everything the scraper collects."""
+"""SQLite storage. One file (data/csmpa.db) holds everything the scraper collects."""
 
 from __future__ import annotations
 
@@ -17,7 +17,8 @@ CREATE TABLE IF NOT EXISTS events (
     location    TEXT,
     start_ts    INTEGER,
     end_ts      INTEGER,
-    is_s_tier   INTEGER DEFAULT 1,
+    is_s_tier   INTEGER DEFAULT 0,
+    top10_teams INTEGER,       -- distinct teams ranked HLTV top 10 at match time
     results_scraped_at INTEGER
 );
 
@@ -97,16 +98,27 @@ CREATE TABLE IF NOT EXISTS player_stats (
     PRIMARY KEY (match_id, mapstats_id, player_id)
 );
 
+-- The latest prediction published for a match before it started (the "live" track record).
+CREATE TABLE IF NOT EXISTS predictions (
+    match_id      INTEGER PRIMARY KEY REFERENCES matches(match_id),
+    made_at       INTEGER,
+    model_version TEXT,
+    p_team1       REAL
+);
+
 CREATE INDEX IF NOT EXISTS idx_matches_ts ON matches(ts);
 CREATE INDEX IF NOT EXISTS idx_player_stats_player ON player_stats(player_id);
 """
 
 
-def connect(path: str | Path = "data/csda.db") -> sqlite3.Connection:
+def connect(path: str | Path = "data/csmpa.db") -> sqlite3.Connection:
     Path(path).parent.mkdir(parents=True, exist_ok=True)
     con = sqlite3.connect(path)
     con.row_factory = sqlite3.Row
     con.executescript(SCHEMA)
+    cols = {r[1] for r in con.execute("PRAGMA table_info(events)")}
+    if "top10_teams" not in cols:  # databases created before this column existed
+        con.execute("ALTER TABLE events ADD COLUMN top10_teams INTEGER")
     return con
 
 

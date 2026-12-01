@@ -1,0 +1,154 @@
+{
+ "generated_at": "2026-12-01T21:52:24Z",
+ "model_version": "logreg-2026-12-01",
+ "test_period": {
+  "from": "2025-12-07",
+  "to": "2026-12-01"
+ },
+ "models": [
+  {
+   "name": "Higher HLTV rank wins",
+   "kind": "baseline",
+   "n": 679,
+   "accuracy": 0.6597938144329897,
+   "log_loss": null,
+   "brier": null
+  },
+  {
+   "name": "Elo",
+   "kind": "baseline",
+   "n": 679,
+   "accuracy": 0.6627393225331369,
+   "log_loss": 0.6250056493013324,
+   "brier": 0.21412998487637913
+  },
+  {
+   "name": "Logistic regression (all features)",
+   "kind": "model",
+   "n": 679,
+   "accuracy": 0.6745213549337261,
+   "log_loss": 0.6147479794460896,
+   "brier": 0.21101496601909084
+  },
+  {
+   "name": "Gradient boosting",
+   "kind": "model",
+   "n": 679,
+   "accuracy": 0.6568483063328424,
+   "log_loss": 0.6237495063093096,
+   "brier": 0.21638085970416313
+  },
+  {
+   "name": "Logistic regression (tuned)",
+   "kind": "model",
+   "n": 679,
+   "accuracy": 0.6759941089837997,
+   "log_loss": 0.6179265034334627,
+   "brier": 0.2138520237075263
+  }
+ ],
+ "calibration": [
+  {
+   "bin_low": 0.5,
+   "bin_high": 0.6,
+   "predicted": 0.5499299294964879,
+   "actual": 0.6030534351145038,
+   "n": 262
+  },
+  {
+   "bin_low": 0.6,
+   "bin_high": 0.7,
+   "predicted": 0.6476876741380643,
+   "actual": 0.6790697674418604,
+   "n": 215
+  },
+  {
+   "bin_low": 0.7,
+   "bin_high": 0.8,
+   "predicted": 0.7489950930944042,
+   "actual": 0.746031746031746,
+   "n": 126
+  },
+  {
+   "bin_low": 0.8,
+   "bin_high": 0.9,
+   "predicted": 0.8330829708003082,
+   "actual": 0.8059701492537313,
+   "n": 67
+  },
+  {
+   "bin_low": 0.9,
+   "bin_high": 1.0,
+   "predicted": 0.9238749790914446,
+   "actual": 0.7777777777777778,
+   "n": 9
+  }
+ ],
+ "live": null,
+ "accuracy_by_month": [
+  {
+   "month": "2025-12",
+   "n": 10,
+   "accuracy": 0.6
+  },
+  {
+   "month": "2026-01",
+   "n": 13,
+   "accuracy": 0.5384615384615384
+  },
+  {
+   "month": "2026-02",
+   "n": 65,
+   "accuracy": 0.7538461538461538
+  },
+  {
+   "month": "2026-03",
+   "n": 37,
+   "accuracy": 0.7027027027027027
+  },
+  {
+   "month": "2026-04",
+   "n": 38,
+   "accuracy": 0.7631578947368421
+  },
+  {
+   "month": "2026-05",
+   "n": 106,
+   "accuracy": 0.6509433962264151
+  },
+  {
+   "month": "2026-06",
+   "n": 106,
+   "accuracy": 0.6698113207547169
+  },
+  {
+   "month": "2026-08",
+   "n": 80,
+   "accuracy": 0.7375
+  },
+  {
+   "month": "2026-09",
+   "n": 19,
+   "accuracy": 0.7894736842105263
+  },
+  {
+   "month": "2026-10",
+   "n": 96,
+   "accuracy": 0.625
+  },
+  {
+   "month": "2026-11",
+   "n": 106,
+   "accuracy": 0.6132075471698113
+  }
+ ],
+ "veto": {
+  "n": 679,
+  "bo1_map_hit_rate": 0.2980769230769231,
+  "bo3_map_hit_rate": 0.6324324324324324,
+  "bo5_map_hit_rate": 0.9600000000000002,
+  "random_bo1": 0.14285714285714285,
+  "random_bo3": 0.42857142857142855,
+  "random_bo5": 0.7142857142857143
+ }
+}
