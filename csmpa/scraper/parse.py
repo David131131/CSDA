@@ -160,6 +160,11 @@ def parse_match_page(html: str, match_id: int) -> dict:
                     veto.append({"step": step, "team_name": None, "action": "left_over", "map": m["map"]})
         else:
             format_text += " " + _text(vb)
+    # Upcoming pages add HLTV's own veto-prediction widget inside a veto box; the format line
+    # itself always sits in .preformatted-text, so prefer that when it is there.
+    pre = s.select(".veto-box .preformatted-text")
+    if pre:
+        format_text = " ".join(_text(p) for p in pre)
     format_text = re.sub(r"\s+", " ", format_text).strip()
     bo = re.search(r"Best of (\d+)", format_text)
     name_to_id = {t1["name"]: t1["team_id"], t2["name"]: t2["team_id"]}
