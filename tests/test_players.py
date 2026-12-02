@@ -5,7 +5,7 @@ from csmpa.features.players import PlayerSkill
 
 
 def _maps(player, ratings, team=1, start=0):
-    return [{"match_id": start + i, "player_id": player, "team_id": team, "rating": r, "ts": (start + i) * 100}
+    return [{"match_id": start + i, "player_id": player, "team_id": team, "form": r, "ts": (start + i) * 100}
             for i, r in enumerate(ratings)]
 
 

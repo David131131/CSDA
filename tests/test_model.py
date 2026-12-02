@@ -45,12 +45,13 @@ def synthetic_db(tmp_path):
                                        "best_of": 3, "lan": 1, "format_note": "Best of 3 (LAN)", "status": "finished",
                                        "team1_hltv_rank": rank[t1], "team2_hltv_rank": rank[t2]})
             for i, (r1, r2) in enumerate(maps, 1):
-                db.upsert(con, "match_maps", {"match_id": mid, "map_order": i, "map_name": "Mirage", "played": 1,
+                db.upsert(con, "match_maps", {"match_id": mid, "map_order": i, "map_name": "Mirage", "mapstats_id": mid * 10 + i, "played": 1,
                                               "team1_rounds": r1, "team2_rounds": r2})
                 for t, won in ((t1, r1 > r2), (t2, r2 > r1)):
                     for k in range(5):
                         db.upsert(con, "player_stats", {"match_id": mid, "mapstats_id": mid * 10 + i, "team_id": t,
-                                                        "player_id": t * 10 + k, "rating": 1.1 if won else 0.9})
+                                                        "player_id": t * 10 + k, "kills": 20 if won else 15, "deaths": 15 if won else 20,
+                                                        "rating": 1.1 if won else 0.9})
             for t in (t1, t2):
                 for k in range(5):
                     db.upsert(con, "lineups", {"match_id": mid, "team_id": t, "player_id": t * 10 + k})
@@ -105,7 +106,9 @@ def test_export_end_to_end(synthetic_db, tmp_path):
     metrics = json.loads((out / "metrics.json").read_text())
     assert {"models", "calibration", "accuracy_by_month", "test_period"} <= set(metrics)
     # the upcoming prediction is logged for the live track record
-    assert synthetic_db.execute("SELECT COUNT(*) FROM predictions").fetchone()[0] == 1
+    assert synthetic_db.execute("SELECT COUNT(*) FROM forecast_snapshots").fetchone()[0] == 1
+    assert metrics["prospective"]["n"] == 0
+    assert m["team1"]["lineup_source"] == "last_match"
 
 
 def test_same_day_vrs_rank_is_not_used(synthetic_db):
@@ -133,13 +136,22 @@ def test_parse_halves():
 def test_upcoming_match_uses_last_known_lineup():
     import pandas as pd
 
-    from csmpa.features.build import fill_missing_lineups
+    from csmpa.features.build import prediction_lineups
 
-    matches = pd.DataFrame({"match_id": [1, 2], "ts": [10, 20], "team1_id": [7, 7], "team2_id": [8, 9]})
-    lineups = {(1, 7): [70, 71, 72, 73, 74], (1, 8): [80, 81, 82, 83, 84]}
-    fill_missing_lineups(matches, lineups)
-    assert lineups[(2, 7)] == [70, 71, 72, 73, 74]
-    assert (2, 9) not in lineups  # no earlier match, nothing to assume
+    matches = pd.DataFrame({"match_id": [1, 2, 3, 4], "ts": [10, 20, 30, 30],
+                            "team1_id": [7] * 4, "team2_id": [8, 9, 10, 11],
+                            "status": ["finished", "finished", "upcoming", "upcoming"],
+                            "scraped_at": [15, 25, 29, 31]})
+    original, changed = [70, 71, 72, 73, 74], [70, 71, 72, 73, 75]
+    actual = {(1, 7): original, (2, 7): changed, (3, 7): original, (4, 7): original}
+    lineups, source = prediction_lineups(matches, actual, [])
+    assert lineups[(1, 7)] == [] and source[(1, 7)] == "unknown"
+    assert lineups[(2, 7)] == original and source[(2, 7)] == "last_match"
+    assert lineups[(3, 7)] == original and source[(3, 7)] == "reported"
+    assert lineups[(4, 7)] == changed and source[(4, 7)] == "last_match"
+    saved = [{"match_id": 2, "inputs": {"lineups": [
+        {"team_id": 7, "players": [], "source": "unknown"}]}}]
+    assert prediction_lineups(matches, actual, saved)[0][(2, 7)] == []
 
 
 def test_walk_forward_only_uses_the_past(synthetic_db):
@@ -199,3 +211,56 @@ def test_history_keeps_one_row_per_match(synthetic_db, tmp_path):
     run(synthetic_db, out)
     rows = [h for h in json.loads((out / "history.json").read_text())["matches"] if h["match_id"] == first["match_id"]]
     assert [(r["source"], r["p_team1"]) for r in rows] == [("live", 0.42)]
+
+
+def test_hltv_revisions_cannot_change_model_input(synthetic_db):
+    before = load_tables(synthetic_db)["player_maps"]
+    assert len(before) and before.form.max() > 1
+    synthetic_db.execute("UPDATE player_stats SET rating=99, rating_version='future'")
+    after = load_tables(synthetic_db)["player_maps"]
+    assert before.equals(after)
+
+
+def test_first_forecast_survives_retry_side_swap_and_reschedule(synthetic_db, tmp_path):
+    from csmpa.model.protocol import DEVELOPMENT_END
+
+    out = tmp_path / "site"
+    run(synthetic_db, out)
+    batch = json.loads((out / "upcoming.json").read_text())
+    first = batch["matches"][0]["forecast_snapshot"]
+    assert first["start_ts"] > first["made_at"]
+    # Emulate deploying the public batch onto an existing database without its local ledger.
+    synthetic_db.execute("DELETE FROM forecast_snapshots")
+    later = {**first, "made_at": first["made_at"] + 1, "p_team1": 0.99}
+    db.record_forecast(synthetic_db, later)
+    db.record_forecast(synthetic_db, later)
+    synthetic_db.execute("""UPDATE matches SET team1_id=100, team2_id=115, winner_id=100,
+                         team1_score=2, team2_score=0, status='finished' WHERE match_id=99999""")
+    run(synthetic_db, out)
+    result = json.loads((out / "metrics.json").read_text())
+    assert result["prospective"]["n"] == 1
+    assert result["prospective"]["model"]["accuracy"] == 1
+    assert result["prospective"]["model"]["log_loss"] == pytest.approx(-np.log(1 - first["p_team1"]))
+    assert result["prospective"]["elo"]["n"] == result["prospective"]["rank"]["n"] == 1
+    row = next(m for m in json.loads((out / "history.json").read_text())["matches"] if m["match_id"] == 99999)
+    assert row["p_team1"] == round(1 - first["p_team1"], 4)
+    assert result["models"][0]["n"] < synthetic_db.execute("SELECT COUNT(*) FROM matches").fetchone()[0]
+    synthetic_db.execute("UPDATE matches SET ts=? WHERE match_id=99999", (first["made_at"],))
+    assert not db.forecast_snapshots(synthetic_db)
+    synthetic_db.execute("UPDATE matches SET ts=?, team2_id=110 WHERE match_id=99999", (DEVELOPMENT_END + 86400,))
+    assert not db.forecast_snapshots(synthetic_db)
+
+
+def test_nested_selection_cannot_see_outer_labels(synthetic_db):
+    from csmpa.model.selection import nested_walk_forward
+
+    feats, _ = build_features(load_tables(synthetic_db))
+    designs = {"elo": ["elo_diff"], "form": ["elo_diff", "player_form_diff"]}
+    before = nested_walk_forward(feats, designs, "2024-04")
+    assert len(before) > 0
+    first = before[before.month == before.month.min()]
+    changed = feats.copy()
+    affected = changed.match_id.isin(first.match_id)
+    changed.loc[affected, "y"] = 1 - changed.loc[affected, "y"]
+    after = nested_walk_forward(changed, designs, "2024-04")
+    assert first.drop(columns="y").equals(after[after.month == first.month.iloc[0]].drop(columns="y"))

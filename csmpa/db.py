@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import sqlite3
 import time
 from pathlib import Path
@@ -98,6 +99,30 @@ CREATE TABLE IF NOT EXISTS player_stats (
     PRIMARY KEY (match_id, mapstats_id, player_id)
 );
 
+-- Each observed per-map HLTV rating keeps its source version and collection time,
+-- including revisions published under the same version label.
+CREATE TABLE IF NOT EXISTS player_rating_snapshots (
+    id INTEGER PRIMARY KEY,
+    match_id INTEGER NOT NULL,
+    mapstats_id INTEGER NOT NULL,
+    player_id INTEGER NOT NULL,
+    observed_at INTEGER NOT NULL,
+    rating_version TEXT NOT NULL,
+    rating REAL NOT NULL,
+    UNIQUE(match_id, mapstats_id, player_id, observed_at, rating_version, rating)
+);
+
+CREATE TRIGGER IF NOT EXISTS snapshot_map_rating AFTER INSERT ON player_stats
+WHEN NEW.mapstats_id != 0 AND NEW.rating IS NOT NULL
+BEGIN
+    INSERT INTO player_rating_snapshots
+        (match_id, mapstats_id, player_id, observed_at, rating_version, rating)
+    SELECT NEW.match_id, NEW.mapstats_id, NEW.player_id, m.scraped_at,
+           COALESCE(NEW.rating_version, 'unreported'), NEW.rating
+    FROM matches m WHERE m.match_id=NEW.match_id AND m.scraped_at IS NOT NULL
+    ON CONFLICT(match_id, mapstats_id, player_id, observed_at, rating_version, rating) DO NOTHING;
+END;
+
 -- The latest prediction published for a match before it started (the "live" track record).
 CREATE TABLE IF NOT EXISTS player_roles (
     player_id   INTEGER PRIMARY KEY,
@@ -115,6 +140,20 @@ CREATE TABLE IF NOT EXISTS predictions (
     p_team1       REAL
 );
 
+-- Append-only forecast inputs. The first eligible forecast grades each revision.
+CREATE TABLE IF NOT EXISTS forecast_snapshots (
+    match_id INTEGER NOT NULL,
+    revision TEXT NOT NULL,
+    made_at INTEGER NOT NULL,
+    start_ts INTEGER NOT NULL,
+    team1_id INTEGER NOT NULL,
+    team2_id INTEGER NOT NULL,
+    p_team1 REAL NOT NULL CHECK (p_team1 BETWEEN 0 AND 1),
+    inputs TEXT NOT NULL,
+    PRIMARY KEY (match_id, revision, made_at),
+    CHECK (made_at < start_ts AND team1_id != team2_id)
+);
+
 CREATE INDEX IF NOT EXISTS idx_matches_ts ON matches(ts);
 CREATE INDEX IF NOT EXISTS idx_player_stats_player ON player_stats(player_id);
 """
@@ -128,6 +167,15 @@ def connect(path: str | Path = "data/csmpa.db") -> sqlite3.Connection:
     cols = {r[1] for r in con.execute("PRAGMA table_info(events)")}
     if "top10_teams" not in cols:  # databases created before this column existed
         con.execute("ALTER TABLE events ADD COLUMN top10_teams INTEGER")
+    # Legacy rows can attest only to what the scraper saw on the collection date.
+    if not con.execute("SELECT 1 FROM player_rating_snapshots LIMIT 1").fetchone():
+        with con:
+            con.execute("""INSERT OR IGNORE INTO player_rating_snapshots
+                (match_id, mapstats_id, player_id, observed_at, rating_version, rating)
+                SELECT p.match_id, p.mapstats_id, p.player_id, m.scraped_at,
+                       COALESCE(p.rating_version, 'unreported'), p.rating
+                FROM player_stats p JOIN matches m USING(match_id)
+                WHERE m.scraped_at IS NOT NULL AND p.mapstats_id != 0 AND p.rating IS NOT NULL""")
     return con
 
 
@@ -165,3 +213,43 @@ def save_match(con: sqlite3.Connection, parsed: dict) -> None:
         row["mapstats_id"] = ps["mapstats_id"] or 0
         upsert(con, "players", {"player_id": ps["player_id"], "nick": ps["nick"]})
         upsert(con, "player_stats", row)
+
+
+def forecast_snapshots(con: sqlite3.Connection, revision: str | None = None) -> list[dict]:
+    """First eligible observation per match, in the final schedule and team pairing."""
+    if not con.execute("SELECT 1 FROM sqlite_master WHERE name='forecast_snapshots'").fetchone():
+        return []
+    sql = """SELECT s.* FROM forecast_snapshots s JOIN matches m USING (match_id)
+             WHERE s.made_at < m.ts AND
+             ((s.team1_id=m.team1_id AND s.team2_id=m.team2_id) OR
+              (s.team1_id=m.team2_id AND s.team2_id=m.team1_id))"""
+    args = ()
+    if revision is not None:
+        sql += " AND s.revision=?"
+        args = (revision,)
+    cur = con.execute(sql + " ORDER BY s.match_id, s.made_at, s.revision", args)
+    columns = [c[0] for c in cur.description]
+    first = {}
+    for values in cur:
+        row = dict(zip(columns, values))
+        if row["match_id"] not in first:
+            row["inputs"] = json.loads(row["inputs"])
+            first[row["match_id"]] = row
+    return list(first.values())
+
+
+def record_forecast(con, snapshot):
+    """Idempotent for retries and for recovery from the last public export."""
+    con.execute("""INSERT INTO forecast_snapshots
+        (match_id, revision, made_at, start_ts, team1_id, team2_id, p_team1, inputs)
+        VALUES (:match_id, :revision, :made_at, :start_ts, :team1_id, :team2_id, :p_team1, :inputs)
+        ON CONFLICT(match_id, revision, made_at) DO NOTHING""",
+        {**snapshot, "inputs": json.dumps(snapshot["inputs"], allow_nan=False)})
+
+
+def rating_before(con, match_id, mapstats_id, player_id, cutoff):
+    """Last HLTV rating actually observed before this forecast cutoff, or None."""
+    return con.execute("""SELECT observed_at, rating_version, rating FROM player_rating_snapshots
+        WHERE match_id=? AND mapstats_id=? AND player_id=? AND observed_at < ?
+        ORDER BY observed_at DESC, id DESC LIMIT 1""",
+        (match_id, mapstats_id, player_id, cutoff)).fetchone()

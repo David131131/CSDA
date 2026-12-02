@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-02T17:33:49Z",
- "model_version": "ensemble-2026-12-02",
+ "generated_at": "2026-12-02T23:03:16Z",
+ "model_version": "ensemble-kd-v1-2026-12-02",
  "test_period": {
   "from": "2025-12-12",
   "to": "2026-12-02"
@@ -26,78 +26,78 @@
    "name": "Logistic regression (all features)",
    "kind": "model",
    "n": 682,
-   "accuracy": 0.6656891495601173,
-   "log_loss": 0.6204394606049115,
-   "brier": 0.21332741076783196
+   "accuracy": 0.6774193548387096,
+   "log_loss": 0.6209775855935125,
+   "brier": 0.21296799250445855
   },
   {
    "name": "Gradient boosting",
    "kind": "model",
    "n": 682,
-   "accuracy": 0.6466275659824047,
-   "log_loss": 0.6280693481651385,
-   "brier": 0.21804229275785683
+   "accuracy": 0.658357771260997,
+   "log_loss": 0.627262780258975,
+   "brier": 0.21756019994159598
   },
   {
    "name": "Logistic regression (tuned)",
    "kind": "model",
    "n": 682,
-   "accuracy": 0.6730205278592375,
-   "log_loss": 0.618515050502605,
-   "brier": 0.21416102634075693
+   "accuracy": 0.6774193548387096,
+   "log_loss": 0.6191969317240372,
+   "brier": 0.21421326523426323
   },
   {
    "name": "Map model + veto simulation",
    "kind": "model",
    "n": 682,
-   "accuracy": 0.6788856304985337,
-   "log_loss": 0.622198603128154,
-   "brier": 0.21419503017141345
+   "accuracy": 0.6774193548387096,
+   "log_loss": 0.6256922767400697,
+   "brier": 0.21494770989602402
   },
   {
    "name": "Ensemble: match + map model",
    "kind": "model",
    "n": 682,
-   "accuracy": 0.6715542521994134,
-   "log_loss": 0.6180655594462267,
-   "brier": 0.21353972738628713
+   "accuracy": 0.6759530791788856,
+   "log_loss": 0.619878171607477,
+   "brier": 0.21391915253853205
   }
  ],
  "calibration": [
   {
    "bin_low": 0.5,
    "bin_high": 0.6,
-   "predicted": 0.5504156303141189,
-   "actual": 0.5638766519823789,
-   "n": 227
+   "predicted": 0.5491705286357424,
+   "actual": 0.5852534562211982,
+   "n": 217
   },
   {
    "bin_low": 0.6,
    "bin_high": 0.7,
-   "predicted": 0.6504384041656123,
-   "actual": 0.6683417085427136,
-   "n": 199
+   "predicted": 0.6529235022415928,
+   "actual": 0.6515151515151515,
+   "n": 198
   },
   {
    "bin_low": 0.7,
    "bin_high": 0.8,
-   "predicted": 0.7497130340535357,
-   "actual": 0.7291666666666666,
-   "n": 144
+   "predicted": 0.751401781618483,
+   "actual": 0.7163120567375887,
+   "n": 141
   },
   {
    "bin_low": 0.8,
    "bin_high": 0.9,
-   "predicted": 0.8438436177251414,
-   "actual": 0.8172043010752689,
-   "n": 93
+   "predicted": 0.8428548431004914,
+   "actual": 0.8301886792452831,
+   "n": 106
   },
   {
    "bin_low": 0.9,
    "bin_high": 1.0,
-   "predicted": 0.9311590632969184,
-   "actual": 0.8421052631578947,
-   "n": 19
+   "predicted": 0.9312035748076845,
+   "actual": 0.8,
+   "n": 20
   }
  ],
  "live": {
@@ -105,66 +105,67 @@
   "accuracy": 0.5,
   "log_loss": 0.6610716989244394
  },
+ "prospective": {
+  "revision": "ensemble-kd-v1",
+  "from": "2026-12-03",
+  "n": 0
+ },
+ "evaluation_kind": "development_replay",
  "accuracy_by_month": [
   {
    "month": "2026-01",
    "n": 13,
-   "accuracy": 0.5384615384615384
+   "accuracy": 0.46153846153846156
   },
   {
    "month": "2026-02",
    "n": 65,
-   "accuracy": 0.7384615384615385
+   "accuracy": 0.7692307692307693
   },
   {
    "month": "2026-03",
    "n": 37,
-   "accuracy": 0.7027027027027027
+   "accuracy": 0.6756756756756757
   },
   {
    "month": "2026-04",
    "n": 38,
-   "accuracy": 0.7631578947368421
+   "accuracy": 0.7894736842105263
   },
   {
    "month": "2026-05",
    "n": 106,
-   "accuracy": 0.6415094339622641
+   "accuracy": 0.6132075471698113
   },
   {
    "month": "2026-06",
    "n": 106,
-   "accuracy": 0.6792452830188679
+   "accuracy": 0.6698113207547169
   },
   {
    "month": "2026-08",
    "n": 80,
-   "accuracy": 0.75
+   "accuracy": 0.7875
   },
   {
    "month": "2026-09",
    "n": 19,
-   "accuracy": 0.7368421052631579
+   "accuracy": 0.7894736842105263
   },
   {
    "month": "2026-10",
    "n": 96,
-   "accuracy": 0.6354166666666666
+   "accuracy": 0.6458333333333334
   },
   {
    "month": "2026-11",
    "n": 106,
-   "accuracy": 0.6037735849056604
-  },
-  {
-   "month": "2026-12",
-   "n": 11,
-   "accuracy": 0.6363636363636364
+   "accuracy": 0.6132075471698113
   }
  ],
  "veto": {
   "n": 682,
-  "bo1_map_hit_rate": 0.2980769230769231,
+  "bo1_map_hit_rate": 0.25961538461538464,
   "bo3_map_hit_rate": 0.6308243727598566,
   "bo5_map_hit_rate": 0.9600000000000002,
   "random_bo1": 0.14285714285714285,

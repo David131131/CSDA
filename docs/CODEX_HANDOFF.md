@@ -77,7 +77,7 @@ All times are ISO 8601 UTC strings (`"2026-12-02T09:00:00Z"`). Probabilities are
 }
 ```
 
-`players` is today's lineup sorted by long-term `skill` (opponent-adjusted HLTV rating, 1.00 = average; `maps` = how many maps it is based on). Highlight the first one as the team's star. It can be empty if HLTV has not announced lineups yet.
+`players` is the forecast lineup sorted by long-term `skill` (opponent-adjusted raw kill/death form, 1.00 = neutral; `maps` = how many maps it is based on). Highlight the first one as the team's star. It can be empty if HLTV has not announced lineups yet.
 
 `maps` is the predicted veto: every map in the active pool, sorted by `p_played` (the chance it is picked or left as the decider), with team1's chance of winning that map. It can be empty when there is not enough veto history. Show it on the match card, e.g. "Likely maps: Mirage 82% (Spirit 61%) · Nuke 64% (MOUZ 56%)".
 
@@ -183,3 +183,5 @@ Please render these generically from `web/data/eda/index.json` (`{ "charts": ["r
 - No real JSON exports yet. Build against `web/mock/`.
 - 2026-12-01: added `maps` (predicted veto) to upcoming matches, `veto` to metrics, and `players` (lineup with skill) to upcoming teams and teams.json. All additive.
 - 2026-12-01: first real export. `web/data/` now holds real JSON (including `web/data/eda/`), `web/content/methodology.md` exists, and `metrics.veto.random_bo5` was added (additive). The site now runs on real data; `web/mock/` stays for tests and as a fallback.
+
+Current exports give each upcoming team a `lineup_source` of `reported`, `last_match` or `unknown`. The optional `forecast_snapshot` holds the frozen inputs. In metrics, `evaluation_kind=development_replay` marks the historical table. `prospective` scores the first eligible forecast of the frozen revision and includes the Elo and rank baselines when outcomes exist.

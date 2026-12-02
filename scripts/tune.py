@@ -1,11 +1,11 @@
-"""Hyperparameter search on a validation period, leaving the test period untouched.
+"""Hyperparameter search inside the fixed historical development period.
 
     python scripts/tune.py [--db data/csmpa.db]
 
 Periods (by match time, S-tier matches only for scoring):
   train       everything before the validation start
   validation  the last 30% of S-tier matches before the test cutoff
-  test        S-tier matches from the test cutoff on (only scored once, at the end)
+  reserved    later development matches excluded from this search
 """
 
 from __future__ import annotations
@@ -21,9 +21,11 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from csmpa.features.build import FEATURE_NAMES, build_features, load_tables  # noqa: E402
+from csmpa.features.build import build_features, load_tables  # noqa: E402
 from csmpa.features.elo import EloConfig  # noqa: E402
-from csmpa.model.train import SymmetricModel, metrics, split_cutoff  # noqa: E402
+from csmpa.model.selection import nested_walk_forward, print_report  # noqa: E402
+from csmpa.model.protocol import DEVELOPMENT_END  # noqa: E402
+from csmpa.model.train import HISTORICAL_FEATURES, MODEL_FEATURES, SymmetricModel, metrics, split_cutoff  # noqa: E402
 from sklearn.linear_model import LogisticRegression  # noqa: E402
 from sklearn.pipeline import make_pipeline  # noqa: E402
 from sklearn.preprocessing import StandardScaler  # noqa: E402
@@ -63,8 +65,15 @@ def score(train, val, cols, C, half_life, s_w):
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--db", default="data/csmpa.db")
+    ap.add_argument("--walk-forward", action="store_true", help="compare match-model designs in nested monthly folds")
     args = ap.parse_args()
     tables = load_tables(sqlite3.connect(args.db))
+
+    if args.walk_forward:
+        feats, _ = build_features(tables)
+        designs = {"compact": MODEL_FEATURES, "historical": HISTORICAL_FEATURES, "elo_only": ["elo_diff"]}
+        print_report(nested_walk_forward(feats, designs))
+        return
 
     # 1. Elo / map-offset settings: rebuild features for each, score the default model on validation.
     print("== Elo and map settings (validation log loss)")
@@ -72,9 +81,10 @@ def main() -> None:
     feats_by_cfg = {}
     for k, k_map in itertools.product([12, 24], [6, 12, 20]):
         feats, _ = build_features(tables, EloConfig(k=k, k_map=k_map))
+        feats = feats[feats.ts < DEVELOPMENT_END]
         test_cutoff = split_cutoff(feats)
         _, train, val, _ = periods(feats, test_cutoff)
-        r, _ = score(train, val, FEATURE_NAMES, 0.5, None, 1.0)
+        r, _ = score(train, val, HISTORICAL_FEATURES, 0.5, None, 1.0)
         feats_by_cfg[(k, k_map)] = feats
         print(f"  k={k:<3} k_map={k_map:<3} logloss={r['log_loss']:.4f} acc={r['accuracy']:.3f}")
         if best is None or r["log_loss"] < best[0]:
@@ -89,7 +99,7 @@ def main() -> None:
     print("== Model settings")
     grid = []
     for C, hl, s_w in itertools.product([0.02, 0.05, 0.1, 0.5, 2.0], [None, 180, 365], [1.0, 2.0]):
-        r, _ = score(train, val, FEATURE_NAMES, C, hl, s_w)
+        r, _ = score(train, val, HISTORICAL_FEATURES, C, hl, s_w)
         grid.append((r["log_loss"], r["accuracy"], C, hl, s_w))
     grid.sort(key=lambda g: g[0])
     for g in grid[:5]:
@@ -98,7 +108,7 @@ def main() -> None:
 
     # 3. Backward feature elimination: drop a feature while validation log loss does not get worse.
     print("== Feature selection")
-    cols = list(FEATURE_NAMES)
+    cols = list(HISTORICAL_FEATURES)
     base = score(train, val, cols, C, hl, s_w)[0]["log_loss"]
     improved = True
     while improved and len(cols) > 3:
@@ -121,14 +131,6 @@ def main() -> None:
     temp = float(temps[int(np.argmin(lls))])
     print(f"== Calibration temperature {temp:.2f} (validation logloss {min(lls):.4f} vs {r['log_loss']:.4f})")
 
-    # 5. Final: retrain on train+validation, score once on the test period.
-    full_train = done[(done.ts >= done.ts.min() + 60 * DAY) & (done.ts < test_cutoff)]
-    test = done[(done.ts >= test_cutoff) & (done.is_s_tier == 1)]
-    final = SymmetricModel(logreg(C)).fit(full_train[cols].to_numpy(), full_train.y.to_numpy(),
-                                          weights(full_train, test_cutoff, hl, s_w))
-    pt = np.clip(final.predict_proba(test[cols].to_numpy()), 1e-6, 1 - 1e-6)
-    pt = 1 / (1 + np.exp(-np.log(pt / (1 - pt)) * temp))
-    print("== TEST (scored once)", metrics(test.y.to_numpy(), pt))
     print(f"SETTINGS k={k} k_map={k_map} C={C} half_life={hl} s_tier_weight={s_w} temperature={temp:.2f} features={cols}")
 
 

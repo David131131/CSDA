@@ -321,3 +321,19 @@ test("long event and team names fit narrow phone filters", async ({ page }) => {
     ).toBeLessThanOrEqual(320);
   }
 });
+
+test("the frozen cohort and the development benchmark are independently labeled", async ({ page }) => {
+  const data = await fixture("metrics");
+  data.evaluation_kind = "development_replay";
+  data.prospective = { revision: "ensemble-kd-v1", from: "2026-12-03", n: 0 };
+  await page.route("**/data/metrics.json", (route) => route.fulfill({ json: data }));
+  await page.goto("?view=model&lang=zh-CN");
+  await expect(page.getByRole("heading", { name: "独立赛前评估" })).toBeVisible();
+  await expect(page.getByText("等待本版模型的首场赛前预测结算。")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "历史开发回测" })).toBeVisible();
+  data.prospective = { ...data.prospective, n: 1,
+    model: { n: 1, accuracy: 1, log_loss: 0.4 },
+    elo: { n: 1, accuracy: 1, log_loss: 0.5 }, rank: { n: 1, accuracy: 0, log_loss: null } };
+  await page.reload();
+  await expect(page.getByRole("table", { name: "独立赛前评估" }).locator("tbody tr")).toHaveCount(3);
+});

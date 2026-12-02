@@ -136,3 +136,34 @@ def test_ongoing_event_refreshes_cached_upcoming_match_pages(tmp_path):
     assert scrape_event_results(Client(), con, 8038, refresh=True) == 1
     row = con.execute("SELECT status, winner_id FROM matches WHERE match_id=2383844").fetchone()
     assert tuple(row) == ("finished", 7020)
+
+
+def test_map_rating_snapshots_use_collection_time_and_keep_same_version_revisions(tmp_path, monkeypatch):
+    import sqlite3
+    from csmpa import db
+
+    path = tmp_path / "ratings.db"
+    con = db.connect(path)
+    data = parse_match_page((FIX / "match_2383844_trimmed.html").read_text(), 2383844)
+    args = (2383844, 204203, 21167)
+    ts = data["match"]["ts"]
+    monkeypatch.setattr(db.time, "time", lambda: ts + 3600)
+    db.save_match(con, data)
+    con.commit()
+    # Simulate a database from before the migration. Its first observation is the
+    # actual collection time, even if the original match is several years older.
+    con.close()
+    with sqlite3.connect(path) as legacy:
+        legacy.executescript("DROP TRIGGER snapshot_map_rating; DROP TABLE player_rating_snapshots;")
+    con = db.connect(path)
+    assert db.rating_before(con, *args, ts + 3600) is None
+    initial = tuple(db.rating_before(con, *args, ts + 3601))
+    row = next(p for p in data["player_stats"] if p["mapstats_id"] == 204203 and p["player_id"] == 21167)
+    assert initial == (ts + 3600, row["rating_version"], row["rating"])
+    row["rating"] += 0.2
+    monkeypatch.setattr(db.time, "time", lambda: ts + 7200)
+    db.save_match(con, data)
+    db.save_match(con, data)
+    assert tuple(db.rating_before(con, *args, ts + 7000)) == initial
+    assert tuple(db.rating_before(con, *args, ts + 7201)) == (ts + 7200, row["rating_version"], row["rating"])
+    assert con.execute("SELECT COUNT(*) FROM player_rating_snapshots WHERE match_id=? AND mapstats_id=? AND player_id=?", args).fetchone()[0] == 2

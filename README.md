@@ -47,7 +47,7 @@ Features (all team1 minus team2, computed only from information available before
 | `map_adv` | each team's strength on the maps the veto is expected to produce |
 | `log_rank_ratio`, `log_vrs_ratio` | HLTV and Valve rankings at match time (log scale: #1 vs #5 matters more than #31 vs #35) |
 | `map_winrate_diff` | win rate over each team's last 15 maps |
-| `player_rating_diff` | mean HLTV rating of today's five players over their last 10 maps |
+| `player_form_diff` | mean kill/death form of the forecast lineup over each player's last 10 maps |
 | `star_diff` | long-term skill of each team's best player (see below) |
 | `depth_diff` | mean long-term skill of the other four players |
 | `weakest_diff` | long-term skill of each team's weakest player |
@@ -61,7 +61,7 @@ Features (all team1 minus team2, computed only from information available before
 
 ### Player skill
 
-Short-term form (last 10 maps) is noisy, so every player also gets a long-term skill estimate: an exponentially weighted average of their per-map HLTV rating (half-life 25 maps, up to 80 maps). Two adjustments:
+Short-term form (last 10 maps) is noisy, so every player also gets a long-term skill estimate: an exponentially weighted average of their per-map kill/death form, calculated as 2 × (kills + 1) / (kills + deaths + 2) (half-life 25 maps, up to 80 maps). Two adjustments:
 
 - **Opponent strength:** +0.10 rating per 100 Elo the opponent is above 1500, so a 1.10 against Vitality is worth more than a 1.10 against a qualifier team.
 - **Shrinkage:** 8 maps of an average player (1.00) are added to every estimate, so one great event does not make a star.
@@ -78,41 +78,19 @@ Maps decide CS matches, so the model has a map layer:
 
 `metrics.json` reports how often the predicted maps match the real ones, against random guessing.
 
-Evaluation is time-based: models train on every finished match before a cutoff and are tested only on S-tier matches after it. Baselines are "higher HLTV rank wins" and pure Elo. Models are symmetric (trained on both team orders), so HLTV's team order cannot leak into predictions. The published model is logistic regression, because its per-feature contributions explain each prediction on the site.
+### Evaluating forecasts
 
-### Tuning
+The model revision and cutoff in `csmpa/model/protocol.py` separate the development period from prospective scoring. Historical benchmarks and walk-forward charts use games before 2026-12-03 UTC. These games informed feature and calibration choices, including the 2026 role experiments. For a new match-model comparison, run `python scripts/tune.py --walk-forward`. Each outer month chooses features, regularization, half-life and calibration on an earlier three-month inner validation window, refits on all eligible earlier games, then scores the outer month. Role experiments use the same selection procedure and require dated role observations. The tuning and role scripts only search the development period. The current numbers are exported to `web/data/metrics.json`.
 
-`python scripts/tune.py` tunes on a validation period (the last 30% of S-tier matches before the test cutoff) and scores the test period exactly once at the end. It searches Elo step sizes, regularisation, recency weighting and S-tier weighting, runs backward feature elimination, and fits a calibration temperature. Results on the test period (668 S-tier matches, Dec 2025 to Nov 2026):
+For later games, grade the first saved pre-start forecast of each model revision once. Freeze both team IDs, the scheduled start, lineup sources and player IDs, match and map features, component odds and baseline picks. Refits may use newly finished games under the same specification. Increment the revision when changing the specification. The model page reports the independent cohort separately from the older live record.
 
-| model | accuracy | log loss |
-|---|---|---|
-| Higher HLTV rank wins | 66.5% | - |
-| Elo (k=12) | 67.5% | 0.616 |
-| Logistic regression, all features | 67.8% | 0.610 |
-| Gradient boosting | 66.0% | 0.611 |
-| **Logistic regression, tuned (published)** | **68.0%** | **0.614** |
-
-Tuning improved validation log loss from 0.641 to 0.624, but on the test period every model lands within about two points of the rank baseline. With these features the remaining randomness in top-level CS dominates. More signal has to come from new data, not more tuning.
-
-### Walk-forward check
-
-A single train/test split leaves only a few hundred test matches, which is too few to tell a 1-point edge from luck. `python -m csmpa.model.walk_forward` retrains the models before every month from January 2025 on, predicts that month's S-tier matches, and bootstraps 95% intervals. On 1,375 matches (December 2026):
-
-| | Accuracy | 95% interval | Log loss |
-|---|---|---|---|
-| Higher HLTV rank wins | 66.2% | 63.7–68.7% | – |
-| Elo | 66.5% | 64.0–69.0% | 0.614 |
-| Match model alone | 66.9% | 64.4–69.4% | 0.612 |
-| **Published ensemble (match + map model)** | **66.8%** | 64.3–69.3% | **0.608** |
-| Ensemble minus rank | +0.6 points | −1.5 to +2.6 | |
-
-The model is not yet clearly better than the simple baselines at picking winners. The ensemble's probabilities are slightly better (log loss 0.608 vs 0.614 for Elo, 95% interval for the gap −0.014 to +0.003). The same chart is on the site's Analysis page and refreshes with every export.
+Major BO1 and BO3 use the [Valve veto sequence](https://github.com/ValveSoftware/counter-strike_rules_and_regs/blob/main/major-supplemental-rulebook.md#map-pick-ban). Other events use earlier complete vetoes of the same format at the same event and stage when available. Historical features reconstruct the last completed five when no archived pre-start lineup exists.
 
 ### Map model
 
 `csmpa/model/map_model.py` trains on one row per played map (5,058 maps vs 2,317 matches): Elo gap, the two teams' Elo offsets and 365-day records on that map, who picked the map (+1/−1/0 for the decider), and the match model's player and form features. Series probabilities come from running the veto simulation with the map model as the per-map probability, including who picked each map. The published probability is the average of this and the match model.
 
-Walk-forward on single S-tier maps, 2026: map model log loss 0.647 vs 0.660 for Elo with map offsets (accuracy 62.5% for both). Picking a map is worth about 52–53% for the picker. Once the overall Elo gap is known, the map-specific offsets and records add very little, which is a finding in itself.
+Earlier development experiment on single S-tier maps, 2026 (before the current revision): map model log loss 0.647 vs 0.660 for Elo with map offsets (accuracy 62.5% for both). Picking a map is worth about 52–53% for the picker. Once the overall Elo gap is known, the map-specific offsets and records add very little, which is a finding in itself.
 
 Also tested and not adopted: regressing a team's Elo toward the average when two or more of its five players change (`EloConfig.roster_regress`). It fires about 90 times in the data and did not change validation log loss (0.6159 without, 0.6154 to 0.6162 with), probably because Elo recovers within a few maps and the player-skill features already see the new lineup. It stays off by default.
 
@@ -133,6 +111,8 @@ HLTV match pages show a VRS rank next to each team. It is recomputed daily and a
 | `vetoes` | veto step (team, removed/picked/left over, map) |
 | `match_maps` | map of a match (rounds, picked by, starting side, half scores) |
 | `lineups` | player in a team's lineup for a match |
+| `player_rating_snapshots` | per-map HLTV rating, source version and observation time; old rows are first known at their actual scrape time |
+| `forecast_snapshots` | immutable pre-start model inputs, team IDs, probabilities and baselines by revision |
 | `player_stats` | player per map (`mapstats_id`) and per match (`mapstats_id = 0`): K, D, ADR, KAST, Swing, Rating |
 
 ## Tests
