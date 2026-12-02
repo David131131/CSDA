@@ -1,3 +1,4 @@
+import { isChinese, t } from "./i18n.js";
 import {
   feed,
   escape as e,
@@ -44,7 +45,7 @@ function trend(history) {
       ].join(","),
     )
     .join(" ");
-  return `<svg class="spark" viewBox="0 0 70 22" role="img" aria-label="Elo moved from ${e(points[0].elo)} to ${e(points.at(-1).elo)}"><polyline points="${path}" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>`;
+  return `<svg class="spark" viewBox="0 0 70 22" role="img" aria-label="${e(t("Elo moved from {from} to {to}", { from: points[0].elo, to: points.at(-1).elo }))}"><polyline points="${path}" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>`;
 }
 const metric = (v) => (Number.isFinite(v) ? v.toFixed(3) : "—");
 const axis = (label, field, format) => ({ label, field, format });
@@ -77,42 +78,44 @@ export async function record(root) {
     `<label>${label}<select id="${id}">${options([["", initial], ...items])}</select></label>`;
   root.innerHTML =
     heading(
-      "Track record",
-      "Compare published predictions with match results and historical backtests.",
+      t("Track record"),
+      t(
+        "Compare published predictions with match results and historical backtests.",
+      ),
     ) +
-    `<div class="stats">${stat("Overall accuracy", overall, scored.length + " graded predictions, including backtest" + (history.mock ? " · sample" : ""))}
-    ${stat("Live accuracy", live?.n ? live.accuracy : null, (live?.n ? live.n + " pre-match predictions" : "Tracking starts with the next graded S-tier match") + (metrics.mock ? " · sample" : ""))}</div>` +
-    `<div class="charts-pair">${panel("Accuracy by month", '<p>Share of graded predictions called correctly each month. Open the data table for monthly sample sizes.</p><div id="monthly"></div>')}${panel("Calibration", '<p>Observed win rate against predicted probability. The diagonal marks perfect calibration.</p><div id="calibration"></div>')}</div>` +
-    notice(metrics, "Performance metrics") +
+    `<div class="stats">${stat(t("Overall accuracy"), overall, t("{count} graded predictions, including backtest", { count: scored.length }) + (history.mock ? t(" · sample") : ""))}
+    ${stat(t("Live accuracy"), live?.n ? live.accuracy : null, (live?.n ? t("{count} pre-match predictions", { count: live.n }) : t("Tracking starts with the next graded S-tier match")) + (metrics.mock ? t(" · sample") : ""))}</div>` +
+    `<div class="charts-pair">${panel(t("Accuracy by month"), `<p>${t("Share of graded predictions called correctly each month. Open the data table for monthly sample sizes.")}</p><div id="monthly"></div>`)}${panel(t("Calibration"), `<p>${t("Observed win rate against predicted probability. The diagonal marks perfect calibration.")}</p><div id="calibration"></div>`)}</div>` +
+    notice(metrics, t("Performance metrics")) +
     panel(
-      "Prediction history",
-      `<div class="filters">${filter("Event", "event", "All events", catalog(rows.map((r) => r.event)))}
-      ${filter("Team", "team", "All teams", catalog(rows.flatMap((r) => [r.team1, r.team2])))}
-      ${filter("Source", "source", "All sources", [
-        ["live", "Live"],
-        ["backtest", "Backtest"],
+      t("Prediction history"),
+      `<div class="filters">${filter(t("Event"), "event", t("All events"), catalog(rows.map((r) => ({ ...r.event, name: t(r.event.name) }))))}
+      ${filter(t("Team"), "team", t("All teams"), catalog(rows.flatMap((r) => [r.team1, r.team2])))}
+      ${filter(t("Source"), "source", t("All sources"), [
+        ["live", t("Live")],
+        ["backtest", t("Backtest")],
       ])}
-      ${filter("Outcome", "outcome", "All outcomes", [
-        ["true", "Correct"],
-        ["false", "Incorrect"],
+      ${filter(t("Outcome"), "outcome", t("All outcomes"), [
+        ["true", t("Correct")],
+        ["false", t("Incorrect")],
       ])}</div>
       <div id="results" aria-live="polite"></div>`,
     ) +
-    notice(history, "Prediction history");
+    notice(history, t("Prediction history"));
   graph(
     root.querySelector("#monthly"),
-    "Monthly accuracy",
+    t("Monthly accuracy"),
     "line",
-    axis("Month", "month"),
-    axis("Accuracy", "accuracy", "percent"),
+    axis(t("Month"), "month"),
+    axis(t("Accuracy"), "accuracy", "percent"),
     metrics.data.accuracy_by_month,
   );
   graph(
     root.querySelector("#calibration"),
-    "Calibration",
+    t("Calibration"),
     "scatter",
-    axis("Predicted", "predicted", "percent"),
-    axis("Observed", "actual", "percent"),
+    axis(t("Predicted"), "predicted", "percent"),
+    axis(t("Observed"), "actual", "percent"),
     metrics.data.calibration,
     { diagonal: true },
   );
@@ -134,19 +137,19 @@ export async function record(root) {
     root.querySelector("#results").innerHTML = selected.length
       ? table(
           [
-            "Date / event",
-            "Match",
-            "Prediction",
-            "Winner / score",
-            "Source",
-            "Outcome",
+            t("Date / event"),
+            t("Match"),
+            t("Prediction"),
+            t("Winner / score"),
+            t("Source"),
+            t("Outcome"),
           ],
           selected
             .slice(pageIndex * pageSize, (pageIndex + 1) * pageSize)
             .map((r) => {
               const pick =
                 r.p_team1 === 0.5
-                  ? "Even"
+                  ? t("Even")
                   : (r.p_team1 > 0.5 ? r.team1 : r.team2).name;
               return [
                 date(r.start_time, {
@@ -155,14 +158,14 @@ export async function record(root) {
                   year: "numeric",
                 }) +
                   "<small>" +
-                  e(r.event.name) +
+                  e(t(r.event.name)) +
                   "</small>",
-                e(r.team1.name) + " vs " + e(r.team2.name),
+                e(r.team1.name) + " " + t("vs") + " " + e(r.team2.name),
                 e(pick) +
                   "<small>" +
                   pct(Math.max(r.p_team1, 1 - r.p_team1)) +
                   "</small>",
-                e(r[r.winner]?.name ?? "Pending") +
+                e(r[r.winner]?.name ?? t("Pending")) +
                   "<small>" +
                   e(r.team1.name) +
                   " " +
@@ -170,16 +173,16 @@ export async function record(root) {
                   " " +
                   e(r.team2.name) +
                   "</small>",
-                pill(r.source),
+                pill(t(r.source)),
                 r.correct == null
-                  ? "Pending"
-                  : `<span class="outcome ${r.correct ? "good" : "miss"}">${icon(r.correct ? "check" : "close")}${r.correct ? "Correct" : "Incorrect"}</span>`,
+                  ? t("Pending")
+                  : `<span class="outcome ${r.correct ? "good" : "miss"}">${icon(r.correct ? "check" : "close")}${r.correct ? t("Correct") : t("Incorrect")}</span>`,
               ];
             }),
-          "Past match predictions",
+          t("Past match predictions"),
           { mobileCards: true },
         )
-      : empty("No predictions match these filters.");
+      : empty(t("No predictions match these filters."));
     if (selected.length > pageSize) {
       const start = pageIndex * pageSize + 1,
         end = Math.min(selected.length, start + pageSize - 1);
@@ -187,7 +190,7 @@ export async function record(root) {
         .querySelector("#results")
         .insertAdjacentHTML(
           "beforeend",
-          `<div class="paging"><span>${start}–${end} of ${selected.length} predictions</span><div><button data-step="-1" ${pageIndex === 0 ? "disabled" : ""}>Previous</button><button data-step="1" ${end === selected.length ? "disabled" : ""}>Next</button></div></div>`,
+          `<div class="paging"><span>${t("{start}–{end} of {total} predictions", { start, end, total: selected.length })}</span><div><button data-step="-1" ${pageIndex === 0 ? "disabled" : ""}>${t("Previous")}</button><button data-step="1" ${end === selected.length ? "disabled" : ""}>${t("Next")}</button></div></div>`,
         );
     }
   }
@@ -213,67 +216,71 @@ export async function record(root) {
 export async function model(root) {
   const source = await feed("metrics");
   const data = source.data;
-  const response = await fetch("./content/methodology.md", {
-    headers: { Accept: "text/markdown" },
-    cache: "no-cache",
-  });
+  const response = await fetch(
+    isChinese ? "./content/methodology.zh-CN.md" : "./content/methodology.md",
+    {
+      headers: { Accept: "text/markdown" },
+      cache: "no-cache",
+    },
+  );
   let methodology;
   if (response.ok)
     methodology = DOMPurify.sanitize(marked.parse(await response.text()));
   else if (response.status === 404)
-    methodology =
-      "<p>CSMPA compares pre-match predictions against ranking and Elo baselines using a time-based test period. Accuracy measures correct picks. Log loss and Brier score measure the quality of the probabilities, with lower values indicating better predictions.</p>";
+    methodology = `<p>${t("CSMPA compares pre-match predictions against ranking and Elo baselines using a time-based test period. Accuracy measures correct picks. Log loss and Brier score measure the quality of the probabilities, with lower values indicating better predictions.")}</p>`;
   else throw new Error("Could not load the methodology.");
   root.innerHTML =
     heading(
-      "Model",
-      "Evaluate the prediction model against simple baselines on the same test period.",
+      t("Model"),
+      t(
+        "Evaluate the prediction model against simple baselines on the same test period.",
+      ),
     ) +
     panel(
-      "Benchmark results",
-      `<p>${e(data.test_period.from ?? "—")} to ${e(data.test_period.to ?? "—")} · ${e(data.model_version)}</p>` +
+      t("Benchmark results"),
+      `<p>${t("{from} to {to}", { from: e(data.test_period.from ?? "—"), to: e(data.test_period.to ?? "—") })} · ${e(data.model_version)}</p>` +
         (data.models.length
           ? table(
               [
-                "Model",
-                "Type",
-                "Matches",
-                "Accuracy",
-                "Log loss",
-                "Brier score",
+                t("Model"),
+                t("Type"),
+                t("Matches"),
+                t("Accuracy"),
+                t("Log loss"),
+                t("Brier score"),
               ],
               data.models.map((m) => [
-                e(m.name),
-                pill(m.kind),
+                e(t(m.name)),
+                pill(t(m.kind)),
                 e(m.n),
                 rateCell(m.accuracy),
                 metric(m.log_loss),
                 metric(m.brier),
               ]),
-              "Model benchmarks",
+              t("Model benchmarks"),
             )
-          : empty("No benchmark results yet.")),
+          : empty(t("No benchmark results yet."))),
     ) +
     panel(
-      "Map veto accuracy",
+      t("Map veto accuracy"),
       data.veto
-        ? `<p>Share of predicted maps that appeared in the series across ${e(data.veto.n)} evaluated matches.</p>` +
+        ? `<p>${t("Share of predicted maps that appeared in the series across {count} evaluated matches.", { count: e(data.veto.n) })}</p>` +
             table(
-              ["Format", "Map hit rate", "Random baseline"],
+              [t("Format"), t("Map hit rate"), t("Random baseline")],
               [1, 3, 5].map((n) => [
                 "BO" + n,
                 rateCell(data.veto["bo" + n + "_map_hit_rate"]),
                 pct(data.veto["random_bo" + n]),
               ]),
-              "Map veto accuracy by format",
+              t("Map veto accuracy by format"),
             )
-        : empty("Map veto evaluation is not available yet."),
+        : empty(t("Map veto evaluation is not available yet.")),
     ) +
     panel(
-      "Live results",
+      t("Live results"),
       data.live?.n
         ? table(
-            ["Published picks", "Accuracy", "Log loss"],
+            [t("Published picks"), t("Accuracy"), t("Log loss")],
             [
               [
                 e(data.live.n),
@@ -281,11 +288,11 @@ export async function model(root) {
                 metric(data.live.log_loss),
               ],
             ],
-            "Live prediction metrics",
+            t("Live prediction metrics"),
           )
-        : empty("No graded live predictions yet."),
+        : empty(t("No graded live predictions yet.")),
     ) +
-    panel("How it works", '<div class="prose">' + methodology + "</div>") +
+    panel(t("How it works"), '<div class="prose">' + methodology + "</div>") +
     notice(source);
   return source.mock;
 }
@@ -297,21 +304,21 @@ export async function teams(root) {
     );
   root.innerHTML =
     heading(
-      "Team rankings",
-      "Current Elo ratings, recent map performance and rating history.",
+      t("Team rankings"),
+      t("Current Elo ratings, recent map performance and rating history."),
     ) +
     (rows.length
       ? panel(
-          "Elo leaderboard",
+          t("Elo leaderboard"),
           table(
             [
-              "Rank",
-              "Team",
+              t("Rank"),
+              t("Team"),
               "Elo",
-              "HLTV rank",
-              "Elo trend",
-              "Maps · 90d",
-              "Map win rate · 90d",
+              t("HLTV rank"),
+              t("Elo trend"),
+              t("Maps · 90d"),
+              t("Map win rate · 90d"),
             ],
             rows.map((t, i) => [
               String(i + 1),
@@ -322,25 +329,25 @@ export async function teams(root) {
               e(t.maps_played_90d ?? "—"),
               rateCell(t.map_winrate_90d),
             ]),
-            "Teams by current Elo",
+            t("Teams by current Elo"),
           ),
         ) +
         panel(
-          "Elo history",
-          `<div class="team-controls"><label>Team<select id="rating-team">${options(rows.map((t) => [t.id, t.name]))}</select></label><label>Compare with<select id="compare-team"><option value="">No comparison</option></select></label></div><div id="elo"></div><div id="team-lineups"></div>`,
+          t("Elo history"),
+          `<div class="team-controls"><label>${t("Team")}<select id="rating-team">${options(rows.map((t) => [t.id, t.name]))}</select></label><label>${t("Compare with")}<select id="compare-team"><option value="">${t("No comparison")}</option></select></label></div><div id="elo"></div><div id="team-lineups"></div>`,
         )
-      : empty("Team ratings will appear after the next export.")) +
+      : empty(t("Team ratings will appear after the next export."))) +
     notice(source);
   if (rows.length) {
     const select = root.querySelector("#rating-team");
     const compare = root.querySelector("#compare-team");
     function update() {
-      const t = rows.find((t) => String(t.id) === select.value);
+      const team = rows.find((t) => String(t.id) === select.value);
       const previous = compare.value;
       compare.innerHTML = options([
-        ["", "No comparison"],
+        ["", t("No comparison")],
         ...rows
-          .filter((other) => other.id !== t.id)
+          .filter((other) => other.id !== team.id)
           .map((other) => [other.id, other.name]),
       ]);
       compare.value = previous === select.value ? "" : previous;
@@ -354,16 +361,17 @@ export async function teams(root) {
             String(b.dataset.team === select.value),
           ),
         );
-      const selection = other ? [t, other] : [t];
+      const selection = other ? [team, other] : [team];
       root.querySelector("#team-lineups").innerHTML =
-        '<h3>Player lineups</h3><p class="skill-note">Opponent-adjusted player rating · 1.00 is average.</p><div class="rosters">' +
+        `<h3>${t("Player lineups")}</h3><p class="skill-note">${t("Opponent-adjusted player rating · 1.00 is average.")}</p><div class="rosters">` +
         selection.map(lineup).join("") +
         "</div>";
       draw(root.querySelector("#elo"), {
-        title:
-          selection.map((team) => team.name).join(" and ") + " Elo history",
+        title: t("{teams} Elo history", {
+          teams: selection.map((team) => team.name).join(t(" and ")),
+        }),
         chart: "line",
-        x: axis("Date", "date"),
+        x: axis(t("Date"), "date"),
         y: axis("Elo", "elo"),
         series: selection.map((team) => ({
           name: team.name,
@@ -390,13 +398,13 @@ export async function analysis(root) {
   const index = await feed("eda/index");
   root.innerHTML =
     heading(
-      "Match analysis",
-      "Explore patterns in the historical S-tier match data.",
-    ) + (index.mock ? notice(index, "Chart index") : "");
+      t("Match analysis"),
+      t("Explore patterns in the historical S-tier match data."),
+    ) + (index.mock ? notice(index, t("Chart index")) : "");
   if (!index.data.charts.length)
     root.insertAdjacentHTML(
       "beforeend",
-      empty("No analysis charts have been published yet."),
+      empty(t("No analysis charts have been published yet.")),
     );
   const feeds = await Promise.allSettled(
     index.data.charts.map((id) => {
@@ -409,7 +417,10 @@ export async function analysis(root) {
     if (result.status === "rejected") {
       root.insertAdjacentHTML(
         "beforeend",
-        panel(index.data.charts[i], empty("This chart could not be loaded.")),
+        panel(
+          index.data.charts[i],
+          empty(t("This chart could not be loaded.")),
+        ),
       );
       continue;
     }
@@ -418,9 +429,9 @@ export async function analysis(root) {
     root.insertAdjacentHTML(
       "beforeend",
       panel(
-        spec.title,
+        t(spec.title),
         "<p>" +
-          e(spec.description) +
+          e(t(spec.description)) +
           '</p><div class="plot"></div>' +
           notice(source),
       ),

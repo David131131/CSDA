@@ -1,3 +1,11 @@
+@font-face {
+  font-family: "Noto Sans SC";
+  src: url("./assets/fonts/noto-sans-sc.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  unicode-range: U+3000-303F, U+3400-9FFF, U+FF00-FFEF;
+}
 :root {
   color-scheme: light;
   --canvas: #f5f6f2;
@@ -17,7 +25,8 @@
   --shadow: 0 2px 5px #17251c05, 0 12px 32px -25px #162b2070;
   --display: "Barlow Condensed", "Arial Narrow", sans-serif;
   --mono: "IBM Plex Mono", monospace;
-  font-family: "DM Sans", system-ui, sans-serif;
+  --body-font: "DM Sans", system-ui, sans-serif;
+  font-family: var(--body-font);
   background: var(--canvas);
   color: var(--ink);
   font-synthesis: none;
@@ -1054,11 +1063,11 @@ figure {
     height: 48px;
   }
 }
-@media (max-width: 900px) {
-  .nav-inner,
-  main {
+@media (max-width: 1080px) {
+  .nav-inner {
     padding-inline: 16px;
   }
+
   .nav-inner {
     min-height: 58px;
     justify-content: space-between;
@@ -1276,9 +1285,7 @@ figure {
 }
 
 .prob b small {
-  font:
-    600 0.82rem "DM Sans",
-    sans-serif;
+  font: 600 0.82rem var(--body-font);
   color: var(--muted);
   overflow-wrap: anywhere;
 }
@@ -1625,9 +1632,7 @@ figure {
 }
 .player-numbers small {
   color: var(--muted);
-  font:
-    400 0.75rem "DM Sans",
-    sans-serif;
+  font: 400 0.75rem var(--body-font);
 }
 .star-pick {
   background: var(--tint);
@@ -1684,6 +1689,28 @@ figure {
   --line: #344646;
   --shadow: 0 2px 9px #030c0b26;
 }
+#language {
+  order: 2;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 7px;
+  border: 1px solid #547065;
+  color: #eaf3ea;
+  font-size: 0.88rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+#language:hover {
+  background: #304139;
+}
+html[lang="zh-CN"] {
+  --chinese-font:
+    "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC";
+  --body-font: "DM Sans", var(--chinese-font), system-ui, sans-serif;
+  --display: var(--body-font);
+  --mono: "IBM Plex Mono", var(--chinese-font), monospace;
+}
+
 .mobile-location {
   display: none;
 }
@@ -1835,7 +1862,7 @@ select {
 .breakdown summary:hover {
   color: var(--accent);
 }
-@media (min-width: 901px) {
+@media (min-width: 1081px) {
   .nav-inner {
     gap: clamp(22px, 3vw, 46px);
   }
@@ -1846,7 +1873,7 @@ select {
     padding-inline: 4px;
   }
 }
-@media (max-width: 900px) {
+@media (max-width: 1080px) {
   .mobile-location {
     display: block;
     margin-left: auto;
@@ -1904,4 +1931,48 @@ select {
 .filters select,
 .team-controls select {
   width: 100%;
+}
+
+@media (min-width: 1081px) {
+  .nav-inner {
+    column-gap: clamp(12px, 1.9vw, 30px);
+  }
+}
+@media (max-width: 1080px) {
+  #nav-toggle {
+    order: 3;
+  }
+  #language {
+    padding-inline: 8px;
+  }
+  .mobile-location {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+@media (max-width: 375px) {
+  .mobile-location {
+    display: none;
+  }
+  #language {
+    margin-left: auto;
+  }
+}
+html[lang="zh-CN"] h1 {
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+html[lang="zh-CN"] .page-head:not(.hub-hero) h1 {
+  font-size: clamp(2rem, 4.4vw, 3.8rem);
+}
+
+@media (max-width: 900px) {
+  main {
+    padding-inline: 16px;
+  }
+}
+html[lang="zh-CN"] :is(.brand, .prob b, .stat strong) {
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
 }

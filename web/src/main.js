@@ -1,3 +1,4 @@
+import { isChinese, locale, switchLanguage, t, viewLink } from "./i18n.js";
 import "@fontsource/dm-sans/latin-400.css";
 import "@fontsource/dm-sans/latin-600.css";
 import "@fontsource/barlow-condensed/latin-600.css";
@@ -7,14 +8,17 @@ import "./style.css";
 import { icon, heading, empty, sample } from "./ui.js";
 import { upcoming } from "./upcoming.js";
 
+document.documentElement.lang = locale === "en-US" ? "en" : locale;
+document.querySelector(".skip").textContent = t("Skip to content");
+
 const pages = [
-  ["upcoming", "Upcoming matches"],
-  ["pickem", "Major Pick’Em"],
-  ["record", "Track record"],
-  ["teams", "Team rankings"],
-  ["model", "Model"],
-  ["analysis", "Analysis"],
-  ["about", "About"],
+  ["upcoming", t("Upcoming matches")],
+  ["pickem", t("Major Pick’Em")],
+  ["record", t("Track record")],
+  ["teams", t("Team rankings")],
+  ["model", t("Model")],
+  ["analysis", t("Analysis")],
+  ["about", t("About")],
 ];
 const repositoryUrl = "https://github.com/" + __GITHUB_REPOSITORY__;
 const names = new Map(pages);
@@ -22,10 +26,11 @@ const requested = new URLSearchParams(location.search).get("view");
 const key = names.has(requested) ? requested : "upcoming";
 const main = document.querySelector("#main");
 const rail = document.querySelector("#rail");
-rail.innerHTML = `<div class="nav-inner"><a class="brand" href="./" aria-label="CSMPA home"><i aria-hidden="true"></i>CSMPA</a>
-  <span class="mobile-location">${names.get(key)}</span><button id="nav-toggle" aria-expanded="false" aria-controls="navigation" aria-label="Toggle navigation">${icon("menu")}</button>
-  <div id="navigation"><nav aria-label="Main navigation">${pages.map(([id, label]) => `<a href="${id === "upcoming" ? "./" : "?view=" + id}" ${id === key ? 'aria-current="page"' : ""}>${label}</a>`).join("")}</nav>
-  <div class="nav-tools"><a href="${repositoryUrl}" aria-label="Project on GitHub" title="Project on GitHub">${icon("github")}</a><button id="theme"></button></div></div></div>`;
+rail.innerHTML = `<div class="nav-inner"><a class="brand" href="${viewLink("upcoming")}" aria-label="${t("CSMPA home")}"><i aria-hidden="true"></i>CSMPA</a>
+  <span class="mobile-location">${key === "upcoming" && isChinese ? t("Schedule") : names.get(key)}</span><button id="language" type="button" lang="${isChinese ? "en" : "zh-CN"}" aria-label="${isChinese ? "Switch to English" : "切换为中文"}">${isChinese ? "English" : "中文"}</button><button id="nav-toggle" aria-expanded="false" aria-controls="navigation" aria-label="${t("Toggle navigation")}">${icon("menu")}</button>
+  <div id="navigation"><nav aria-label="${t("Main navigation")}">${pages.map(([id, label]) => `<a href="${viewLink(id)}" ${id === key ? 'aria-current="page"' : ""}>${label}</a>`).join("")}</nav>
+  <div class="nav-tools"><a href="${repositoryUrl}" aria-label="${t("Project on GitHub")}" title="${t("Project on GitHub")}">${icon("github")}</a><button id="theme"></button></div></div></div>`;
+rail.querySelector("#language").onclick = switchLanguage;
 const toggle = rail.querySelector("#nav-toggle");
 function menu(open) {
   rail.classList.toggle("expanded", open);
@@ -56,7 +61,7 @@ const theme = rail.querySelector("#theme");
 function setTheme() {
   const value = preference || (media.matches ? "dark" : "light");
   document.documentElement.dataset.theme = value;
-  const label = value === "dark" ? "Light mode" : "Dark mode";
+  const label = value === "dark" ? t("Light mode") : t("Dark mode");
   theme.innerHTML =
     icon(value === "dark" ? "sun" : "moon") + "<span>" + label + "</span>";
   theme.setAttribute("aria-label", label);
@@ -74,7 +79,7 @@ theme.onclick = () => {
 };
 document.title = names.get(key) + " · CSMPA";
 main.dataset.view = key;
-main.innerHTML = `<div id="page"><p class="empty" role="status">Loading ${names.get(key).toLowerCase()}…</p></div>`;
+main.innerHTML = `<div id="page"><p class="empty" role="status">${t("Loading {page}…", { page: names.get(key) })}</p></div>`;
 const root = main.querySelector("#page");
 async function render() {
   try {
@@ -84,12 +89,14 @@ async function render() {
     else if (key === "about") {
       root.innerHTML =
         heading(
-          "About CSMPA",
-          "Counter-Strike Match Prediction & Analysis, an open project by David.",
+          t("About CSMPA"),
+          t(
+            "Counter-Strike Match Prediction & Analysis, an open project by David.",
+          ),
         ) +
-        `<div class="about-grid"><section class="about-cover"><h2>The S-tier circuit</h2><p>Every HLTV Major and international LAN with a prize pool of at least $250,000, starting with CS2 in September 2023.</p></section>
-        <div class="about-notes"><section class="panel prose"><h2>Data and predictions</h2><p>Match schedules, map results, rankings and player statistics come from <a href="https://www.hltv.org/">HLTV</a>. David’s collection and modelling pipeline exports the data displayed here.</p><p>The <a href="?view=record">track record</a> distinguishes predictions published before a match from historical backtests. Views marked “Sample data” use illustrative fixtures.</p></section>
-        <section class="panel prose"><h2>Author and source</h2><p>Created by David. Explore the code and data contract on <a href="${repositoryUrl}">GitHub</a>.</p></section></div></div>`;
+        `<div class="about-grid"><section class="about-cover"><h2>${t("The S-tier circuit")}</h2><p>${t("Every HLTV Major and international LAN with a prize pool of at least $250,000, starting with CS2 in September 2023.")}</p></section>
+        <div class="about-notes"><section class="panel prose"><h2>${t("Data and predictions")}</h2><p>${t("Match schedules, map results, rankings and player statistics come from {hltv}. David’s collection and modelling pipeline exports the data displayed here.", { hltv: '<a href="https://www.hltv.org/">HLTV</a>' })}</p><p>${t("The {record} distinguishes predictions published before a match from historical backtests. Views marked “Sample data” use illustrative fixtures.", { record: `<a href="${viewLink("record")}">${t("track record")}</a>` })}</p></section>
+        <section class="panel prose"><h2>${t("Author and source")}</h2><p>${t("Created by David. Explore the code and data contract on {github}.", { github: `<a href="${repositoryUrl}">GitHub</a>` })}</p></section></div></div>`;
     } else mock = await (await import("./research.js"))[key](root);
     root
       .querySelector(".page-head")
@@ -100,8 +107,8 @@ async function render() {
   } catch (error) {
     root.innerHTML =
       heading(names.get(key), "") +
-      empty("This page could not load its data. Please try again.") +
-      '<button class="retry">Retry</button>';
+      empty(t("This page could not load its data. Please try again.")) +
+      `<button class="retry">${t("Retry")}</button>`;
     root.querySelector(".retry").onclick = () => location.reload();
     console.error(error);
   }

@@ -1,3 +1,4 @@
+import { locale, t } from "./i18n.js";
 import calendar from "lucide/icons/calendar-days.svg?raw";
 import history from "lucide/icons/history.svg?raw";
 import model from "lucide/icons/cpu.svg?raw";
@@ -50,13 +51,13 @@ export const escape = (value) =>
   );
 export const pct = (value) =>
   Number.isFinite(value)
-    ? new Intl.NumberFormat("en", {
+    ? new Intl.NumberFormat(locale, {
         style: "percent",
         maximumFractionDigits: 1,
       }).format(value)
     : "—";
 export const date = (value, options) =>
-  new Date(value).toLocaleDateString("en-US", options);
+  new Date(value).toLocaleDateString(locale, options);
 export const day = (value) =>
   date(value, {
     weekday: "long",
@@ -65,13 +66,14 @@ export const day = (value) =>
     year: "numeric",
   });
 export const time = (value) =>
-  new Date(value).toLocaleTimeString("en-US", {
+  new Date(value).toLocaleTimeString(locale, {
     hour: "numeric",
     minute: "2-digit",
   });
 export const empty = (message) =>
   '<p class="empty">' + escape(message) + "</p>";
-export const sample = () => '<span class="badge sample">Sample data</span>';
+export const sample = () =>
+  `<span class="badge sample">${t("Sample data")}</span>`;
 export const pill = (s) => '<span class="badge">' + escape(s) + "</span>";
 export const heading = (title, desc) =>
   '<header class="page-head"><div><h1>' +
@@ -84,11 +86,13 @@ export const notice = (feed, label = "") =>
   (feed.mock ? sample() : "") +
   escape(label) +
   (feed.data.generated_at
-    ? " Updated " +
+    ? " " +
       escape(
-        new Date(feed.data.generated_at).toLocaleString("en-US", {
-          dateStyle: "medium",
-          timeStyle: "short",
+        t("Updated {time}", {
+          time: new Date(feed.data.generated_at).toLocaleString(locale, {
+            dateStyle: "medium",
+            timeStyle: "short",
+          }),
         }),
       )
     : "") +

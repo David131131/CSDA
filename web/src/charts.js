@@ -1,3 +1,4 @@
+import { isChinese, locale, t } from "./i18n.js";
 import * as Plot from "@observablehq/plot";
 import { escape as e, empty, pct, table } from "./ui.js";
 
@@ -17,19 +18,26 @@ const observers = new WeakMap();
 
 export function draw(host, spec, { diagonal = false } = {}) {
   observers.get(host)?.disconnect();
-  const { x, y, chart } = spec;
+  const { chart } = spec;
+  const x = { ...spec.x, label: t(spec.x.label) };
+  const y = { ...spec.y, label: t(spec.y.label) };
   const points = spec.series.flatMap((s) =>
     s.points
       .filter((p) => p[x.field] != null && p[y.field] != null)
-      .map((p) => ({ x: p[x.field], y: p[y.field], group: s.name, n: p.n })),
+      .map((p) => ({
+        x: typeof p[x.field] === "string" ? t(p[x.field]) : p[x.field],
+        y: p[y.field],
+        group: t(s.name),
+        n: p.n,
+      })),
   );
   if (!points.length) {
-    host.innerHTML = empty("No observations available yet.");
+    host.innerHTML = empty(t("No observations available yet."));
     return;
   }
   const isHeat = chart === "heatmap",
     isBar = chart === "bar",
-    groups = spec.series.map((s) => s.name);
+    groups = spec.series.map((s) => t(s.name));
   const title = (p) =>
     p.group +
     "\n" +
@@ -40,7 +48,7 @@ export function draw(host, spec, { diagonal = false } = {}) {
     y.label +
     ": " +
     display(p.y, y.format) +
-    (p.n == null ? "" : "\nObservations: " + p.n);
+    (p.n == null ? "" : "\n" + t("Observations") + ": " + p.n);
   // Keep export labels in the table and space ISO dates by elapsed calendar time.
   const calendar =
     chart === "line" &&
@@ -93,7 +101,15 @@ export function draw(host, spec, { diagonal = false } = {}) {
         inset: 1,
         ...(groups.length > 1 ? { fy: "group" } : {}),
         title: (p) =>
-          p.group + "\n" + p.x + " × " + p.y + "\nObservations: " + p.count,
+          p.group +
+          "\n" +
+          p.x +
+          " × " +
+          p.y +
+          "\n" +
+          t("Observations") +
+          ": " +
+          p.count,
       }),
     );
   } else if (chart === "scatter")
@@ -118,7 +134,7 @@ export function draw(host, spec, { diagonal = false } = {}) {
       }),
     );
   else {
-    host.innerHTML = empty("Unsupported chart type.");
+    host.innerHTML = empty(t("Unsupported chart type."));
     return;
   }
 
@@ -151,7 +167,7 @@ export function draw(host, spec, { diagonal = false } = {}) {
       ...(diagonal ? { domain: [0, 1] } : {}),
     },
     color: isHeat
-      ? { scheme: "greens", legend: true, label: "Observations" }
+      ? { scheme: "greens", legend: true, label: t("Observations") }
       : { range: palette, domain: groups, legend: groups.length > 1 },
     marks,
   };
@@ -178,11 +194,25 @@ export function draw(host, spec, { diagonal = false } = {}) {
       );
       if (calendar) {
         config.x.ticks = shown.map((label) => new Date(label));
-        config.x.tickFormat = labels.every((v) => v.length === 7)
-          ? "%b %y"
-          : labels[0].slice(0, 4) === labels.at(-1).slice(0, 4)
-            ? "%b %d"
-            : "%b %d, %y";
+        config.x.tickFormat = isChinese
+          ? (value) =>
+              new Intl.DateTimeFormat(locale, {
+                month: "numeric",
+                ...(labels[0].length === 7
+                  ? { year: "2-digit" }
+                  : {
+                      day: "numeric",
+                      ...(labels[0].slice(0, 4) === labels.at(-1).slice(0, 4)
+                        ? {}
+                        : { year: "2-digit" }),
+                    }),
+                timeZone: "UTC",
+              }).format(value)
+          : labels.every((v) => v.length === 7)
+            ? "%b %y"
+            : labels[0].slice(0, 4) === labels.at(-1).slice(0, 4)
+              ? "%b %d"
+              : "%b %d, %y";
       } else {
         config.x.domain = labels;
         config.x.ticks = shown;
@@ -192,7 +222,8 @@ export function draw(host, spec, { diagonal = false } = {}) {
       // Tilt category labels when they would collide, e.g. map names on a phone.
       const scale = groups.length > 1 ? config.fx : config.x;
       const longest = Math.max(...labels.map((l) => String(l).length));
-      const slot = (width - config.marginLeft - config.marginRight) / labels.length;
+      const slot =
+        (width - config.marginLeft - config.marginRight) / labels.length;
       const tilt = longest * 6.5 > slot - 6;
       scale.tickRotate = tilt ? -35 : 0;
       scale.textAnchor = tilt ? "end" : undefined;
@@ -200,7 +231,7 @@ export function draw(host, spec, { diagonal = false } = {}) {
       config.height = 208 + config.marginBottom;
     }
     const graph = Plot.plot(config);
-    graph.setAttribute("aria-label", spec.title);
+    graph.setAttribute("aria-label", t(spec.title));
     return graph;
   }
   const rows = points.map((p) => [
@@ -210,8 +241,12 @@ export function draw(host, spec, { diagonal = false } = {}) {
     e(p.n ?? "—"),
   ]);
   host.innerHTML =
-    '<details class="chart-data"><summary>View chart data</summary>' +
-    table(["Series", x.label, y.label, "Observations"], rows, spec.title) +
+    `<details class="chart-data"><summary>${t("View chart data")}</summary>` +
+    table(
+      [t("Series"), x.label, y.label, t("Observations")],
+      rows,
+      t(spec.title),
+    ) +
     "</details>";
   let width = Math.max(200, Math.floor(host.clientWidth));
   let graph = plot(width);
