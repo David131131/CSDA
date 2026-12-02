@@ -1,3 +1,11 @@
+@font-face {
+  font-family: "Noto Sans SC";
+  src: url("./assets/fonts/noto-sans-sc.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  unicode-range: U+3000-303F, U+3400-9FFF, U+FF00-FFEF;
+}
 :root {
   color-scheme: light;
   --canvas: #f5f6f2;
@@ -17,7 +25,8 @@
   --shadow: 0 2px 5px #17251c05, 0 12px 32px -25px #162b2070;
   --display: "Barlow Condensed", "Arial Narrow", sans-serif;
   --mono: "IBM Plex Mono", monospace;
-  font-family: "DM Sans", system-ui, sans-serif;
+  --body-font: "DM Sans", system-ui, sans-serif;
+  font-family: var(--body-font);
   background: var(--canvas);
   color: var(--ink);
   font-synthesis: none;
@@ -1276,9 +1285,7 @@ figure {
 }
 
 .prob b small {
-  font:
-    600 0.82rem "DM Sans",
-    sans-serif;
+  font: 600 0.82rem var(--body-font);
   color: var(--muted);
   overflow-wrap: anywhere;
 }
@@ -1625,9 +1632,7 @@ figure {
 }
 .player-numbers small {
   color: var(--muted);
-  font:
-    400 0.75rem "DM Sans",
-    sans-serif;
+  font: 400 0.75rem var(--body-font);
 }
 .star-pick {
   background: var(--tint);
@@ -1698,8 +1703,12 @@ figure {
 #language:hover {
   background: #304139;
 }
-:lang(zh-CN) {
-  --display: "DM Sans", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+html[lang="zh-CN"] {
+  --chinese-font:
+    "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC";
+  --body-font: "DM Sans", var(--chinese-font), system-ui, sans-serif;
+  --display: var(--body-font);
+  --mono: "IBM Plex Mono", var(--chinese-font), monospace;
 }
 
 .mobile-location {
@@ -1952,11 +1961,11 @@ select {
   }
 }
 html[lang="zh-CN"] h1 {
-  letter-spacing: -0.04em;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
 }
 html[lang="zh-CN"] .page-head:not(.hub-hero) h1 {
   font-size: clamp(2rem, 4.4vw, 3.8rem);
-  line-height: 1.15;
 }
 
 @media (max-width: 900px) {
@@ -1964,6 +1973,6 @@ html[lang="zh-CN"] .page-head:not(.hub-hero) h1 {
     padding-inline: 16px;
   }
 }
-html[lang="zh-CN"] .brand {
+html[lang="zh-CN"] :is(.brand, .prob b, .stat strong) {
   font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
 }

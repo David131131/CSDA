@@ -23,3 +23,5 @@ Vite computes the static board during the build. Later daily exports leave these
 The interactive board starts with the recommendations. Click a slot or drag a team sticker to edit it. Moving an already placed team swaps the two slots. Drafts are saved in the visitor’s browser for this stage and data snapshot. Submit official picks in CS2.
 
 Singapore 2026 sticker art comes from the Steam Community image CDN, matched to the event items in the [CSGO-API sticker catalog](https://github.com/ByMykel/CSGO-API/blob/main/public/api/en/stickers.json). The original ImageGen banner depicts Marina Bay at night with copper lighting, a red beam and open space to the left of the skyline. The compressed artwork ships with the site.
+
+The Chinese edition uses a locally hosted [Noto Sans SC subset](https://github.com/google/fonts/tree/main/ofl/notosanssc) covering the current translations. Additional characters use system Chinese fonts. The [SIL Open Font License](public/licenses/OFL-NotoSansSC.txt) ships with the site.

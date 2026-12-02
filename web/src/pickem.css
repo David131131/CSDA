@@ -154,9 +154,7 @@
 }
 .pool-grid button {
   padding: 3px 0;
-  font:
-    600 0.73rem/1.15 "DM Sans",
-    sans-serif;
+  font: 600 0.73rem/1.15 var(--body-font);
   min-height: 45px;
 }
 .sticker {
@@ -304,9 +302,7 @@
   gap: 3px;
   border-top: 1px solid #e2bc9019;
   padding: 7px 0;
-  font:
-    600 0.78rem/1.25 "DM Sans",
-    sans-serif;
+  font: 600 0.78rem/1.25 var(--body-font);
 }
 .opener-node li span:last-child,
 .mobile-route li span:last-child {
@@ -342,9 +338,7 @@
   font: 600 1.25rem/1 var(--display);
 }
 .pick-card header > span {
-  font:
-    500 0.73rem/1.1 "DM Sans",
-    sans-serif;
+  font: 500 0.73rem/1.1 var(--body-font);
   color: #f6eee0;
 }
 .pick-card ul {
@@ -370,9 +364,7 @@
 .slot-name {
   overflow-wrap: anywhere;
   text-align: center;
-  font:
-    600 0.72rem/1.1 "DM Sans",
-    sans-serif;
+  font: 600 0.72rem/1.1 var(--body-font);
 }
 .team-slot > b {
   font: 500 0.69rem/1.2 var(--mono);
@@ -740,9 +732,7 @@
   min-height: 44px;
   padding: 9px 16px;
   border-radius: 7px;
-  font:
-    600 0.91rem/1.1 "DM Sans",
-    sans-serif;
+  font: 600 0.91rem/1.1 var(--body-font);
   text-decoration: none;
 }
 .hub-actions button {
