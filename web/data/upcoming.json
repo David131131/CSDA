@@ -1,202 +1,53 @@
 {
- "generated_at": "2026-12-02T00:59:42Z",
- "model_version": "ensemble-2026-12-01",
+ "generated_at": "2026-12-02T17:13:41Z",
+ "model_version": "ensemble-2026-12-02",
  "matches": [
   {
-   "match_id": 2400756,
-   "start_time": "2026-12-02T04:00:00Z",
+   "match_id": 2400764,
+   "start_time": "2026-12-03T04:00:00Z",
    "event": {
     "id": 8302,
     "name": "PGL Major Singapore 2026",
     "is_major": true
    },
-   "stage": "Veto simulation starts · 21% starts · 79% Falcons starts 100 Thieves starts Confidence ? 1. Falcons removes Cache 91% 2. 100 Thieves removes Anubis 47% 3. Falcons picks Ancient 23% 4. 100 Thieves picks Dust2 86% 5. 100 Thieves removes Nuke 34% 6. Falcons removes Inferno 31% 7. Mirage is left over 37% Ancient, Dust2 and Mirage played in 19% of simulations 1. 100 Thieves removes Anubis 48% 2. Falcons removes Cache 92% 3. 100 Thieves picks Dust2 90% 4. Falcons picks Ancient 22% 5. Falcons removes Nuke 46% 6. 100 Thieves removes Inferno 21% 7. Mirage is left over 35% Dust2, Ancient and Mirage played in 18% of simulations Map chances ? Dust2 96% Mirage 58% Ancient 43% Inferno 43% Anubis 37% Nuke 20% Cache 2% How often this step happens just as shown, in 1000 simulated vetoes this team starts How likely each map is to be played at all in this match, in any order: the share of simulated vetoes that play it, whichever team starts. Unlike the veto shown, it counts every way the veto can go Best of 3 (LAN) * Swiss round 1",
+   "stage": "Best of 3 (LAN) * Swiss round 2 (teams with a 1-0 record)",
    "best_of": 3,
    "lan": true,
    "team1": {
-    "id": 11283,
-    "name": "Falcons",
-    "hltv_rank": 5,
-    "vrs_rank": 8,
-    "elo": 1688,
+    "id": 7020,
+    "name": "Spirit",
+    "hltv_rank": 3,
+    "vrs_rank": 3,
+    "elo": 1727,
     "players": [
      {
-      "id": 19230,
-      "nick": "m0NESY",
-      "skill": 1.339,
+      "id": 21167,
+      "nick": "donk",
+      "skill": 1.365,
       "maps": 80
      },
      {
-      "id": 24177,
-      "nick": "kyousuke",
-      "skill": 1.241,
+      "id": 16920,
+      "nick": "sh1ro",
+      "skill": 1.214,
       "maps": 80
      },
      {
-      "id": 3741,
-      "nick": "NiKo",
-      "skill": 1.226,
+      "id": 19808,
+      "nick": "tN1R",
+      "skill": 1.153,
       "maps": 80
      },
      {
-      "id": 12018,
-      "nick": "TeSeS",
-      "skill": 1.156,
+      "id": 18317,
+      "nick": "magixx",
+      "skill": 1.134,
       "maps": 80
      },
      {
-      "id": 429,
-      "nick": "karrigan",
-      "skill": 0.972,
-      "maps": 80
-     }
-    ]
-   },
-   "team2": {
-    "id": 8474,
-    "name": "100 Thieves",
-    "hltv_rank": 24,
-    "vrs_rank": 18,
-    "elo": 1517,
-    "players": [
-     {
-      "id": 23397,
-      "nick": "poiii",
-      "skill": 1.148,
-      "maps": 20
-     },
-     {
-      "id": 8183,
-      "nick": "rain",
-      "skill": 1.131,
-      "maps": 80
-     },
-     {
-      "id": 7592,
-      "nick": "device",
-      "skill": 1.128,
-      "maps": 80
-     },
-     {
-      "id": 21816,
-      "nick": "Gizmy",
-      "skill": 1.046,
-      "maps": 65
-     },
-     {
-      "id": 22695,
-      "nick": "sirah",
-      "skill": 1.022,
-      "maps": 20
-     }
-    ]
-   },
-   "p_team1": 0.7296,
-   "factors": [
-    {
-     "label": "Map pool and expected veto",
-     "value": "82% series win on likely maps",
-     "favors": "team1",
-     "weight": 0.498
-    },
-    {
-     "label": "Supporting cast (other four players)",
-     "value": "+0.07",
-     "favors": "team1",
-     "weight": 0.234
-    },
-    {
-     "label": "Maps played in the last 7 days",
-     "value": "-15",
-     "favors": "team1",
-     "weight": 0.11
-    }
-   ],
-   "maps": [
-    {
-     "map": "Dust2",
-     "p_played": 0.947,
-     "p_team1": 0.692
-    },
-    {
-     "map": "Anubis",
-     "p_played": 0.57,
-     "p_team1": 0.701
-    },
-    {
-     "map": "Ancient",
-     "p_played": 0.397,
-     "p_team1": 0.685
-    },
-    {
-     "map": "Inferno",
-     "p_played": 0.37,
-     "p_team1": 0.696
-    },
-    {
-     "map": "Mirage",
-     "p_played": 0.37,
-     "p_team1": 0.695
-    },
-    {
-     "map": "Nuke",
-     "p_played": 0.273,
-     "p_team1": 0.698
-    },
-    {
-     "map": "Cache",
-     "p_played": 0.073,
-     "p_team1": 0.689
-    }
-   ],
-   "hltv_url": "https://www.hltv.org/matches/2400756/x"
-  },
-  {
-   "match_id": 2400757,
-   "start_time": "2026-12-02T04:00:00Z",
-   "event": {
-    "id": 8302,
-    "name": "PGL Major Singapore 2026",
-    "is_major": true
-   },
-   "stage": "Veto simulation starts · 21% starts · 79% BETBOOM starts Nemiga starts Confidence ? 1. BETBOOM removes Inferno 64% 2. Nemiga removes Mirage 30% 3. BETBOOM picks Nuke 23% 4. Nemiga picks Ancient 55% 5. Nemiga removes Dust2 32% 6. BETBOOM removes Cache 40% 7. Anubis is left over 27% Nuke, Ancient and Anubis played in 15% of simulations 1. Nemiga removes Inferno 48% 2. BETBOOM removes Cache 36% 3. Nemiga picks Ancient 54% 4. BETBOOM picks Mirage 46% 5. BETBOOM removes Dust2 16% 6. Nemiga removes Nuke 27% 7. Anubis is left over 30% Ancient, Mirage and Anubis played in 17% of simulations Map chances ? Ancient 74% Mirage 56% Anubis 55% Nuke 54% Dust2 33% Cache 25% Inferno 2% How often this step happens just as shown, in 1000 simulated vetoes this team starts How likely each map is to be played at all in this match, in any order: the share of simulated vetoes that play it, whichever team starts. Unlike the veto shown, it counts every way the veto can go Best of 3 (LAN) * Swiss round 1",
-   "best_of": 3,
-   "lan": true,
-   "team1": {
-    "id": 12394,
-    "name": "BETBOOM",
-    "hltv_rank": 7,
-    "vrs_rank": 5,
-    "elo": 1614,
-    "players": [
-     {
-      "id": 21667,
-      "nick": "Magnojez",
-      "skill": 1.267,
-      "maps": 80
-     },
-     {
-      "id": 18506,
-      "nick": "S1ren",
-      "skill": 1.203,
-      "maps": 80
-     },
-     {
-      "id": 15662,
-      "nick": "zorte",
-      "skill": 1.185,
-      "maps": 80
-     },
-     {
-      "id": 20357,
-      "nick": "d1Ledez",
+      "id": 20423,
+      "nick": "zont1x",
       "skill": 1.13,
-      "maps": 80
-     },
-     {
-      "id": 11840,
-      "nick": "Boombl4",
-      "skill": 1.102,
       "maps": 80
      }
     ]
@@ -240,19 +91,19 @@
      }
     ]
    },
-   "p_team1": 0.5691,
+   "p_team1": 0.671,
    "factors": [
     {
      "label": "Map pool and expected veto",
-     "value": "60% series win on likely maps",
+     "value": "76% series win on likely maps",
      "favors": "team1",
-     "weight": 0.132
+     "weight": 0.385
     },
     {
      "label": "Supporting cast (other four players)",
-     "value": "+0.03",
+     "value": "+0.04",
      "favors": "team1",
-     "weight": 0.116
+     "weight": 0.126
     },
     {
      "label": "Maps played in the last 7 days",
@@ -263,208 +114,59 @@
    ],
    "maps": [
     {
+     "map": "Dust2",
+     "p_played": 0.667,
+     "p_team1": 0.638
+    },
+    {
      "map": "Ancient",
-     "p_played": 0.647,
-     "p_team1": 0.546
+     "p_played": 0.653,
+     "p_team1": 0.635
     },
     {
      "map": "Anubis",
-     "p_played": 0.607,
-     "p_team1": 0.553
-    },
-    {
-     "map": "Nuke",
-     "p_played": 0.517,
-     "p_team1": 0.543
-    },
-    {
-     "map": "Mirage",
-     "p_played": 0.45,
-     "p_team1": 0.555
+     "p_played": 0.493,
+     "p_team1": 0.644
     },
     {
      "map": "Cache",
-     "p_played": 0.39,
-     "p_team1": 0.554
+     "p_played": 0.437,
+     "p_team1": 0.642
     },
     {
-     "map": "Dust2",
-     "p_played": 0.36,
-     "p_team1": 0.553
+     "map": "Mirage",
+     "p_played": 0.41,
+     "p_team1": 0.649
+    },
+    {
+     "map": "Nuke",
+     "p_played": 0.31,
+     "p_team1": 0.636
     },
     {
      "map": "Inferno",
      "p_played": 0.03,
-     "p_team1": 0.556
+     "p_team1": 0.637
     }
    ],
-   "hltv_url": "https://www.hltv.org/matches/2400757/x"
+   "hltv_url": "https://www.hltv.org/matches/2400764/x"
   },
   {
-   "match_id": 2400758,
-   "start_time": "2026-12-02T06:30:00Z",
+   "match_id": 2400765,
+   "start_time": "2026-12-03T04:00:00Z",
    "event": {
     "id": 8302,
     "name": "PGL Major Singapore 2026",
     "is_major": true
    },
-   "stage": "Veto simulation starts · 21% starts · 79% Spirit starts Astralis starts Confidence ? 1. Spirit removes Inferno 96% 2. Astralis removes Anubis 91% 3. Spirit picks Nuke 32% 4. Astralis picks Ancient 29% 5. Astralis removes Mirage 45% 6. Spirit removes Cache 36% 7. Dust2 is left over 37% Nuke, Ancient and Dust2 played in 16% of simulations 1. Astralis removes Anubis 92% 2. Spirit removes Inferno 96% 3. Astralis picks Ancient 35% 4. Spirit picks Nuke 29% 5. Spirit removes Cache 43% 6. Astralis removes Mirage 38% 7. Dust2 is left over 30% Ancient, Nuke and Dust2 played in 18% of simulations Map chances ? Ancient 82% Dust2 64% Cache 55% Nuke 50% Mirage 42% Anubis 4% Inferno 3% How often this step happens just as shown, in 1000 simulated vetoes this team starts How likely each map is to be played at all in this match, in any order: the share of simulated vetoes that play it, whichever team starts. Unlike the veto shown, it counts every way the veto can go Best of 3 (LAN) * Swiss round 1",
-   "best_of": 3,
-   "lan": true,
-   "team1": {
-    "id": 7020,
-    "name": "Spirit",
-    "hltv_rank": 3,
-    "vrs_rank": 4,
-    "elo": 1727,
-    "players": [
-     {
-      "id": 21167,
-      "nick": "donk",
-      "skill": 1.365,
-      "maps": 80
-     },
-     {
-      "id": 16920,
-      "nick": "sh1ro",
-      "skill": 1.214,
-      "maps": 80
-     },
-     {
-      "id": 19808,
-      "nick": "tN1R",
-      "skill": 1.153,
-      "maps": 80
-     },
-     {
-      "id": 18317,
-      "nick": "magixx",
-      "skill": 1.134,
-      "maps": 80
-     },
-     {
-      "id": 20423,
-      "nick": "zont1x",
-      "skill": 1.13,
-      "maps": 80
-     }
-    ]
-   },
-   "team2": {
-    "id": 6665,
-    "name": "Astralis",
-    "hltv_rank": 21,
-    "vrs_rank": 17,
-    "elo": 1552,
-    "players": [
-     {
-      "id": 20304,
-      "nick": "Staehr",
-      "skill": 1.193,
-      "maps": 80
-     },
-     {
-      "id": 21217,
-      "nick": "ryu",
-      "skill": 1.157,
-      "maps": 80
-     },
-     {
-      "id": 16726,
-      "nick": "phzy",
-      "skill": 1.123,
-      "maps": 80
-     },
-     {
-      "id": 20417,
-      "nick": "Anlelele",
-      "skill": 1.069,
-      "maps": 7
-     },
-     {
-      "id": 16820,
-      "nick": "siuhy",
-      "skill": 0.941,
-      "maps": 80
-     }
-    ]
-   },
-   "p_team1": 0.7414,
-   "factors": [
-    {
-     "label": "Map pool and expected veto",
-     "value": "83% series win on likely maps",
-     "favors": "team1",
-     "weight": 0.526
-    },
-    {
-     "label": "Supporting cast (other four players)",
-     "value": "+0.09",
-     "favors": "team1",
-     "weight": 0.298
-    },
-    {
-     "label": "Maps played in the last 7 days",
-     "value": "-7",
-     "favors": "team1",
-     "weight": 0.051
-    }
-   ],
-   "maps": [
-    {
-     "map": "Ancient",
-     "p_played": 0.863,
-     "p_team1": 0.699
-    },
-    {
-     "map": "Dust2",
-     "p_played": 0.563,
-     "p_team1": 0.694
-    },
-    {
-     "map": "Mirage",
-     "p_played": 0.42,
-     "p_team1": 0.702
-    },
-    {
-     "map": "Nuke",
-     "p_played": 0.4,
-     "p_team1": 0.707
-    },
-    {
-     "map": "Cache",
-     "p_played": 0.383,
-     "p_team1": 0.697
-    },
-    {
-     "map": "Anubis",
-     "p_played": 0.223,
-     "p_team1": 0.704
-    },
-    {
-     "map": "Inferno",
-     "p_played": 0.147,
-     "p_team1": 0.698
-    }
-   ],
-   "hltv_url": "https://www.hltv.org/matches/2400758/x"
-  },
-  {
-   "match_id": 2400759,
-   "start_time": "2026-12-02T06:30:00Z",
-   "event": {
-    "id": 8302,
-    "name": "PGL Major Singapore 2026",
-    "is_major": true
-   },
-   "stage": "Veto simulation starts · 21% starts · 79% MOUZ starts FUT starts Confidence ? 1. MOUZ removes Anubis 92% 2. FUT removes Inferno 78% 3. MOUZ picks Mirage 53% 4. FUT picks Cache 58% 5. FUT removes Ancient 30% 6. MOUZ removes Dust2 39% 7. Nuke is left over 28% Mirage, Cache and Nuke played in 29% of simulations 1. FUT removes Inferno 79% 2. MOUZ removes Anubis 94% 3. FUT picks Cache 55% 4. MOUZ picks Mirage 54% 5. MOUZ removes Dust2 40% 6. FUT removes Ancient 23% 7. Nuke is left over 20% Cache, Mirage and Nuke played in 25% of simulations Map chances ? Mirage 77% Cache 75% Nuke 59% Dust2 44% Ancient 35% Inferno 8% Anubis 2% How often this step happens just as shown, in 1000 simulated vetoes this team starts How likely each map is to be played at all in this match, in any order: the share of simulated vetoes that play it, whichever team starts. Unlike the veto shown, it counts every way the veto can go Best of 3 (LAN) * Swiss round 1",
+   "stage": "Best of 3 (LAN) * Swiss round 2 (teams with a 0-1 record)",
    "best_of": 3,
    "lan": true,
    "team1": {
     "id": 4494,
     "name": "MOUZ",
     "hltv_rank": 2,
-    "vrs_rank": 1,
+    "vrs_rank": 2,
     "elo": 1773,
     "players": [
      {
@@ -500,10 +202,120 @@
     ]
    },
    "team2": {
+    "id": 8474,
+    "name": "100 Thieves",
+    "hltv_rank": 24,
+    "vrs_rank": 18,
+    "elo": 1517,
+    "players": [
+     {
+      "id": 23397,
+      "nick": "poiii",
+      "skill": 1.148,
+      "maps": 20
+     },
+     {
+      "id": 8183,
+      "nick": "rain",
+      "skill": 1.131,
+      "maps": 80
+     },
+     {
+      "id": 7592,
+      "nick": "device",
+      "skill": 1.128,
+      "maps": 80
+     },
+     {
+      "id": 21816,
+      "nick": "Gizmy",
+      "skill": 1.046,
+      "maps": 65
+     },
+     {
+      "id": 22695,
+      "nick": "sirah",
+      "skill": 1.022,
+      "maps": 20
+     }
+    ]
+   },
+   "p_team1": 0.8509,
+   "factors": [
+    {
+     "label": "Map pool and expected veto",
+     "value": "93% series win on likely maps",
+     "favors": "team1",
+     "weight": 0.834
+    },
+    {
+     "label": "Supporting cast (other four players)",
+     "value": "+0.16",
+     "favors": "team1",
+     "weight": 0.572
+    },
+    {
+     "label": "Maps played in the last 7 days",
+     "value": "-14",
+     "favors": "team1",
+     "weight": 0.102
+    }
+   ],
+   "maps": [
+    {
+     "map": "Dust2",
+     "p_played": 0.697,
+     "p_team1": 0.796
+    },
+    {
+     "map": "Inferno",
+     "p_played": 0.59,
+     "p_team1": 0.802
+    },
+    {
+     "map": "Nuke",
+     "p_played": 0.53,
+     "p_team1": 0.806
+    },
+    {
+     "map": "Mirage",
+     "p_played": 0.51,
+     "p_team1": 0.797
+    },
+    {
+     "map": "Ancient",
+     "p_played": 0.3,
+     "p_team1": 0.8
+    },
+    {
+     "map": "Cache",
+     "p_played": 0.287,
+     "p_team1": 0.8
+    },
+    {
+     "map": "Anubis",
+     "p_played": 0.087,
+     "p_team1": 0.803
+    }
+   ],
+   "hltv_url": "https://www.hltv.org/matches/2400765/x"
+  },
+  {
+   "match_id": 2400766,
+   "start_time": "2026-12-03T06:30:00Z",
+   "event": {
+    "id": 8302,
+    "name": "PGL Major Singapore 2026",
+    "is_major": true
+   },
+   "stage": "Best of 3 (LAN) * Swiss round 2 (teams with a 1-0 record)",
+   "best_of": 3,
+   "lan": true,
+   "team1": {
     "id": 13286,
     "name": "FUT",
     "hltv_rank": 11,
-    "vrs_rank": 10,
+    "vrs_rank": 9,
     "elo": 1654,
     "players": [
      {
@@ -534,116 +346,6 @@
       "id": 22203,
       "nick": "Krabeni",
       "skill": 1.155,
-      "maps": 80
-     }
-    ]
-   },
-   "p_team1": 0.6701,
-   "factors": [
-    {
-     "label": "Map pool and expected veto",
-     "value": "71% series win on likely maps",
-     "favors": "team1",
-     "weight": 0.301
-    },
-    {
-     "label": "Supporting cast (other four players)",
-     "value": "+0.06",
-     "favors": "team1",
-     "weight": 0.224
-    },
-    {
-     "label": "Maps played in the last 7 days",
-     "value": "-4",
-     "favors": "team1",
-     "weight": 0.029
-    }
-   ],
-   "maps": [
-    {
-     "map": "Mirage",
-     "p_played": 0.877,
-     "p_team1": 0.642
-    },
-    {
-     "map": "Nuke",
-     "p_played": 0.633,
-     "p_team1": 0.642
-    },
-    {
-     "map": "Ancient",
-     "p_played": 0.613,
-     "p_team1": 0.648
-    },
-    {
-     "map": "Cache",
-     "p_played": 0.387,
-     "p_team1": 0.636
-    },
-    {
-     "map": "Dust2",
-     "p_played": 0.23,
-     "p_team1": 0.639
-    },
-    {
-     "map": "Inferno",
-     "p_played": 0.157,
-     "p_team1": 0.641
-    },
-    {
-     "map": "Anubis",
-     "p_played": 0.103,
-     "p_team1": 0.641
-    }
-   ],
-   "hltv_url": "https://www.hltv.org/matches/2400759/x"
-  },
-  {
-   "match_id": 2400760,
-   "start_time": "2026-12-02T09:00:00Z",
-   "event": {
-    "id": 8302,
-    "name": "PGL Major Singapore 2026",
-    "is_major": true
-   },
-   "stage": "Veto simulation starts · 21% starts · 79% Vitality starts G2 starts Confidence ? 1. Vitality removes Ancient 98% 2. G2 removes Cache 59% 3. Vitality picks Dust2 40% 4. G2 picks Mirage 43% 5. G2 removes Nuke 42% 6. Vitality removes Anubis 35% 7. Inferno is left over 25% Dust2, Mirage and Inferno played in 34% of simulations 1. G2 removes Cache 59% 2. Vitality removes Ancient 99% 3. G2 picks Inferno 39% 4. Vitality picks Dust2 42% 5. Vitality removes Anubis 48% 6. G2 removes Nuke 28% 7. Mirage is left over 29% Inferno, Dust2 and Mirage played in 36% of simulations Map chances ? Inferno 79% Dust2 76% Mirage 73% Anubis 28% Cache 23% Nuke 18% Ancient 1% How often this step happens just as shown, in 1000 simulated vetoes this team starts How likely each map is to be played at all in this match, in any order: the share of simulated vetoes that play it, whichever team starts. Unlike the veto shown, it counts every way the veto can go Best of 3 (LAN) * Swiss round 1",
-   "best_of": 3,
-   "lan": true,
-   "team1": {
-    "id": 9565,
-    "name": "Vitality",
-    "hltv_rank": 4,
-    "vrs_rank": 3,
-    "elo": 1777,
-    "players": [
-     {
-      "id": 11893,
-      "nick": "ZywOo",
-      "skill": 1.367,
-      "maps": 80
-     },
-     {
-      "id": 11816,
-      "nick": "ropz",
-      "skill": 1.303,
-      "maps": 80
-     },
-     {
-      "id": 16693,
-      "nick": "flameZ",
-      "skill": 1.288,
-      "maps": 80
-     },
-     {
-      "id": 18462,
-      "nick": "mezii",
-      "skill": 1.213,
-      "maps": 80
-     },
-     {
-      "id": 7322,
-      "nick": "apEX",
-      "skill": 1.057,
       "maps": 80
      }
     ]
@@ -687,82 +389,121 @@
      }
     ]
    },
-   "p_team1": 0.7565,
+   "p_team1": 0.6383,
    "factors": [
     {
      "label": "Map pool and expected veto",
-     "value": "83% series win on likely maps",
+     "value": "71% series win on likely maps",
      "favors": "team1",
-     "weight": 0.52
+     "weight": 0.289
     },
     {
      "label": "Supporting cast (other four players)",
-     "value": "+0.10",
+     "value": "+0.07",
      "favors": "team1",
-     "weight": 0.345
+     "weight": 0.228
     },
     {
-     "label": "Maps played in the last 7 days",
-     "value": "-4",
-     "favors": "team1",
-     "weight": 0.029
+     "label": "Strength on the expected maps",
+     "value": "+56 Elo",
+     "favors": "team2",
+     "weight": -0.051
     }
    ],
    "maps": [
     {
-     "map": "Inferno",
-     "p_played": 0.927,
-     "p_team1": 0.723
-    },
-    {
-     "map": "Dust2",
-     "p_played": 0.747,
-     "p_team1": 0.721
+     "map": "Ancient",
+     "p_played": 0.877,
+     "p_team1": 0.602
     },
     {
      "map": "Mirage",
-     "p_played": 0.483,
-     "p_team1": 0.718
-    },
-    {
-     "map": "Cache",
-     "p_played": 0.36,
-     "p_team1": 0.724
+     "p_played": 0.747,
+     "p_team1": 0.598
     },
     {
      "map": "Anubis",
-     "p_played": 0.273,
-     "p_team1": 0.72
+     "p_played": 0.407,
+     "p_team1": 0.6
     },
     {
-     "map": "Ancient",
-     "p_played": 0.137,
-     "p_team1": 0.719
+     "map": "Dust2",
+     "p_played": 0.373,
+     "p_team1": 0.606
+    },
+    {
+     "map": "Cache",
+     "p_played": 0.343,
+     "p_team1": 0.616
+    },
+    {
+     "map": "Inferno",
+     "p_played": 0.167,
+     "p_team1": 0.611
     },
     {
      "map": "Nuke",
-     "p_played": 0.073,
-     "p_team1": 0.723
+     "p_played": 0.087,
+     "p_team1": 0.602
     }
    ],
-   "hltv_url": "https://www.hltv.org/matches/2400760/x"
+   "hltv_url": "https://www.hltv.org/matches/2400766/x"
   },
   {
-   "match_id": 2400761,
-   "start_time": "2026-12-02T09:00:00Z",
+   "match_id": 2400767,
+   "start_time": "2026-12-03T06:30:00Z",
    "event": {
     "id": 8302,
     "name": "PGL Major Singapore 2026",
     "is_major": true
    },
-   "stage": "Veto simulation starts · 79% starts · 21% Legacy starts Natus Vincere starts Confidence ? 1. Legacy removes Anubis 85% 2. Natus Vincere removes Dust2 62% 3. Legacy picks Mirage 61% 4. Natus Vincere picks Ancient 40% 5. Natus Vincere removes Nuke 43% 6. Legacy removes Cache 21% 7. Inferno is left over 20% Mirage, Ancient and Inferno played in 23% of simulations 1. Natus Vincere removes Dust2 62% 2. Legacy removes Anubis 86% 3. Natus Vincere picks Ancient 42% 4. Legacy picks Mirage 56% 5. Legacy removes Cache 27% 6. Natus Vincere removes Nuke 37% 7. Inferno is left over 25% Ancient, Mirage and Inferno played in 28% of simulations Map chances ? Mirage 80% Inferno 66% Ancient 63% Cache 36% Nuke 26% Dust2 25% Anubis 4% How often this step happens just as shown, in 1000 simulated vetoes this team starts How likely each map is to be played at all in this match, in any order: the share of simulated vetoes that play it, whichever team starts. Unlike the veto shown, it counts every way the veto can go Best of 3 (LAN) * Swiss round 1",
+   "stage": "Best of 3 (LAN) * Swiss round 2 (teams with a 0-1 record)",
    "best_of": 3,
    "lan": true,
    "team1": {
+    "id": 12394,
+    "name": "BETBOOM",
+    "hltv_rank": 7,
+    "vrs_rank": 5,
+    "elo": 1614,
+    "players": [
+     {
+      "id": 21667,
+      "nick": "Magnojez",
+      "skill": 1.267,
+      "maps": 80
+     },
+     {
+      "id": 18506,
+      "nick": "S1ren",
+      "skill": 1.203,
+      "maps": 80
+     },
+     {
+      "id": 15662,
+      "nick": "zorte",
+      "skill": 1.185,
+      "maps": 80
+     },
+     {
+      "id": 20357,
+      "nick": "d1Ledez",
+      "skill": 1.13,
+      "maps": 80
+     },
+     {
+      "id": 11840,
+      "nick": "Boombl4",
+      "skill": 1.102,
+      "maps": 80
+     }
+    ]
+   },
+   "team2": {
     "id": 12468,
     "name": "Legacy",
     "hltv_rank": 14,
-    "vrs_rank": 15,
+    "vrs_rank": 16,
     "elo": 1558,
     "players": [
      {
@@ -797,300 +538,112 @@
      }
     ]
    },
-   "team2": {
-    "id": 4608,
-    "name": "Natus Vincere",
-    "hltv_rank": 8,
+   "p_team1": 0.6451,
+   "factors": [
+    {
+     "label": "Supporting cast (other four players)",
+     "value": "+0.08",
+     "favors": "team1",
+     "weight": 0.266
+    },
+    {
+     "label": "Map pool and expected veto",
+     "value": "69% series win on likely maps",
+     "favors": "team1",
+     "weight": 0.259
+    },
+    {
+     "label": "Player form (avg rating, last 10 maps)",
+     "value": "+0.07",
+     "favors": "team1",
+     "weight": 0.048
+    }
+   ],
+   "maps": [
+    {
+     "map": "Mirage",
+     "p_played": 0.773,
+     "p_team1": 0.606
+    },
+    {
+     "map": "Dust2",
+     "p_played": 0.707,
+     "p_team1": 0.609
+    },
+    {
+     "map": "Ancient",
+     "p_played": 0.57,
+     "p_team1": 0.607
+    },
+    {
+     "map": "Nuke",
+     "p_played": 0.523,
+     "p_team1": 0.607
+    },
+    {
+     "map": "Cache",
+     "p_played": 0.183,
+     "p_team1": 0.606
+    },
+    {
+     "map": "Inferno",
+     "p_played": 0.123,
+     "p_team1": 0.617
+    },
+    {
+     "map": "Anubis",
+     "p_played": 0.12,
+     "p_team1": 0.603
+    }
+   ],
+   "hltv_url": "https://www.hltv.org/matches/2400767/x"
+  },
+  {
+   "match_id": 2400768,
+   "start_time": "2026-12-03T09:00:00Z",
+   "event": {
+    "id": 8302,
+    "name": "PGL Major Singapore 2026",
+    "is_major": true
+   },
+   "stage": "Best of 3 (LAN) * Swiss round 2 (teams with a 1-0 record)",
+   "best_of": 3,
+   "lan": true,
+   "team1": {
+    "id": 11283,
+    "name": "Falcons",
+    "hltv_rank": 5,
     "vrs_rank": 7,
     "elo": 1688,
     "players": [
      {
-      "id": 20127,
-      "nick": "w0nderful",
-      "skill": 1.325,
+      "id": 19230,
+      "nick": "m0NESY",
+      "skill": 1.339,
       "maps": 80
      },
      {
-      "id": 18987,
-      "nick": "b1t",
-      "skill": 1.307,
+      "id": 24177,
+      "nick": "kyousuke",
+      "skill": 1.241,
       "maps": 80
      },
      {
-      "id": 22673,
-      "nick": "makazze",
-      "skill": 1.23,
+      "id": 3741,
+      "nick": "NiKo",
+      "skill": 1.226,
       "maps": 80
      },
      {
-      "id": 14759,
-      "nick": "iM",
-      "skill": 1.141,
+      "id": 12018,
+      "nick": "TeSeS",
+      "skill": 1.156,
       "maps": 80
      },
      {
-      "id": 9816,
-      "nick": "Aleksib",
-      "skill": 1.081,
-      "maps": 80
-     }
-    ]
-   },
-   "p_team1": 0.274,
-   "factors": [
-    {
-     "label": "Supporting cast (other four players)",
-     "value": "-0.11",
-     "favors": "team2",
-     "weight": -0.386
-    },
-    {
-     "label": "Map pool and expected veto",
-     "value": "24% series win on likely maps",
-     "favors": "team2",
-     "weight": -0.381
-    },
-    {
-     "label": "Player form (avg rating, last 10 maps)",
-     "value": "-0.19",
-     "favors": "team2",
-     "weight": -0.126
-    }
-   ],
-   "maps": [
-    {
-     "map": "Mirage",
-     "p_played": 0.757,
-     "p_team1": 0.322
-    },
-    {
-     "map": "Ancient",
-     "p_played": 0.61,
-     "p_team1": 0.317
-    },
-    {
-     "map": "Inferno",
-     "p_played": 0.59,
-     "p_team1": 0.318
-    },
-    {
-     "map": "Cache",
-     "p_played": 0.453,
-     "p_team1": 0.324
-    },
-    {
-     "map": "Dust2",
-     "p_played": 0.377,
-     "p_team1": 0.328
-    },
-    {
-     "map": "Nuke",
-     "p_played": 0.133,
-     "p_team1": 0.315
-    },
-    {
-     "map": "Anubis",
-     "p_played": 0.08,
-     "p_team1": 0.325
-    }
-   ],
-   "hltv_url": "https://www.hltv.org/matches/2400761/x"
-  },
-  {
-   "match_id": 2400762,
-   "start_time": "2026-12-02T11:30:00Z",
-   "event": {
-    "id": 8302,
-    "name": "PGL Major Singapore 2026",
-    "is_major": true
-   },
-   "stage": "Veto simulation starts · 21% starts · 79% FURIA starts Ninjas in Pyjamas starts Confidence ? 1. FURIA removes Ancient 26% 2. Ninjas in Pyjamas removes Anubis 25% 3. FURIA picks Dust2 40% 4. Ninjas in Pyjamas picks Nuke 25% 5. Ninjas in Pyjamas removes Inferno 27% 6. FURIA removes Cache 21% 7. Mirage is left over 33% Dust2, Nuke and Mirage played in 10% of simulations 1. Ninjas in Pyjamas removes Anubis 46% 2. FURIA removes Ancient 39% 3. Ninjas in Pyjamas picks Nuke 29% 4. FURIA picks Dust2 44% 5. FURIA removes Cache 24% 6. Ninjas in Pyjamas removes Inferno 29% 7. Mirage is left over 34% Nuke, Dust2 and Mirage played in 13% of simulations Map chances ? Nuke 58% Mirage 57% Ancient 48% Dust2 46% Inferno 45% Cache 40% Anubis 5% How often this step happens just as shown, in 1000 simulated vetoes this team starts How likely each map is to be played at all in this match, in any order: the share of simulated vetoes that play it, whichever team starts. Unlike the veto shown, it counts every way the veto can go Best of 3 (LAN) * Swiss round 1",
-   "best_of": 3,
-   "lan": true,
-   "team1": {
-    "id": 8297,
-    "name": "FURIA",
-    "hltv_rank": 1,
-    "vrs_rank": 2,
-    "elo": 1743,
-    "players": [
-     {
-      "id": 15631,
-      "nick": "KSCERATO",
-      "skill": 1.356,
-      "maps": 80
-     },
-     {
-      "id": 24144,
-      "nick": "molodoy",
-      "skill": 1.313,
-      "maps": 80
-     },
-     {
-      "id": 13915,
-      "nick": "YEKINDAR",
-      "skill": 1.273,
-      "maps": 80
-     },
-     {
-      "id": 12553,
-      "nick": "yuurih",
-      "skill": 1.167,
-      "maps": 80
-     },
-     {
-      "id": 2023,
-      "nick": "FalleN",
-      "skill": 1.108,
-      "maps": 80
-     }
-    ]
-   },
-   "team2": {
-    "id": 4411,
-    "name": "Ninjas in Pyjamas",
-    "hltv_rank": 18,
-    "vrs_rank": 14,
-    "elo": 1513,
-    "players": [
-     {
-      "id": 23372,
-      "nick": "xKacpersky",
-      "skill": 1.159,
-      "maps": 80
-     },
-     {
-      "id": 20878,
-      "nick": "adamb",
-      "skill": 1.113,
-      "maps": 28
-     },
-     {
-      "id": 10994,
-      "nick": "stavn",
-      "skill": 1.108,
-      "maps": 80
-     },
-     {
-      "id": 19899,
-      "nick": "Krimbo",
-      "skill": 1.089,
-      "maps": 80
-     },
-     {
-      "id": 14148,
-      "nick": "sjuush",
-      "skill": 1.08,
-      "maps": 80
-     }
-    ]
-   },
-   "p_team1": 0.8036,
-   "factors": [
-    {
-     "label": "Map pool and expected veto",
-     "value": "89% series win on likely maps",
-     "favors": "team1",
-     "weight": 0.698
-    },
-    {
-     "label": "Supporting cast (other four players)",
-     "value": "+0.12",
-     "favors": "team1",
-     "weight": 0.411
-    },
-    {
-     "label": "Player form (avg rating, last 10 maps)",
-     "value": "+0.12",
-     "favors": "team1",
-     "weight": 0.077
-    }
-   ],
-   "maps": [
-    {
-     "map": "Nuke",
-     "p_played": 0.88,
-     "p_team1": 0.744
-    },
-    {
-     "map": "Mirage",
-     "p_played": 0.557,
-     "p_team1": 0.739
-    },
-    {
-     "map": "Cache",
-     "p_played": 0.47,
-     "p_team1": 0.755
-    },
-    {
-     "map": "Ancient",
-     "p_played": 0.41,
-     "p_team1": 0.757
-    },
-    {
-     "map": "Inferno",
-     "p_played": 0.357,
-     "p_team1": 0.739
-    },
-    {
-     "map": "Dust2",
-     "p_played": 0.21,
-     "p_team1": 0.745
-    },
-    {
-     "map": "Anubis",
-     "p_played": 0.117,
-     "p_team1": 0.745
-    }
-   ],
-   "hltv_url": "https://www.hltv.org/matches/2400762/x"
-  },
-  {
-   "match_id": 2400763,
-   "start_time": "2026-12-02T11:30:00Z",
-   "event": {
-    "id": 8302,
-    "name": "PGL Major Singapore 2026",
-    "is_major": true
-   },
-   "stage": "Veto simulation starts · 21% starts · 79% Aurora starts 1win starts Confidence ? 1. Aurora removes Ancient 62% 2. 1win removes Nuke 90% 3. Aurora picks Anubis 77% 4. 1win picks Dust2 42% 5. 1win removes Inferno 67% 6. Aurora removes Mirage 34% 7. Cache is left over 28% Anubis, Dust2 and Cache played in 29% of simulations 1. 1win removes Nuke 90% 2. Aurora removes Ancient 65% 3. 1win picks Dust2 43% 4. Aurora picks Anubis 78% 5. Aurora removes Mirage 27% 6. 1win removes Inferno 45% 7. Cache is left over 31% Dust2, Anubis and Cache played in 30% of simulations Map chances ? Anubis 80% Dust2 72% Cache 62% Mirage 50% Inferno 16% Ancient 14% Nuke 6% How often this step happens just as shown, in 1000 simulated vetoes this team starts How likely each map is to be played at all in this match, in any order: the share of simulated vetoes that play it, whichever team starts. Unlike the veto shown, it counts every way the veto can go Best of 3 (LAN) * Swiss round 1",
-   "best_of": 3,
-   "lan": true,
-   "team1": {
-    "id": 11861,
-    "name": "Aurora",
-    "hltv_rank": 6,
-    "vrs_rank": 6,
-    "elo": 1633,
-    "players": [
-     {
-      "id": 18850,
-      "nick": "Jimpphat",
-      "skill": 1.196,
-      "maps": 80
-     },
-     {
-      "id": 21243,
-      "nick": "Wicadia",
-      "skill": 1.151,
-      "maps": 80
-     },
-     {
-      "id": 8574,
-      "nick": "woxic",
-      "skill": 1.118,
-      "maps": 80
-     },
-     {
-      "id": 7938,
-      "nick": "XANTARES",
-      "skill": 1.071,
-      "maps": 80
-     },
-     {
-      "id": 19677,
-      "nick": "kyxsan",
-      "skill": 1.042,
+      "id": 429,
+      "nick": "karrigan",
+      "skill": 0.972,
       "maps": 80
      }
     ]
@@ -1134,19 +687,19 @@
      }
     ]
    },
-   "p_team1": 0.5378,
+   "p_team1": 0.6627,
    "factors": [
     {
      "label": "Map pool and expected veto",
-     "value": "67% series win on likely maps",
+     "value": "73% series win on likely maps",
      "favors": "team1",
-     "weight": 0.239
+     "weight": 0.333
     },
     {
-     "label": "Player form (avg rating, last 10 maps)",
-     "value": "-0.22",
-     "favors": "team2",
-     "weight": -0.141
+     "label": "Supporting cast (other four players)",
+     "value": "+0.05",
+     "favors": "team1",
+     "weight": 0.176
     },
     {
      "label": "Maps played in the last 7 days",
@@ -1158,41 +711,488 @@
    "maps": [
     {
      "map": "Dust2",
-     "p_played": 0.713,
-     "p_team1": 0.535
+     "p_played": 0.953,
+     "p_team1": 0.636
     },
     {
      "map": "Anubis",
-     "p_played": 0.683,
-     "p_team1": 0.534
-    },
-    {
-     "map": "Cache",
-     "p_played": 0.617,
-     "p_team1": 0.536
+     "p_played": 0.663,
+     "p_team1": 0.638
     },
     {
      "map": "Mirage",
-     "p_played": 0.563,
-     "p_team1": 0.525
-    },
-    {
-     "map": "Inferno",
-     "p_played": 0.21,
-     "p_team1": 0.541
-    },
-    {
-     "map": "Nuke",
-     "p_played": 0.16,
-     "p_team1": 0.53
+     "p_played": 0.52,
+     "p_team1": 0.628
     },
     {
      "map": "Ancient",
-     "p_played": 0.053,
-     "p_team1": 0.531
+     "p_played": 0.323,
+     "p_team1": 0.634
+    },
+    {
+     "map": "Inferno",
+     "p_played": 0.29,
+     "p_team1": 0.64
+    },
+    {
+     "map": "Cache",
+     "p_played": 0.147,
+     "p_team1": 0.628
+    },
+    {
+     "map": "Nuke",
+     "p_played": 0.103,
+     "p_team1": 0.627
     }
    ],
-   "hltv_url": "https://www.hltv.org/matches/2400763/x"
+   "hltv_url": "https://www.hltv.org/matches/2400768/x"
+  },
+  {
+   "match_id": 2400769,
+   "start_time": "2026-12-03T09:00:00Z",
+   "event": {
+    "id": 8302,
+    "name": "PGL Major Singapore 2026",
+    "is_major": true
+   },
+   "stage": "Best of 3 (LAN) * Swiss round 2 (teams with a 0-1 record)",
+   "best_of": 3,
+   "lan": true,
+   "team1": {
+    "id": 9565,
+    "name": "Vitality",
+    "hltv_rank": 4,
+    "vrs_rank": 4,
+    "elo": 1777,
+    "players": [
+     {
+      "id": 11893,
+      "nick": "ZywOo",
+      "skill": 1.367,
+      "maps": 80
+     },
+     {
+      "id": 11816,
+      "nick": "ropz",
+      "skill": 1.303,
+      "maps": 80
+     },
+     {
+      "id": 16693,
+      "nick": "flameZ",
+      "skill": 1.288,
+      "maps": 80
+     },
+     {
+      "id": 18462,
+      "nick": "mezii",
+      "skill": 1.213,
+      "maps": 80
+     },
+     {
+      "id": 7322,
+      "nick": "apEX",
+      "skill": 1.057,
+      "maps": 80
+     }
+    ]
+   },
+   "team2": {
+    "id": 6665,
+    "name": "Astralis",
+    "hltv_rank": 21,
+    "vrs_rank": 17,
+    "elo": 1552,
+    "players": [
+     {
+      "id": 20304,
+      "nick": "Staehr",
+      "skill": 1.193,
+      "maps": 80
+     },
+     {
+      "id": 21217,
+      "nick": "ryu",
+      "skill": 1.157,
+      "maps": 80
+     },
+     {
+      "id": 16726,
+      "nick": "phzy",
+      "skill": 1.123,
+      "maps": 80
+     },
+     {
+      "id": 20417,
+      "nick": "Anlelele",
+      "skill": 1.069,
+      "maps": 7
+     },
+     {
+      "id": 16820,
+      "nick": "siuhy",
+      "skill": 0.941,
+      "maps": 80
+     }
+    ]
+   },
+   "p_team1": 0.8125,
+   "factors": [
+    {
+     "label": "Map pool and expected veto",
+     "value": "87% series win on likely maps",
+     "favors": "team1",
+     "weight": 0.64
+    },
+    {
+     "label": "Supporting cast (other four players)",
+     "value": "+0.14",
+     "favors": "team1",
+     "weight": 0.499
+    },
+    {
+     "label": "Maps played in the last 7 days",
+     "value": "-7",
+     "favors": "team1",
+     "weight": 0.051
+    }
+   ],
+   "maps": [
+    {
+     "map": "Inferno",
+     "p_played": 0.813,
+     "p_team1": 0.775
+    },
+    {
+     "map": "Cache",
+     "p_played": 0.68,
+     "p_team1": 0.771
+    },
+    {
+     "map": "Dust2",
+     "p_played": 0.407,
+     "p_team1": 0.768
+    },
+    {
+     "map": "Nuke",
+     "p_played": 0.38,
+     "p_team1": 0.781
+    },
+    {
+     "map": "Mirage",
+     "p_played": 0.277,
+     "p_team1": 0.772
+    },
+    {
+     "map": "Anubis",
+     "p_played": 0.233,
+     "p_team1": 0.778
+    },
+    {
+     "map": "Ancient",
+     "p_played": 0.21,
+     "p_team1": 0.776
+    }
+   ],
+   "hltv_url": "https://www.hltv.org/matches/2400769/x"
+  },
+  {
+   "match_id": 2400770,
+   "start_time": "2026-12-03T11:30:00Z",
+   "event": {
+    "id": 8302,
+    "name": "PGL Major Singapore 2026",
+    "is_major": true
+   },
+   "stage": "Best of 3 (LAN) * Swiss round 2 (teams with a 1-0 record)",
+   "best_of": 3,
+   "lan": true,
+   "team1": {
+    "id": 8297,
+    "name": "FURIA",
+    "hltv_rank": 1,
+    "vrs_rank": 1,
+    "elo": 1743,
+    "players": [
+     {
+      "id": 15631,
+      "nick": "KSCERATO",
+      "skill": 1.356,
+      "maps": 80
+     },
+     {
+      "id": 24144,
+      "nick": "molodoy",
+      "skill": 1.313,
+      "maps": 80
+     },
+     {
+      "id": 13915,
+      "nick": "YEKINDAR",
+      "skill": 1.273,
+      "maps": 80
+     },
+     {
+      "id": 12553,
+      "nick": "yuurih",
+      "skill": 1.167,
+      "maps": 80
+     },
+     {
+      "id": 2023,
+      "nick": "FalleN",
+      "skill": 1.108,
+      "maps": 80
+     }
+    ]
+   },
+   "team2": {
+    "id": 4608,
+    "name": "Natus Vincere",
+    "hltv_rank": 8,
+    "vrs_rank": 8,
+    "elo": 1688,
+    "players": [
+     {
+      "id": 20127,
+      "nick": "w0nderful",
+      "skill": 1.325,
+      "maps": 80
+     },
+     {
+      "id": 18987,
+      "nick": "b1t",
+      "skill": 1.307,
+      "maps": 80
+     },
+     {
+      "id": 22673,
+      "nick": "makazze",
+      "skill": 1.23,
+      "maps": 80
+     },
+     {
+      "id": 14759,
+      "nick": "iM",
+      "skill": 1.141,
+      "maps": 80
+     },
+     {
+      "id": 9816,
+      "nick": "Aleksib",
+      "skill": 1.081,
+      "maps": 80
+     }
+    ]
+   },
+   "p_team1": 0.6001,
+   "factors": [
+    {
+     "label": "Map pool and expected veto",
+     "value": "64% series win on likely maps",
+     "favors": "team1",
+     "weight": 0.187
+    },
+    {
+     "label": "Supporting cast (other four players)",
+     "value": "+0.03",
+     "favors": "team1",
+     "weight": 0.089
+    },
+    {
+     "label": "Maps played in the last 7 days",
+     "value": "-9",
+     "favors": "team1",
+     "weight": 0.066
+    }
+   ],
+   "maps": [
+    {
+     "map": "Mirage",
+     "p_played": 0.677,
+     "p_team1": 0.574
+    },
+    {
+     "map": "Inferno",
+     "p_played": 0.573,
+     "p_team1": 0.577
+    },
+    {
+     "map": "Cache",
+     "p_played": 0.547,
+     "p_team1": 0.576
+    },
+    {
+     "map": "Ancient",
+     "p_played": 0.46,
+     "p_team1": 0.573
+    },
+    {
+     "map": "Nuke",
+     "p_played": 0.37,
+     "p_team1": 0.568
+    },
+    {
+     "map": "Dust2",
+     "p_played": 0.243,
+     "p_team1": 0.572
+    },
+    {
+     "map": "Anubis",
+     "p_played": 0.13,
+     "p_team1": 0.571
+    }
+   ],
+   "hltv_url": "https://www.hltv.org/matches/2400770/x"
+  },
+  {
+   "match_id": 2400771,
+   "start_time": "2026-12-03T11:30:00Z",
+   "event": {
+    "id": 8302,
+    "name": "PGL Major Singapore 2026",
+    "is_major": true
+   },
+   "stage": "Best of 3 (LAN) * Swiss round 2 (teams with a 0-1 record)",
+   "best_of": 3,
+   "lan": true,
+   "team1": {
+    "id": 11861,
+    "name": "Aurora",
+    "hltv_rank": 6,
+    "vrs_rank": 6,
+    "elo": 1633,
+    "players": [
+     {
+      "id": 18850,
+      "nick": "Jimpphat",
+      "skill": 1.196,
+      "maps": 80
+     },
+     {
+      "id": 21243,
+      "nick": "Wicadia",
+      "skill": 1.151,
+      "maps": 80
+     },
+     {
+      "id": 8574,
+      "nick": "woxic",
+      "skill": 1.118,
+      "maps": 80
+     },
+     {
+      "id": 7938,
+      "nick": "XANTARES",
+      "skill": 1.071,
+      "maps": 80
+     },
+     {
+      "id": 19677,
+      "nick": "kyxsan",
+      "skill": 1.042,
+      "maps": 80
+     }
+    ]
+   },
+   "team2": {
+    "id": 4411,
+    "name": "Ninjas in Pyjamas",
+    "hltv_rank": 18,
+    "vrs_rank": 14,
+    "elo": 1513,
+    "players": [
+     {
+      "id": 23372,
+      "nick": "xKacpersky",
+      "skill": 1.159,
+      "maps": 80
+     },
+     {
+      "id": 20878,
+      "nick": "adamb",
+      "skill": 1.113,
+      "maps": 28
+     },
+     {
+      "id": 10994,
+      "nick": "stavn",
+      "skill": 1.108,
+      "maps": 80
+     },
+     {
+      "id": 19899,
+      "nick": "Krimbo",
+      "skill": 1.089,
+      "maps": 80
+     },
+     {
+      "id": 14148,
+      "nick": "sjuush",
+      "skill": 1.08,
+      "maps": 80
+     }
+    ]
+   },
+   "p_team1": 0.5829,
+   "factors": [
+    {
+     "label": "Map pool and expected veto",
+     "value": "76% series win on likely maps",
+     "favors": "team1",
+     "weight": 0.383
+    },
+    {
+     "label": "Player form (avg rating, last 10 maps)",
+     "value": "-0.24",
+     "favors": "team2",
+     "weight": -0.156
+    },
+    {
+     "label": "Maps played in the last 7 days",
+     "value": "-6",
+     "favors": "team1",
+     "weight": 0.044
+    }
+   ],
+   "maps": [
+    {
+     "map": "Nuke",
+     "p_played": 0.923,
+     "p_team1": 0.569
+    },
+    {
+     "map": "Mirage",
+     "p_played": 0.453,
+     "p_team1": 0.563
+    },
+    {
+     "map": "Cache",
+     "p_played": 0.443,
+     "p_team1": 0.586
+    },
+    {
+     "map": "Dust2",
+     "p_played": 0.413,
+     "p_team1": 0.577
+    },
+    {
+     "map": "Anubis",
+     "p_played": 0.41,
+     "p_team1": 0.573
+    },
+    {
+     "map": "Inferno",
+     "p_played": 0.24,
+     "p_team1": 0.566
+    },
+    {
+     "map": "Ancient",
+     "p_played": 0.117,
+     "p_team1": 0.578
+    }
+   ],
+   "hltv_url": "https://www.hltv.org/matches/2400771/x"
   }
  ]
 }
