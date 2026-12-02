@@ -1,7 +1,7 @@
 {
  "id": "walk-forward",
  "title": "Month by month: model vs baselines",
- "description": "Walk-forward backtest over 1375 S-tier matches: before each month the model is retrained on everything played earlier, then predicts that month's matches. Overall: model 67.3%, Elo 66.5%, higher HLTV rank 66.2%. The model's edge over the ranking is +1.1 points (95% interval -0.9 to +3.1), so it is not yet clearly better than the simple baselines. Single months are noisy; months with fewer than 15 matches are hidden.",
+ "description": "Walk-forward backtest over 1383 S-tier matches: before each month the model is retrained on everything played earlier, then predicts that month's matches. Overall: model 67.0%, Elo 66.4%, higher HLTV rank 66.2%. The model's edge over the ranking is +0.9 points (95% interval -1.2 to +2.9), so it is not yet clearly better than the simple baselines. Single months are noisy; months with fewer than 15 matches are hidden.",
  "chart": "line",
  "x": {
   "label": "Month",
@@ -38,7 +38,7 @@
     },
     {
      "month": "2025-06",
-     "accuracy": 0.632,
+     "accuracy": 0.623,
      "n": 106
     },
     {
@@ -48,7 +48,7 @@
     },
     {
      "month": "2025-08",
-     "accuracy": 0.607,
+     "accuracy": 0.571,
      "n": 28
     },
     {
@@ -68,7 +68,7 @@
     },
     {
      "month": "2025-12",
-     "accuracy": 0.551,
+     "accuracy": 0.531,
      "n": 49
     },
     {

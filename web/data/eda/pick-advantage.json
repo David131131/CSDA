@@ -18,38 +18,38 @@
    "points": [
     {
      "map": "All maps",
-     "win_rate": 0.531,
-     "n": 3858
+     "win_rate": 0.53,
+     "n": 3874
     },
     {
      "map": "Mirage",
-     "win_rate": 0.526,
-     "n": 683
+     "win_rate": 0.523,
+     "n": 688
     },
     {
      "map": "Dust2",
      "win_rate": 0.547,
-     "n": 601
+     "n": 602
     },
     {
      "map": "Inferno",
      "win_rate": 0.5,
-     "n": 586
+     "n": 588
     },
     {
      "map": "Nuke",
-     "win_rate": 0.522,
-     "n": 581
+     "win_rate": 0.521,
+     "n": 582
     },
     {
      "map": "Ancient",
      "win_rate": 0.544,
-     "n": 575
+     "n": 579
     },
     {
      "map": "Anubis",
-     "win_rate": 0.508,
-     "n": 323
+     "win_rate": 0.506,
+     "n": 324
     },
     {
      "map": "Overpass",
@@ -68,8 +68,8 @@
     },
     {
      "map": "Cache",
-     "win_rate": 0.474,
-     "n": 78
+     "win_rate": 0.475,
+     "n": 80
     }
    ]
   }

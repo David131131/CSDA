@@ -1,6 +1,374 @@
 {
- "generated_at": "2026-12-02T17:13:41Z",
+ "generated_at": "2026-12-02T17:33:49Z",
  "matches": [
+  {
+   "match_id": 2400762,
+   "start_time": "2026-12-02T13:00:00Z",
+   "event": {
+    "id": 8302,
+    "name": "PGL Major Singapore 2026",
+    "is_major": true
+   },
+   "best_of": 3,
+   "team1": {
+    "id": 8297,
+    "name": "FURIA"
+   },
+   "team2": {
+    "id": 4411,
+    "name": "Ninjas in Pyjamas"
+   },
+   "p_team1": 0.8313,
+   "winner": "team1",
+   "score": "2-0",
+   "correct": true,
+   "source": "backtest"
+  },
+  {
+   "match_id": 2400762,
+   "start_time": "2026-12-02T13:00:00Z",
+   "event": {
+    "id": 8302,
+    "name": "PGL Major Singapore 2026",
+    "is_major": true
+   },
+   "best_of": 3,
+   "team1": {
+    "id": 8297,
+    "name": "FURIA"
+   },
+   "team2": {
+    "id": 4411,
+    "name": "Ninjas in Pyjamas"
+   },
+   "p_team1": 0.8036,
+   "winner": "team1",
+   "score": "2-0",
+   "correct": true,
+   "source": "live"
+  },
+  {
+   "match_id": 2400763,
+   "start_time": "2026-12-02T11:40:00Z",
+   "event": {
+    "id": 8302,
+    "name": "PGL Major Singapore 2026",
+    "is_major": true
+   },
+   "best_of": 3,
+   "team1": {
+    "id": 11861,
+    "name": "Aurora"
+   },
+   "team2": {
+    "id": 10621,
+    "name": "1win"
+   },
+   "p_team1": 0.5104,
+   "winner": "team2",
+   "score": "0-2",
+   "correct": false,
+   "source": "backtest"
+  },
+  {
+   "match_id": 2400763,
+   "start_time": "2026-12-02T11:40:00Z",
+   "event": {
+    "id": 8302,
+    "name": "PGL Major Singapore 2026",
+    "is_major": true
+   },
+   "best_of": 3,
+   "team1": {
+    "id": 11861,
+    "name": "Aurora"
+   },
+   "team2": {
+    "id": 10621,
+    "name": "1win"
+   },
+   "p_team1": 0.5378,
+   "winner": "team2",
+   "score": "0-2",
+   "correct": false,
+   "source": "live"
+  },
+  {
+   "match_id": 2400760,
+   "start_time": "2026-12-02T09:30:00Z",
+   "event": {
+    "id": 8302,
+    "name": "PGL Major Singapore 2026",
+    "is_major": true
+   },
+   "best_of": 3,
+   "team1": {
+    "id": 9565,
+    "name": "Vitality"
+   },
+   "team2": {
+    "id": 5995,
+    "name": "G2"
+   },
+   "p_team1": 0.7455,
+   "winner": "team2",
+   "score": "1-2",
+   "correct": false,
+   "source": "backtest"
+  },
+  {
+   "match_id": 2400760,
+   "start_time": "2026-12-02T09:30:00Z",
+   "event": {
+    "id": 8302,
+    "name": "PGL Major Singapore 2026",
+    "is_major": true
+   },
+   "best_of": 3,
+   "team1": {
+    "id": 9565,
+    "name": "Vitality"
+   },
+   "team2": {
+    "id": 5995,
+    "name": "G2"
+   },
+   "p_team1": 0.7565,
+   "winner": "team2",
+   "score": "1-2",
+   "correct": false,
+   "source": "live"
+  },
+  {
+   "match_id": 2400761,
+   "start_time": "2026-12-02T09:25:00Z",
+   "event": {
+    "id": 8302,
+    "name": "PGL Major Singapore 2026",
+    "is_major": true
+   },
+   "best_of": 3,
+   "team1": {
+    "id": 12468,
+    "name": "Legacy"
+   },
+   "team2": {
+    "id": 4608,
+    "name": "Natus Vincere"
+   },
+   "p_team1": 0.1989,
+   "winner": "team2",
+   "score": "0-2",
+   "correct": true,
+   "source": "backtest"
+  },
+  {
+   "match_id": 2400761,
+   "start_time": "2026-12-02T09:25:00Z",
+   "event": {
+    "id": 8302,
+    "name": "PGL Major Singapore 2026",
+    "is_major": true
+   },
+   "best_of": 3,
+   "team1": {
+    "id": 12468,
+    "name": "Legacy"
+   },
+   "team2": {
+    "id": 4608,
+    "name": "Natus Vincere"
+   },
+   "p_team1": 0.274,
+   "winner": "team2",
+   "score": "0-2",
+   "correct": true,
+   "source": "live"
+  },
+  {
+   "match_id": 2400758,
+   "start_time": "2026-12-02T07:20:00Z",
+   "event": {
+    "id": 8302,
+    "name": "PGL Major Singapore 2026",
+    "is_major": true
+   },
+   "best_of": 3,
+   "team1": {
+    "id": 7020,
+    "name": "Spirit"
+   },
+   "team2": {
+    "id": 6665,
+    "name": "Astralis"
+   },
+   "p_team1": 0.7475,
+   "winner": "team1",
+   "score": "2-0",
+   "correct": true,
+   "source": "backtest"
+  },
+  {
+   "match_id": 2400758,
+   "start_time": "2026-12-02T07:20:00Z",
+   "event": {
+    "id": 8302,
+    "name": "PGL Major Singapore 2026",
+    "is_major": true
+   },
+   "best_of": 3,
+   "team1": {
+    "id": 7020,
+    "name": "Spirit"
+   },
+   "team2": {
+    "id": 6665,
+    "name": "Astralis"
+   },
+   "p_team1": 0.7414,
+   "winner": "team1",
+   "score": "2-0",
+   "correct": true,
+   "source": "live"
+  },
+  {
+   "match_id": 2400759,
+   "start_time": "2026-12-02T07:15:00Z",
+   "event": {
+    "id": 8302,
+    "name": "PGL Major Singapore 2026",
+    "is_major": true
+   },
+   "best_of": 3,
+   "team1": {
+    "id": 4494,
+    "name": "MOUZ"
+   },
+   "team2": {
+    "id": 13286,
+    "name": "FUT"
+   },
+   "p_team1": 0.6792,
+   "winner": "team2",
+   "score": "0-2",
+   "correct": false,
+   "source": "backtest"
+  },
+  {
+   "match_id": 2400759,
+   "start_time": "2026-12-02T07:15:00Z",
+   "event": {
+    "id": 8302,
+    "name": "PGL Major Singapore 2026",
+    "is_major": true
+   },
+   "best_of": 3,
+   "team1": {
+    "id": 4494,
+    "name": "MOUZ"
+   },
+   "team2": {
+    "id": 13286,
+    "name": "FUT"
+   },
+   "p_team1": 0.6701,
+   "winner": "team2",
+   "score": "0-2",
+   "correct": false,
+   "source": "live"
+  },
+  {
+   "match_id": 2400756,
+   "start_time": "2026-12-02T04:00:00Z",
+   "event": {
+    "id": 8302,
+    "name": "PGL Major Singapore 2026",
+    "is_major": true
+   },
+   "best_of": 3,
+   "team1": {
+    "id": 11283,
+    "name": "Falcons"
+   },
+   "team2": {
+    "id": 8474,
+    "name": "100 Thieves"
+   },
+   "p_team1": 0.6745,
+   "winner": "team1",
+   "score": "2-1",
+   "correct": true,
+   "source": "backtest"
+  },
+  {
+   "match_id": 2400757,
+   "start_time": "2026-12-02T04:00:00Z",
+   "event": {
+    "id": 8302,
+    "name": "PGL Major Singapore 2026",
+    "is_major": true
+   },
+   "best_of": 3,
+   "team1": {
+    "id": 12394,
+    "name": "BETBOOM"
+   },
+   "team2": {
+    "id": 7969,
+    "name": "Nemiga"
+   },
+   "p_team1": 0.5495,
+   "winner": "team2",
+   "score": "1-2",
+   "correct": false,
+   "source": "backtest"
+  },
+  {
+   "match_id": 2400756,
+   "start_time": "2026-12-02T04:00:00Z",
+   "event": {
+    "id": 8302,
+    "name": "PGL Major Singapore 2026",
+    "is_major": true
+   },
+   "best_of": 3,
+   "team1": {
+    "id": 11283,
+    "name": "Falcons"
+   },
+   "team2": {
+    "id": 8474,
+    "name": "100 Thieves"
+   },
+   "p_team1": 0.7296,
+   "winner": "team1",
+   "score": "2-1",
+   "correct": true,
+   "source": "live"
+  },
+  {
+   "match_id": 2400757,
+   "start_time": "2026-12-02T04:00:00Z",
+   "event": {
+    "id": 8302,
+    "name": "PGL Major Singapore 2026",
+    "is_major": true
+   },
+   "best_of": 3,
+   "team1": {
+    "id": 12394,
+    "name": "BETBOOM"
+   },
+   "team2": {
+    "id": 7969,
+    "name": "Nemiga"
+   },
+   "p_team1": 0.5691,
+   "winner": "team2",
+   "score": "1-2",
+   "correct": false,
+   "source": "live"
+  },
   {
    "match_id": 2400614,
    "start_time": "2026-12-01T11:20:00Z",
@@ -18,7 +386,7 @@
     "id": 4608,
     "name": "Natus Vincere"
    },
-   "p_team1": 0.3026,
+   "p_team1": 0.3017,
    "winner": "team2",
    "score": "1-2",
    "correct": true,
@@ -41,7 +409,7 @@
     "id": 12774,
     "name": "FlyQuest"
    },
-   "p_team1": 0.5081,
+   "p_team1": 0.5152,
    "winner": "team1",
    "score": "2-1",
    "correct": true,
@@ -64,7 +432,7 @@
     "id": 9215,
     "name": "MIBR"
    },
-   "p_team1": 0.5609,
+   "p_team1": 0.5577,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -87,7 +455,7 @@
     "id": 4608,
     "name": "Natus Vincere"
    },
-   "p_team1": 0.2108,
+   "p_team1": 0.2064,
    "winner": "team1",
    "score": "2-1",
    "correct": false,
@@ -110,7 +478,7 @@
     "id": 12467,
     "name": "PARIVISION"
    },
-   "p_team1": 0.3909,
+   "p_team1": 0.3892,
    "winner": "team1",
    "score": "2-0",
    "correct": false,
@@ -133,7 +501,7 @@
     "id": 6248,
     "name": "The MongolZ"
    },
-   "p_team1": 0.3657,
+   "p_team1": 0.3612,
    "winner": "team1",
    "score": "2-1",
    "correct": false,
@@ -156,7 +524,7 @@
     "id": 11251,
     "name": "Eternal Fire"
    },
-   "p_team1": 0.2625,
+   "p_team1": 0.2648,
    "winner": "team1",
    "score": "2-1",
    "correct": false,
@@ -179,7 +547,7 @@
     "id": 7969,
     "name": "Nemiga"
    },
-   "p_team1": 0.4303,
+   "p_team1": 0.4306,
    "winner": "team1",
    "score": "2-1",
    "correct": false,
@@ -202,7 +570,7 @@
     "id": 9215,
     "name": "MIBR"
    },
-   "p_team1": 0.5437,
+   "p_team1": 0.537,
    "winner": "team2",
    "score": "0-2",
    "correct": false,
@@ -225,7 +593,7 @@
     "id": 6665,
     "name": "Astralis"
    },
-   "p_team1": 0.7423,
+   "p_team1": 0.7378,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -248,7 +616,7 @@
     "id": 12467,
     "name": "PARIVISION"
    },
-   "p_team1": 0.3096,
+   "p_team1": 0.3062,
    "winner": "team2",
    "score": "1-2",
    "correct": true,
@@ -271,7 +639,7 @@
     "id": 8840,
     "name": "Lynn Vision"
    },
-   "p_team1": 0.7939,
+   "p_team1": 0.7966,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -294,7 +662,7 @@
     "id": 10621,
     "name": "1win"
    },
-   "p_team1": 0.5391,
+   "p_team1": 0.5313,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -317,7 +685,7 @@
     "id": 5973,
     "name": "Liquid"
    },
-   "p_team1": 0.6677,
+   "p_team1": 0.6805,
    "winner": "team1",
    "score": "13-2",
    "correct": true,
@@ -340,7 +708,7 @@
     "id": 12774,
     "name": "FlyQuest"
    },
-   "p_team1": 0.6127,
+   "p_team1": 0.6193,
    "winner": "team1",
    "score": "13-8",
    "correct": true,
@@ -363,7 +731,7 @@
     "id": 7969,
     "name": "Nemiga"
    },
-   "p_team1": 0.412,
+   "p_team1": 0.4065,
    "winner": "team2",
    "score": "11-13",
    "correct": true,
@@ -386,7 +754,7 @@
     "id": 9215,
     "name": "MIBR"
    },
-   "p_team1": 0.4862,
+   "p_team1": 0.4829,
    "winner": "team1",
    "score": "13-10",
    "correct": false,
@@ -409,7 +777,7 @@
     "id": 12467,
     "name": "PARIVISION"
    },
-   "p_team1": 0.403,
+   "p_team1": 0.4036,
    "winner": "team1",
    "score": "16-14",
    "correct": false,
@@ -432,7 +800,7 @@
     "id": 6665,
     "name": "Astralis"
    },
-   "p_team1": 0.7625,
+   "p_team1": 0.765,
    "winner": "team2",
    "score": "11-13",
    "correct": false,
@@ -455,7 +823,7 @@
     "id": 9455,
     "name": "Imperial"
    },
-   "p_team1": 0.5893,
+   "p_team1": 0.5935,
    "winner": "team1",
    "score": "16-14",
    "correct": true,
@@ -478,7 +846,7 @@
     "id": 8474,
     "name": "100 Thieves"
    },
-   "p_team1": 0.6765,
+   "p_team1": 0.679,
    "winner": "team1",
    "score": "13-8",
    "correct": true,
@@ -501,7 +869,7 @@
     "id": 6248,
     "name": "The MongolZ"
    },
-   "p_team1": 0.4386,
+   "p_team1": 0.4361,
    "winner": "team1",
    "score": "13-10",
    "correct": false,
@@ -524,7 +892,7 @@
     "id": 11251,
     "name": "Eternal Fire"
    },
-   "p_team1": 0.4435,
+   "p_team1": 0.441,
    "winner": "team1",
    "score": "19-17",
    "correct": false,
@@ -547,7 +915,7 @@
     "id": 4411,
     "name": "Ninjas in Pyjamas"
    },
-   "p_team1": 0.561,
+   "p_team1": 0.564,
    "winner": "team1",
    "score": "13-10",
    "correct": true,
@@ -570,7 +938,7 @@
     "id": 8840,
     "name": "Lynn Vision"
    },
-   "p_team1": 0.664,
+   "p_team1": 0.6668,
    "winner": "team1",
    "score": "13-1",
    "correct": true,
@@ -593,7 +961,7 @@
     "id": 8474,
     "name": "100 Thieves"
    },
-   "p_team1": 0.5383,
+   "p_team1": 0.5437,
    "winner": "team2",
    "score": "11-13",
    "correct": false,
@@ -616,7 +984,7 @@
     "id": 12467,
     "name": "PARIVISION"
    },
-   "p_team1": 0.6769,
+   "p_team1": 0.6832,
    "winner": "team1",
    "score": "13-10",
    "correct": true,
@@ -639,7 +1007,7 @@
     "id": 5973,
     "name": "Liquid"
    },
-   "p_team1": 0.504,
+   "p_team1": 0.511,
    "winner": "team1",
    "score": "13-8",
    "correct": true,
@@ -662,7 +1030,7 @@
     "id": 11251,
     "name": "Eternal Fire"
    },
-   "p_team1": 0.4067,
+   "p_team1": 0.4083,
    "winner": "team1",
    "score": "13-10",
    "correct": false,
@@ -685,7 +1053,7 @@
     "id": 9455,
     "name": "Imperial"
    },
-   "p_team1": 0.5194,
+   "p_team1": 0.5285,
    "winner": "team1",
    "score": "13-9",
    "correct": true,
@@ -708,7 +1076,7 @@
     "id": 4411,
     "name": "Ninjas in Pyjamas"
    },
-   "p_team1": 0.5818,
+   "p_team1": 0.584,
    "winner": "team2",
    "score": "7-13",
    "correct": false,
@@ -731,7 +1099,7 @@
     "id": 12774,
     "name": "FlyQuest"
    },
-   "p_team1": 0.7027,
+   "p_team1": 0.7032,
    "winner": "team1",
    "score": "13-10",
    "correct": true,
@@ -754,7 +1122,7 @@
     "id": 8840,
     "name": "Lynn Vision"
    },
-   "p_team1": 0.6916,
+   "p_team1": 0.6982,
    "winner": "team1",
    "score": "13-9",
    "correct": true,
@@ -777,7 +1145,7 @@
     "id": 8474,
     "name": "100 Thieves"
    },
-   "p_team1": 0.5759,
+   "p_team1": 0.5672,
    "winner": "team2",
    "score": "1-2",
    "correct": false,
@@ -800,7 +1168,7 @@
     "id": 12257,
     "name": "Wildcard"
    },
-   "p_team1": 0.5391,
+   "p_team1": 0.5404,
    "winner": "team1",
    "score": "2-1",
    "correct": true,
@@ -823,7 +1191,7 @@
     "id": 7175,
     "name": "HEROIC"
    },
-   "p_team1": 0.2932,
+   "p_team1": 0.2947,
    "winner": "team1",
    "score": "2-0",
    "correct": false,
@@ -846,7 +1214,7 @@
     "id": 12646,
     "name": "Chinggis Warriors"
    },
-   "p_team1": 0.5374,
+   "p_team1": 0.5343,
    "winner": "team1",
    "score": "2-1",
    "correct": true,
@@ -869,7 +1237,7 @@
     "id": 5973,
     "name": "Liquid"
    },
-   "p_team1": 0.3219,
+   "p_team1": 0.3252,
    "winner": "team2",
    "score": "0-2",
    "correct": true,
@@ -892,7 +1260,7 @@
     "id": 9996,
     "name": "9z"
    },
-   "p_team1": 0.3254,
+   "p_team1": 0.3226,
    "winner": "team1",
    "score": "2-1",
    "correct": false,
@@ -915,7 +1283,7 @@
     "id": 12467,
     "name": "PARIVISION"
    },
-   "p_team1": 0.2497,
+   "p_team1": 0.2537,
    "winner": "team2",
    "score": "0-2",
    "correct": true,
@@ -938,7 +1306,7 @@
     "id": 11251,
     "name": "Eternal Fire"
    },
-   "p_team1": 0.3871,
+   "p_team1": 0.3856,
    "winner": "team2",
    "score": "1-2",
    "correct": true,
@@ -961,7 +1329,7 @@
     "id": 6667,
     "name": "FaZe"
    },
-   "p_team1": 0.4023,
+   "p_team1": 0.4042,
    "winner": "team1",
    "score": "2-1",
    "correct": false,
@@ -984,7 +1352,7 @@
     "id": 5973,
     "name": "Liquid"
    },
-   "p_team1": 0.3434,
+   "p_team1": 0.3465,
    "winner": "team1",
    "score": "2-0",
    "correct": false,
@@ -1007,7 +1375,7 @@
     "id": 12646,
     "name": "Chinggis Warriors"
    },
-   "p_team1": 0.6045,
+   "p_team1": 0.6008,
    "winner": "team2",
    "score": "1-2",
    "correct": false,
@@ -1030,7 +1398,7 @@
     "id": 12774,
     "name": "FlyQuest"
    },
-   "p_team1": 0.4414,
+   "p_team1": 0.4408,
    "winner": "team2",
    "score": "0-2",
    "correct": true,
@@ -1053,7 +1421,7 @@
     "id": 13926,
     "name": "DENDELE"
    },
-   "p_team1": 0.6076,
+   "p_team1": 0.6118,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -1076,7 +1444,7 @@
     "id": 6667,
     "name": "FaZe"
    },
-   "p_team1": 0.4919,
+   "p_team1": 0.4918,
    "winner": "team1",
    "score": "13-10",
    "correct": false,
@@ -1099,7 +1467,7 @@
     "id": 8840,
     "name": "Lynn Vision"
    },
-   "p_team1": 0.5132,
+   "p_team1": 0.5134,
    "winner": "team2",
    "score": "8-13",
    "correct": false,
@@ -1122,7 +1490,7 @@
     "id": 12376,
     "name": "M80"
    },
-   "p_team1": 0.4883,
+   "p_team1": 0.489,
    "winner": "team2",
    "score": "10-13",
    "correct": true,
@@ -1145,7 +1513,7 @@
     "id": 8474,
     "name": "100 Thieves"
    },
-   "p_team1": 0.658,
+   "p_team1": 0.657,
    "winner": "team1",
    "score": "13-6",
    "correct": true,
@@ -1168,7 +1536,7 @@
     "id": 12878,
     "name": "BC.Game"
    },
-   "p_team1": 0.618,
+   "p_team1": 0.6195,
    "winner": "team1",
    "score": "13-3",
    "correct": true,
@@ -1191,7 +1559,7 @@
     "id": 12257,
     "name": "Wildcard"
    },
-   "p_team1": 0.7095,
+   "p_team1": 0.7119,
    "winner": "team1",
    "score": "13-8",
    "correct": true,
@@ -1214,7 +1582,7 @@
     "id": 12774,
     "name": "FlyQuest"
    },
-   "p_team1": 0.607,
+   "p_team1": 0.6042,
    "winner": "team2",
    "score": "9-13",
    "correct": false,
@@ -1237,7 +1605,7 @@
     "id": 13926,
     "name": "DENDELE"
    },
-   "p_team1": 0.6437,
+   "p_team1": 0.6449,
    "winner": "team1",
    "score": "13-8",
    "correct": true,
@@ -1260,7 +1628,7 @@
     "id": 9455,
     "name": "Imperial"
    },
-   "p_team1": 0.4869,
+   "p_team1": 0.4863,
    "winner": "team2",
    "score": "11-13",
    "correct": true,
@@ -1283,7 +1651,7 @@
     "id": 12376,
     "name": "M80"
    },
-   "p_team1": 0.5098,
+   "p_team1": 0.5126,
    "winner": "team2",
    "score": "8-13",
    "correct": false,
@@ -1306,7 +1674,7 @@
     "id": 8840,
     "name": "Lynn Vision"
    },
-   "p_team1": 0.602,
+   "p_team1": 0.6006,
    "winner": "team1",
    "score": "13-10",
    "correct": true,
@@ -1329,7 +1697,7 @@
     "id": 12646,
     "name": "Chinggis Warriors"
    },
-   "p_team1": 0.6359,
+   "p_team1": 0.6327,
    "winner": "team1",
    "score": "13-3",
    "correct": true,
@@ -1352,7 +1720,7 @@
     "id": 12774,
     "name": "FlyQuest"
    },
-   "p_team1": 0.6194,
+   "p_team1": 0.6178,
    "winner": "team2",
    "score": "7-13",
    "correct": false,
@@ -1375,7 +1743,7 @@
     "id": 12257,
     "name": "Wildcard"
    },
-   "p_team1": 0.7097,
+   "p_team1": 0.7115,
    "winner": "team2",
    "score": "9-13",
    "correct": false,
@@ -1398,7 +1766,7 @@
     "id": 13926,
     "name": "DENDELE"
    },
-   "p_team1": 0.6249,
+   "p_team1": 0.6225,
    "winner": "team1",
    "score": "13-3",
    "correct": true,
@@ -1421,7 +1789,7 @@
     "id": 12878,
     "name": "BC.Game"
    },
-   "p_team1": 0.5841,
+   "p_team1": 0.587,
    "winner": "team1",
    "score": "13-1",
    "correct": true,
@@ -1444,7 +1812,7 @@
     "id": 12646,
     "name": "Chinggis Warriors"
    },
-   "p_team1": 0.5044,
+   "p_team1": 0.501,
    "winner": "team1",
    "score": "13-6",
    "correct": true,
@@ -1467,7 +1835,7 @@
     "id": 12376,
     "name": "M80"
    },
-   "p_team1": 0.4609,
+   "p_team1": 0.4621,
    "winner": "team1",
    "score": "13-10",
    "correct": false,
@@ -1490,7 +1858,7 @@
     "id": 9455,
     "name": "Imperial"
    },
-   "p_team1": 0.5905,
+   "p_team1": 0.5922,
    "winner": "team2",
    "score": "6-13",
    "correct": false,
@@ -1513,7 +1881,7 @@
     "id": 8840,
     "name": "Lynn Vision"
    },
-   "p_team1": 0.6504,
+   "p_team1": 0.6515,
    "winner": "team2",
    "score": "11-13",
    "correct": false,
@@ -1536,7 +1904,7 @@
     "id": 8297,
     "name": "FURIA"
    },
-   "p_team1": 0.4665,
+   "p_team1": 0.4711,
    "winner": "team2",
    "score": "0-3",
    "correct": true,
@@ -1559,7 +1927,7 @@
     "id": 11283,
     "name": "Falcons"
    },
-   "p_team1": 0.5157,
+   "p_team1": 0.5258,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -1582,7 +1950,7 @@
     "id": 4494,
     "name": "MOUZ"
    },
-   "p_team1": 0.2289,
+   "p_team1": 0.2453,
    "winner": "team1",
    "score": "2-0",
    "correct": false,
@@ -1605,7 +1973,7 @@
     "id": 11283,
     "name": "Falcons"
    },
-   "p_team1": 0.3644,
+   "p_team1": 0.3617,
    "winner": "team2",
    "score": "1-2",
    "correct": true,
@@ -1628,7 +1996,7 @@
     "id": 4494,
     "name": "MOUZ"
    },
-   "p_team1": 0.412,
+   "p_team1": 0.4206,
    "winner": "team2",
    "score": "0-2",
    "correct": true,
@@ -1651,7 +2019,7 @@
     "id": 5995,
     "name": "G2"
    },
-   "p_team1": 0.6808,
+   "p_team1": 0.6811,
    "winner": "team1",
    "score": "2-1",
    "correct": true,
@@ -1674,7 +2042,7 @@
     "id": 4494,
     "name": "MOUZ"
    },
-   "p_team1": 0.2307,
+   "p_team1": 0.2296,
    "winner": "team2",
    "score": "1-2",
    "correct": true,
@@ -1697,7 +2065,7 @@
     "id": 9565,
     "name": "Vitality"
    },
-   "p_team1": 0.3754,
+   "p_team1": 0.3708,
    "winner": "team1",
    "score": "2-1",
    "correct": false,
@@ -1720,7 +2088,7 @@
     "id": 11283,
     "name": "Falcons"
    },
-   "p_team1": 0.3077,
+   "p_team1": 0.3071,
    "winner": "team2",
    "score": "0-2",
    "correct": true,
@@ -1743,7 +2111,7 @@
     "id": 5995,
     "name": "G2"
    },
-   "p_team1": 0.8897,
+   "p_team1": 0.8868,
    "winner": "team2",
    "score": "1-2",
    "correct": false,
@@ -1766,7 +2134,7 @@
     "id": 13286,
     "name": "FUT"
    },
-   "p_team1": 0.6117,
+   "p_team1": 0.6242,
    "winner": "team1",
    "score": "2-1",
    "correct": true,
@@ -1789,7 +2157,7 @@
     "id": 11283,
     "name": "Falcons"
    },
-   "p_team1": 0.6616,
+   "p_team1": 0.6669,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -1812,7 +2180,7 @@
     "id": 8297,
     "name": "FURIA"
    },
-   "p_team1": 0.2531,
+   "p_team1": 0.2577,
    "winner": "team2",
    "score": "0-2",
    "correct": true,
@@ -1835,7 +2203,7 @@
     "id": 4494,
     "name": "MOUZ"
    },
-   "p_team1": 0.1698,
+   "p_team1": 0.1682,
    "winner": "team2",
    "score": "0-3",
    "correct": true,
@@ -1858,7 +2226,7 @@
     "id": 12394,
     "name": "BETBOOM"
    },
-   "p_team1": 0.6041,
+   "p_team1": 0.6072,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -1881,7 +2249,7 @@
     "id": 12394,
     "name": "BETBOOM"
    },
-   "p_team1": 0.684,
+   "p_team1": 0.6926,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -1904,7 +2272,7 @@
     "id": 4608,
     "name": "Natus Vincere"
    },
-   "p_team1": 0.2642,
+   "p_team1": 0.269,
    "winner": "team1",
    "score": "2-0",
    "correct": false,
@@ -1927,7 +2295,7 @@
     "id": 12394,
     "name": "BETBOOM"
    },
-   "p_team1": 0.6938,
+   "p_team1": 0.6846,
    "winner": "team2",
    "score": "1-2",
    "correct": false,
@@ -1950,7 +2318,7 @@
     "id": 4608,
     "name": "Natus Vincere"
    },
-   "p_team1": 0.2202,
+   "p_team1": 0.2148,
    "winner": "team2",
    "score": "1-2",
    "correct": true,
@@ -1973,7 +2341,7 @@
     "id": 11283,
     "name": "Falcons"
    },
-   "p_team1": 0.5588,
+   "p_team1": 0.5481,
    "winner": "team1",
    "score": "2-1",
    "correct": true,
@@ -1996,7 +2364,7 @@
     "id": 8297,
     "name": "FURIA"
    },
-   "p_team1": 0.206,
+   "p_team1": 0.2161,
    "winner": "team1",
    "score": "2-1",
    "correct": false,
@@ -2019,7 +2387,7 @@
     "id": 12394,
     "name": "BETBOOM"
    },
-   "p_team1": 0.3603,
+   "p_team1": 0.3589,
    "winner": "team2",
    "score": "1-2",
    "correct": true,
@@ -2042,7 +2410,7 @@
     "id": 4494,
     "name": "MOUZ"
    },
-   "p_team1": 0.1529,
+   "p_team1": 0.1542,
    "winner": "team2",
    "score": "0-2",
    "correct": true,
@@ -2065,7 +2433,7 @@
     "id": 7175,
     "name": "HEROIC"
    },
-   "p_team1": 0.7658,
+   "p_team1": 0.7678,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -2088,7 +2456,7 @@
     "id": 11241,
     "name": "B8"
    },
-   "p_team1": 0.8273,
+   "p_team1": 0.8234,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -2111,7 +2479,7 @@
     "id": 4863,
     "name": "TYLOO"
    },
-   "p_team1": 0.6589,
+   "p_team1": 0.6511,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -2134,7 +2502,7 @@
     "id": 12394,
     "name": "BETBOOM"
    },
-   "p_team1": 0.4789,
+   "p_team1": 0.4806,
    "winner": "team2",
    "score": "0-2",
    "correct": true,
@@ -2157,7 +2525,7 @@
     "id": 11241,
     "name": "B8"
    },
-   "p_team1": 0.6198,
+   "p_team1": 0.6207,
    "winner": "team2",
    "score": "1-2",
    "correct": false,
@@ -2180,7 +2548,7 @@
     "id": 4608,
     "name": "Natus Vincere"
    },
-   "p_team1": 0.5756,
+   "p_team1": 0.5714,
    "winner": "team1",
    "score": "2-1",
    "correct": true,
@@ -2203,7 +2571,7 @@
     "id": 7175,
     "name": "HEROIC"
    },
-   "p_team1": 0.6085,
+   "p_team1": 0.604,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -2226,7 +2594,7 @@
     "id": 11283,
     "name": "Falcons"
    },
-   "p_team1": 0.3453,
+   "p_team1": 0.3363,
    "winner": "team2",
    "score": "1-2",
    "correct": true,
@@ -2249,7 +2617,7 @@
     "id": 12394,
     "name": "BETBOOM"
    },
-   "p_team1": 0.7699,
+   "p_team1": 0.763,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -2272,7 +2640,7 @@
     "id": 9996,
     "name": "9z"
    },
-   "p_team1": 0.3511,
+   "p_team1": 0.3491,
    "winner": "team1",
    "score": "2-0",
    "correct": false,
@@ -2295,7 +2663,7 @@
     "id": 12467,
     "name": "PARIVISION"
    },
-   "p_team1": 0.5474,
+   "p_team1": 0.5371,
    "winner": "team2",
    "score": "0-2",
    "correct": false,
@@ -2318,7 +2686,7 @@
     "id": 5995,
     "name": "G2"
    },
-   "p_team1": 0.6022,
+   "p_team1": 0.5956,
    "winner": "team1",
    "score": "2-1",
    "correct": true,
@@ -2341,7 +2709,7 @@
     "id": 11283,
     "name": "Falcons"
    },
-   "p_team1": 0.5747,
+   "p_team1": 0.5597,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -2364,7 +2732,7 @@
     "id": 4863,
     "name": "TYLOO"
    },
-   "p_team1": 0.9296,
+   "p_team1": 0.9281,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -2387,7 +2755,7 @@
     "id": 6667,
     "name": "FaZe"
    },
-   "p_team1": 0.7925,
+   "p_team1": 0.7845,
    "winner": "team1",
    "score": "2-1",
    "correct": true,
@@ -2410,7 +2778,7 @@
     "id": 12394,
     "name": "BETBOOM"
    },
-   "p_team1": 0.3057,
+   "p_team1": 0.3107,
    "winner": "team2",
    "score": "1-2",
    "correct": true,
@@ -2433,7 +2801,7 @@
     "id": 5995,
     "name": "G2"
    },
-   "p_team1": 0.4218,
+   "p_team1": 0.4171,
    "winner": "team1",
    "score": "2-1",
    "correct": false,
@@ -2456,7 +2824,7 @@
     "id": 5973,
     "name": "Liquid"
    },
-   "p_team1": 0.7139,
+   "p_team1": 0.7186,
    "winner": "team2",
    "score": "0-2",
    "correct": false,
@@ -2479,7 +2847,7 @@
     "id": 6248,
     "name": "The MongolZ"
    },
-   "p_team1": 0.5376,
+   "p_team1": 0.5391,
    "winner": "team2",
    "score": "1-2",
    "correct": false,
@@ -2502,7 +2870,7 @@
     "id": 11241,
     "name": "B8"
    },
-   "p_team1": 0.4283,
+   "p_team1": 0.4265,
    "winner": "team1",
    "score": "2-0",
    "correct": false,
@@ -2525,7 +2893,7 @@
     "id": 8297,
     "name": "FURIA"
    },
-   "p_team1": 0.2222,
+   "p_team1": 0.2161,
    "winner": "team2",
    "score": "2-3",
    "correct": true,
@@ -2548,7 +2916,7 @@
     "id": 4494,
     "name": "MOUZ"
    },
-   "p_team1": 0.572,
+   "p_team1": 0.5769,
    "winner": "team2",
    "score": "0-2",
    "correct": false,
@@ -2571,7 +2939,7 @@
     "id": 8297,
     "name": "FURIA"
    },
-   "p_team1": 0.5639,
+   "p_team1": 0.5713,
    "winner": "team2",
    "score": "1-2",
    "correct": false,
@@ -2594,7 +2962,7 @@
     "id": 9565,
     "name": "Vitality"
    },
-   "p_team1": 0.1344,
+   "p_team1": 0.1271,
    "winner": "team1",
    "score": "2-0",
    "correct": false,
@@ -2617,7 +2985,7 @@
     "id": 8297,
     "name": "FURIA"
    },
-   "p_team1": 0.3144,
+   "p_team1": 0.3293,
    "winner": "team2",
    "score": "0-2",
    "correct": true,
@@ -2640,7 +3008,7 @@
     "id": 4494,
     "name": "MOUZ"
    },
-   "p_team1": 0.3522,
+   "p_team1": 0.3541,
    "winner": "team2",
    "score": "0-2",
    "correct": true,
@@ -2663,7 +3031,7 @@
     "id": 4608,
     "name": "Natus Vincere"
    },
-   "p_team1": 0.7006,
+   "p_team1": 0.7119,
    "winner": "team1",
    "score": "2-1",
    "correct": true,
@@ -2686,7 +3054,7 @@
     "id": 7969,
     "name": "Nemiga"
    },
-   "p_team1": 0.6577,
+   "p_team1": 0.6747,
    "winner": "team2",
    "score": "0-2",
    "correct": false,
@@ -2709,7 +3077,7 @@
     "id": 4608,
     "name": "Natus Vincere"
    },
-   "p_team1": 0.6378,
+   "p_team1": 0.6415,
    "winner": "team2",
    "score": "1-2",
    "correct": false,
@@ -2732,7 +3100,7 @@
     "id": 8297,
     "name": "FURIA"
    },
-   "p_team1": 0.2486,
+   "p_team1": 0.2421,
    "winner": "team2",
    "score": "0-2",
    "correct": true,
@@ -2755,7 +3123,7 @@
     "id": 7969,
     "name": "Nemiga"
    },
-   "p_team1": 0.6349,
+   "p_team1": 0.6425,
    "winner": "team2",
    "score": "0-2",
    "correct": false,
@@ -2778,7 +3146,7 @@
     "id": 4608,
     "name": "Natus Vincere"
    },
-   "p_team1": 0.7591,
+   "p_team1": 0.7614,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -2801,7 +3169,7 @@
     "id": 4863,
     "name": "TYLOO"
    },
-   "p_team1": 0.8353,
+   "p_team1": 0.8366,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -2824,7 +3192,7 @@
     "id": 4494,
     "name": "MOUZ"
    },
-   "p_team1": 0.4646,
+   "p_team1": 0.4682,
    "winner": "team2",
    "score": "1-2",
    "correct": true,
@@ -2847,7 +3215,7 @@
     "id": 12468,
     "name": "Legacy"
    },
-   "p_team1": 0.4668,
+   "p_team1": 0.467,
    "winner": "team1",
    "score": "2-0",
    "correct": false,
@@ -2870,7 +3238,7 @@
     "id": 11861,
     "name": "Aurora"
    },
-   "p_team1": 0.2462,
+   "p_team1": 0.2444,
    "winner": "team2",
    "score": "1-2",
    "correct": true,
@@ -2893,7 +3261,7 @@
     "id": 13926,
     "name": "DENDELE"
    },
-   "p_team1": 0.4604,
+   "p_team1": 0.4624,
    "winner": "team1",
    "score": "2-0",
    "correct": false,
@@ -2916,7 +3284,7 @@
     "id": 4608,
     "name": "Natus Vincere"
    },
-   "p_team1": 0.4268,
+   "p_team1": 0.4222,
    "winner": "team1",
    "score": "2-0",
    "correct": false,
@@ -2939,7 +3307,7 @@
     "id": 13926,
     "name": "DENDELE"
    },
-   "p_team1": 0.7834,
+   "p_team1": 0.7889,
    "winner": "team2",
    "score": "1-2",
    "correct": false,
@@ -2962,7 +3330,7 @@
     "id": 12468,
     "name": "Legacy"
    },
-   "p_team1": 0.3555,
+   "p_team1": 0.3502,
    "winner": "team1",
    "score": "2-0",
    "correct": false,
@@ -2985,7 +3353,7 @@
     "id": 8297,
     "name": "FURIA"
    },
-   "p_team1": 0.6041,
+   "p_team1": 0.6039,
    "winner": "team1",
    "score": "2-1",
    "correct": true,
@@ -3008,7 +3376,7 @@
     "id": 4863,
     "name": "TYLOO"
    },
-   "p_team1": 0.7425,
+   "p_team1": 0.745,
    "winner": "team2",
    "score": "1-2",
    "correct": false,
@@ -3031,7 +3399,7 @@
     "id": 13286,
     "name": "FUT"
    },
-   "p_team1": 0.7806,
+   "p_team1": 0.7876,
    "winner": "team2",
    "score": "1-2",
    "correct": false,
@@ -3054,7 +3422,7 @@
     "id": 4494,
     "name": "MOUZ"
    },
-   "p_team1": 0.2362,
+   "p_team1": 0.2387,
    "winner": "team2",
    "score": "0-2",
    "correct": true,
@@ -3077,7 +3445,7 @@
     "id": 11861,
     "name": "Aurora"
    },
-   "p_team1": 0.2039,
+   "p_team1": 0.2046,
    "winner": "team2",
    "score": "0-2",
    "correct": true,
@@ -3100,7 +3468,7 @@
     "id": 4608,
     "name": "Natus Vincere"
    },
-   "p_team1": 0.5622,
+   "p_team1": 0.5588,
    "winner": "team2",
    "score": "0-2",
    "correct": false,
@@ -3123,7 +3491,7 @@
     "id": 13926,
     "name": "DENDELE"
    },
-   "p_team1": 0.7704,
+   "p_team1": 0.7724,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -3146,7 +3514,7 @@
     "id": 11861,
     "name": "Aurora"
    },
-   "p_team1": 0.4251,
+   "p_team1": 0.4331,
    "winner": "team2",
    "score": "0-2",
    "correct": true,
@@ -3169,7 +3537,7 @@
     "id": 9996,
     "name": "9z"
    },
-   "p_team1": 0.7325,
+   "p_team1": 0.7319,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -3192,7 +3560,7 @@
     "id": 7969,
     "name": "Nemiga"
    },
-   "p_team1": 0.7026,
+   "p_team1": 0.6961,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -3215,7 +3583,7 @@
     "id": 6248,
     "name": "The MongolZ"
    },
-   "p_team1": 0.8568,
+   "p_team1": 0.8573,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -3238,7 +3606,7 @@
     "id": 4863,
     "name": "TYLOO"
    },
-   "p_team1": 0.8838,
+   "p_team1": 0.8848,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -3261,7 +3629,7 @@
     "id": 5973,
     "name": "Liquid"
    },
-   "p_team1": 0.7221,
+   "p_team1": 0.724,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -3284,7 +3652,7 @@
     "id": 4608,
     "name": "Natus Vincere"
    },
-   "p_team1": 0.4377,
+   "p_team1": 0.4399,
    "winner": "team2",
    "score": "0-2",
    "correct": true,
@@ -3307,7 +3675,7 @@
     "id": 13926,
     "name": "DENDELE"
    },
-   "p_team1": 0.887,
+   "p_team1": 0.8868,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -3330,7 +3698,7 @@
     "id": 9996,
     "name": "9z"
    },
-   "p_team1": 0.8688,
+   "p_team1": 0.8698,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -3353,7 +3721,7 @@
     "id": 7969,
     "name": "Nemiga"
    },
-   "p_team1": 0.7185,
+   "p_team1": 0.7171,
    "winner": "team2",
    "score": "0-2",
    "correct": false,
@@ -3376,7 +3744,7 @@
     "id": 12394,
     "name": "BETBOOM"
    },
-   "p_team1": 0.7067,
+   "p_team1": 0.7172,
    "winner": "team2",
    "score": "1-2",
    "correct": false,
@@ -3399,7 +3767,7 @@
     "id": 5973,
     "name": "Liquid"
    },
-   "p_team1": 0.8467,
+   "p_team1": 0.8478,
    "winner": "team2",
    "score": "1-2",
    "correct": false,
@@ -3422,7 +3790,7 @@
     "id": 6248,
     "name": "The MongolZ"
    },
-   "p_team1": 0.74,
+   "p_team1": 0.7319,
    "winner": "team2",
    "score": "1-2",
    "correct": false,
@@ -3445,7 +3813,7 @@
     "id": 4863,
     "name": "TYLOO"
    },
-   "p_team1": 0.8299,
+   "p_team1": 0.8271,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -3468,7 +3836,7 @@
     "id": 12394,
     "name": "BETBOOM"
    },
-   "p_team1": 0.6336,
+   "p_team1": 0.6535,
    "winner": "team1",
    "score": "3-2",
    "correct": true,
@@ -3491,7 +3859,7 @@
     "id": 11283,
     "name": "Falcons"
    },
-   "p_team1": 0.5341,
+   "p_team1": 0.5184,
    "winner": "team1",
    "score": "2-1",
    "correct": true,
@@ -3514,7 +3882,7 @@
     "id": 12394,
     "name": "BETBOOM"
    },
-   "p_team1": 0.6822,
+   "p_team1": 0.6958,
    "winner": "team2",
    "score": "1-2",
    "correct": false,
@@ -3537,7 +3905,7 @@
     "id": 11861,
     "name": "Aurora"
    },
-   "p_team1": 0.4174,
+   "p_team1": 0.4248,
    "winner": "team1",
    "score": "2-0",
    "correct": false,
@@ -3560,7 +3928,7 @@
     "id": 12468,
     "name": "Legacy"
    },
-   "p_team1": 0.4041,
+   "p_team1": 0.4044,
    "winner": "team1",
    "score": "2-1",
    "correct": false,
@@ -3583,7 +3951,7 @@
     "id": 9996,
     "name": "9z"
    },
-   "p_team1": 0.6868,
+   "p_team1": 0.684,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -3606,7 +3974,7 @@
     "id": 8297,
     "name": "FURIA"
    },
-   "p_team1": 0.4262,
+   "p_team1": 0.4226,
    "winner": "team2",
    "score": "1-2",
    "correct": true,
@@ -3629,7 +3997,7 @@
     "id": 12394,
     "name": "BETBOOM"
    },
-   "p_team1": 0.5389,
+   "p_team1": 0.5338,
    "winner": "team2",
    "score": "1-2",
    "correct": false,
@@ -3652,7 +4020,7 @@
     "id": 11283,
     "name": "Falcons"
    },
-   "p_team1": 0.2824,
+   "p_team1": 0.2827,
    "winner": "team2",
    "score": "1-2",
    "correct": true,
@@ -3675,7 +4043,7 @@
     "id": 4411,
     "name": "Ninjas in Pyjamas"
    },
-   "p_team1": 0.8157,
+   "p_team1": 0.8109,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -3698,7 +4066,7 @@
     "id": 12394,
     "name": "BETBOOM"
    },
-   "p_team1": 0.7237,
+   "p_team1": 0.7242,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -3721,7 +4089,7 @@
     "id": 12467,
     "name": "PARIVISION"
    },
-   "p_team1": 0.5957,
+   "p_team1": 0.6069,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -3744,7 +4112,7 @@
     "id": 4411,
     "name": "Ninjas in Pyjamas"
    },
-   "p_team1": 0.8276,
+   "p_team1": 0.827,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -3767,7 +4135,7 @@
     "id": 11861,
     "name": "Aurora"
    },
-   "p_team1": 0.2268,
+   "p_team1": 0.2314,
    "winner": "team1",
    "score": "2-0",
    "correct": false,
@@ -3790,7 +4158,7 @@
     "id": 4494,
     "name": "MOUZ"
    },
-   "p_team1": 0.5995,
+   "p_team1": 0.6017,
    "winner": "team1",
    "score": "3-0",
    "correct": true,
@@ -3813,7 +4181,7 @@
     "id": 7020,
     "name": "Spirit"
    },
-   "p_team1": 0.3615,
+   "p_team1": 0.3628,
    "winner": "team1",
    "score": "2-0",
    "correct": false,
@@ -3836,7 +4204,7 @@
     "id": 7020,
     "name": "Spirit"
    },
-   "p_team1": 0.4059,
+   "p_team1": 0.4282,
    "winner": "team1",
    "score": "2-1",
    "correct": false,
@@ -3859,7 +4227,7 @@
     "id": 9565,
     "name": "Vitality"
    },
-   "p_team1": 0.3097,
+   "p_team1": 0.2915,
    "winner": "team2",
    "score": "1-2",
    "correct": true,
@@ -3882,7 +4250,7 @@
     "id": 7020,
     "name": "Spirit"
    },
-   "p_team1": 0.4082,
+   "p_team1": 0.4189,
    "winner": "team2",
    "score": "0-2",
    "correct": true,
@@ -3905,7 +4273,7 @@
     "id": 4494,
     "name": "MOUZ"
    },
-   "p_team1": 0.4873,
+   "p_team1": 0.4646,
    "winner": "team2",
    "score": "0-2",
    "correct": true,
@@ -3928,7 +4296,7 @@
     "id": 12467,
     "name": "PARIVISION"
    },
-   "p_team1": 0.7747,
+   "p_team1": 0.7978,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -3951,7 +4319,7 @@
     "id": 11861,
     "name": "Aurora"
    },
-   "p_team1": 0.2905,
+   "p_team1": 0.2896,
    "winner": "team2",
    "score": "0-2",
    "correct": true,
@@ -3974,7 +4342,7 @@
     "id": 12376,
     "name": "M80"
    },
-   "p_team1": 0.8437,
+   "p_team1": 0.8466,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -3997,7 +4365,7 @@
     "id": 4608,
     "name": "Natus Vincere"
    },
-   "p_team1": 0.304,
+   "p_team1": 0.2979,
    "winner": "team1",
    "score": "2-1",
    "correct": false,
@@ -4043,7 +4411,7 @@
     "id": 4608,
     "name": "Natus Vincere"
    },
-   "p_team1": 0.5459,
+   "p_team1": 0.5475,
    "winner": "team1",
    "score": "2-1",
    "correct": true,
@@ -4066,7 +4434,7 @@
     "id": 12376,
     "name": "M80"
    },
-   "p_team1": 0.7364,
+   "p_team1": 0.736,
    "winner": "team2",
    "score": "1-2",
    "correct": false,
@@ -4089,7 +4457,7 @@
     "id": 11861,
     "name": "Aurora"
    },
-   "p_team1": 0.4921,
+   "p_team1": 0.4949,
    "winner": "team2",
    "score": "1-2",
    "correct": true,
@@ -4112,7 +4480,7 @@
     "id": 12394,
     "name": "BETBOOM"
    },
-   "p_team1": 0.4937,
+   "p_team1": 0.4957,
    "winner": "team1",
    "score": "2-0",
    "correct": false,
@@ -4135,7 +4503,7 @@
     "id": 12467,
     "name": "PARIVISION"
    },
-   "p_team1": 0.6196,
+   "p_team1": 0.6252,
    "winner": "team2",
    "score": "1-2",
    "correct": false,
@@ -4158,7 +4526,7 @@
     "id": 10621,
     "name": "1win"
    },
-   "p_team1": 0.8865,
+   "p_team1": 0.8887,
    "winner": "team2",
    "score": "0-2",
    "correct": false,
@@ -4181,7 +4549,7 @@
     "id": 12394,
     "name": "BETBOOM"
    },
-   "p_team1": 0.6668,
+   "p_team1": 0.6635,
    "winner": "team1",
    "score": "2-1",
    "correct": true,
@@ -4204,7 +4572,7 @@
     "id": 11283,
     "name": "Falcons"
    },
-   "p_team1": 0.6376,
+   "p_team1": 0.6349,
    "winner": "team1",
    "score": "2-1",
    "correct": true,
@@ -4227,7 +4595,7 @@
     "id": 4494,
     "name": "MOUZ"
    },
-   "p_team1": 0.63,
+   "p_team1": 0.6309,
    "winner": "team2",
    "score": "0-2",
    "correct": false,
@@ -4273,7 +4641,7 @@
     "id": 4608,
     "name": "Natus Vincere"
    },
-   "p_team1": 0.34,
+   "p_team1": 0.3454,
    "winner": "team2",
    "score": "0-2",
    "correct": true,
@@ -4296,7 +4664,7 @@
     "id": 10621,
     "name": "1win"
    },
-   "p_team1": 0.7827,
+   "p_team1": 0.7859,
    "winner": "team2",
    "score": "0-2",
    "correct": false,
@@ -4319,7 +4687,7 @@
     "id": 8297,
     "name": "FURIA"
    },
-   "p_team1": 0.3197,
+   "p_team1": 0.3124,
    "winner": "team2",
    "score": "1-2",
    "correct": true,
@@ -4342,7 +4710,7 @@
     "id": 5995,
     "name": "G2"
    },
-   "p_team1": 0.2266,
+   "p_team1": 0.2209,
    "winner": "team2",
    "score": "0-2",
    "correct": true,
@@ -4365,7 +4733,7 @@
     "id": 12376,
     "name": "M80"
    },
-   "p_team1": 0.67,
+   "p_team1": 0.6708,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -4388,7 +4756,7 @@
     "id": 4608,
     "name": "Natus Vincere"
    },
-   "p_team1": 0.7144,
+   "p_team1": 0.7206,
    "winner": "team1",
    "score": "2-1",
    "correct": true,
@@ -4411,7 +4779,7 @@
     "id": 4494,
     "name": "MOUZ"
    },
-   "p_team1": 0.474,
+   "p_team1": 0.4723,
    "winner": "team2",
    "score": "0-2",
    "correct": true,
@@ -4434,7 +4802,7 @@
     "id": 10621,
     "name": "1win"
    },
-   "p_team1": 0.7913,
+   "p_team1": 0.7953,
    "winner": "team2",
    "score": "1-2",
    "correct": false,
@@ -4457,7 +4825,7 @@
     "id": 11861,
     "name": "Aurora"
    },
-   "p_team1": 0.5611,
+   "p_team1": 0.5679,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -4480,7 +4848,7 @@
     "id": 4863,
     "name": "TYLOO"
    },
-   "p_team1": 0.6623,
+   "p_team1": 0.6637,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -4503,7 +4871,7 @@
     "id": 12467,
     "name": "PARIVISION"
    },
-   "p_team1": 0.8543,
+   "p_team1": 0.8565,
    "winner": "team1",
    "score": "2-1",
    "correct": true,
@@ -4526,7 +4894,7 @@
     "id": 12468,
     "name": "Legacy"
    },
-   "p_team1": 0.2041,
+   "p_team1": 0.2017,
    "winner": "team2",
    "score": "0-2",
    "correct": true,
@@ -4549,7 +4917,7 @@
     "id": 12394,
     "name": "BETBOOM"
    },
-   "p_team1": 0.678,
+   "p_team1": 0.6808,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -4572,7 +4940,7 @@
     "id": 4608,
     "name": "Natus Vincere"
    },
-   "p_team1": 0.5363,
+   "p_team1": 0.5382,
    "winner": "team2",
    "score": "0-2",
    "correct": false,
@@ -4595,7 +4963,7 @@
     "id": 12376,
     "name": "M80"
    },
-   "p_team1": 0.8396,
+   "p_team1": 0.838,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -4618,7 +4986,7 @@
     "id": 9996,
     "name": "9z"
    },
-   "p_team1": 0.6653,
+   "p_team1": 0.6658,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -4641,7 +5009,7 @@
     "id": 12959,
     "name": "ShindeN"
    },
-   "p_team1": 0.9562,
+   "p_team1": 0.9566,
    "winner": "team1",
    "score": "2-1",
    "correct": true,
@@ -4664,7 +5032,7 @@
     "id": 10621,
     "name": "1win"
    },
-   "p_team1": 0.9057,
+   "p_team1": 0.909,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -4687,7 +5055,7 @@
     "id": 4863,
     "name": "TYLOO"
    },
-   "p_team1": 0.8472,
+   "p_team1": 0.849,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -4710,7 +5078,7 @@
     "id": 12467,
     "name": "PARIVISION"
    },
-   "p_team1": 0.7568,
+   "p_team1": 0.7592,
    "winner": "team2",
    "score": "1-2",
    "correct": false,
@@ -4733,7 +5101,7 @@
     "id": 9565,
     "name": "Vitality"
    },
-   "p_team1": 0.2914,
+   "p_team1": 0.2932,
    "winner": "team2",
    "score": "1-3",
    "correct": true,
@@ -4756,7 +5124,7 @@
     "id": 8297,
     "name": "FURIA"
    },
-   "p_team1": 0.6137,
+   "p_team1": 0.6133,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -4779,7 +5147,7 @@
     "id": 8297,
     "name": "FURIA"
    },
-   "p_team1": 0.2872,
+   "p_team1": 0.2859,
    "winner": "team2",
    "score": "0-2",
    "correct": true,
@@ -4802,7 +5170,7 @@
     "id": 9565,
     "name": "Vitality"
    },
-   "p_team1": 0.3331,
+   "p_team1": 0.3283,
    "winner": "team1",
    "score": "2-1",
    "correct": false,
@@ -4825,7 +5193,7 @@
     "id": 8297,
     "name": "FURIA"
    },
-   "p_team1": 0.5725,
+   "p_team1": 0.5684,
    "winner": "team2",
    "score": "1-2",
    "correct": false,
@@ -4848,7 +5216,7 @@
     "id": 6673,
     "name": "NRG"
    },
-   "p_team1": 0.6607,
+   "p_team1": 0.6613,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -4871,7 +5239,7 @@
     "id": 8297,
     "name": "FURIA"
    },
-   "p_team1": 0.6055,
+   "p_team1": 0.6084,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -4894,7 +5262,7 @@
     "id": 11861,
     "name": "Aurora"
    },
-   "p_team1": 0.1707,
+   "p_team1": 0.1691,
    "winner": "team2",
    "score": "0-2",
    "correct": true,
@@ -4917,7 +5285,7 @@
     "id": 9215,
     "name": "MIBR"
    },
-   "p_team1": 0.4257,
+   "p_team1": 0.4289,
    "winner": "team2",
    "score": "1-2",
    "correct": true,
@@ -4940,7 +5308,7 @@
     "id": 4608,
     "name": "Natus Vincere"
    },
-   "p_team1": 0.6308,
+   "p_team1": 0.6294,
    "winner": "team1",
    "score": "2-1",
    "correct": true,
@@ -4963,7 +5331,7 @@
     "id": 9215,
     "name": "MIBR"
    },
-   "p_team1": 0.7264,
+   "p_team1": 0.7306,
    "winner": "team1",
    "score": "2-1",
    "correct": true,
@@ -4986,7 +5354,7 @@
     "id": 11861,
     "name": "Aurora"
    },
-   "p_team1": 0.5024,
+   "p_team1": 0.5056,
    "winner": "team2",
    "score": "0-2",
    "correct": false,
@@ -5009,7 +5377,7 @@
     "id": 13592,
     "name": "magic"
    },
-   "p_team1": 0.8447,
+   "p_team1": 0.848,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -5032,7 +5400,7 @@
     "id": 6673,
     "name": "NRG"
    },
-   "p_team1": 0.9046,
+   "p_team1": 0.9037,
    "winner": "team2",
    "score": "1-2",
    "correct": false,
@@ -5055,7 +5423,7 @@
     "id": 4494,
     "name": "MOUZ"
    },
-   "p_team1": 0.5749,
+   "p_team1": 0.579,
    "winner": "team1",
    "score": "3-1",
    "correct": true,
@@ -5078,7 +5446,7 @@
     "id": 9565,
     "name": "Vitality"
    },
-   "p_team1": 0.4096,
+   "p_team1": 0.4091,
    "winner": "team1",
    "score": "2-0",
    "correct": false,
@@ -5101,7 +5469,7 @@
     "id": 11283,
     "name": "Falcons"
    },
-   "p_team1": 0.544,
+   "p_team1": 0.5578,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -5124,7 +5492,7 @@
     "id": 9565,
     "name": "Vitality"
    },
-   "p_team1": 0.4318,
+   "p_team1": 0.4209,
    "winner": "team2",
    "score": "1-2",
    "correct": true,
@@ -5147,7 +5515,7 @@
     "id": 5995,
     "name": "G2"
    },
-   "p_team1": 0.5526,
+   "p_team1": 0.5492,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -5170,7 +5538,7 @@
     "id": 9565,
     "name": "Vitality"
    },
-   "p_team1": 0.3352,
+   "p_team1": 0.3259,
    "winner": "team2",
    "score": "0-2",
    "correct": true,
@@ -5193,7 +5561,7 @@
     "id": 11283,
     "name": "Falcons"
    },
-   "p_team1": 0.4768,
+   "p_team1": 0.4784,
    "winner": "team1",
    "score": "2-1",
    "correct": false,
@@ -5216,7 +5584,7 @@
     "id": 11861,
     "name": "Aurora"
    },
-   "p_team1": 0.4934,
+   "p_team1": 0.4958,
    "winner": "team1",
    "score": "2-1",
    "correct": false,
@@ -5239,7 +5607,7 @@
     "id": 8297,
     "name": "FURIA"
    },
-   "p_team1": 0.5954,
+   "p_team1": 0.5982,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -5262,7 +5630,7 @@
     "id": 12468,
     "name": "Legacy"
    },
-   "p_team1": 0.697,
+   "p_team1": 0.7037,
    "winner": "team1",
    "score": "2-1",
    "correct": true,
@@ -5285,7 +5653,7 @@
     "id": 13286,
     "name": "FUT"
    },
-   "p_team1": 0.2116,
+   "p_team1": 0.2144,
    "winner": "team2",
    "score": "0-2",
    "correct": true,
@@ -5308,7 +5676,7 @@
     "id": 12376,
     "name": "M80"
    },
-   "p_team1": 0.7754,
+   "p_team1": 0.7766,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -5331,7 +5699,7 @@
     "id": 4608,
     "name": "Natus Vincere"
    },
-   "p_team1": 0.4643,
+   "p_team1": 0.4652,
    "winner": "team1",
    "score": "2-0",
    "correct": false,
@@ -5354,7 +5722,7 @@
     "id": 11283,
     "name": "Falcons"
    },
-   "p_team1": 0.4138,
+   "p_team1": 0.4057,
    "winner": "team2",
    "score": "1-2",
    "correct": true,
@@ -5377,7 +5745,7 @@
     "id": 8840,
     "name": "Lynn Vision"
    },
-   "p_team1": 0.8616,
+   "p_team1": 0.8581,
    "winner": "team1",
    "score": "2-1",
    "correct": true,
@@ -5400,7 +5768,7 @@
     "id": 4494,
     "name": "MOUZ"
    },
-   "p_team1": 0.1695,
+   "p_team1": 0.1682,
    "winner": "team2",
    "score": "0-2",
    "correct": true,
@@ -5446,7 +5814,7 @@
     "id": 8297,
     "name": "FURIA"
    },
-   "p_team1": 0.1485,
+   "p_team1": 0.1514,
    "winner": "team2",
    "score": "0-2",
    "correct": true,
@@ -5469,7 +5837,7 @@
     "id": 4773,
     "name": "paiN"
    },
-   "p_team1": 0.8082,
+   "p_team1": 0.8075,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -5492,7 +5860,7 @@
     "id": 7020,
     "name": "Spirit"
    },
-   "p_team1": 0.302,
+   "p_team1": 0.3098,
    "winner": "team2",
    "score": "0-2",
    "correct": true,
@@ -5515,7 +5883,7 @@
     "id": 13926,
     "name": "DENDELE"
    },
-   "p_team1": 0.8252,
+   "p_team1": 0.8245,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -5538,7 +5906,7 @@
     "id": 8840,
     "name": "Lynn Vision"
    },
-   "p_team1": 0.9184,
+   "p_team1": 0.9191,
    "winner": "team1",
    "score": "2-1",
    "correct": true,
@@ -5561,7 +5929,7 @@
     "id": 13286,
     "name": "FUT"
    },
-   "p_team1": 0.4615,
+   "p_team1": 0.4693,
    "winner": "team1",
    "score": "2-0",
    "correct": false,
@@ -5584,7 +5952,7 @@
     "id": 9996,
     "name": "9z"
    },
-   "p_team1": 0.6241,
+   "p_team1": 0.6243,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -5607,7 +5975,7 @@
     "id": 13117,
     "name": "Inner Circle"
    },
-   "p_team1": 0.9294,
+   "p_team1": 0.9293,
    "winner": "team2",
    "score": "0-2",
    "correct": false,
@@ -5630,7 +5998,7 @@
     "id": 4773,
     "name": "paiN"
    },
-   "p_team1": 0.8496,
+   "p_team1": 0.8448,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -5653,7 +6021,7 @@
     "id": 12376,
     "name": "M80"
    },
-   "p_team1": 0.8441,
+   "p_team1": 0.8433,
    "winner": "team2",
    "score": "1-2",
    "correct": false,
@@ -5676,7 +6044,7 @@
     "id": 13926,
     "name": "DENDELE"
    },
-   "p_team1": 0.9391,
+   "p_team1": 0.937,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -5699,7 +6067,7 @@
     "id": 5995,
     "name": "G2"
    },
-   "p_team1": 0.4992,
+   "p_team1": 0.4983,
    "winner": "team2",
    "score": "0-2",
    "correct": true,
@@ -5722,7 +6090,7 @@
     "id": 7020,
     "name": "Spirit"
    },
-   "p_team1": 0.2831,
+   "p_team1": 0.2859,
    "winner": "team2",
    "score": "1-3",
    "correct": true,
@@ -5745,7 +6113,7 @@
     "id": 12468,
     "name": "Legacy"
    },
-   "p_team1": 0.6226,
+   "p_team1": 0.6302,
    "winner": "team2",
    "score": "1-2",
    "correct": false,
@@ -5768,7 +6136,7 @@
     "id": 7020,
     "name": "Spirit"
    },
-   "p_team1": 0.2842,
+   "p_team1": 0.2857,
    "winner": "team2",
    "score": "0-2",
    "correct": true,
@@ -5791,7 +6159,7 @@
     "id": 13286,
     "name": "FUT"
    },
-   "p_team1": 0.6393,
+   "p_team1": 0.638,
    "winner": "team2",
    "score": "1-2",
    "correct": false,
@@ -5814,7 +6182,7 @@
     "id": 7020,
     "name": "Spirit"
    },
-   "p_team1": 0.5882,
+   "p_team1": 0.5942,
    "winner": "team2",
    "score": "1-2",
    "correct": false,
@@ -5837,7 +6205,7 @@
     "id": 11283,
     "name": "Falcons"
    },
-   "p_team1": 0.3126,
+   "p_team1": 0.3025,
    "winner": "team1",
    "score": "2-0",
    "correct": false,
@@ -5860,7 +6228,7 @@
     "id": 4494,
     "name": "MOUZ"
    },
-   "p_team1": 0.3467,
+   "p_team1": 0.3571,
    "winner": "team1",
    "score": "2-0",
    "correct": false,
@@ -5883,7 +6251,7 @@
     "id": 8297,
     "name": "FURIA"
    },
-   "p_team1": 0.4123,
+   "p_team1": 0.4162,
    "winner": "team2",
    "score": "1-2",
    "correct": true,
@@ -5906,7 +6274,7 @@
     "id": 9565,
     "name": "Vitality"
    },
-   "p_team1": 0.2251,
+   "p_team1": 0.2283,
    "winner": "team2",
    "score": "0-2",
    "correct": true,
@@ -5929,7 +6297,7 @@
     "id": 7020,
     "name": "Spirit"
    },
-   "p_team1": 0.1904,
+   "p_team1": 0.1963,
    "winner": "team2",
    "score": "0-2",
    "correct": true,
@@ -5952,7 +6320,7 @@
     "id": 12468,
     "name": "Legacy"
    },
-   "p_team1": 0.7011,
+   "p_team1": 0.7094,
    "winner": "team2",
    "score": "0-2",
    "correct": false,
@@ -5975,7 +6343,7 @@
     "id": 6248,
     "name": "The MongolZ"
    },
-   "p_team1": 0.7088,
+   "p_team1": 0.717,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -5998,7 +6366,7 @@
     "id": 4494,
     "name": "MOUZ"
    },
-   "p_team1": 0.2098,
+   "p_team1": 0.2173,
    "winner": "team2",
    "score": "1-2",
    "correct": true,
@@ -6021,7 +6389,7 @@
     "id": 11861,
     "name": "Aurora"
    },
-   "p_team1": 0.519,
+   "p_team1": 0.5273,
    "winner": "team1",
    "score": "2-1",
    "correct": true,
@@ -6044,7 +6412,7 @@
     "id": 13592,
     "name": "magic"
    },
-   "p_team1": 0.6964,
+   "p_team1": 0.7037,
    "winner": "team1",
    "score": "2-1",
    "correct": true,
@@ -6067,7 +6435,7 @@
     "id": 6665,
     "name": "Astralis"
    },
-   "p_team1": 0.6355,
+   "p_team1": 0.6472,
    "winner": "team1",
    "score": "2-1",
    "correct": true,
@@ -6090,7 +6458,7 @@
     "id": 9215,
     "name": "MIBR"
    },
-   "p_team1": 0.6088,
+   "p_team1": 0.6071,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -6113,7 +6481,7 @@
     "id": 4411,
     "name": "Ninjas in Pyjamas"
    },
-   "p_team1": 0.6376,
+   "p_team1": 0.6351,
    "winner": "team1",
    "score": "2-1",
    "correct": true,
@@ -6136,7 +6504,7 @@
     "id": 9996,
     "name": "9z"
    },
-   "p_team1": 0.2408,
+   "p_team1": 0.2409,
    "winner": "team1",
    "score": "2-1",
    "correct": false,
@@ -6159,7 +6527,7 @@
     "id": 12467,
     "name": "PARIVISION"
    },
-   "p_team1": 0.7293,
+   "p_team1": 0.7297,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -6182,7 +6550,7 @@
     "id": 9565,
     "name": "Vitality"
    },
-   "p_team1": 0.0686,
+   "p_team1": 0.0647,
    "winner": "team2",
    "score": "0-2",
    "correct": true,
@@ -6205,7 +6573,7 @@
     "id": 4773,
     "name": "paiN"
    },
-   "p_team1": 0.6091,
+   "p_team1": 0.6161,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -6228,7 +6596,7 @@
     "id": 7532,
     "name": "BIG"
    },
-   "p_team1": 0.8614,
+   "p_team1": 0.8624,
    "winner": "team1",
    "score": "2-1",
    "correct": true,
@@ -6251,7 +6619,7 @@
     "id": 11861,
     "name": "Aurora"
    },
-   "p_team1": 0.12,
+   "p_team1": 0.1196,
    "winner": "team2",
    "score": "0-2",
    "correct": true,
@@ -6274,7 +6642,7 @@
     "id": 4914,
     "name": "3DMAX"
    },
-   "p_team1": 0.5174,
+   "p_team1": 0.5161,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -6297,7 +6665,7 @@
     "id": 9996,
     "name": "9z"
    },
-   "p_team1": 0.6375,
+   "p_team1": 0.6372,
    "winner": "team1",
    "score": "2-1",
    "correct": true,
@@ -6320,7 +6688,7 @@
     "id": 4608,
     "name": "Natus Vincere"
    },
-   "p_team1": 0.2466,
+   "p_team1": 0.2529,
    "winner": "team2",
    "score": "1-2",
    "correct": true,
@@ -6343,7 +6711,7 @@
     "id": 4773,
     "name": "paiN"
    },
-   "p_team1": 0.3949,
+   "p_team1": 0.3918,
    "winner": "team2",
    "score": "1-2",
    "correct": true,
@@ -6366,7 +6734,7 @@
     "id": 9215,
     "name": "MIBR"
    },
-   "p_team1": 0.3827,
+   "p_team1": 0.3801,
    "winner": "team2",
    "score": "0-2",
    "correct": true,
@@ -6389,7 +6757,7 @@
     "id": 8474,
     "name": "100 Thieves"
    },
-   "p_team1": 0.6431,
+   "p_team1": 0.6451,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -6412,7 +6780,7 @@
     "id": 9565,
     "name": "Vitality"
    },
-   "p_team1": 0.1183,
+   "p_team1": 0.1152,
    "winner": "team1",
    "score": "2-1",
    "correct": false,
@@ -6435,7 +6803,7 @@
     "id": 4494,
     "name": "MOUZ"
    },
-   "p_team1": 0.3283,
+   "p_team1": 0.3247,
    "winner": "team1",
    "score": "2-1",
    "correct": false,
@@ -6458,7 +6826,7 @@
     "id": 12394,
     "name": "BETBOOM"
    },
-   "p_team1": 0.3152,
+   "p_team1": 0.314,
    "winner": "team1",
    "score": "2-0",
    "correct": false,
@@ -6504,7 +6872,7 @@
     "id": 6667,
     "name": "FaZe"
    },
-   "p_team1": 0.4241,
+   "p_team1": 0.4276,
    "winner": "team2",
    "score": "0-2",
    "correct": true,
@@ -6527,7 +6895,7 @@
     "id": 6665,
     "name": "Astralis"
    },
-   "p_team1": 0.7932,
+   "p_team1": 0.7936,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -6550,7 +6918,7 @@
     "id": 12376,
     "name": "M80"
    },
-   "p_team1": 0.7852,
+   "p_team1": 0.7838,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -6573,7 +6941,7 @@
     "id": 5995,
     "name": "G2"
    },
-   "p_team1": 0.2309,
+   "p_team1": 0.2351,
    "winner": "team2",
    "score": "1-2",
    "correct": true,
@@ -6596,7 +6964,7 @@
     "id": 10245,
     "name": "JiJieHao"
    },
-   "p_team1": 0.6667,
+   "p_team1": 0.6654,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -6619,7 +6987,7 @@
     "id": 7020,
     "name": "Spirit"
    },
-   "p_team1": 0.1182,
+   "p_team1": 0.1153,
    "winner": "team2",
    "score": "0-2",
    "correct": true,
@@ -6642,7 +7010,7 @@
     "id": 4773,
     "name": "paiN"
    },
-   "p_team1": 0.6467,
+   "p_team1": 0.6445,
    "winner": "team1",
    "score": "13-3",
    "correct": true,
@@ -6665,7 +7033,7 @@
     "id": 4494,
     "name": "MOUZ"
    },
-   "p_team1": 0.14,
+   "p_team1": 0.1391,
    "winner": "team2",
    "score": "8-13",
    "correct": true,
@@ -6688,7 +7056,7 @@
     "id": 8474,
     "name": "100 Thieves"
    },
-   "p_team1": 0.8462,
+   "p_team1": 0.8498,
    "winner": "team1",
    "score": "13-4",
    "correct": true,
@@ -6711,7 +7079,7 @@
     "id": 8297,
     "name": "FURIA"
    },
-   "p_team1": 0.1889,
+   "p_team1": 0.1887,
    "winner": "team2",
    "score": "10-13",
    "correct": true,
@@ -6734,7 +7102,7 @@
     "id": 4914,
     "name": "3DMAX"
    },
-   "p_team1": 0.8035,
+   "p_team1": 0.8036,
    "winner": "team1",
    "score": "13-9",
    "correct": true,
@@ -6757,7 +7125,7 @@
     "id": 6665,
     "name": "Astralis"
    },
-   "p_team1": 0.4472,
+   "p_team1": 0.4535,
    "winner": "team2",
    "score": "6-13",
    "correct": true,
@@ -6780,7 +7148,7 @@
     "id": 6667,
     "name": "FaZe"
    },
-   "p_team1": 0.4143,
+   "p_team1": 0.415,
    "winner": "team2",
    "score": "11-13",
    "correct": true,
@@ -6803,7 +7171,7 @@
     "id": 11241,
     "name": "B8"
    },
-   "p_team1": 0.561,
+   "p_team1": 0.5598,
    "winner": "team2",
    "score": "11-13",
    "correct": false,
@@ -6826,7 +7194,7 @@
     "id": 12895,
     "name": "K27"
    },
-   "p_team1": 0.8367,
+   "p_team1": 0.8357,
    "winner": "team1",
    "score": "13-6",
    "correct": true,
@@ -6849,7 +7217,7 @@
     "id": 12468,
     "name": "Legacy"
    },
-   "p_team1": 0.3591,
+   "p_team1": 0.356,
    "winner": "team2",
    "score": "5-13",
    "correct": true,
@@ -6872,7 +7240,7 @@
     "id": 12376,
     "name": "M80"
    },
-   "p_team1": 0.7201,
+   "p_team1": 0.7189,
    "winner": "team1",
    "score": "13-11",
    "correct": true,
@@ -6895,7 +7263,7 @@
     "id": 6248,
     "name": "The MongolZ"
    },
-   "p_team1": 0.3764,
+   "p_team1": 0.3672,
    "winner": "team2",
    "score": "7-13",
    "correct": true,
@@ -6918,7 +7286,7 @@
     "id": 10245,
     "name": "JiJieHao"
    },
-   "p_team1": 0.8718,
+   "p_team1": 0.871,
    "winner": "team2",
    "score": "10-13",
    "correct": false,
@@ -6941,7 +7309,7 @@
     "id": 4863,
     "name": "TYLOO"
    },
-   "p_team1": 0.6068,
+   "p_team1": 0.6077,
    "winner": "team1",
    "score": "13-10",
    "correct": true,
@@ -6964,7 +7332,7 @@
     "id": 9928,
     "name": "GamerLegion"
    },
-   "p_team1": 0.4418,
+   "p_team1": 0.438,
    "winner": "team2",
    "score": "3-13",
    "correct": true,
@@ -6987,7 +7355,7 @@
     "id": 11861,
     "name": "Aurora"
    },
-   "p_team1": 0.2732,
+   "p_team1": 0.2714,
    "winner": "team1",
    "score": "13-9",
    "correct": false,
@@ -7010,7 +7378,7 @@
     "id": 11283,
     "name": "Falcons"
    },
-   "p_team1": 0.4579,
+   "p_team1": 0.4721,
    "winner": "team2",
    "score": "0-3",
    "correct": true,
@@ -7033,7 +7401,7 @@
     "id": 11283,
     "name": "Falcons"
    },
-   "p_team1": 0.6142,
+   "p_team1": 0.6206,
    "winner": "team2",
    "score": "1-2",
    "correct": false,
@@ -7056,7 +7424,7 @@
     "id": 8297,
     "name": "FURIA"
    },
-   "p_team1": 0.4918,
+   "p_team1": 0.4815,
    "winner": "team2",
    "score": "0-2",
    "correct": true,
@@ -7079,7 +7447,7 @@
     "id": 9565,
     "name": "Vitality"
    },
-   "p_team1": 0.3054,
+   "p_team1": 0.3028,
    "winner": "team1",
    "score": "2-1",
    "correct": false,
@@ -7102,7 +7470,7 @@
     "id": 7020,
     "name": "Spirit"
    },
-   "p_team1": 0.3218,
+   "p_team1": 0.3056,
    "winner": "team2",
    "score": "1-2",
    "correct": true,
@@ -7125,7 +7493,7 @@
     "id": 8297,
     "name": "FURIA"
    },
-   "p_team1": 0.3842,
+   "p_team1": 0.3571,
    "winner": "team2",
    "score": "1-2",
    "correct": true,
@@ -7148,7 +7516,7 @@
     "id": 12394,
     "name": "BETBOOM"
    },
-   "p_team1": 0.5872,
+   "p_team1": 0.6,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -7171,7 +7539,7 @@
     "id": 5995,
     "name": "G2"
    },
-   "p_team1": 0.6065,
+   "p_team1": 0.6054,
    "winner": "team2",
    "score": "1-2",
    "correct": false,
@@ -7194,7 +7562,7 @@
     "id": 13286,
     "name": "FUT"
    },
-   "p_team1": 0.3846,
+   "p_team1": 0.3826,
    "winner": "team1",
    "score": "2-0",
    "correct": false,
@@ -7217,7 +7585,7 @@
     "id": 6248,
     "name": "The MongolZ"
    },
-   "p_team1": 0.4259,
+   "p_team1": 0.4171,
    "winner": "team1",
    "score": "2-0",
    "correct": false,
@@ -7240,7 +7608,7 @@
     "id": 11283,
     "name": "Falcons"
    },
-   "p_team1": 0.6289,
+   "p_team1": 0.6248,
    "winner": "team2",
    "score": "1-2",
    "correct": false,
@@ -7263,7 +7631,7 @@
     "id": 12468,
     "name": "Legacy"
    },
-   "p_team1": 0.6178,
+   "p_team1": 0.6155,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -7286,7 +7654,7 @@
     "id": 9565,
     "name": "Vitality"
    },
-   "p_team1": 0.1681,
+   "p_team1": 0.1613,
    "winner": "team2",
    "score": "0-2",
    "correct": true,
@@ -7309,7 +7677,7 @@
     "id": 9996,
     "name": "9z"
    },
-   "p_team1": 0.5165,
+   "p_team1": 0.5264,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -7332,7 +7700,7 @@
     "id": 13286,
     "name": "FUT"
    },
-   "p_team1": 0.5702,
+   "p_team1": 0.5719,
    "winner": "team2",
    "score": "1-2",
    "correct": false,
@@ -7355,7 +7723,7 @@
     "id": 11811,
     "name": "Monte"
    },
-   "p_team1": 0.668,
+   "p_team1": 0.6753,
    "winner": "team1",
    "score": "2-1",
    "correct": true,
@@ -7378,7 +7746,7 @@
     "id": 9996,
     "name": "9z"
    },
-   "p_team1": 0.8537,
+   "p_team1": 0.8555,
    "winner": "team1",
    "score": "2-1",
    "correct": true,
@@ -7401,7 +7769,7 @@
     "id": 8297,
     "name": "FURIA"
    },
-   "p_team1": 0.352,
+   "p_team1": 0.3452,
    "winner": "team2",
    "score": "0-2",
    "correct": true,
@@ -7424,7 +7792,7 @@
     "id": 12468,
     "name": "Legacy"
    },
-   "p_team1": 0.3588,
+   "p_team1": 0.3622,
    "winner": "team2",
    "score": "0-2",
    "correct": true,
@@ -7447,7 +7815,7 @@
     "id": 4494,
     "name": "MOUZ"
    },
-   "p_team1": 0.7086,
+   "p_team1": 0.7084,
    "winner": "team1",
    "score": "2-1",
    "correct": true,
@@ -7470,7 +7838,7 @@
     "id": 5995,
     "name": "G2"
    },
-   "p_team1": 0.3928,
+   "p_team1": 0.3957,
    "winner": "team1",
    "score": "2-0",
    "correct": false,
@@ -7493,7 +7861,7 @@
     "id": 11811,
     "name": "Monte"
    },
-   "p_team1": 0.7424,
+   "p_team1": 0.749,
    "winner": "team1",
    "score": "2-1",
    "correct": true,
@@ -7516,7 +7884,7 @@
     "id": 6248,
     "name": "The MongolZ"
    },
-   "p_team1": 0.7013,
+   "p_team1": 0.7001,
    "winner": "team1",
    "score": "2-1",
    "correct": true,
@@ -7539,7 +7907,7 @@
     "id": 13286,
     "name": "FUT"
    },
-   "p_team1": 0.3285,
+   "p_team1": 0.3304,
    "winner": "team2",
    "score": "1-2",
    "correct": true,
@@ -7562,7 +7930,7 @@
     "id": 7020,
     "name": "Spirit"
    },
-   "p_team1": 0.1687,
+   "p_team1": 0.1709,
    "winner": "team2",
    "score": "1-2",
    "correct": true,
@@ -7585,7 +7953,7 @@
     "id": 9996,
     "name": "9z"
    },
-   "p_team1": 0.8336,
+   "p_team1": 0.8387,
    "winner": "team2",
    "score": "1-2",
    "correct": false,
@@ -7608,7 +7976,7 @@
     "id": 12394,
     "name": "BETBOOM"
    },
-   "p_team1": 0.6395,
+   "p_team1": 0.6518,
    "winner": "team2",
    "score": "0-2",
    "correct": false,
@@ -7631,7 +7999,7 @@
     "id": 12468,
     "name": "Legacy"
    },
-   "p_team1": 0.6884,
+   "p_team1": 0.6925,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -7654,7 +8022,7 @@
     "id": 5995,
     "name": "G2"
    },
-   "p_team1": 0.464,
+   "p_team1": 0.4589,
    "winner": "team2",
    "score": "1-2",
    "correct": true,
@@ -7677,7 +8045,7 @@
     "id": 11811,
     "name": "Monte"
    },
-   "p_team1": 0.5418,
+   "p_team1": 0.5441,
    "winner": "team2",
    "score": "1-2",
    "correct": false,
@@ -7700,10 +8068,10 @@
     "id": 4494,
     "name": "MOUZ"
    },
-   "p_team1": 0.5041,
+   "p_team1": 0.4996,
    "winner": "team1",
    "score": "2-1",
-   "correct": true,
+   "correct": false,
    "source": "backtest"
   },
   {
@@ -7723,7 +8091,7 @@
     "id": 11241,
     "name": "B8"
    },
-   "p_team1": 0.568,
+   "p_team1": 0.581,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -7746,7 +8114,7 @@
     "id": 7020,
     "name": "Spirit"
    },
-   "p_team1": 0.3475,
+   "p_team1": 0.3576,
    "winner": "team2",
    "score": "0-2",
    "correct": true,
@@ -7769,7 +8137,7 @@
     "id": 11811,
     "name": "Monte"
    },
-   "p_team1": 0.7155,
+   "p_team1": 0.7198,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -7792,7 +8160,7 @@
     "id": 5995,
     "name": "G2"
    },
-   "p_team1": 0.4668,
+   "p_team1": 0.4755,
    "winner": "team1",
    "score": "2-1",
    "correct": false,
@@ -7815,7 +8183,7 @@
     "id": 11241,
     "name": "B8"
    },
-   "p_team1": 0.6697,
+   "p_team1": 0.6765,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -7838,7 +8206,7 @@
     "id": 13286,
     "name": "FUT"
    },
-   "p_team1": 0.7602,
+   "p_team1": 0.7693,
    "winner": "team1",
    "score": "2-1",
    "correct": true,
@@ -7861,7 +8229,7 @@
     "id": 12468,
     "name": "Legacy"
    },
-   "p_team1": 0.5548,
+   "p_team1": 0.5666,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -7884,7 +8252,7 @@
     "id": 9996,
     "name": "9z"
    },
-   "p_team1": 0.4241,
+   "p_team1": 0.44,
    "winner": "team2",
    "score": "1-2",
    "correct": true,
@@ -7907,7 +8275,7 @@
     "id": 12394,
     "name": "BETBOOM"
    },
-   "p_team1": 0.5551,
+   "p_team1": 0.5651,
    "winner": "team2",
    "score": "1-2",
    "correct": false,
@@ -7930,7 +8298,7 @@
     "id": 11241,
     "name": "B8"
    },
-   "p_team1": 0.4113,
+   "p_team1": 0.4072,
    "winner": "team2",
    "score": "1-2",
    "correct": true,
@@ -7953,7 +8321,7 @@
     "id": 4863,
     "name": "TYLOO"
    },
-   "p_team1": 0.6324,
+   "p_team1": 0.6417,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -7976,7 +8344,7 @@
     "id": 4773,
     "name": "paiN"
    },
-   "p_team1": 0.4136,
+   "p_team1": 0.4192,
    "winner": "team1",
    "score": "2-0",
    "correct": false,
@@ -7999,7 +8367,7 @@
     "id": 7532,
     "name": "BIG"
    },
-   "p_team1": 0.7192,
+   "p_team1": 0.7313,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -8022,7 +8390,7 @@
     "id": 12468,
     "name": "Legacy"
    },
-   "p_team1": 0.3244,
+   "p_team1": 0.3213,
    "winner": "team2",
    "score": "0-2",
    "correct": true,
@@ -8045,7 +8413,7 @@
     "id": 9996,
     "name": "9z"
    },
-   "p_team1": 0.4943,
+   "p_team1": 0.4874,
    "winner": "team2",
    "score": "0-2",
    "correct": true,
@@ -8068,7 +8436,7 @@
     "id": 12394,
     "name": "BETBOOM"
    },
-   "p_team1": 0.3007,
+   "p_team1": 0.3095,
    "winner": "team2",
    "score": "1-2",
    "correct": true,
@@ -8091,7 +8459,7 @@
     "id": 4773,
     "name": "paiN"
    },
-   "p_team1": 0.5711,
+   "p_team1": 0.581,
    "winner": "team2",
    "score": "0-2",
    "correct": false,
@@ -8114,7 +8482,7 @@
     "id": 11241,
     "name": "B8"
    },
-   "p_team1": 0.423,
+   "p_team1": 0.4226,
    "winner": "team2",
    "score": "1-2",
    "correct": true,
@@ -8137,7 +8505,7 @@
     "id": 13286,
     "name": "FUT"
    },
-   "p_team1": 0.5608,
+   "p_team1": 0.5675,
    "winner": "team2",
    "score": "1-2",
    "correct": false,
@@ -8160,7 +8528,7 @@
     "id": 9996,
     "name": "9z"
    },
-   "p_team1": 0.8409,
+   "p_team1": 0.8428,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -8183,7 +8551,7 @@
     "id": 9928,
     "name": "GamerLegion"
    },
-   "p_team1": 0.5082,
+   "p_team1": 0.5135,
    "winner": "team1",
    "score": "2-1",
    "correct": true,
@@ -8206,7 +8574,7 @@
     "id": 4773,
     "name": "paiN"
    },
-   "p_team1": 0.5963,
+   "p_team1": 0.5855,
    "winner": "team2",
    "score": "0-2",
    "correct": false,
@@ -8229,7 +8597,7 @@
     "id": 12376,
     "name": "M80"
    },
-   "p_team1": 0.5671,
+   "p_team1": 0.5602,
    "winner": "team1",
    "score": "13-2",
    "correct": true,
@@ -8252,10 +8620,10 @@
     "id": 7532,
     "name": "BIG"
    },
-   "p_team1": 0.4987,
+   "p_team1": 0.5012,
    "winner": "team2",
    "score": "8-13",
-   "correct": true,
+   "correct": false,
    "source": "backtest"
   },
   {
@@ -8275,7 +8643,7 @@
     "id": 12468,
     "name": "Legacy"
    },
-   "p_team1": 0.3096,
+   "p_team1": 0.3134,
    "winner": "team1",
    "score": "13-11",
    "correct": false,
@@ -8298,7 +8666,7 @@
     "id": 4863,
     "name": "TYLOO"
    },
-   "p_team1": 0.5175,
+   "p_team1": 0.5264,
    "winner": "team2",
    "score": "6-13",
    "correct": false,
@@ -8321,7 +8689,7 @@
     "id": 9215,
     "name": "MIBR"
    },
-   "p_team1": 0.7955,
+   "p_team1": 0.799,
    "winner": "team1",
    "score": "13-1",
    "correct": true,
@@ -8344,7 +8712,7 @@
     "id": 12376,
     "name": "M80"
    },
-   "p_team1": 0.5367,
+   "p_team1": 0.5366,
    "winner": "team2",
    "score": "10-13",
    "correct": false,
@@ -8367,7 +8735,7 @@
     "id": 9928,
     "name": "GamerLegion"
    },
-   "p_team1": 0.5309,
+   "p_team1": 0.5248,
    "winner": "team1",
    "score": "13-9",
    "correct": true,
@@ -8390,7 +8758,7 @@
     "id": 12774,
     "name": "FlyQuest"
    },
-   "p_team1": 0.5647,
+   "p_team1": 0.5727,
    "winner": "team1",
    "score": "13-7",
    "correct": true,
@@ -8413,7 +8781,7 @@
     "id": 7532,
     "name": "BIG"
    },
-   "p_team1": 0.4631,
+   "p_team1": 0.4726,
    "winner": "team2",
    "score": "9-13",
    "correct": true,
@@ -8436,7 +8804,7 @@
     "id": 11811,
     "name": "Monte"
    },
-   "p_team1": 0.752,
+   "p_team1": 0.7496,
    "winner": "team1",
    "score": "22-19",
    "correct": true,
@@ -8459,7 +8827,7 @@
     "id": 9996,
     "name": "9z"
    },
-   "p_team1": 0.5086,
+   "p_team1": 0.5119,
    "winner": "team2",
    "score": "5-13",
    "correct": false,
@@ -8482,7 +8850,7 @@
     "id": 4863,
     "name": "TYLOO"
    },
-   "p_team1": 0.603,
+   "p_team1": 0.6074,
    "winner": "team1",
    "score": "13-9",
    "correct": true,
@@ -8505,7 +8873,7 @@
     "id": 9215,
     "name": "MIBR"
    },
-   "p_team1": 0.6201,
+   "p_team1": 0.6224,
    "winner": "team2",
    "score": "8-13",
    "correct": false,
@@ -8528,7 +8896,7 @@
     "id": 12394,
     "name": "BETBOOM"
    },
-   "p_team1": 0.76,
+   "p_team1": 0.7667,
    "winner": "team1",
    "score": "13-5",
    "correct": true,
@@ -8551,7 +8919,7 @@
     "id": 7532,
     "name": "BIG"
    },
-   "p_team1": 0.3991,
+   "p_team1": 0.4074,
    "winner": "team1",
    "score": "13-8",
    "correct": false,
@@ -8574,7 +8942,7 @@
     "id": 12376,
     "name": "M80"
    },
-   "p_team1": 0.6758,
+   "p_team1": 0.68,
    "winner": "team1",
    "score": "13-8",
    "correct": true,
@@ -8597,7 +8965,7 @@
     "id": 4863,
     "name": "TYLOO"
    },
-   "p_team1": 0.4308,
+   "p_team1": 0.4477,
    "winner": "team2",
    "score": "9-13",
    "correct": true,
@@ -8620,7 +8988,7 @@
     "id": 11241,
     "name": "B8"
    },
-   "p_team1": 0.6034,
+   "p_team1": 0.5999,
    "winner": "team1",
    "score": "13-11",
    "correct": true,
@@ -8643,7 +9011,7 @@
     "id": 9928,
     "name": "GamerLegion"
    },
-   "p_team1": 0.503,
+   "p_team1": 0.5162,
    "winner": "team1",
    "score": "13-4",
    "correct": true,
@@ -8666,7 +9034,7 @@
     "id": 12774,
     "name": "FlyQuest"
    },
-   "p_team1": 0.5006,
+   "p_team1": 0.5155,
    "winner": "team1",
    "score": "13-9",
    "correct": true,
@@ -8689,7 +9057,7 @@
     "id": 7532,
     "name": "BIG"
    },
-   "p_team1": 0.3967,
+   "p_team1": 0.4021,
    "winner": "team2",
    "score": "1-2",
    "correct": true,
@@ -8712,7 +9080,7 @@
     "id": 12774,
     "name": "FlyQuest"
    },
-   "p_team1": 0.5406,
+   "p_team1": 0.5397,
    "winner": "team2",
    "score": "0-2",
    "correct": false,
@@ -8735,7 +9103,7 @@
     "id": 8840,
     "name": "Lynn Vision"
    },
-   "p_team1": 0.6682,
+   "p_team1": 0.663,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -8758,7 +9126,7 @@
     "id": 7175,
     "name": "HEROIC"
    },
-   "p_team1": 0.5107,
+   "p_team1": 0.5154,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -8781,7 +9149,7 @@
     "id": 6673,
     "name": "NRG"
    },
-   "p_team1": 0.5737,
+   "p_team1": 0.5778,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -8804,7 +9172,7 @@
     "id": 8840,
     "name": "Lynn Vision"
    },
-   "p_team1": 0.6066,
+   "p_team1": 0.6055,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -8827,7 +9195,7 @@
     "id": 7532,
     "name": "BIG"
    },
-   "p_team1": 0.5681,
+   "p_team1": 0.5631,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -8850,7 +9218,7 @@
     "id": 12774,
     "name": "FlyQuest"
    },
-   "p_team1": 0.34,
+   "p_team1": 0.3435,
    "winner": "team2",
    "score": "0-2",
    "correct": true,
@@ -8873,7 +9241,7 @@
     "id": 8113,
     "name": "Sharks"
    },
-   "p_team1": 0.7041,
+   "p_team1": 0.701,
    "winner": "team1",
    "score": "2-1",
    "correct": true,
@@ -8896,7 +9264,7 @@
     "id": 11241,
     "name": "B8"
    },
-   "p_team1": 0.4209,
+   "p_team1": 0.4155,
    "winner": "team2",
    "score": "0-2",
    "correct": true,
@@ -8919,7 +9287,7 @@
     "id": 7175,
     "name": "HEROIC"
    },
-   "p_team1": 0.2562,
+   "p_team1": 0.2592,
    "winner": "team2",
    "score": "0-2",
    "correct": true,
@@ -8942,7 +9310,7 @@
     "id": 12394,
     "name": "BETBOOM"
    },
-   "p_team1": 0.5537,
+   "p_team1": 0.5584,
    "winner": "team2",
    "score": "0-2",
    "correct": false,
@@ -8965,7 +9333,7 @@
     "id": 10577,
     "name": "SINNERS"
    },
-   "p_team1": 0.6253,
+   "p_team1": 0.6206,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -8988,7 +9356,7 @@
     "id": 9215,
     "name": "MIBR"
    },
-   "p_team1": 0.5288,
+   "p_team1": 0.5255,
    "winner": "team2",
    "score": "10-13",
    "correct": false,
@@ -9011,7 +9379,7 @@
     "id": 7532,
     "name": "BIG"
    },
-   "p_team1": 0.38,
+   "p_team1": 0.3814,
    "winner": "team2",
    "score": "7-13",
    "correct": true,
@@ -9034,7 +9402,7 @@
     "id": 12774,
     "name": "FlyQuest"
    },
-   "p_team1": 0.4284,
+   "p_team1": 0.4292,
    "winner": "team1",
    "score": "13-10",
    "correct": false,
@@ -9057,7 +9425,7 @@
     "id": 8840,
     "name": "Lynn Vision"
    },
-   "p_team1": 0.4905,
+   "p_team1": 0.4903,
    "winner": "team2",
    "score": "5-13",
    "correct": true,
@@ -9080,7 +9448,7 @@
     "id": 5973,
     "name": "Liquid"
    },
-   "p_team1": 0.5124,
+   "p_team1": 0.5105,
    "winner": "team1",
    "score": "13-9",
    "correct": true,
@@ -9103,7 +9471,7 @@
     "id": 11571,
     "name": "Gaimin Gladiators"
    },
-   "p_team1": 0.6279,
+   "p_team1": 0.6282,
    "winner": "team1",
    "score": "13-1",
    "correct": true,
@@ -9126,7 +9494,7 @@
     "id": 12774,
     "name": "FlyQuest"
    },
-   "p_team1": 0.5899,
+   "p_team1": 0.5886,
    "winner": "team1",
    "score": "13-11",
    "correct": true,
@@ -9149,7 +9517,7 @@
     "id": 8113,
     "name": "Sharks"
    },
-   "p_team1": 0.5394,
+   "p_team1": 0.5395,
    "winner": "team1",
    "score": "13-6",
    "correct": true,
@@ -9172,7 +9540,7 @@
     "id": 4863,
     "name": "TYLOO"
    },
-   "p_team1": 0.4815,
+   "p_team1": 0.4862,
    "winner": "team1",
    "score": "16-14",
    "correct": false,
@@ -9195,7 +9563,7 @@
     "id": 6673,
     "name": "NRG"
    },
-   "p_team1": 0.5288,
+   "p_team1": 0.5318,
    "winner": "team2",
    "score": "6-13",
    "correct": false,
@@ -9218,7 +9586,7 @@
     "id": 13486,
     "name": "THUNDER dOWNUNDER"
    },
-   "p_team1": 0.6826,
+   "p_team1": 0.6833,
    "winner": "team1",
    "score": "13-11",
    "correct": true,
@@ -9264,7 +9632,7 @@
     "id": 5973,
     "name": "Liquid"
    },
-   "p_team1": 0.4402,
+   "p_team1": 0.4388,
    "winner": "team2",
    "score": "10-13",
    "correct": true,
@@ -9287,7 +9655,7 @@
     "id": 11571,
     "name": "Gaimin Gladiators"
    },
-   "p_team1": 0.6663,
+   "p_team1": 0.6614,
    "winner": "team1",
    "score": "13-4",
    "correct": true,
@@ -9310,7 +9678,7 @@
     "id": 6673,
     "name": "NRG"
    },
-   "p_team1": 0.6741,
+   "p_team1": 0.6758,
    "winner": "team1",
    "score": "13-10",
    "correct": true,
@@ -9356,7 +9724,7 @@
     "id": 4863,
     "name": "TYLOO"
    },
-   "p_team1": 0.5278,
+   "p_team1": 0.5331,
    "winner": "team1",
    "score": "13-6",
    "correct": true,
@@ -9379,7 +9747,7 @@
     "id": 13486,
     "name": "THUNDER dOWNUNDER"
    },
-   "p_team1": 0.6618,
+   "p_team1": 0.6606,
    "winner": "team2",
    "score": "6-13",
    "correct": false,
@@ -9402,7 +9770,7 @@
     "id": 8840,
     "name": "Lynn Vision"
    },
-   "p_team1": 0.5803,
+   "p_team1": 0.5808,
    "winner": "team1",
    "score": "13-8",
    "correct": true,
@@ -9425,7 +9793,7 @@
     "id": 12774,
     "name": "FlyQuest"
    },
-   "p_team1": 0.4551,
+   "p_team1": 0.4581,
    "winner": "team2",
    "score": "14-16",
    "correct": true,
@@ -9448,7 +9816,7 @@
     "id": 12468,
     "name": "Legacy"
    },
-   "p_team1": 0.685,
+   "p_team1": 0.6987,
    "winner": "team2",
    "score": "1-3",
    "correct": false,
@@ -9471,7 +9839,7 @@
     "id": 9215,
     "name": "MIBR"
    },
-   "p_team1": 0.7932,
+   "p_team1": 0.7905,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -9494,7 +9862,7 @@
     "id": 12468,
     "name": "Legacy"
    },
-   "p_team1": 0.3239,
+   "p_team1": 0.3394,
    "winner": "team2",
    "score": "0-2",
    "correct": true,
@@ -9517,7 +9885,7 @@
     "id": 4494,
     "name": "MOUZ"
    },
-   "p_team1": 0.524,
+   "p_team1": 0.5271,
    "winner": "team1",
    "score": "2-1",
    "correct": true,
@@ -9540,7 +9908,7 @@
     "id": 6248,
     "name": "The MongolZ"
    },
-   "p_team1": 0.4351,
+   "p_team1": 0.4257,
    "winner": "team1",
    "score": "2-1",
    "correct": false,
@@ -9563,7 +9931,7 @@
     "id": 4494,
     "name": "MOUZ"
    },
-   "p_team1": 0.2834,
+   "p_team1": 0.2775,
    "winner": "team2",
    "score": "0-2",
    "correct": true,
@@ -9586,7 +9954,7 @@
     "id": 12467,
     "name": "PARIVISION"
    },
-   "p_team1": 0.6339,
+   "p_team1": 0.637,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -9609,7 +9977,7 @@
     "id": 4773,
     "name": "paiN"
    },
-   "p_team1": 0.7247,
+   "p_team1": 0.7267,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -9655,7 +10023,7 @@
     "id": 11241,
     "name": "B8"
    },
-   "p_team1": 0.358,
+   "p_team1": 0.3586,
    "winner": "team1",
    "score": "2-1",
    "correct": false,
@@ -9678,7 +10046,7 @@
     "id": 4773,
     "name": "paiN"
    },
-   "p_team1": 0.5234,
+   "p_team1": 0.521,
    "winner": "team2",
    "score": "1-2",
    "correct": false,
@@ -9701,7 +10069,7 @@
     "id": 8840,
     "name": "Lynn Vision"
    },
-   "p_team1": 0.7482,
+   "p_team1": 0.7504,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -9724,7 +10092,7 @@
     "id": 4494,
     "name": "MOUZ"
    },
-   "p_team1": 0.2274,
+   "p_team1": 0.2293,
    "winner": "team2",
    "score": "1-2",
    "correct": true,
@@ -9747,7 +10115,7 @@
     "id": 5973,
     "name": "Liquid"
    },
-   "p_team1": 0.7076,
+   "p_team1": 0.7092,
    "winner": "team1",
    "score": "2-1",
    "correct": true,
@@ -9770,7 +10138,7 @@
     "id": 4773,
     "name": "paiN"
    },
-   "p_team1": 0.4068,
+   "p_team1": 0.4077,
    "winner": "team2",
    "score": "0-2",
    "correct": true,
@@ -9793,7 +10161,7 @@
     "id": 4411,
     "name": "Ninjas in Pyjamas"
    },
-   "p_team1": 0.2824,
+   "p_team1": 0.2825,
    "winner": "team1",
    "score": "2-1",
    "correct": false,
@@ -9816,7 +10184,7 @@
     "id": 4494,
     "name": "MOUZ"
    },
-   "p_team1": 0.1113,
+   "p_team1": 0.1094,
    "winner": "team2",
    "score": "1-2",
    "correct": true,
@@ -9839,7 +10207,7 @@
     "id": 5973,
     "name": "Liquid"
    },
-   "p_team1": 0.4703,
+   "p_team1": 0.4707,
    "winner": "team2",
    "score": "1-2",
    "correct": true,
@@ -9862,7 +10230,7 @@
     "id": 4863,
     "name": "TYLOO"
    },
-   "p_team1": 0.6331,
+   "p_team1": 0.6326,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -9885,7 +10253,7 @@
     "id": 12376,
     "name": "M80"
    },
-   "p_team1": 0.841,
+   "p_team1": 0.8362,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -9908,7 +10276,7 @@
     "id": 11241,
     "name": "B8"
    },
-   "p_team1": 0.6679,
+   "p_team1": 0.671,
    "winner": "team2",
    "score": "1-2",
    "correct": false,
@@ -9931,7 +10299,7 @@
     "id": 12467,
     "name": "PARIVISION"
    },
-   "p_team1": 0.2814,
+   "p_team1": 0.2819,
    "winner": "team1",
    "score": "2-0",
    "correct": false,
@@ -9954,7 +10322,7 @@
     "id": 12376,
     "name": "M80"
    },
-   "p_team1": 0.5326,
+   "p_team1": 0.5338,
    "winner": "team2",
    "score": "8-13",
    "correct": false,
@@ -9977,7 +10345,7 @@
     "id": 12878,
     "name": "BC.Game"
    },
-   "p_team1": 0.8286,
+   "p_team1": 0.824,
    "winner": "team1",
    "score": "13-11",
    "correct": true,
@@ -10000,7 +10368,7 @@
     "id": 6673,
     "name": "NRG"
    },
-   "p_team1": 0.7379,
+   "p_team1": 0.7343,
    "winner": "team1",
    "score": "13-10",
    "correct": true,
@@ -10023,7 +10391,7 @@
     "id": 4863,
     "name": "TYLOO"
    },
-   "p_team1": 0.7089,
+   "p_team1": 0.7118,
    "winner": "team2",
    "score": "7-13",
    "correct": false,
@@ -10046,7 +10414,7 @@
     "id": 4411,
     "name": "Ninjas in Pyjamas"
    },
-   "p_team1": 0.5644,
+   "p_team1": 0.5623,
    "winner": "team1",
    "score": "13-9",
    "correct": true,
@@ -10069,7 +10437,7 @@
     "id": 8840,
     "name": "Lynn Vision"
    },
-   "p_team1": 0.8162,
+   "p_team1": 0.8158,
    "winner": "team1",
    "score": "13-3",
    "correct": true,
@@ -10092,7 +10460,7 @@
     "id": 9215,
     "name": "MIBR"
    },
-   "p_team1": 0.5363,
+   "p_team1": 0.5348,
    "winner": "team2",
    "score": "9-13",
    "correct": false,
@@ -10115,7 +10483,7 @@
     "id": 5973,
     "name": "Liquid"
    },
-   "p_team1": 0.6435,
+   "p_team1": 0.6459,
    "winner": "team1",
    "score": "13-9",
    "correct": true,
@@ -10138,7 +10506,7 @@
     "id": 4608,
     "name": "Natus Vincere"
    },
-   "p_team1": 0.1992,
+   "p_team1": 0.2014,
    "winner": "team2",
    "score": "0-3",
    "correct": true,
@@ -10161,7 +10529,7 @@
     "id": 12394,
     "name": "BETBOOM"
    },
-   "p_team1": 0.528,
+   "p_team1": 0.5356,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -10184,7 +10552,7 @@
     "id": 11283,
     "name": "Falcons"
    },
-   "p_team1": 0.5577,
+   "p_team1": 0.5741,
    "winner": "team1",
    "score": "3-0",
    "correct": true,
@@ -10207,7 +10575,7 @@
     "id": 13592,
     "name": "magic"
    },
-   "p_team1": 0.6932,
+   "p_team1": 0.7122,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -10230,7 +10598,7 @@
     "id": 4608,
     "name": "Natus Vincere"
    },
-   "p_team1": 0.179,
+   "p_team1": 0.1822,
    "winner": "team2",
    "score": "0-2",
    "correct": true,
@@ -10253,7 +10621,7 @@
     "id": 9928,
     "name": "GamerLegion"
    },
-   "p_team1": 0.381,
+   "p_team1": 0.3899,
    "winner": "team2",
    "score": "1-2",
    "correct": true,
@@ -10276,7 +10644,7 @@
     "id": 11283,
     "name": "Falcons"
    },
-   "p_team1": 0.2077,
+   "p_team1": 0.203,
    "winner": "team2",
    "score": "0-2",
    "correct": true,
@@ -10299,7 +10667,7 @@
     "id": 7020,
     "name": "Spirit"
    },
-   "p_team1": 0.3806,
+   "p_team1": 0.3744,
    "winner": "team2",
    "score": "0-2",
    "correct": true,
@@ -10322,7 +10690,7 @@
     "id": 9565,
     "name": "Vitality"
    },
-   "p_team1": 0.2821,
+   "p_team1": 0.2697,
    "winner": "team1",
    "score": "2-1",
    "correct": false,
@@ -10345,7 +10713,7 @@
     "id": 9928,
     "name": "GamerLegion"
    },
-   "p_team1": 0.3537,
+   "p_team1": 0.349,
    "winner": "team2",
    "score": "1-2",
    "correct": true,
@@ -10368,10 +10736,10 @@
     "id": 11283,
     "name": "Falcons"
    },
-   "p_team1": 0.4993,
+   "p_team1": 0.5006,
    "winner": "team2",
    "score": "1-2",
-   "correct": true,
+   "correct": false,
    "source": "backtest"
   },
   {
@@ -10391,7 +10759,7 @@
     "id": 13592,
     "name": "magic"
    },
-   "p_team1": 0.5106,
+   "p_team1": 0.5313,
    "winner": "team2",
    "score": "1-2",
    "correct": false,
@@ -10414,7 +10782,7 @@
     "id": 5995,
     "name": "G2"
    },
-   "p_team1": 0.515,
+   "p_team1": 0.5362,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -10437,7 +10805,7 @@
     "id": 11861,
     "name": "Aurora"
    },
-   "p_team1": 0.4578,
+   "p_team1": 0.4752,
    "winner": "team1",
    "score": "2-0",
    "correct": false,
@@ -10460,7 +10828,7 @@
     "id": 12468,
     "name": "Legacy"
    },
-   "p_team1": 0.8137,
+   "p_team1": 0.8103,
    "winner": "team2",
    "score": "1-2",
    "correct": false,
@@ -10483,7 +10851,7 @@
     "id": 6665,
     "name": "Astralis"
    },
-   "p_team1": 0.4503,
+   "p_team1": 0.4452,
    "winner": "team1",
    "score": "2-0",
    "correct": false,
@@ -10506,7 +10874,7 @@
     "id": 9565,
     "name": "Vitality"
    },
-   "p_team1": 0.1017,
+   "p_team1": 0.1009,
    "winner": "team2",
    "score": "0-2",
    "correct": true,
@@ -10529,7 +10897,7 @@
     "id": 4773,
     "name": "paiN"
    },
-   "p_team1": 0.57,
+   "p_team1": 0.5648,
    "winner": "team1",
    "score": "2-1",
    "correct": true,
@@ -10552,7 +10920,7 @@
     "id": 6665,
     "name": "Astralis"
    },
-   "p_team1": 0.3294,
+   "p_team1": 0.3316,
    "winner": "team2",
    "score": "0-2",
    "correct": true,
@@ -10575,7 +10943,7 @@
     "id": 5973,
     "name": "Liquid"
    },
-   "p_team1": 0.5813,
+   "p_team1": 0.5804,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -10598,7 +10966,7 @@
     "id": 13286,
     "name": "FUT"
    },
-   "p_team1": 0.304,
+   "p_team1": 0.3108,
    "winner": "team1",
    "score": "2-0",
    "correct": false,
@@ -10621,7 +10989,7 @@
     "id": 9565,
     "name": "Vitality"
    },
-   "p_team1": 0.0926,
+   "p_team1": 0.0919,
    "winner": "team2",
    "score": "0-2",
    "correct": true,
@@ -10644,7 +11012,7 @@
     "id": 11861,
     "name": "Aurora"
    },
-   "p_team1": 0.559,
+   "p_team1": 0.5625,
    "winner": "team2",
    "score": "0-2",
    "correct": false,
@@ -10667,7 +11035,7 @@
     "id": 5995,
     "name": "G2"
    },
-   "p_team1": 0.2229,
+   "p_team1": 0.2234,
    "winner": "team2",
    "score": "0-2",
    "correct": true,
@@ -10690,7 +11058,7 @@
     "id": 13592,
     "name": "magic"
    },
-   "p_team1": 0.5981,
+   "p_team1": 0.596,
    "winner": "team2",
    "score": "0-2",
    "correct": false,
@@ -10713,7 +11081,7 @@
     "id": 12376,
     "name": "M80"
    },
-   "p_team1": 0.5416,
+   "p_team1": 0.5378,
    "winner": "team1",
    "score": "2-1",
    "correct": true,
@@ -10736,7 +11104,7 @@
     "id": 12468,
     "name": "Legacy"
    },
-   "p_team1": 0.6621,
+   "p_team1": 0.6627,
    "winner": "team2",
    "score": "0-2",
    "correct": false,
@@ -10759,7 +11127,7 @@
     "id": 10577,
     "name": "SINNERS"
    },
-   "p_team1": 0.5517,
+   "p_team1": 0.5507,
    "winner": "team2",
    "score": "1-2",
    "correct": false,
@@ -10782,7 +11150,7 @@
     "id": 9928,
     "name": "GamerLegion"
    },
-   "p_team1": 0.8322,
+   "p_team1": 0.8373,
    "winner": "team1",
    "score": "2-1",
    "correct": true,
@@ -10805,7 +11173,7 @@
     "id": 9565,
     "name": "Vitality"
    },
-   "p_team1": 0.0582,
+   "p_team1": 0.0564,
    "winner": "team1",
    "score": "2-1",
    "correct": false,
@@ -10828,7 +11196,7 @@
     "id": 13286,
     "name": "FUT"
    },
-   "p_team1": 0.2063,
+   "p_team1": 0.2084,
    "winner": "team1",
    "score": "2-1",
    "correct": false,
@@ -10851,7 +11219,7 @@
     "id": 12878,
     "name": "BC.Game"
    },
-   "p_team1": 0.6222,
+   "p_team1": 0.6251,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -10874,7 +11242,7 @@
     "id": 6673,
     "name": "NRG"
    },
-   "p_team1": 0.6927,
+   "p_team1": 0.6953,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -10897,7 +11265,7 @@
     "id": 13404,
     "name": "Gentle Mates"
    },
-   "p_team1": 0.8069,
+   "p_team1": 0.8088,
    "winner": "team1",
    "score": "2-1",
    "correct": true,
@@ -10920,7 +11288,7 @@
     "id": 5995,
     "name": "G2"
    },
-   "p_team1": 0.4099,
+   "p_team1": 0.4089,
    "winner": "team2",
    "score": "1-2",
    "correct": true,
@@ -10943,7 +11311,7 @@
     "id": 12510,
     "name": "The Huns"
    },
-   "p_team1": 0.6498,
+   "p_team1": 0.6517,
    "winner": "team1",
    "score": "2-1",
    "correct": true,
@@ -10966,7 +11334,7 @@
     "id": 11283,
     "name": "Falcons"
    },
-   "p_team1": 0.4529,
+   "p_team1": 0.4551,
    "winner": "team2",
    "score": "1-2",
    "correct": true,
@@ -10989,7 +11357,7 @@
     "id": 11861,
     "name": "Aurora"
    },
-   "p_team1": 0.5095,
+   "p_team1": 0.5141,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -11012,7 +11380,7 @@
     "id": 13592,
     "name": "magic"
    },
-   "p_team1": 0.6699,
+   "p_team1": 0.6669,
    "winner": "team2",
    "score": "1-2",
    "correct": false,
@@ -11035,7 +11403,7 @@
     "id": 12376,
     "name": "M80"
    },
-   "p_team1": 0.4805,
+   "p_team1": 0.4881,
    "winner": "team1",
    "score": "2-0",
    "correct": false,
@@ -11058,7 +11426,7 @@
     "id": 6665,
     "name": "Astralis"
    },
-   "p_team1": 0.3817,
+   "p_team1": 0.3822,
    "winner": "team2",
    "score": "0-2",
    "correct": true,
@@ -11081,7 +11449,7 @@
     "id": 9928,
     "name": "GamerLegion"
    },
-   "p_team1": 0.3232,
+   "p_team1": 0.3262,
    "winner": "team2",
    "score": "1-2",
    "correct": true,
@@ -11104,7 +11472,7 @@
     "id": 12426,
     "name": "Passion UA"
    },
-   "p_team1": 0.861,
+   "p_team1": 0.8614,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -11127,7 +11495,7 @@
     "id": 13286,
     "name": "FUT"
    },
-   "p_team1": 0.1539,
+   "p_team1": 0.1556,
    "winner": "team2",
    "score": "0-2",
    "correct": true,
@@ -11150,7 +11518,7 @@
     "id": 12878,
     "name": "BC.Game"
    },
-   "p_team1": 0.965,
+   "p_team1": 0.9665,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -11173,7 +11541,7 @@
     "id": 12394,
     "name": "BETBOOM"
    },
-   "p_team1": 0.5878,
+   "p_team1": 0.5949,
    "winner": "team2",
    "score": "1-2",
    "correct": false,
@@ -11196,7 +11564,7 @@
     "id": 6667,
     "name": "FaZe"
    },
-   "p_team1": 0.3027,
+   "p_team1": 0.3004,
    "winner": "team1",
    "score": "2-0",
    "correct": false,
@@ -11219,7 +11587,7 @@
     "id": 7020,
     "name": "Spirit"
    },
-   "p_team1": 0.4061,
+   "p_team1": 0.4067,
    "winner": "team2",
    "score": "1-2",
    "correct": true,
@@ -11242,7 +11610,7 @@
     "id": 12769,
     "name": "Fisher College"
    },
-   "p_team1": 0.5478,
+   "p_team1": 0.5481,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -11265,7 +11633,7 @@
     "id": 9996,
     "name": "9z"
    },
-   "p_team1": 0.6624,
+   "p_team1": 0.6652,
    "winner": "team2",
    "score": "1-2",
    "correct": false,
@@ -11288,7 +11656,7 @@
     "id": 13592,
     "name": "magic"
    },
-   "p_team1": 0.6017,
+   "p_team1": 0.5987,
    "winner": "team2",
    "score": "0-2",
    "correct": false,
@@ -11311,7 +11679,7 @@
     "id": 11811,
     "name": "Monte"
    },
-   "p_team1": 0.8522,
+   "p_team1": 0.852,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -11334,7 +11702,7 @@
     "id": 5995,
     "name": "G2"
    },
-   "p_team1": 0.4519,
+   "p_team1": 0.4556,
    "winner": "team1",
    "score": "2-0",
    "correct": false,
@@ -11357,7 +11725,7 @@
     "id": 11861,
     "name": "Aurora"
    },
-   "p_team1": 0.4613,
+   "p_team1": 0.4614,
    "winner": "team2",
    "score": "0-2",
    "correct": true,
@@ -11380,7 +11748,7 @@
     "id": 13404,
     "name": "Gentle Mates"
    },
-   "p_team1": 0.5951,
+   "p_team1": 0.6029,
    "winner": "team2",
    "score": "0-2",
    "correct": false,
@@ -11403,7 +11771,7 @@
     "id": 9996,
     "name": "9z"
    },
-   "p_team1": 0.8355,
+   "p_team1": 0.8371,
    "winner": "team2",
    "score": "1-2",
    "correct": false,
@@ -11426,7 +11794,7 @@
     "id": 13592,
     "name": "magic"
    },
-   "p_team1": 0.4892,
+   "p_team1": 0.4913,
    "winner": "team1",
    "score": "2-0",
    "correct": false,
@@ -11449,7 +11817,7 @@
     "id": 7175,
     "name": "HEROIC"
    },
-   "p_team1": 0.7199,
+   "p_team1": 0.7242,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -11472,7 +11840,7 @@
     "id": 12769,
     "name": "Fisher College"
    },
-   "p_team1": 0.8456,
+   "p_team1": 0.8448,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -11495,7 +11863,7 @@
     "id": 7020,
     "name": "Spirit"
    },
-   "p_team1": 0.331,
+   "p_team1": 0.3318,
    "winner": "team2",
    "score": "0-2",
    "correct": true,
@@ -11518,7 +11886,7 @@
     "id": 12510,
     "name": "The Huns"
    },
-   "p_team1": 0.8699,
+   "p_team1": 0.869,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -11541,7 +11909,7 @@
     "id": 5995,
     "name": "G2"
    },
-   "p_team1": 0.4021,
+   "p_team1": 0.4063,
    "winner": "team1",
    "score": "2-1",
    "correct": false,
@@ -11564,7 +11932,7 @@
     "id": 13404,
     "name": "Gentle Mates"
    },
-   "p_team1": 0.4929,
+   "p_team1": 0.492,
    "winner": "team2",
    "score": "1-2",
    "correct": true,
@@ -11610,7 +11978,7 @@
     "id": 9996,
     "name": "9z"
    },
-   "p_team1": 0.7172,
+   "p_team1": 0.7154,
    "winner": "team2",
    "score": "0-2",
    "correct": false,
@@ -11633,7 +12001,7 @@
     "id": 12895,
     "name": "K27"
    },
-   "p_team1": 0.9062,
+   "p_team1": 0.9054,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -11656,7 +12024,7 @@
     "id": 12510,
     "name": "The Huns"
    },
-   "p_team1": 0.9398,
+   "p_team1": 0.9401,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -11679,7 +12047,7 @@
     "id": 13404,
     "name": "Gentle Mates"
    },
-   "p_team1": 0.797,
+   "p_team1": 0.7977,
    "winner": "team1",
    "score": "2-1",
    "correct": true,
@@ -11702,7 +12070,7 @@
     "id": 13592,
     "name": "magic"
    },
-   "p_team1": 0.8644,
+   "p_team1": 0.866,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -11725,7 +12093,7 @@
     "id": 7175,
     "name": "HEROIC"
    },
-   "p_team1": 0.691,
+   "p_team1": 0.6883,
    "winner": "team2",
    "score": "0-2",
    "correct": false,
@@ -11748,7 +12116,7 @@
     "id": 12769,
     "name": "Fisher College"
    },
-   "p_team1": 0.844,
+   "p_team1": 0.8427,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -11771,7 +12139,7 @@
     "id": 9565,
     "name": "Vitality"
    },
-   "p_team1": 0.2201,
+   "p_team1": 0.2181,
    "winner": "team2",
    "score": "0-3",
    "correct": true,
@@ -11794,7 +12162,7 @@
     "id": 9928,
     "name": "GamerLegion"
    },
-   "p_team1": 0.9167,
+   "p_team1": 0.9219,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -11817,7 +12185,7 @@
     "id": 6667,
     "name": "FaZe"
    },
-   "p_team1": 0.7211,
+   "p_team1": 0.7325,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -11840,7 +12208,7 @@
     "id": 6665,
     "name": "Astralis"
    },
-   "p_team1": 0.3398,
+   "p_team1": 0.344,
    "winner": "team1",
    "score": "2-0",
    "correct": false,
@@ -11863,7 +12231,7 @@
     "id": 6667,
     "name": "FaZe"
    },
-   "p_team1": 0.6626,
+   "p_team1": 0.661,
    "winner": "team2",
    "score": "1-2",
    "correct": false,
@@ -11886,7 +12254,7 @@
     "id": 9928,
     "name": "GamerLegion"
    },
-   "p_team1": 0.8225,
+   "p_team1": 0.8245,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -11909,7 +12277,7 @@
     "id": 8297,
     "name": "FURIA"
    },
-   "p_team1": 0.2539,
+   "p_team1": 0.253,
    "winner": "team1",
    "score": "2-1",
    "correct": false,
@@ -11932,7 +12300,7 @@
     "id": 5995,
     "name": "G2"
    },
-   "p_team1": 0.8159,
+   "p_team1": 0.8173,
    "winner": "team1",
    "score": "2-1",
    "correct": true,
@@ -11955,7 +12323,7 @@
     "id": 6665,
     "name": "Astralis"
    },
-   "p_team1": 0.6166,
+   "p_team1": 0.6112,
    "winner": "team2",
    "score": "0-2",
    "correct": false,
@@ -11978,7 +12346,7 @@
     "id": 9928,
     "name": "GamerLegion"
    },
-   "p_team1": 0.8061,
+   "p_team1": 0.8114,
    "winner": "team2",
    "score": "1-2",
    "correct": false,
@@ -12001,7 +12369,7 @@
     "id": 6667,
     "name": "FaZe"
    },
-   "p_team1": 0.8125,
+   "p_team1": 0.8114,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -12024,7 +12392,7 @@
     "id": 5995,
     "name": "G2"
    },
-   "p_team1": 0.382,
+   "p_team1": 0.3841,
    "winner": "team2",
    "score": "0-2",
    "correct": true,
@@ -12047,7 +12415,7 @@
     "id": 13286,
     "name": "FUT"
    },
-   "p_team1": 0.8577,
+   "p_team1": 0.8606,
    "winner": "team1",
    "score": "2-1",
    "correct": true,
@@ -12070,7 +12438,7 @@
     "id": 9565,
     "name": "Vitality"
    },
-   "p_team1": 0.2549,
+   "p_team1": 0.258,
    "winner": "team2",
    "score": "0-3",
    "correct": true,
@@ -12093,7 +12461,7 @@
     "id": 8297,
     "name": "FURIA"
    },
-   "p_team1": 0.56,
+   "p_team1": 0.5574,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -12116,7 +12484,7 @@
     "id": 9565,
     "name": "Vitality"
    },
-   "p_team1": 0.2193,
+   "p_team1": 0.2268,
    "winner": "team2",
    "score": "0-2",
    "correct": true,
@@ -12139,7 +12507,7 @@
     "id": 7020,
     "name": "Spirit"
    },
-   "p_team1": 0.5269,
+   "p_team1": 0.5325,
    "winner": "team2",
    "score": "0-2",
    "correct": false,
@@ -12162,7 +12530,7 @@
     "id": 4608,
     "name": "Natus Vincere"
    },
-   "p_team1": 0.7067,
+   "p_team1": 0.7065,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -12185,7 +12553,7 @@
     "id": 4494,
     "name": "MOUZ"
    },
-   "p_team1": 0.5586,
+   "p_team1": 0.5612,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -12208,7 +12576,7 @@
     "id": 4494,
     "name": "MOUZ"
    },
-   "p_team1": 0.5426,
+   "p_team1": 0.5448,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -12231,7 +12599,7 @@
     "id": 11861,
     "name": "Aurora"
    },
-   "p_team1": 0.6316,
+   "p_team1": 0.6332,
    "winner": "team1",
    "score": "2-1",
    "correct": true,
@@ -12254,7 +12622,7 @@
     "id": 11283,
     "name": "Falcons"
    },
-   "p_team1": 0.6799,
+   "p_team1": 0.6813,
    "winner": "team2",
    "score": "1-2",
    "correct": false,
@@ -12277,7 +12645,7 @@
     "id": 7020,
     "name": "Spirit"
    },
-   "p_team1": 0.4697,
+   "p_team1": 0.4685,
    "winner": "team2",
    "score": "0-2",
    "correct": true,
@@ -12300,7 +12668,7 @@
     "id": 11861,
     "name": "Aurora"
    },
-   "p_team1": 0.3873,
+   "p_team1": 0.3869,
    "winner": "team2",
    "score": "0-2",
    "correct": true,
@@ -12323,7 +12691,7 @@
     "id": 11581,
     "name": "HOTU"
    },
-   "p_team1": 0.8766,
+   "p_team1": 0.8768,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -12346,7 +12714,7 @@
     "id": 7020,
     "name": "Spirit"
    },
-   "p_team1": 0.1326,
+   "p_team1": 0.1301,
    "winner": "team2",
    "score": "1-2",
    "correct": true,
@@ -12369,7 +12737,7 @@
     "id": 4914,
     "name": "3DMAX"
    },
-   "p_team1": 0.7262,
+   "p_team1": 0.7306,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -12392,7 +12760,7 @@
     "id": 11861,
     "name": "Aurora"
    },
-   "p_team1": 0.5151,
+   "p_team1": 0.5194,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -12415,7 +12783,7 @@
     "id": 11581,
     "name": "HOTU"
    },
-   "p_team1": 0.6427,
+   "p_team1": 0.645,
    "winner": "team2",
    "score": "0-2",
    "correct": false,
@@ -12438,7 +12806,7 @@
     "id": 8297,
     "name": "FURIA"
    },
-   "p_team1": 0.5548,
+   "p_team1": 0.5498,
    "winner": "team2",
    "score": "1-2",
    "correct": false,
@@ -12461,7 +12829,7 @@
     "id": 12426,
     "name": "Passion UA"
    },
-   "p_team1": 0.6106,
+   "p_team1": 0.6072,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -12484,7 +12852,7 @@
     "id": 11283,
     "name": "Falcons"
    },
-   "p_team1": 0.4685,
+   "p_team1": 0.4667,
    "winner": "team2",
    "score": "0-2",
    "correct": true,
@@ -12507,7 +12875,7 @@
     "id": 4914,
     "name": "3DMAX"
    },
-   "p_team1": 0.5303,
+   "p_team1": 0.5351,
    "winner": "team2",
    "score": "0-2",
    "correct": false,
@@ -12530,7 +12898,7 @@
     "id": 5995,
     "name": "G2"
    },
-   "p_team1": 0.8631,
+   "p_team1": 0.8645,
    "winner": "team1",
    "score": "2-1",
    "correct": true,
@@ -12553,7 +12921,7 @@
     "id": 13404,
     "name": "Gentle Mates"
    },
-   "p_team1": 0.4712,
+   "p_team1": 0.4729,
    "winner": "team1",
    "score": "2-1",
    "correct": false,
@@ -12576,7 +12944,7 @@
     "id": 11581,
     "name": "HOTU"
    },
-   "p_team1": 0.7884,
+   "p_team1": 0.7898,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -12599,7 +12967,7 @@
     "id": 12426,
     "name": "Passion UA"
    },
-   "p_team1": 0.7775,
+   "p_team1": 0.7808,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -12622,7 +12990,7 @@
     "id": 4494,
     "name": "MOUZ"
    },
-   "p_team1": 0.3053,
+   "p_team1": 0.3026,
    "winner": "team2",
    "score": "1-2",
    "correct": true,
@@ -12645,7 +13013,7 @@
     "id": 4608,
     "name": "Natus Vincere"
    },
-   "p_team1": 0.2453,
+   "p_team1": 0.2408,
    "winner": "team2",
    "score": "1-2",
    "correct": true,
@@ -12668,7 +13036,7 @@
     "id": 11283,
     "name": "Falcons"
    },
-   "p_team1": 0.2195,
+   "p_team1": 0.2121,
    "winner": "team2",
    "score": "0-2",
    "correct": true,
@@ -12691,7 +13059,7 @@
     "id": 5973,
     "name": "Liquid"
    },
-   "p_team1": 0.7626,
+   "p_team1": 0.7644,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -12714,7 +13082,7 @@
     "id": 7176,
     "name": "RED Canids"
    },
-   "p_team1": 0.9687,
+   "p_team1": 0.9695,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -12737,7 +13105,7 @@
     "id": 5995,
     "name": "G2"
    },
-   "p_team1": 0.2205,
+   "p_team1": 0.222,
    "winner": "team2",
    "score": "1-2",
    "correct": true,
@@ -12760,7 +13128,7 @@
     "id": 4608,
     "name": "Natus Vincere"
    },
-   "p_team1": 0.808,
+   "p_team1": 0.812,
    "winner": "team1",
    "score": "3-0",
    "correct": true,
@@ -12783,7 +13151,7 @@
     "id": 12467,
     "name": "PARIVISION"
    },
-   "p_team1": 0.5585,
+   "p_team1": 0.5773,
    "winner": "team1",
    "score": "2-1",
    "correct": true,
@@ -12806,7 +13174,7 @@
     "id": 11861,
     "name": "Aurora"
    },
-   "p_team1": 0.7864,
+   "p_team1": 0.7967,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -12829,7 +13197,7 @@
     "id": 11283,
     "name": "Falcons"
    },
-   "p_team1": 0.3319,
+   "p_team1": 0.3206,
    "winner": "team1",
    "score": "2-0",
    "correct": false,
@@ -12852,7 +13220,7 @@
     "id": 6248,
     "name": "The MongolZ"
    },
-   "p_team1": 0.5107,
+   "p_team1": 0.5043,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -12875,7 +13243,7 @@
     "id": 7020,
     "name": "Spirit"
    },
-   "p_team1": 0.3393,
+   "p_team1": 0.3384,
    "winner": "team1",
    "score": "2-0",
    "correct": false,
@@ -12898,7 +13266,7 @@
     "id": 9565,
     "name": "Vitality"
    },
-   "p_team1": 0.1558,
+   "p_team1": 0.1503,
    "winner": "team2",
    "score": "0-2",
    "correct": true,
@@ -12921,7 +13289,7 @@
     "id": 8297,
     "name": "FURIA"
    },
-   "p_team1": 0.6105,
+   "p_team1": 0.6099,
    "winner": "team1",
    "score": "2-1",
    "correct": true,
@@ -12944,7 +13312,7 @@
     "id": 11861,
     "name": "Aurora"
    },
-   "p_team1": 0.6011,
+   "p_team1": 0.6043,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -12967,7 +13335,7 @@
     "id": 7020,
     "name": "Spirit"
    },
-   "p_team1": 0.1592,
+   "p_team1": 0.1552,
    "winner": "team2",
    "score": "0-2",
    "correct": true,
@@ -12990,7 +13358,7 @@
     "id": 6248,
     "name": "The MongolZ"
    },
-   "p_team1": 0.3622,
+   "p_team1": 0.3581,
    "winner": "team2",
    "score": "0-2",
    "correct": true,
@@ -13013,7 +13381,7 @@
     "id": 8297,
     "name": "FURIA"
    },
-   "p_team1": 0.1692,
+   "p_team1": 0.1661,
    "winner": "team2",
    "score": "1-2",
    "correct": true,
@@ -13036,7 +13404,7 @@
     "id": 11283,
     "name": "Falcons"
    },
-   "p_team1": 0.1968,
+   "p_team1": 0.1933,
    "winner": "team2",
    "score": "1-2",
    "correct": true,
@@ -13059,7 +13427,7 @@
     "id": 9565,
     "name": "Vitality"
    },
-   "p_team1": 0.1639,
+   "p_team1": 0.1622,
    "winner": "team2",
    "score": "0-2",
    "correct": true,
@@ -13082,7 +13450,7 @@
     "id": 7020,
     "name": "Spirit"
    },
-   "p_team1": 0.2557,
+   "p_team1": 0.2513,
    "winner": "team1",
    "score": "2-0",
    "correct": false,
@@ -13105,7 +13473,7 @@
     "id": 9996,
     "name": "9z"
    },
-   "p_team1": 0.8743,
+   "p_team1": 0.8778,
    "winner": "team2",
    "score": "1-2",
    "correct": false,
@@ -13128,7 +13496,7 @@
     "id": 5973,
     "name": "Liquid"
    },
-   "p_team1": 0.433,
+   "p_team1": 0.4329,
    "winner": "team2",
    "score": "1-2",
    "correct": true,
@@ -13151,7 +13519,7 @@
     "id": 8297,
     "name": "FURIA"
    },
-   "p_team1": 0.4518,
+   "p_team1": 0.4439,
    "winner": "team1",
    "score": "2-0",
    "correct": false,
@@ -13174,7 +13542,7 @@
     "id": 4608,
     "name": "Natus Vincere"
    },
-   "p_team1": 0.479,
+   "p_team1": 0.4863,
    "winner": "team2",
    "score": "1-2",
    "correct": true,
@@ -13197,7 +13565,7 @@
     "id": 4863,
     "name": "TYLOO"
    },
-   "p_team1": 0.5783,
+   "p_team1": 0.5846,
    "winner": "team2",
    "score": "1-2",
    "correct": false,
@@ -13220,7 +13588,7 @@
     "id": 11241,
     "name": "B8"
    },
-   "p_team1": 0.2861,
+   "p_team1": 0.2853,
    "winner": "team1",
    "score": "2-0",
    "correct": false,
@@ -13243,7 +13611,7 @@
     "id": 9996,
     "name": "9z"
    },
-   "p_team1": 0.9589,
+   "p_team1": 0.9594,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -13266,7 +13634,7 @@
     "id": 6248,
     "name": "The MongolZ"
    },
-   "p_team1": 0.6918,
+   "p_team1": 0.6885,
    "winner": "team2",
    "score": "0-2",
    "correct": false,
@@ -13289,7 +13657,7 @@
     "id": 5973,
     "name": "Liquid"
    },
-   "p_team1": 0.8138,
+   "p_team1": 0.8147,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -13312,7 +13680,7 @@
     "id": 4411,
     "name": "Ninjas in Pyjamas"
    },
-   "p_team1": 0.6396,
+   "p_team1": 0.6341,
    "winner": "team1",
    "score": "2-1",
    "correct": true,
@@ -13335,7 +13703,7 @@
     "id": 4863,
     "name": "TYLOO"
    },
-   "p_team1": 0.7727,
+   "p_team1": 0.7757,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -13358,7 +13726,7 @@
     "id": 11861,
     "name": "Aurora"
    },
-   "p_team1": 0.3421,
+   "p_team1": 0.3566,
    "winner": "team2",
    "score": "1-2",
    "correct": true,
@@ -13381,7 +13749,7 @@
     "id": 11241,
     "name": "B8"
    },
-   "p_team1": 0.8024,
+   "p_team1": 0.7955,
    "winner": "team1",
    "score": "2-1",
    "correct": true,
@@ -13404,7 +13772,7 @@
     "id": 6673,
     "name": "NRG"
    },
-   "p_team1": 0.8505,
+   "p_team1": 0.854,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -13427,7 +13795,7 @@
     "id": 11861,
     "name": "Aurora"
    },
-   "p_team1": 0.6089,
+   "p_team1": 0.6124,
    "winner": "team1",
    "score": "3-1",
    "correct": true,
@@ -13450,7 +13818,7 @@
     "id": 6665,
     "name": "Astralis"
    },
-   "p_team1": 0.5124,
+   "p_team1": 0.5056,
    "winner": "team2",
    "score": "1-2",
    "correct": false,
@@ -13473,7 +13841,7 @@
     "id": 6665,
     "name": "Astralis"
    },
-   "p_team1": 0.5621,
+   "p_team1": 0.5599,
    "winner": "team1",
    "score": "2-1",
    "correct": true,
@@ -13496,7 +13864,7 @@
     "id": 13286,
     "name": "FUT"
    },
-   "p_team1": 0.6495,
+   "p_team1": 0.6553,
    "winner": "team1",
    "score": "2-1",
    "correct": true,
@@ -13519,7 +13887,7 @@
     "id": 7020,
     "name": "Spirit"
    },
-   "p_team1": 0.1716,
+   "p_team1": 0.172,
    "winner": "team1",
    "score": "2-0",
    "correct": false,
@@ -13542,7 +13910,7 @@
     "id": 13286,
     "name": "FUT"
    },
-   "p_team1": 0.7412,
+   "p_team1": 0.7453,
    "winner": "team2",
    "score": "1-2",
    "correct": false,
@@ -13565,7 +13933,7 @@
     "id": 11861,
     "name": "Aurora"
    },
-   "p_team1": 0.3555,
+   "p_team1": 0.3587,
    "winner": "team2",
    "score": "1-2",
    "correct": true,
@@ -13588,7 +13956,7 @@
     "id": 4608,
     "name": "Natus Vincere"
    },
-   "p_team1": 0.4096,
+   "p_team1": 0.4118,
    "winner": "team2",
    "score": "0-2",
    "correct": true,
@@ -13611,7 +13979,7 @@
     "id": 9565,
     "name": "Vitality"
    },
-   "p_team1": 0.1739,
+   "p_team1": 0.1532,
    "winner": "team2",
    "score": "0-3",
    "correct": true,
@@ -13634,7 +14002,7 @@
     "id": 6248,
     "name": "The MongolZ"
    },
-   "p_team1": 0.6158,
+   "p_team1": 0.6156,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -13657,7 +14025,7 @@
     "id": 6248,
     "name": "The MongolZ"
    },
-   "p_team1": 0.7275,
+   "p_team1": 0.7429,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -13680,7 +14048,7 @@
     "id": 4494,
     "name": "MOUZ"
    },
-   "p_team1": 0.3111,
+   "p_team1": 0.2868,
    "winner": "team1",
    "score": "2-0",
    "correct": false,
@@ -13703,7 +14071,7 @@
     "id": 6248,
     "name": "The MongolZ"
    },
-   "p_team1": 0.6491,
+   "p_team1": 0.6495,
    "winner": "team2",
    "score": "1-2",
    "correct": false,
@@ -13726,7 +14094,7 @@
     "id": 11861,
     "name": "Aurora"
    },
-   "p_team1": 0.7242,
+   "p_team1": 0.7467,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -13749,7 +14117,7 @@
     "id": 4608,
     "name": "Natus Vincere"
    },
-   "p_team1": 0.5263,
+   "p_team1": 0.5386,
    "winner": "team1",
    "score": "2-1",
    "correct": true,
@@ -13772,7 +14140,7 @@
     "id": 12467,
     "name": "PARIVISION"
    },
-   "p_team1": 0.658,
+   "p_team1": 0.694,
    "winner": "team2",
    "score": "1-2",
    "correct": false,
@@ -13795,7 +14163,7 @@
     "id": 5995,
     "name": "G2"
    },
-   "p_team1": 0.5229,
+   "p_team1": 0.5211,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -13818,7 +14186,7 @@
     "id": 12467,
     "name": "PARIVISION"
    },
-   "p_team1": 0.5263,
+   "p_team1": 0.5208,
    "winner": "team2",
    "score": "1-2",
    "correct": false,
@@ -13841,7 +14209,7 @@
     "id": 6665,
     "name": "Astralis"
    },
-   "p_team1": 0.5707,
+   "p_team1": 0.5705,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -13864,7 +14232,7 @@
     "id": 12467,
     "name": "PARIVISION"
    },
-   "p_team1": 0.7091,
+   "p_team1": 0.7129,
    "winner": "team1",
    "score": "2-1",
    "correct": true,
@@ -13887,7 +14255,7 @@
     "id": 7175,
     "name": "HEROIC"
    },
-   "p_team1": 0.7035,
+   "p_team1": 0.7022,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -13910,7 +14278,7 @@
     "id": 6248,
     "name": "The MongolZ"
    },
-   "p_team1": 0.5748,
+   "p_team1": 0.5706,
    "winner": "team2",
    "score": "1-2",
    "correct": false,
@@ -13933,7 +14301,7 @@
     "id": 11861,
     "name": "Aurora"
    },
-   "p_team1": 0.4179,
+   "p_team1": 0.4231,
    "winner": "team2",
    "score": "0-2",
    "correct": true,
@@ -13956,7 +14324,7 @@
     "id": 13286,
     "name": "FUT"
    },
-   "p_team1": 0.6715,
+   "p_team1": 0.6766,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -13979,7 +14347,7 @@
     "id": 6665,
     "name": "Astralis"
    },
-   "p_team1": 0.591,
+   "p_team1": 0.5913,
    "winner": "team2",
    "score": "0-2",
    "correct": false,
@@ -14002,7 +14370,7 @@
     "id": 11283,
     "name": "Falcons"
    },
-   "p_team1": 0.4719,
+   "p_team1": 0.4728,
    "winner": "team2",
    "score": "1-2",
    "correct": true,
@@ -14025,7 +14393,7 @@
     "id": 4773,
     "name": "paiN"
    },
-   "p_team1": 0.7843,
+   "p_team1": 0.7833,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -14048,7 +14416,7 @@
     "id": 9565,
     "name": "Vitality"
    },
-   "p_team1": 0.3355,
+   "p_team1": 0.331,
    "winner": "team2",
    "score": "0-2",
    "correct": true,
@@ -14071,7 +14439,7 @@
     "id": 7175,
     "name": "HEROIC"
    },
-   "p_team1": 0.5022,
+   "p_team1": 0.5019,
    "winner": "team2",
    "score": "0-2",
    "correct": false,
@@ -14094,7 +14462,7 @@
     "id": 11241,
     "name": "B8"
    },
-   "p_team1": 0.6116,
+   "p_team1": 0.6115,
    "winner": "team1",
    "score": "2-1",
    "correct": true,
@@ -14117,7 +14485,7 @@
     "id": 6665,
     "name": "Astralis"
    },
-   "p_team1": 0.4817,
+   "p_team1": 0.4733,
    "winner": "team1",
    "score": "2-0",
    "correct": false,
@@ -14140,7 +14508,7 @@
     "id": 11861,
     "name": "Aurora"
    },
-   "p_team1": 0.6137,
+   "p_team1": 0.6161,
    "winner": "team1",
    "score": "2-1",
    "correct": true,
@@ -14163,7 +14531,7 @@
     "id": 12467,
     "name": "PARIVISION"
    },
-   "p_team1": 0.5339,
+   "p_team1": 0.544,
    "winner": "team2",
    "score": "1-2",
    "correct": false,
@@ -14186,7 +14554,7 @@
     "id": 6248,
     "name": "The MongolZ"
    },
-   "p_team1": 0.805,
+   "p_team1": 0.8063,
    "winner": "team1",
    "score": "2-1",
    "correct": true,
@@ -14209,7 +14577,7 @@
     "id": 7175,
     "name": "HEROIC"
    },
-   "p_team1": 0.4966,
+   "p_team1": 0.4974,
    "winner": "team1",
    "score": "2-0",
    "correct": false,
@@ -14232,7 +14600,7 @@
     "id": 13286,
     "name": "FUT"
    },
-   "p_team1": 0.7864,
+   "p_team1": 0.7867,
    "winner": "team1",
    "score": "2-1",
    "correct": true,
@@ -14255,7 +14623,7 @@
     "id": 4773,
     "name": "paiN"
    },
-   "p_team1": 0.6873,
+   "p_team1": 0.6862,
    "winner": "team1",
    "score": "2-1",
    "correct": true,
@@ -14278,7 +14646,7 @@
     "id": 6667,
     "name": "FaZe"
    },
-   "p_team1": 0.7158,
+   "p_team1": 0.715,
    "winner": "team1",
    "score": "2-1",
    "correct": true,
@@ -14301,7 +14669,7 @@
     "id": 12467,
     "name": "PARIVISION"
    },
-   "p_team1": 0.6806,
+   "p_team1": 0.6834,
    "winner": "team2",
    "score": "1-2",
    "correct": false,
@@ -14324,7 +14692,7 @@
     "id": 6665,
     "name": "Astralis"
    },
-   "p_team1": 0.4127,
+   "p_team1": 0.4106,
    "winner": "team2",
    "score": "0-2",
    "correct": true,
@@ -14347,7 +14715,7 @@
     "id": 4494,
     "name": "MOUZ"
    },
-   "p_team1": 0.4365,
+   "p_team1": 0.4392,
    "winner": "team2",
    "score": "0-2",
    "correct": true,
@@ -14370,7 +14738,7 @@
     "id": 11241,
     "name": "B8"
    },
-   "p_team1": 0.8369,
+   "p_team1": 0.8336,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -14393,7 +14761,7 @@
     "id": 4773,
     "name": "paiN"
    },
-   "p_team1": 0.6346,
+   "p_team1": 0.6342,
    "winner": "team1",
    "score": "2-1",
    "correct": true,
@@ -14416,7 +14784,7 @@
     "id": 5995,
     "name": "G2"
    },
-   "p_team1": 0.8016,
+   "p_team1": 0.7998,
    "winner": "team1",
    "score": "2-1",
    "correct": true,
@@ -14439,7 +14807,7 @@
     "id": 4914,
     "name": "3DMAX"
    },
-   "p_team1": 0.7826,
+   "p_team1": 0.784,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -14462,7 +14830,7 @@
     "id": 7175,
     "name": "HEROIC"
    },
-   "p_team1": 0.5642,
+   "p_team1": 0.567,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -14485,7 +14853,7 @@
     "id": 12467,
     "name": "PARIVISION"
    },
-   "p_team1": 0.754,
+   "p_team1": 0.7539,
    "winner": "team1",
    "score": "2-1",
    "correct": true,
@@ -14508,7 +14876,7 @@
     "id": 6665,
     "name": "Astralis"
    },
-   "p_team1": 0.6451,
+   "p_team1": 0.6457,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -14531,7 +14899,7 @@
     "id": 13286,
     "name": "FUT"
    },
-   "p_team1": 0.6207,
+   "p_team1": 0.618,
    "winner": "team2",
    "score": "1-2",
    "correct": false,
@@ -14554,7 +14922,7 @@
     "id": 9565,
     "name": "Vitality"
    },
-   "p_team1": 0.4326,
+   "p_team1": 0.408,
    "winner": "team2",
    "score": "1-3",
    "correct": true,
@@ -14577,7 +14945,7 @@
     "id": 4494,
     "name": "MOUZ"
    },
-   "p_team1": 0.539,
+   "p_team1": 0.5439,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -14600,7 +14968,7 @@
     "id": 4494,
     "name": "MOUZ"
    },
-   "p_team1": 0.569,
+   "p_team1": 0.5791,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -14623,7 +14991,7 @@
     "id": 8297,
     "name": "FURIA"
    },
-   "p_team1": 0.4811,
+   "p_team1": 0.4866,
    "winner": "team2",
    "score": "1-2",
    "correct": true,
@@ -14646,7 +15014,7 @@
     "id": 4494,
     "name": "MOUZ"
    },
-   "p_team1": 0.4299,
+   "p_team1": 0.421,
    "winner": "team2",
    "score": "0-2",
    "correct": true,
@@ -14669,7 +15037,7 @@
     "id": 11861,
     "name": "Aurora"
    },
-   "p_team1": 0.6651,
+   "p_team1": 0.6706,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -14692,7 +15060,7 @@
     "id": 4494,
     "name": "MOUZ"
    },
-   "p_team1": 0.5072,
+   "p_team1": 0.5098,
    "winner": "team2",
    "score": "0-2",
    "correct": false,
@@ -14715,7 +15083,7 @@
     "id": 11861,
     "name": "Aurora"
    },
-   "p_team1": 0.7466,
+   "p_team1": 0.7598,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -14738,7 +15106,7 @@
     "id": 8297,
     "name": "FURIA"
    },
-   "p_team1": 0.2103,
+   "p_team1": 0.211,
    "winner": "team2",
    "score": "1-2",
    "correct": true,
@@ -14761,7 +15129,7 @@
     "id": 7020,
     "name": "Spirit"
    },
-   "p_team1": 0.3021,
+   "p_team1": 0.3022,
    "winner": "team2",
    "score": "1-2",
    "correct": true,
@@ -14784,7 +15152,7 @@
     "id": 6667,
     "name": "FaZe"
    },
-   "p_team1": 0.6835,
+   "p_team1": 0.6816,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -14807,7 +15175,7 @@
     "id": 11283,
     "name": "Falcons"
    },
-   "p_team1": 0.2179,
+   "p_team1": 0.2183,
    "winner": "team2",
    "score": "0-2",
    "correct": true,
@@ -14830,7 +15198,7 @@
     "id": 6665,
     "name": "Astralis"
    },
-   "p_team1": 0.5094,
+   "p_team1": 0.5108,
    "winner": "team2",
    "score": "1-2",
    "correct": false,
@@ -14853,7 +15221,7 @@
     "id": 4608,
     "name": "Natus Vincere"
    },
-   "p_team1": 0.5965,
+   "p_team1": 0.5974,
    "winner": "team1",
    "score": "2-1",
    "correct": true,
@@ -14876,7 +15244,7 @@
     "id": 12878,
     "name": "BC.Game"
    },
-   "p_team1": 0.7757,
+   "p_team1": 0.7795,
    "winner": "team1",
    "score": "2-1",
    "correct": true,
@@ -14899,7 +15267,7 @@
     "id": 11283,
     "name": "Falcons"
    },
-   "p_team1": 0.0862,
+   "p_team1": 0.0853,
    "winner": "team2",
    "score": "1-2",
    "correct": true,
@@ -14922,7 +15290,7 @@
     "id": 9565,
     "name": "Vitality"
    },
-   "p_team1": 0.16,
+   "p_team1": 0.1559,
    "winner": "team2",
    "score": "0-2",
    "correct": true,
@@ -14945,7 +15313,7 @@
     "id": 11861,
     "name": "Aurora"
    },
-   "p_team1": 0.6846,
+   "p_team1": 0.6834,
    "winner": "team2",
    "score": "0-2",
    "correct": false,
@@ -14968,7 +15336,7 @@
     "id": 7020,
     "name": "Spirit"
    },
-   "p_team1": 0.4128,
+   "p_team1": 0.4123,
    "winner": "team2",
    "score": "0-2",
    "correct": true,
@@ -14991,7 +15359,7 @@
     "id": 6665,
     "name": "Astralis"
    },
-   "p_team1": 0.565,
+   "p_team1": 0.56,
    "winner": "team2",
    "score": "1-2",
    "correct": false,
@@ -15014,7 +15382,7 @@
     "id": 8297,
     "name": "FURIA"
    },
-   "p_team1": 0.2908,
+   "p_team1": 0.2932,
    "winner": "team2",
    "score": "1-2",
    "correct": true,
@@ -15037,7 +15405,7 @@
     "id": 13286,
     "name": "FUT"
    },
-   "p_team1": 0.6683,
+   "p_team1": 0.669,
    "winner": "team1",
    "score": "2-1",
    "correct": true,
@@ -15060,7 +15428,7 @@
     "id": 6673,
     "name": "NRG"
    },
-   "p_team1": 0.9153,
+   "p_team1": 0.9155,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -15083,7 +15451,7 @@
     "id": 11861,
     "name": "Aurora"
    },
-   "p_team1": 0.7957,
+   "p_team1": 0.7924,
    "winner": "team2",
    "score": "1-2",
    "correct": false,
@@ -15106,7 +15474,7 @@
     "id": 12878,
     "name": "BC.Game"
    },
-   "p_team1": 0.9272,
+   "p_team1": 0.9291,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -15129,7 +15497,7 @@
     "id": 4914,
     "name": "3DMAX"
    },
-   "p_team1": 0.6799,
+   "p_team1": 0.6802,
    "winner": "team2",
    "score": "0-2",
    "correct": false,
@@ -15152,7 +15520,7 @@
     "id": 6665,
     "name": "Astralis"
    },
-   "p_team1": 0.8146,
+   "p_team1": 0.816,
    "winner": "team1",
    "score": "2-0",
    "correct": true,
@@ -15175,7 +15543,7 @@
     "id": 13286,
     "name": "FUT"
    },
-   "p_team1": 0.8437,
+   "p_team1": 0.8423,
    "winner": "team2",
    "score": "0-2",
    "correct": false,
@@ -15198,7 +15566,7 @@
     "id": 5995,
     "name": "G2"
    },
-   "p_team1": 0.4482,
+   "p_team1": 0.4519,
    "winner": "team2",
    "score": "0-2",
    "correct": true,
@@ -15221,7 +15589,7 @@
     "id": 12467,
     "name": "PARIVISION"
    },
-   "p_team1": 0.6899,
+   "p_team1": 0.6977,
    "winner": "team1",
    "score": "2-1",
    "correct": true,
@@ -15244,7 +15612,7 @@
     "id": 12467,
     "name": "PARIVISION"
    },
-   "p_team1": 0.8289,
+   "p_team1": 0.8318,
    "winner": "team2",
    "score": "0-3",
    "correct": false,
@@ -15267,7 +15635,7 @@
     "id": 8297,
     "name": "FURIA"
    },
-   "p_team1": 0.1443,
+   "p_team1": 0.1426,
    "winner": "team1",
    "score": "2-0",
    "correct": false,
@@ -15290,7 +15658,7 @@
     "id": 11283,
     "name": "Falcons"
    },
-   "p_team1": 0.6701,
+   "p_team1": 0.6731,
    "winner": "team2",
    "score": "1-2",
    "correct": false,
@@ -15313,7 +15681,7 @@
     "id": 7020,
     "name": "Spirit"
    },
-   "p_team1": 0.1203,
+   "p_team1": 0.1194,
    "winner": "team1",
    "score": "2-1",
    "correct": false,
@@ -15336,7 +15704,7 @@
     "id": 9565,
     "name": "Vitality"
    },
-   "p_team1": 0.1048,
+   "p_team1": 0.103,
    "winner": "team2",
    "score": "0-2",
    "correct": true,
@@ -15359,7 +15727,7 @@
     "id": 8297,
     "name": "FURIA"
    },
-   "p_team1": 0.1515,
+   "p_team1": 0.1533,
    "winner": "team2",
    "score": "1-2",
    "correct": true,
@@ -15382,7 +15750,7 @@
     "id": 11283,
     "name": "Falcons"
    },
-   "p_team1": 0.2606,
+   "p_team1": 0.2647,
    "winner": "team2",
    "score": "0-2",
    "correct": true,
@@ -15405,7 +15773,7 @@
     "id": 6667,
     "name": "FaZe"
    },
-   "p_team1": 0.7399,
+   "p_team1": 0.7497,
    "winner": "team1",
    "score": "3-1",
    "correct": true,
@@ -15428,7 +15796,7 @@
     "id": 4608,
     "name": "Natus Vincere"
    },
-   "p_team1": 0.3523,
+   "p_team1": 0.3543,
    "winner": "team1",
    "score": "2-1",
    "correct": false,
@@ -15451,7 +15819,7 @@
     "id": 9565,
     "name": "Vitality"
    },
-   "p_team1": 0.4361,
+   "p_team1": 0.4436,
    "winner": "team2",
    "score": "0-2",
    "correct": true,
@@ -15474,7 +15842,7 @@
     "id": 4608,
     "name": "Natus Vincere"
    },
-   "p_team1": 0.6342,
+   "p_team1": 0.6479,
    "winner": "team2",
    "score": "1-2",
    "correct": false,
@@ -15497,125 +15865,10 @@
     "id": 6667,
     "name": "FaZe"
    },
-   "p_team1": 0.7298,
+   "p_team1": 0.7295,
    "winner": "team2",
    "score": "0-2",
    "correct": false,
-   "source": "backtest"
-  },
-  {
-   "match_id": 2388124,
-   "start_time": "2025-12-11T19:10:00Z",
-   "event": {
-    "id": 8042,
-    "name": "StarLadder Budapest Major 2025",
-    "is_major": true
-   },
-   "best_of": 3,
-   "team1": {
-    "id": 9565,
-    "name": "Vitality"
-   },
-   "team2": {
-    "id": 6248,
-    "name": "The MongolZ"
-   },
-   "p_team1": 0.6739,
-   "winner": "team1",
-   "score": "2-0",
-   "correct": true,
-   "source": "backtest"
-  },
-  {
-   "match_id": 2388125,
-   "start_time": "2025-12-11T16:00:00Z",
-   "event": {
-    "id": 8042,
-    "name": "StarLadder Budapest Major 2025",
-    "is_major": true
-   },
-   "best_of": 3,
-   "team1": {
-    "id": 7020,
-    "name": "Spirit"
-   },
-   "team2": {
-    "id": 11283,
-    "name": "Falcons"
-   },
-   "p_team1": 0.332,
-   "winner": "team1",
-   "score": "2-0",
-   "correct": false,
-   "source": "backtest"
-  },
-  {
-   "match_id": 2388123,
-   "start_time": "2025-12-07T19:00:00Z",
-   "event": {
-    "id": 8042,
-    "name": "StarLadder Budapest Major 2025",
-    "is_major": true
-   },
-   "best_of": 3,
-   "team1": {
-    "id": 5995,
-    "name": "G2"
-   },
-   "team2": {
-    "id": 11283,
-    "name": "Falcons"
-   },
-   "p_team1": 0.2893,
-   "winner": "team2",
-   "score": "1-2",
-   "correct": true,
-   "source": "backtest"
-  },
-  {
-   "match_id": 2388122,
-   "start_time": "2025-12-07T16:30:00Z",
-   "event": {
-    "id": 8042,
-    "name": "StarLadder Budapest Major 2025",
-    "is_major": true
-   },
-   "best_of": 3,
-   "team1": {
-    "id": 6667,
-    "name": "FaZe"
-   },
-   "team2": {
-    "id": 12426,
-    "name": "Passion UA"
-   },
-   "p_team1": 0.5382,
-   "winner": "team1",
-   "score": "2-0",
-   "correct": true,
-   "source": "backtest"
-  },
-  {
-   "match_id": 2388121,
-   "start_time": "2025-12-07T14:00:00Z",
-   "event": {
-    "id": 8042,
-    "name": "StarLadder Budapest Major 2025",
-    "is_major": true
-   },
-   "best_of": 3,
-   "team1": {
-    "id": 11241,
-    "name": "B8"
-   },
-   "team2": {
-    "id": 4608,
-    "name": "Natus Vincere"
-   },
-   "p_team1": 0.2864,
-   "winner": "team2",
-   "score": "0-2",
-   "correct": true,
    "source": "backtest"
   }
  ]

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-02T17:13:41Z",
+ "generated_at": "2026-12-02T17:33:49Z",
  "model_version": "ensemble-2026-12-02",
  "matches": [
   {
@@ -18,36 +18,36 @@
     "name": "Spirit",
     "hltv_rank": 3,
     "vrs_rank": 3,
-    "elo": 1727,
+    "elo": 1734,
     "players": [
      {
       "id": 21167,
       "nick": "donk",
-      "skill": 1.365,
+      "skill": 1.367,
       "maps": 80
      },
      {
       "id": 16920,
       "nick": "sh1ro",
-      "skill": 1.214,
+      "skill": 1.208,
       "maps": 80
      },
      {
       "id": 19808,
       "nick": "tN1R",
-      "skill": 1.153,
-      "maps": 80
-     },
-     {
-      "id": 18317,
-      "nick": "magixx",
-      "skill": 1.134,
+      "skill": 1.169,
       "maps": 80
      },
      {
       "id": 20423,
       "nick": "zont1x",
-      "skill": 1.13,
+      "skill": 1.152,
+      "maps": 80
+     },
+     {
+      "id": 18317,
+      "nick": "magixx",
+      "skill": 1.127,
       "maps": 80
      }
     ]
@@ -57,96 +57,96 @@
     "name": "Nemiga",
     "hltv_rank": 10,
     "vrs_rank": 12,
-    "elo": 1579,
+    "elo": 1587,
     "players": [
      {
       "id": 23319,
       "nick": "syph0",
-      "skill": 1.179,
-      "maps": 27
+      "skill": 1.207,
+      "maps": 30
      },
      {
       "id": 23317,
       "nick": "khaN",
-      "skill": 1.156,
-      "maps": 63
+      "skill": 1.155,
+      "maps": 66
      },
      {
       "id": 19920,
       "nick": "KaiR0N-",
-      "skill": 1.152,
-      "maps": 71
+      "skill": 1.131,
+      "maps": 74
      },
      {
       "id": 20387,
       "nick": "Xant3r",
-      "skill": 1.104,
-      "maps": 63
+      "skill": 1.125,
+      "maps": 66
      },
      {
       "id": 22864,
       "nick": "robo",
-      "skill": 1.074,
-      "maps": 27
+      "skill": 1.089,
+      "maps": 30
      }
     ]
    },
-   "p_team1": 0.671,
+   "p_team1": 0.6543,
    "factors": [
     {
      "label": "Map pool and expected veto",
      "value": "76% series win on likely maps",
      "favors": "team1",
-     "weight": 0.385
+     "weight": 0.371
     },
     {
      "label": "Supporting cast (other four players)",
      "value": "+0.04",
      "favors": "team1",
-     "weight": 0.126
+     "weight": 0.135
     },
     {
      "label": "Maps played in the last 7 days",
-     "value": "-8",
+     "value": "-9",
      "favors": "team1",
-     "weight": 0.058
+     "weight": 0.03
     }
    ],
    "maps": [
     {
-     "map": "Dust2",
-     "p_played": 0.667,
-     "p_team1": 0.638
+     "map": "Ancient",
+     "p_played": 0.657,
+     "p_team1": 0.619
     },
     {
-     "map": "Ancient",
-     "p_played": 0.653,
-     "p_team1": 0.635
+     "map": "Dust2",
+     "p_played": 0.65,
+     "p_team1": 0.624
     },
     {
      "map": "Anubis",
-     "p_played": 0.493,
-     "p_team1": 0.644
+     "p_played": 0.477,
+     "p_team1": 0.629
     },
     {
      "map": "Cache",
-     "p_played": 0.437,
-     "p_team1": 0.642
+     "p_played": 0.423,
+     "p_team1": 0.625
     },
     {
      "map": "Mirage",
-     "p_played": 0.41,
-     "p_team1": 0.649
+     "p_played": 0.397,
+     "p_team1": 0.634
     },
     {
      "map": "Nuke",
-     "p_played": 0.31,
-     "p_team1": 0.636
+     "p_played": 0.34,
+     "p_team1": 0.62
     },
     {
      "map": "Inferno",
-     "p_played": 0.03,
-     "p_team1": 0.637
+     "p_played": 0.057,
+     "p_team1": 0.626
     }
    ],
    "hltv_url": "https://www.hltv.org/matches/2400764/x"
@@ -167,36 +167,36 @@
     "name": "MOUZ",
     "hltv_rank": 2,
     "vrs_rank": 2,
-    "elo": 1773,
+    "elo": 1756,
     "players": [
      {
       "id": 18221,
       "nick": "Spinx",
-      "skill": 1.306,
-      "maps": 80
-     },
-     {
-      "id": 22279,
-      "nick": "PR",
-      "skill": 1.259,
+      "skill": 1.327,
       "maps": 80
      },
      {
       "id": 20312,
       "nick": "xertioN",
-      "skill": 1.257,
+      "skill": 1.244,
+      "maps": 80
+     },
+     {
+      "id": 22279,
+      "nick": "PR",
+      "skill": 1.234,
       "maps": 80
      },
      {
       "id": 24457,
       "nick": "xelex",
-      "skill": 1.235,
+      "skill": 1.233,
       "maps": 80
      },
      {
       "id": 18072,
       "nick": "torzsi",
-      "skill": 1.232,
+      "skill": 1.221,
       "maps": 80
      }
     ]
@@ -211,91 +211,91 @@
      {
       "id": 23397,
       "nick": "poiii",
-      "skill": 1.148,
-      "maps": 20
+      "skill": 1.165,
+      "maps": 23
      },
      {
       "id": 8183,
       "nick": "rain",
-      "skill": 1.131,
+      "skill": 1.13,
       "maps": 80
      },
      {
       "id": 7592,
       "nick": "device",
-      "skill": 1.128,
+      "skill": 1.113,
       "maps": 80
      },
      {
       "id": 21816,
       "nick": "Gizmy",
-      "skill": 1.046,
-      "maps": 65
+      "skill": 1.039,
+      "maps": 68
      },
      {
       "id": 22695,
       "nick": "sirah",
-      "skill": 1.022,
-      "maps": 20
+      "skill": 1.035,
+      "maps": 23
      }
     ]
    },
-   "p_team1": 0.8509,
+   "p_team1": 0.8223,
    "factors": [
     {
      "label": "Map pool and expected veto",
-     "value": "93% series win on likely maps",
+     "value": "91% series win on likely maps",
      "favors": "team1",
-     "weight": 0.834
+     "weight": 0.76
     },
     {
      "label": "Supporting cast (other four players)",
-     "value": "+0.16",
+     "value": "+0.15",
      "favors": "team1",
-     "weight": 0.572
+     "weight": 0.53
     },
     {
      "label": "Maps played in the last 7 days",
-     "value": "-14",
+     "value": "-15",
      "favors": "team1",
-     "weight": 0.102
+     "weight": 0.05
     }
    ],
    "maps": [
     {
      "map": "Dust2",
-     "p_played": 0.697,
-     "p_team1": 0.796
-    },
-    {
-     "map": "Inferno",
-     "p_played": 0.59,
-     "p_team1": 0.802
-    },
-    {
-     "map": "Nuke",
-     "p_played": 0.53,
-     "p_team1": 0.806
+     "p_played": 0.613,
+     "p_team1": 0.763
     },
     {
      "map": "Mirage",
-     "p_played": 0.51,
-     "p_team1": 0.797
+     "p_played": 0.563,
+     "p_team1": 0.766
     },
     {
-     "map": "Ancient",
-     "p_played": 0.3,
-     "p_team1": 0.8
+     "map": "Inferno",
+     "p_played": 0.537,
+     "p_team1": 0.77
+    },
+    {
+     "map": "Nuke",
+     "p_played": 0.51,
+     "p_team1": 0.776
     },
     {
      "map": "Cache",
-     "p_played": 0.287,
-     "p_team1": 0.8
+     "p_played": 0.43,
+     "p_team1": 0.768
+    },
+    {
+     "map": "Ancient",
+     "p_played": 0.277,
+     "p_team1": 0.764
     },
     {
      "map": "Anubis",
-     "p_played": 0.087,
-     "p_team1": 0.803
+     "p_played": 0.07,
+     "p_team1": 0.77
     }
    ],
    "hltv_url": "https://www.hltv.org/matches/2400765/x"
@@ -316,36 +316,36 @@
     "name": "FUT",
     "hltv_rank": 11,
     "vrs_rank": 9,
-    "elo": 1654,
+    "elo": 1670,
     "players": [
      {
       "id": 20584,
       "nick": "dem0n",
-      "skill": 1.292,
+      "skill": 1.308,
       "maps": 80
      },
      {
       "id": 19164,
       "nick": "SunPayus",
-      "skill": 1.233,
-      "maps": 80
-     },
-     {
-      "id": 23553,
-      "nick": "dziugss",
-      "skill": 1.171,
-      "maps": 80
-     },
-     {
-      "id": 19187,
-      "nick": "xfl0ud",
-      "skill": 1.168,
+      "skill": 1.229,
       "maps": 80
      },
      {
       "id": 22203,
       "nick": "Krabeni",
-      "skill": 1.155,
+      "skill": 1.189,
+      "maps": 80
+     },
+     {
+      "id": 19187,
+      "nick": "xfl0ud",
+      "skill": 1.176,
+      "maps": 80
+     },
+     {
+      "id": 23553,
+      "nick": "dziugss",
+      "skill": 1.17,
       "maps": 80
      }
     ]
@@ -355,57 +355,57 @@
     "name": "G2",
     "hltv_rank": 12,
     "vrs_rank": 11,
-    "elo": 1608,
+    "elo": 1621,
     "players": [
      {
       "id": 9436,
       "nick": "NertZ",
-      "skill": 1.217,
+      "skill": 1.212,
       "maps": 80
      },
      {
       "id": 20447,
       "nick": "HeavyGod",
-      "skill": 1.204,
+      "skill": 1.207,
       "maps": 80
      },
      {
       "id": 21062,
       "nick": "MATYS",
-      "skill": 1.147,
+      "skill": 1.159,
       "maps": 80
      },
      {
       "id": 20425,
       "nick": "r1nkle",
-      "skill": 1.105,
+      "skill": 1.115,
       "maps": 80
      },
      {
       "id": 3972,
       "nick": "huNter-",
-      "skill": 1.009,
+      "skill": 1.037,
       "maps": 80
      }
     ]
    },
-   "p_team1": 0.6383,
+   "p_team1": 0.6406,
    "factors": [
     {
      "label": "Map pool and expected veto",
-     "value": "71% series win on likely maps",
+     "value": "72% series win on likely maps",
      "favors": "team1",
-     "weight": 0.289
+     "weight": 0.309
     },
     {
      "label": "Supporting cast (other four players)",
-     "value": "+0.07",
+     "value": "+0.06",
      "favors": "team1",
-     "weight": 0.228
+     "weight": 0.212
     },
     {
      "label": "Strength on the expected maps",
-     "value": "+56 Elo",
+     "value": "+60 Elo",
      "favors": "team2",
      "weight": -0.051
     }
@@ -414,37 +414,37 @@
     {
      "map": "Ancient",
      "p_played": 0.877,
-     "p_team1": 0.602
+     "p_team1": 0.604
     },
     {
      "map": "Mirage",
-     "p_played": 0.747,
-     "p_team1": 0.598
+     "p_played": 0.73,
+     "p_team1": 0.601
     },
     {
      "map": "Anubis",
-     "p_played": 0.407,
-     "p_team1": 0.6
+     "p_played": 0.4,
+     "p_team1": 0.605
     },
     {
      "map": "Dust2",
      "p_played": 0.373,
-     "p_team1": 0.606
+     "p_team1": 0.609
     },
     {
      "map": "Cache",
-     "p_played": 0.343,
-     "p_team1": 0.616
+     "p_played": 0.36,
+     "p_team1": 0.618
     },
     {
      "map": "Inferno",
-     "p_played": 0.167,
-     "p_team1": 0.611
+     "p_played": 0.173,
+     "p_team1": 0.61
     },
     {
      "map": "Nuke",
      "p_played": 0.087,
-     "p_team1": 0.602
+     "p_team1": 0.605
     }
    ],
    "hltv_url": "https://www.hltv.org/matches/2400766/x"
@@ -465,36 +465,36 @@
     "name": "BETBOOM",
     "hltv_rank": 7,
     "vrs_rank": 5,
-    "elo": 1614,
+    "elo": 1605,
     "players": [
      {
       "id": 21667,
       "nick": "Magnojez",
-      "skill": 1.267,
+      "skill": 1.239,
       "maps": 80
      },
      {
       "id": 18506,
       "nick": "S1ren",
-      "skill": 1.203,
+      "skill": 1.187,
       "maps": 80
      },
      {
       "id": 15662,
       "nick": "zorte",
-      "skill": 1.185,
+      "skill": 1.181,
       "maps": 80
      },
      {
       "id": 20357,
       "nick": "d1Ledez",
-      "skill": 1.13,
+      "skill": 1.122,
       "maps": 80
      },
      {
       "id": 11840,
       "nick": "Boombl4",
-      "skill": 1.102,
+      "skill": 1.111,
       "maps": 80
      }
     ]
@@ -504,96 +504,96 @@
     "name": "Legacy",
     "hltv_rank": 14,
     "vrs_rank": 16,
-    "elo": 1558,
+    "elo": 1549,
     "players": [
      {
       "id": 19045,
       "nick": "latto",
-      "skill": 1.215,
+      "skill": 1.209,
       "maps": 80
      },
      {
       "id": 19869,
       "nick": "try",
-      "skill": 1.148,
+      "skill": 1.134,
       "maps": 80
      },
      {
       "id": 15698,
       "nick": "dumau",
-      "skill": 1.124,
+      "skill": 1.121,
       "maps": 80
      },
      {
       "id": 22182,
       "nick": "ksloks",
-      "skill": 1.08,
-      "maps": 22
+      "skill": 1.065,
+      "maps": 24
      },
      {
       "id": 12521,
       "nick": "arT",
-      "skill": 0.963,
+      "skill": 0.966,
       "maps": 80
      }
     ]
    },
-   "p_team1": 0.6451,
+   "p_team1": 0.6454,
    "factors": [
     {
      "label": "Supporting cast (other four players)",
      "value": "+0.08",
      "favors": "team1",
-     "weight": 0.266
+     "weight": 0.273
     },
     {
      "label": "Map pool and expected veto",
-     "value": "69% series win on likely maps",
+     "value": "68% series win on likely maps",
      "favors": "team1",
-     "weight": 0.259
+     "weight": 0.252
     },
     {
      "label": "Player form (avg rating, last 10 maps)",
-     "value": "+0.07",
+     "value": "+0.04",
      "favors": "team1",
-     "weight": 0.048
+     "weight": 0.033
     }
    ],
    "maps": [
     {
      "map": "Mirage",
-     "p_played": 0.773,
-     "p_team1": 0.606
+     "p_played": 0.787,
+     "p_team1": 0.607
     },
     {
      "map": "Dust2",
-     "p_played": 0.707,
-     "p_team1": 0.609
+     "p_played": 0.687,
+     "p_team1": 0.612
     },
     {
      "map": "Ancient",
      "p_played": 0.57,
-     "p_team1": 0.607
+     "p_team1": 0.613
     },
     {
      "map": "Nuke",
-     "p_played": 0.523,
-     "p_team1": 0.607
+     "p_played": 0.547,
+     "p_team1": 0.61
     },
     {
      "map": "Cache",
-     "p_played": 0.183,
-     "p_team1": 0.606
+     "p_played": 0.173,
+     "p_team1": 0.607
     },
     {
      "map": "Inferno",
      "p_played": 0.123,
-     "p_team1": 0.617
+     "p_team1": 0.62
     },
     {
      "map": "Anubis",
-     "p_played": 0.12,
-     "p_team1": 0.603
+     "p_played": 0.113,
+     "p_team1": 0.608
     }
    ],
    "hltv_url": "https://www.hltv.org/matches/2400767/x"
@@ -619,31 +619,31 @@
      {
       "id": 19230,
       "nick": "m0NESY",
-      "skill": 1.339,
+      "skill": 1.354,
       "maps": 80
      },
      {
       "id": 24177,
       "nick": "kyousuke",
-      "skill": 1.241,
+      "skill": 1.252,
       "maps": 80
      },
      {
       "id": 3741,
       "nick": "NiKo",
-      "skill": 1.226,
+      "skill": 1.244,
       "maps": 80
      },
      {
       "id": 12018,
       "nick": "TeSeS",
-      "skill": 1.156,
+      "skill": 1.14,
       "maps": 80
      },
      {
       "id": 429,
       "nick": "karrigan",
-      "skill": 0.972,
+      "skill": 0.963,
       "maps": 80
      }
     ]
@@ -653,96 +653,96 @@
     "name": "1win",
     "hltv_rank": 15,
     "vrs_rank": 13,
-    "elo": 1564,
+    "elo": 1576,
     "players": [
      {
       "id": 20101,
       "nick": "fame",
-      "skill": 1.183,
+      "skill": 1.174,
       "maps": 80
      },
      {
       "id": 16555,
       "nick": "Ax1Le",
-      "skill": 1.164,
+      "skill": 1.165,
       "maps": 80
      },
      {
       "id": 21348,
       "nick": "ArtFr0st",
-      "skill": 1.139,
-      "maps": 68
+      "skill": 1.158,
+      "maps": 70
      },
      {
       "id": 19235,
       "nick": "BELCHONOKK",
-      "skill": 1.077,
+      "skill": 1.088,
       "maps": 80
      },
      {
       "id": 16921,
       "nick": "nafany",
-      "skill": 1.012,
-      "maps": 62
+      "skill": 1.015,
+      "maps": 64
      }
     ]
    },
-   "p_team1": 0.6627,
+   "p_team1": 0.6419,
    "factors": [
     {
      "label": "Map pool and expected veto",
-     "value": "73% series win on likely maps",
+     "value": "70% series win on likely maps",
      "favors": "team1",
-     "weight": 0.333
+     "weight": 0.28
     },
     {
      "label": "Supporting cast (other four players)",
-     "value": "+0.05",
+     "value": "+0.04",
      "favors": "team1",
-     "weight": 0.176
+     "weight": 0.15
     },
     {
-     "label": "Maps played in the last 7 days",
-     "value": "-7",
+     "label": "Player form (avg rating, last 10 maps)",
+     "value": "+0.07",
      "favors": "team1",
-     "weight": 0.051
+     "weight": 0.056
     }
    ],
    "maps": [
     {
      "map": "Dust2",
-     "p_played": 0.953,
-     "p_team1": 0.636
+     "p_played": 0.913,
+     "p_team1": 0.613
     },
     {
      "map": "Anubis",
-     "p_played": 0.663,
-     "p_team1": 0.638
+     "p_played": 0.697,
+     "p_team1": 0.613
     },
     {
      "map": "Mirage",
-     "p_played": 0.52,
-     "p_team1": 0.628
+     "p_played": 0.51,
+     "p_team1": 0.605
     },
     {
      "map": "Ancient",
-     "p_played": 0.323,
-     "p_team1": 0.634
+     "p_played": 0.327,
+     "p_team1": 0.611
     },
     {
      "map": "Inferno",
-     "p_played": 0.29,
-     "p_team1": 0.64
+     "p_played": 0.283,
+     "p_team1": 0.615
     },
     {
      "map": "Cache",
-     "p_played": 0.147,
-     "p_team1": 0.628
+     "p_played": 0.18,
+     "p_team1": 0.608
     },
     {
      "map": "Nuke",
-     "p_played": 0.103,
-     "p_team1": 0.627
+     "p_played": 0.09,
+     "p_team1": 0.607
     }
    ],
    "hltv_url": "https://www.hltv.org/matches/2400768/x"
@@ -763,36 +763,36 @@
     "name": "Vitality",
     "hltv_rank": 4,
     "vrs_rank": 4,
-    "elo": 1777,
+    "elo": 1765,
     "players": [
      {
       "id": 11893,
       "nick": "ZywOo",
-      "skill": 1.367,
+      "skill": 1.364,
       "maps": 80
      },
      {
       "id": 11816,
       "nick": "ropz",
-      "skill": 1.303,
+      "skill": 1.307,
       "maps": 80
      },
      {
       "id": 16693,
       "nick": "flameZ",
-      "skill": 1.288,
+      "skill": 1.285,
       "maps": 80
      },
      {
       "id": 18462,
       "nick": "mezii",
-      "skill": 1.213,
+      "skill": 1.186,
       "maps": 80
      },
      {
       "id": 7322,
       "nick": "apEX",
-      "skill": 1.057,
+      "skill": 1.054,
       "maps": 80
      }
     ]
@@ -802,7 +802,7 @@
     "name": "Astralis",
     "hltv_rank": 21,
     "vrs_rank": 17,
-    "elo": 1552,
+    "elo": 1545,
     "players": [
      {
       "id": 20304,
@@ -813,85 +813,85 @@
      {
       "id": 21217,
       "nick": "ryu",
-      "skill": 1.157,
+      "skill": 1.147,
       "maps": 80
      },
      {
       "id": 16726,
       "nick": "phzy",
-      "skill": 1.123,
+      "skill": 1.121,
       "maps": 80
      },
      {
       "id": 20417,
       "nick": "Anlelele",
-      "skill": 1.069,
-      "maps": 7
+      "skill": 1.074,
+      "maps": 9
      },
      {
       "id": 16820,
       "nick": "siuhy",
-      "skill": 0.941,
+      "skill": 0.951,
       "maps": 80
      }
     ]
    },
-   "p_team1": 0.8125,
+   "p_team1": 0.8007,
    "factors": [
     {
      "label": "Map pool and expected veto",
      "value": "87% series win on likely maps",
      "favors": "team1",
-     "weight": 0.64
+     "weight": 0.608
     },
     {
      "label": "Supporting cast (other four players)",
-     "value": "+0.14",
+     "value": "+0.13",
      "favors": "team1",
-     "weight": 0.499
+     "weight": 0.466
     },
     {
-     "label": "Maps played in the last 7 days",
-     "value": "-7",
+     "label": "Player form (avg rating, last 10 maps)",
+     "value": "+0.04",
      "favors": "team1",
-     "weight": 0.051
+     "weight": 0.031
     }
    ],
    "maps": [
     {
      "map": "Inferno",
-     "p_played": 0.813,
-     "p_team1": 0.775
+     "p_played": 0.823,
+     "p_team1": 0.756
     },
     {
      "map": "Cache",
-     "p_played": 0.68,
-     "p_team1": 0.771
+     "p_played": 0.687,
+     "p_team1": 0.752
     },
     {
      "map": "Dust2",
-     "p_played": 0.407,
-     "p_team1": 0.768
+     "p_played": 0.42,
+     "p_team1": 0.756
     },
     {
      "map": "Nuke",
-     "p_played": 0.38,
-     "p_team1": 0.781
+     "p_played": 0.393,
+     "p_team1": 0.761
     },
     {
      "map": "Mirage",
-     "p_played": 0.277,
-     "p_team1": 0.772
-    },
-    {
-     "map": "Anubis",
-     "p_played": 0.233,
-     "p_team1": 0.778
+     "p_played": 0.263,
+     "p_team1": 0.755
     },
     {
      "map": "Ancient",
-     "p_played": 0.21,
-     "p_team1": 0.776
+     "p_played": 0.213,
+     "p_team1": 0.755
+    },
+    {
+     "map": "Anubis",
+     "p_played": 0.2,
+     "p_team1": 0.757
     }
    ],
    "hltv_url": "https://www.hltv.org/matches/2400769/x"
@@ -912,7 +912,7 @@
     "name": "FURIA",
     "hltv_rank": 1,
     "vrs_rank": 1,
-    "elo": 1743,
+    "elo": 1747,
     "players": [
      {
       "id": 15631,
@@ -923,25 +923,25 @@
      {
       "id": 24144,
       "nick": "molodoy",
-      "skill": 1.313,
+      "skill": 1.326,
       "maps": 80
      },
      {
       "id": 13915,
       "nick": "YEKINDAR",
-      "skill": 1.273,
+      "skill": 1.271,
       "maps": 80
      },
      {
       "id": 12553,
       "nick": "yuurih",
-      "skill": 1.167,
+      "skill": 1.132,
       "maps": 80
      },
      {
       "id": 2023,
       "nick": "FalleN",
-      "skill": 1.108,
+      "skill": 1.098,
       "maps": 80
      }
     ]
@@ -951,96 +951,96 @@
     "name": "Natus Vincere",
     "hltv_rank": 8,
     "vrs_rank": 8,
-    "elo": 1688,
+    "elo": 1697,
     "players": [
      {
       "id": 20127,
       "nick": "w0nderful",
-      "skill": 1.325,
+      "skill": 1.327,
       "maps": 80
      },
      {
       "id": 18987,
       "nick": "b1t",
-      "skill": 1.307,
+      "skill": 1.316,
       "maps": 80
      },
      {
       "id": 22673,
       "nick": "makazze",
-      "skill": 1.23,
+      "skill": 1.239,
       "maps": 80
      },
      {
       "id": 14759,
       "nick": "iM",
-      "skill": 1.141,
+      "skill": 1.143,
       "maps": 80
      },
      {
       "id": 9816,
       "nick": "Aleksib",
-      "skill": 1.081,
+      "skill": 1.082,
       "maps": 80
      }
     ]
    },
-   "p_team1": 0.6001,
+   "p_team1": 0.5617,
    "factors": [
     {
      "label": "Map pool and expected veto",
-     "value": "64% series win on likely maps",
+     "value": "63% series win on likely maps",
      "favors": "team1",
-     "weight": 0.187
+     "weight": 0.168
     },
     {
      "label": "Supporting cast (other four players)",
-     "value": "+0.03",
+     "value": "+0.01",
      "favors": "team1",
-     "weight": 0.089
+     "weight": 0.041
     },
     {
      "label": "Maps played in the last 7 days",
      "value": "-9",
      "favors": "team1",
-     "weight": 0.066
+     "weight": 0.03
     }
    ],
    "maps": [
     {
      "map": "Mirage",
-     "p_played": 0.677,
-     "p_team1": 0.574
+     "p_played": 0.693,
+     "p_team1": 0.543
     },
     {
      "map": "Inferno",
-     "p_played": 0.573,
-     "p_team1": 0.577
+     "p_played": 0.577,
+     "p_team1": 0.547
     },
     {
      "map": "Cache",
-     "p_played": 0.547,
-     "p_team1": 0.576
+     "p_played": 0.533,
+     "p_team1": 0.545
     },
     {
      "map": "Ancient",
-     "p_played": 0.46,
-     "p_team1": 0.573
+     "p_played": 0.477,
+     "p_team1": 0.539
     },
     {
      "map": "Nuke",
-     "p_played": 0.37,
-     "p_team1": 0.568
+     "p_played": 0.363,
+     "p_team1": 0.54
     },
     {
      "map": "Dust2",
-     "p_played": 0.243,
-     "p_team1": 0.572
+     "p_played": 0.237,
+     "p_team1": 0.543
     },
     {
      "map": "Anubis",
-     "p_played": 0.13,
-     "p_team1": 0.571
+     "p_played": 0.12,
+     "p_team1": 0.537
     }
    ],
    "hltv_url": "https://www.hltv.org/matches/2400770/x"
@@ -1061,36 +1061,36 @@
     "name": "Aurora",
     "hltv_rank": 6,
     "vrs_rank": 6,
-    "elo": 1633,
+    "elo": 1621,
     "players": [
      {
       "id": 18850,
       "nick": "Jimpphat",
-      "skill": 1.196,
+      "skill": 1.188,
       "maps": 80
      },
      {
       "id": 21243,
       "nick": "Wicadia",
-      "skill": 1.151,
+      "skill": 1.153,
       "maps": 80
      },
      {
       "id": 8574,
       "nick": "woxic",
-      "skill": 1.118,
+      "skill": 1.103,
       "maps": 80
      },
      {
       "id": 7938,
       "nick": "XANTARES",
-      "skill": 1.071,
+      "skill": 1.069,
       "maps": 80
      },
      {
       "id": 19677,
       "nick": "kyxsan",
-      "skill": 1.042,
+      "skill": 1.033,
       "maps": 80
      }
     ]
@@ -1100,7 +1100,7 @@
     "name": "Ninjas in Pyjamas",
     "hltv_rank": 18,
     "vrs_rank": 14,
-    "elo": 1513,
+    "elo": 1509,
     "players": [
      {
       "id": 23372,
@@ -1109,87 +1109,87 @@
       "maps": 80
      },
      {
-      "id": 20878,
-      "nick": "adamb",
-      "skill": 1.113,
-      "maps": 28
-     },
-     {
       "id": 10994,
       "nick": "stavn",
-      "skill": 1.108,
+      "skill": 1.127,
+      "maps": 80
+     },
+     {
+      "id": 20878,
+      "nick": "adamb",
+      "skill": 1.102,
+      "maps": 30
+     },
+     {
+      "id": 14148,
+      "nick": "sjuush",
+      "skill": 1.095,
       "maps": 80
      },
      {
       "id": 19899,
       "nick": "Krimbo",
-      "skill": 1.089,
-      "maps": 80
-     },
-     {
-      "id": 14148,
-      "nick": "sjuush",
-      "skill": 1.08,
+      "skill": 1.081,
       "maps": 80
      }
     ]
    },
-   "p_team1": 0.5829,
+   "p_team1": 0.5497,
    "factors": [
     {
      "label": "Map pool and expected veto",
-     "value": "76% series win on likely maps",
+     "value": "74% series win on likely maps",
      "favors": "team1",
-     "weight": 0.383
+     "weight": 0.348
     },
     {
      "label": "Player form (avg rating, last 10 maps)",
-     "value": "-0.24",
+     "value": "-0.19",
      "favors": "team2",
-     "weight": -0.156
+     "weight": -0.142
     },
     {
-     "label": "Maps played in the last 7 days",
-     "value": "-6",
-     "favors": "team1",
-     "weight": 0.044
+     "label": "Supporting cast (other four players)",
+     "value": "-0.01",
+     "favors": "team2",
+     "weight": -0.04
     }
    ],
    "maps": [
     {
      "map": "Nuke",
-     "p_played": 0.923,
-     "p_team1": 0.569
+     "p_played": 0.92,
+     "p_team1": 0.535
     },
     {
-     "map": "Mirage",
+     "map": "Anubis",
      "p_played": 0.453,
-     "p_team1": 0.563
+     "p_team1": 0.545
     },
     {
      "map": "Cache",
      "p_played": 0.443,
-     "p_team1": 0.586
+     "p_team1": 0.553
+    },
+    {
+     "map": "Mirage",
+     "p_played": 0.443,
+     "p_team1": 0.532
     },
     {
      "map": "Dust2",
-     "p_played": 0.413,
-     "p_team1": 0.577
-    },
-    {
-     "map": "Anubis",
-     "p_played": 0.41,
-     "p_team1": 0.573
+     "p_played": 0.367,
+     "p_team1": 0.549
     },
     {
      "map": "Inferno",
-     "p_played": 0.24,
-     "p_team1": 0.566
+     "p_played": 0.217,
+     "p_team1": 0.537
     },
     {
      "map": "Ancient",
-     "p_played": 0.117,
-     "p_team1": 0.578
+     "p_played": 0.157,
+     "p_team1": 0.545
     }
    ],
    "hltv_url": "https://www.hltv.org/matches/2400771/x"
