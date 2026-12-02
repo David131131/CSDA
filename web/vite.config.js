@@ -22,8 +22,17 @@ export default defineConfig({
         if (id !== "\0virtual:major-pickem") return;
         const input = resolve("pickem/singapore-stage3.json");
         this.addWatchFile(input);
-        const board = forecast(JSON.parse(await readFile(input, "utf8")));
-        return "export default " + JSON.stringify(board);
+        const { samples, ...board } = forecast(
+          JSON.parse(await readFile(input, "utf8")),
+        );
+        // Serialize the scoring samples compactly in the lazy-loaded Pick’Em view.
+        return (
+          "export default " +
+          JSON.stringify({
+            ...board,
+            samples: Buffer.from(samples).toString("base64"),
+          })
+        );
       },
     },
     {

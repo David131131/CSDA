@@ -1,3 +1,4 @@
+import { chanceOfFive } from "../pickem/score.js";
 import { t as tr } from "./i18n.js";
 import { escape as e, pct, icon } from "./ui.js";
 
@@ -87,7 +88,10 @@ function connectRounds(route) {
 
 export function mountHub(host, board, time) {
   const all = board.teams;
-  const teams = new Map(all.map((t) => [t.id, t]));
+  const teams = new Map(all.map((team) => [team.id, team]));
+  const samples = Uint8Array.from(atob(board.samples), (byte) =>
+    byte.charCodeAt(0),
+  );
   const recommended = groups.flatMap((group) =>
     all
       .filter((t) => t.pick === group.key)
@@ -95,6 +99,7 @@ export function mountHub(host, board, time) {
       .map((t) => t.id),
   );
   const key = "csmpa:pickem:" + board.commit + ":" + board.stage;
+  let scoredPicks;
   let picks = recommended.slice(),
     selected = null,
     dialogSlot = null,
@@ -129,6 +134,13 @@ export function mountHub(host, board, time) {
   host.innerHTML = `<header class="page-head hub-hero"><div class="hub-event"><img class="event-emblem" src="${art("pgl")}" alt=""><div><h2>${e(tr(board.event))}</h2><h1>${tr("Major Pick’Em")}</h1></div></div><div class="hub-actions"><button type="button" class="edit-picks">${icon("layers")} ${tr("Edit picks")}</button><a href="#field">${tr("Compare teams")}</a></div></header>
   <section class="hub" aria-label="${tr("Swiss prediction board")}"><header class="hub-bar"><div class="hub-stage">${icon("trophy")} <strong>${e(tr(board.stage))}</strong><span>${tr("Swiss · Best of 3")}</span></div><span class="board-mode"></span></header>
   <div class="board-toolbar"><div class="board-hint" role="status"></div><div class="hub-time"><span>${tr("Opening round")}</span><time datetime="${board.firstMatch}">${e(time.format(new Date(board.firstMatch)))}</time></div></div>
+  <div class="pick-summary">
+    <div id="pick-result" class="pick-result" role="status" aria-atomic="true">
+      <strong class="pick-pass"></strong>
+      <div><b>${tr("Chance of 5+ correct picks")}</b><span class="pick-reference"></span></div>
+    </div>
+    <a class="pick-method-link" href="#pick-method">${tr("How it’s calculated")}</a>
+  </div>
   <div class="arena-layout"><aside class="team-pool"><h2>${tr("Team pool")}</h2><p>${tr("16 teams")}</p><div class="pool-grid">${all.map((t) => `<button type="button" data-team="${t.id}" draggable="true" title="${e(t.name)}" aria-label="${e(tr("Select {team}", { team: t.name }))}">${sticker(t)}<span>${e(short(t))}</span></button>`).join("")}</div></aside>
   <div class="arena-main"><div class="arena-legend"><h2>${tr("Swiss stage")}</h2><span>${tr("Odds below each team show its chance of that finish.")}</span></div>
   <div class="swiss-route"><svg class="route-lines" aria-hidden="true"></svg>${round(1, `<div class="opener-node" data-record="0-0"><b>0–0</b><ol>${openings}</ol></div>`)}${round(2, record(1, 0, 4) + record(0, 1, 4))}${round(3, record(2, 0, 2) + record(1, 1, 4) + record(0, 2, 2))}
@@ -136,7 +148,7 @@ export function mountHub(host, board, time) {
   ${round(5, card(groups[1]) + record(2, 2, 3))}</div>
   <details class="mobile-route"><summary>${tr("Opening round · 8 matches")}</summary><ol>${openings}</ol></details>
   </div></div>
-  <footer class="hub-foot"><div><b class="pick-count"></b><span class="pick-pass"></span></div><button class="restore" type="button">${tr("Restore model picks")}</button></footer>
+  <footer class="hub-foot"><div><b class="pick-count"></b><span class="pick-save-status"></span><a class="pick-foot-chance" href="#pick-result"></a></div><button class="restore" type="button">${tr("Restore model picks")}</button></footer>
   </section>
   <dialog class="sticker-picker" aria-labelledby="picker-title"><div class="picker-head"><h2 id="picker-title"></h2><button type="button" data-close aria-label="${tr("Close team picker")}">${icon("close")}</button></div><label class="picker-slot">${tr("Prediction slot")}<select></select></label><p class="picker-caption">${tr("Teams ranked by chance of this finish. Choosing a placed team swaps its slot.")}</p><div class="picker-grid"></div><button class="clear-slot" type="button">${tr("Clear slot")}</button></dialog>`;
   const dialog = host.querySelector("dialog"),
@@ -155,8 +167,26 @@ export function mountHub(host, board, time) {
     host.querySelector(".pick-count").textContent = tr("{count} / 10 picks", {
       count: picks.filter((id) => id !== null).length,
     });
-    host.querySelector(".pick-pass").textContent = isModel
-      ? tr("{percent} chance of 5+ correct", { percent: pct(board.passChance) })
+    if (picks !== scoredPicks) {
+      const slip = picks.flatMap((id, index) =>
+        id === null
+          ? []
+          : [{ index: teams.get(id).seed - 1, slot: groupAt(index).key }],
+      );
+      const chance = chanceOfFive(samples, slip);
+      const percent = pct(chance);
+      host.querySelector(".pick-pass").textContent = percent;
+      host.querySelector(".pick-foot-chance").textContent = tr(
+        "5+ correct: {percent}",
+        { percent },
+      );
+      host.querySelector(".pick-reference").textContent = isModel
+        ? ""
+        : tr("Model picks: {percent}", { percent: pct(board.passChance) });
+      scoredPicks = picks;
+    }
+    host.querySelector(".pick-save-status").textContent = isModel
+      ? ""
       : savedLocally
         ? tr("Saved on this browser")
         : tr("Draft for this visit");
@@ -201,8 +231,10 @@ export function mountHub(host, board, time) {
   function assign(at, id) {
     if (id !== null && !teams.has(id)) return;
     const prior = id === null ? -1 : picks.indexOf(id);
-    if (prior >= 0 && prior !== at) picks[prior] = picks[at];
-    picks[at] = id;
+    const next = picks.slice();
+    if (prior >= 0 && prior !== at) next[prior] = picks[at];
+    next[at] = id;
+    picks = next;
     save();
   }
   function showChoices(at) {

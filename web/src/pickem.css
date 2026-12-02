@@ -392,7 +392,7 @@
   font: 600 1.3rem var(--display);
   color: #f9ddb1;
 }
-.hub-foot .pick-pass {
+.hub-foot .pick-save-status {
   font: 500 0.8rem var(--mono);
 }
 .restore,
@@ -686,7 +686,7 @@
     display: grid;
     gap: 0;
   }
-  .hub-foot .pick-pass {
+  .hub-foot .pick-save-status {
     font-size: 0.68rem;
   }
   .board-hint {
@@ -907,5 +907,69 @@
   }
   .picker-grid button b {
     grid-column: 2;
+  }
+}
+
+.pick-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  padding: 12px clamp(14px, 2vw, 28px);
+  background: linear-gradient(105deg, #43352c, #2a2221);
+  border-bottom: 1px solid var(--fine);
+}
+.pick-result {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+.pick-pass {
+  color: #ffda95;
+  font: 600 clamp(1.75rem, 3vw, 2.45rem)/1 var(--mono);
+  letter-spacing: -0.06em;
+  font-variant-numeric: tabular-nums;
+}
+.pick-result > div {
+  display: grid;
+  gap: 3px;
+  font-size: 0.9rem;
+}
+.pick-reference,
+.pick-method-link {
+  color: var(--quiet);
+  font-size: 0.8rem;
+}
+.pick-method-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  text-underline-offset: 3px;
+}
+.pick-method-link:hover {
+  color: var(--screen);
+}
+@media (max-width: 480px) {
+  .pick-summary {
+    gap: 4px 12px;
+  }
+  .pick-method-link {
+    min-height: 28px;
+  }
+}
+
+.pick-reference:empty,
+.pick-save-status:empty,
+.pick-foot-chance {
+  display: none;
+}
+@media (max-width: 760px) {
+  .pick-foot-chance {
+    display: inline-block;
+    margin-top: 4px;
+    color: #ffda95;
+    font-size: 0.78rem;
+    text-underline-offset: 3px;
   }
 }

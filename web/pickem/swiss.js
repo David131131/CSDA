@@ -1,3 +1,5 @@
+import { chanceOfFive, collectOutcomes } from "./score.js";
+
 // Valve's ordered matching list for the six-team pools in rounds four and five.
 // Digits refer to positions in the pool after Buchholz and initial-seed sorting.
 const latePatterns = [
@@ -176,15 +178,7 @@ export function forecast(stage, runs = 50000) {
   const picks = allocate(teams);
   for (const { index, slot } of picks) teams[index].pick = slot;
   const checkRuns = 20000;
-  let passes = 0;
-  for (let i = 0; i < checkRuns; i++) {
-    const outcome = simulateStage();
-    const hits = picks.reduce(
-      (n, p) => n + Number(outcome[p.index] === p.slot),
-      0,
-    );
-    if (hits >= 5) passes++;
-  }
+  const samples = collectOutcomes(checkRuns, simulateStage);
 
   const { openers: unused, ...metadata } = stage;
   return {
@@ -192,6 +186,7 @@ export function forecast(stage, runs = 50000) {
     runs,
     teams,
     checkRuns,
-    passChance: passes / checkRuns,
+    passChance: chanceOfFive(samples, picks),
+    samples,
   };
 }
