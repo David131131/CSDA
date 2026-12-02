@@ -78,3 +78,40 @@ def test_classify_events(tmp_path):
     classify_events(con)
     flags = dict(con.execute("SELECT event_id, is_s_tier FROM events").fetchall())
     assert flags == {1: 1, 2: 0, 3: 1}
+
+
+def test_parse_player_page_roles():
+    from pathlib import Path
+
+    from csmpa.scraper.parse import parse_player_page
+
+    html = (Path(__file__).parent / "fixtures" / "player_11893_trimmed.html").read_text()
+    rows = {r["player_id"]: r for r in parse_player_page(html, 11893)}
+    assert rows[11893]["awp"] == 1 and rows[11893]["igl"] == 0 and rows[11893]["sniping"] == 87
+    assert rows[7322]["igl"] == 1 and rows[7322]["awp"] == 0  # apEX, from the teammate card
+    assert set(rows) == {11893, 7322, 11816, 16693, 18462}
+
+
+def test_scrape_roles_uses_teammate_pills(tmp_path):
+    from pathlib import Path
+
+    from csmpa import db
+    from csmpa.scraper.pipeline import scrape_roles
+
+    html = (Path(__file__).parent / "fixtures" / "player_11893_trimmed.html").read_text()
+    con = db.connect(tmp_path / "r.db")
+    db.upsert(con, "matches", {"match_id": 1, "ts": 1_800_000_000, "team1_id": 1, "team2_id": 2})
+    for pid in (11893, 7322, 11816, 16693, 18462):
+        db.upsert(con, "lineups", {"match_id": 1, "team_id": 1, "player_id": pid})
+    db.upsert(con, "matches", {"match_id": 2, "ts": 1_800_000_100, "team1_id": 1, "team2_id": 3})
+    db.upsert(con, "lineups", {"match_id": 2, "team_id": 1, "player_id": 11893})  # most recent: fetched first
+
+    class Client:
+        calls = 0
+
+        def get(self, path):
+            Client.calls += 1
+            return html
+
+    assert scrape_roles(Client(), con, since="2020-01-01") == 1  # one page covers the whole lineup
+    assert con.execute("SELECT COUNT(*) FROM player_roles").fetchone()[0] == 5

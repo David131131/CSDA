@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import datetime as dt
 import logging
+import re
 import sqlite3
 import time
 
@@ -155,3 +156,37 @@ def update_upcoming(client: HltvClient, con: sqlite3.Connection) -> list[int]:
     classify_events(con)
     s_tier = {r[0] for r in con.execute("SELECT event_id FROM events WHERE is_s_tier=1")}
     return [m["match_id"] for m in upcoming if m["event_id"] in s_tier]
+
+
+def scrape_roles(client: HltvClient, con: sqlite3.Connection, since: str = "2024-01-01", limit: int | None = None) -> int:
+    """Fetch HLTV player pages for AWPer / IGL role pills.
+
+    Players are taken from lineups of matches since `since`, most recently active first. A page also
+    shows the pills of the player's current teammates, so most players need no page of their own.
+    Roles are a current snapshot: the model only uses the binary AWPer / IGL labels, which rarely change.
+    """
+    since_ts = int(time.mktime(time.strptime(since, "%Y-%m-%d")))
+    todo = con.execute(
+        """SELECT l.player_id, p.nick, MAX(m.ts) AS last_ts FROM lineups l
+           JOIN matches m USING (match_id) LEFT JOIN players p USING (player_id)
+           WHERE m.ts >= ? AND l.player_id NOT IN (SELECT player_id FROM player_roles)
+           GROUP BY l.player_id ORDER BY last_ts DESC""",
+        (since_ts,),
+    ).fetchall()
+    done = 0
+    for i, r in enumerate(todo[:limit] if limit else todo, start=1):
+        pid = r["player_id"]
+        if con.execute("SELECT 1 FROM player_roles WHERE player_id = ?", (pid,)).fetchone():
+            continue  # filled in from a teammate's page meanwhile
+        slug = re.sub(r"[^a-z0-9]+", "-", (r["nick"] or "x").lower()).strip("-") or "x"
+        rows = parse.parse_player_page(client.get(f"/player/{pid}/{slug}"), pid)
+        now = int(time.time())
+        db.upsert(con, "player_roles", {**rows[0], "scraped_at": now})
+        for t in rows[1:]:
+            con.execute("INSERT OR IGNORE INTO player_roles (player_id, awp, igl, sniping, from_page, scraped_at) "
+                        "VALUES (?, ?, ?, ?, ?, ?)", (t["player_id"], t["awp"], t["igl"], t["sniping"], t["from_page"], now))
+        con.commit()
+        done += 1
+        if i % 25 == 0:
+            log.info("roles: %d pages, %d players known", done, con.execute("SELECT COUNT(*) FROM player_roles").fetchone()[0])
+    return done

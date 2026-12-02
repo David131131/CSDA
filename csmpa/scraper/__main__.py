@@ -4,6 +4,7 @@
     python -m csmpa.scraper backfill [--limit 3]         # scrape finished events
     python -m csmpa.scraper upcoming                     # upcoming matches + new results
     python -m csmpa.scraper classify                     # recompute S-tier flags
+    python -m csmpa.scraper roles [--since 2024-01-01]   # AWPer / IGL labels from player pages
     python -m csmpa.scraper summary                      # row counts
 """
 
@@ -28,6 +29,9 @@ def main() -> None:
     bf = sub.add_parser("backfill")
     bf.add_argument("--limit", type=int)
     sub.add_parser("upcoming")
+    ro = sub.add_parser("roles")
+    ro.add_argument("--since", default="2024-01-01")
+    ro.add_argument("--limit", type=int)
     sub.add_parser("summary")
     sub.add_parser("classify")
     args = ap.parse_args()
@@ -36,7 +40,7 @@ def main() -> None:
     con = db.connect(args.db)
 
     if args.cmd == "summary":
-        for t in ("events", "teams", "players", "matches", "match_maps", "vetoes", "lineups", "player_stats"):
+        for t in ("events", "teams", "players", "matches", "match_maps", "vetoes", "lineups", "player_stats", "player_roles"):
             print(f"{t:14s} {con.execute(f'SELECT COUNT(*) FROM {t}').fetchone()[0]:>8,}")
         print("s-tier events  ", con.execute("SELECT COUNT(*) FROM events WHERE is_s_tier=1").fetchone()[0])
         return
@@ -55,6 +59,9 @@ def main() -> None:
     elif args.cmd == "upcoming":
         ids = pipeline.update_upcoming(client, con)
         print(f"{len(ids)} upcoming S-tier matches")
+    elif args.cmd == "roles":
+        n = pipeline.scrape_roles(client, con, args.since, args.limit)
+        print(f"{n} player pages fetched")
 
 
 if __name__ == "__main__":

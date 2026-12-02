@@ -7,6 +7,7 @@ be tested offline against saved pages in tests/fixtures.
 from __future__ import annotations
 
 import re
+
 from bs4 import BeautifulSoup, Tag
 
 ID_RE = {
@@ -322,3 +323,29 @@ def parse_upcoming_matches(html: str) -> list[dict]:
             }
         )
     return out
+
+
+def _pills(el: Tag | None) -> tuple[int, int]:
+    pills = el.select(".role-pill") if el else []
+    classes = " ".join(" ".join(p.get("class", [])) for p in pills)
+    return int("role-pill--awp" in classes), int("role-pill--igl" in classes)
+
+
+def parse_player_page(html: str, player_id: int) -> list[dict]:
+    """Roles from a player profile: the player's own pills and attributes, plus the role pills shown
+    on the current teammates' cards. Players without a pill are riflers."""
+    soup = _soup(html)
+    own = soup.select_one(".player-summary-stat-box-left-banner-wrapper") or soup.select_one(".playerContainer")
+    awp, igl = _pills(own)
+    attrs = {}
+    for top in soup.select(".player-stat-top"):
+        label, val = _text(top.find("b")), top.select_one(".statsVal b")
+        if label and val is not None:
+            attrs[label.lower()] = _num(_text(val))
+    rows = [{"player_id": player_id, "awp": awp, "igl": igl, "sniping": attrs.get("sniping"), "from_page": player_id}]
+    for card in soup.select("a.teammate"):
+        pid = _id("player", card.get("href"))
+        if pid and pid != player_id:
+            t_awp, t_igl = _pills(card.select_one(".teammate-banner"))
+            rows.append({"player_id": pid, "awp": t_awp, "igl": t_igl, "sniping": None, "from_page": player_id})
+    return rows

@@ -44,6 +44,10 @@ FEATURES: list[tuple[str, str]] = [
     ("t_share_diff", "T-side round win rate"),
     ("load_7d_diff", "Maps played in the last 7 days"),
     ("standin_diff", "Stand-in"),
+    ("awp_skill_diff", "AWPer vs AWPer"),
+    ("rifle_skill_diff", "Riflers vs riflers"),
+    ("top_rifler_diff", "Best rifler vs best rifler"),
+    ("has_awper_diff", "Dedicated AWPer"),
 ]
 FEATURE_NAMES = [f for f, _ in FEATURES]
 FEATURE_LABELS = dict(FEATURES)
@@ -63,6 +67,9 @@ def load_tables(con: sqlite3.Connection) -> dict[str, pd.DataFrame]:
         "teams": q("SELECT * FROM teams"),
         "vetoes": q("SELECT * FROM vetoes"),
         "players": q("SELECT * FROM players"),
+        "roles": q("SELECT player_id, awp, igl FROM player_roles")
+        if q("SELECT name FROM sqlite_master WHERE name = 'player_roles'").shape[0]
+        else pd.DataFrame(columns=["player_id", "awp", "igl"]),
     }
 
 
@@ -237,6 +244,26 @@ def build_features(tables: dict[str, pd.DataFrame], elo_cfg: EloConfig | None = 
         i = bisect.bisect_left(log, (int(ts) // DAY,))
         return log[i - 1][1] if i else None
 
+    roles = tables.get("roles")
+    awpers = set(roles[roles.awp == 1].player_id) if roles is not None and len(roles) else set()
+
+    def role_profile(lineup, ts):
+        """(AWPer skill, mean rifler skill, best rifler skill, has AWPer) from our own historical ratings.
+        Roles come from HLTV's current labels; players without one are riflers."""
+        if not lineup:
+            return 1.0, 1.0, 1.0, 0
+        sk = {pid: skill.skill(pid, ts)[0] for pid in lineup}
+        awp = [pid for pid in lineup if pid in awpers]
+        awp_pid = max(awp, key=sk.get) if awp else None
+        rifles = [v for pid, v in sk.items() if pid != awp_pid]
+        return (sk[awp_pid] if awp_pid else float(np.mean(rifles)), float(np.mean(rifles)), max(rifles),
+                int(awp_pid is not None))
+
+    def role_matchup(l1, l2, ts):
+        a, b = role_profile(l1, ts), role_profile(l2, ts)
+        return {"awp_skill_diff": a[0] - b[0], "rifle_skill_diff": a[1] - b[1], "top_rifler_diff": a[2] - b[2],
+                "has_awper_diff": a[3] - b[3]}
+
     rows = []
     for m in df.itertuples(index=False):
         t1, t2, ts = m.team1_id, m.team2_id, m.ts
@@ -300,6 +327,7 @@ def build_features(tables: dict[str, pd.DataFrame], elo_cfg: EloConfig | None = 
                 **dict(zip(("round_share_diff", "ct_share_diff", "t_share_diff"),
                            np.subtract(round_stats(t1, ts), round_stats(t2, ts)))),
                 "load_7d_diff": load_7d(t1, ts) - load_7d(t2, ts),
+                **role_matchup(lineups.get((m.match_id, t1), []), lineups.get((m.match_id, t2), []), ts),
             }
         )
     elo.veto = veto_out  # per-match simulated veto, used by the export
