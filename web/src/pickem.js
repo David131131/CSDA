@@ -24,7 +24,7 @@ export function render(root) {
     board.commit +
     "/web/data/upcoming.json";
   root.innerHTML = `<div id="major-hub"></div>
-    <section class="panel pick-field"><div class="pick-heading"><div><h2>Compare the field</h2><p>Playoff chance includes all three qualifying records.</p></div>
+    <section id="field" tabindex="-1" class="panel pick-field"><div class="pick-heading"><div><h2>Compare the field</h2><p>Playoff chance includes all three qualifying records.</p></div>
     <label>Sort by<select id="pick-sort">${options([
       ["qualify", "Playoff chance"],
       ["unbeaten", "Undefeated chance"],

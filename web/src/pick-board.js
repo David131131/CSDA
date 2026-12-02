@@ -96,6 +96,7 @@ export function mountHub(host, board, time) {
   let picks = recommended.slice(),
     selected = null,
     dialogSlot = null,
+    pickerTrigger = null,
     savedLocally = false;
   try {
     const saved = JSON.parse(localStorage.getItem(key));
@@ -123,18 +124,19 @@ export function mountHub(host, board, time) {
     `<div class="record-node" data-record="${w}-${l}"><b>${w}–${l}</b><small>${matches} series</small></div>`;
   const card = (group) =>
     `<section class="pick-card pick-${group.key}" data-record="${group.key}"><header><b>${group.record}</b><span>${group.label}</span></header><ul>${Array.from({ length: group.count }, (_, i) => `<li><button class="team-slot" data-slot="${start(group) + i}" type="button"></button></li>`).join("")}</ul></section>`;
-  host.innerHTML = `<header class="page-head hub-hero"><div class="hub-event"><img class="event-emblem" src="${art("pgl")}" alt=""><div><h2>${e(board.event)}</h2><h1>Major Pick’Em</h1></div></div><div class="hub-time"><span>Opening round</span><time datetime="${board.firstMatch}">${e(time.format(new Date(board.firstMatch)))}</time></div></header>
+  host.innerHTML = `<header class="page-head hub-hero"><div class="hub-event"><img class="event-emblem" src="${art("pgl")}" alt=""><div><h2>${e(board.event)}</h2><h1>Major Pick’Em</h1></div></div><div class="hub-actions"><button type="button" class="edit-picks">${icon("layers")} Edit picks</button><a href="#field">Compare teams</a></div></header>
   <section class="hub" aria-label="Swiss prediction board"><header class="hub-bar"><div class="hub-stage">${icon("trophy")} <strong>${e(board.stage)}</strong><span>Swiss · Best of 3</span></div><span class="board-mode"></span></header>
+  <div class="board-toolbar"><div class="board-hint" role="status"></div><div class="hub-time"><span>Opening round</span><time datetime="${board.firstMatch}">${e(time.format(new Date(board.firstMatch)))}</time></div></div>
   <div class="arena-layout"><aside class="team-pool"><h2>Team pool</h2><p>16 teams</p><div class="pool-grid">${all.map((t) => `<button type="button" data-team="${t.id}" draggable="true" title="${e(t.name)}" aria-label="Select ${e(t.name)}">${sticker(t)}<span>${e(short(t))}</span></button>`).join("")}</div></aside>
-  <div class="arena-main"><div class="arena-legend"><h2>Swiss stage</h2><span>Slot percentages show the chance of that finish.</span></div>
+  <div class="arena-main"><div class="arena-legend"><h2>Swiss stage</h2><span>Odds below each team show its chance of that finish.</span></div>
   <div class="swiss-route"><svg class="route-lines" aria-hidden="true"></svg>${round(1, `<div class="opener-node" data-record="0-0"><b>0–0</b><ol>${openings}</ol></div>`)}${round(2, record(1, 0, 4) + record(0, 1, 4))}${round(3, record(2, 0, 2) + record(1, 1, 4) + record(0, 2, 2))}
   ${round(4, card(groups[0]) + record(2, 1, 3) + record(1, 2, 3) + card(groups[2]))}
   ${round(5, card(groups[1]) + record(2, 2, 3))}</div>
   <details class="mobile-route"><summary>Opening round · 8 matches</summary><ol>${openings}</ol></details>
   </div></div>
   <footer class="hub-foot"><div><b class="pick-count"></b><span class="pick-pass"></span></div><button class="restore" type="button">Restore model picks</button></footer>
-  <div class="board-hint" role="status"></div></section>
-  <dialog class="sticker-picker" aria-labelledby="picker-title"><div class="picker-head"><h2 id="picker-title"></h2><button type="button" data-close aria-label="Close team picker">${icon("close")}</button></div><div class="picker-grid"></div><button class="clear-slot" type="button">Clear slot</button></dialog>`;
+  </section>
+  <dialog class="sticker-picker" aria-labelledby="picker-title"><div class="picker-head"><h2 id="picker-title"></h2><button type="button" data-close aria-label="Close team picker">${icon("close")}</button></div><label class="picker-slot">Prediction slot<select></select></label><p class="picker-caption">Teams ranked by chance of this finish. Choosing a placed team swaps its slot.</p><div class="picker-grid"></div><button class="clear-slot" type="button">Clear slot</button></dialog>`;
   const dialog = host.querySelector("dialog"),
     hint = host.querySelector(".board-hint");
   function paint() {
@@ -178,7 +180,7 @@ export function mountHub(host, board, time) {
     });
     hint.textContent =
       selected === null
-        ? "Drag a team to a slot, or tap a slot to choose. Official picks are submitted in CS2."
+        ? "Tap a slot to change its team, or drag a sticker onto the board."
         : teams.get(selected).name + " selected. Choose a prediction slot.";
   }
   function save() {
@@ -198,24 +200,50 @@ export function mountHub(host, board, time) {
     picks[at] = id;
     save();
   }
-  function openPicker(at) {
+  function showChoices(at) {
     dialogSlot = at;
     const group = groupAt(at);
-    dialog.querySelector("h2").textContent =
-      "Choose team · " + label(group, at - start(group));
-    dialog.querySelector(".picker-grid").innerHTML = all
-      .map(
-        (t) =>
-          `<button type="button" data-pick="${t.id}" aria-pressed="${t.id === picks[at]}">${sticker(t)}<span>${e(short(t))}</span><b>${pct(t[group.key])}</b></button>`,
-      )
+    dialog.querySelector("h2").textContent = "Choose a team";
+    dialog.querySelector("select").value = String(at);
+    dialog.querySelector(".picker-grid").innerHTML = [...all]
+      .sort((a, b) => b[group.key] - a[group.key] || a.seed - b.seed)
+      .map((t) => {
+        const placed = picks.indexOf(t.id);
+        const status =
+          placed === at
+            ? "Selected"
+            : placed < 0
+              ? "Available"
+              : "In " + groupAt(placed).record;
+        return `<button type="button" data-pick="${t.id}" aria-pressed="${placed === at}">${sticker(t)}<span><strong>${e(short(t))}</strong><small>${status}</small></span><b>${pct(t[group.key])}</b></button>`;
+      })
       .join("");
     dialog.querySelector(".clear-slot").disabled = picks[at] === null;
+  }
+  const slotSelect = dialog.querySelector("select");
+  slotSelect.innerHTML = groups
+    .flatMap((group) =>
+      Array.from(
+        { length: group.count },
+        (_, i) =>
+          `<option value="${start(group) + i}">${label(group, i)}</option>`,
+      ),
+    )
+    .join("");
+  slotSelect.onchange = () => showChoices(Number(slotSelect.value));
+  function openPicker(at, trigger) {
+    pickerTrigger = trigger;
+    showChoices(at);
     dialog.showModal();
   }
   host.addEventListener("click", (event) => {
     const btn = event.target.closest("button");
     if (!btn) return;
-    if (btn.hasAttribute("data-close")) dialog.close();
+    if (btn.matches(".edit-picks")) {
+      selected = null;
+      paint();
+      openPicker(Math.max(0, picks.indexOf(null)), btn);
+    } else if (btn.hasAttribute("data-close")) dialog.close();
     else if (btn.hasAttribute("data-pick") || btn.matches(".clear-slot")) {
       assign(
         dialogSlot,
@@ -232,11 +260,12 @@ export function mountHub(host, board, time) {
     } else if (btn.hasAttribute("data-slot")) {
       const at = Number(btn.dataset.slot);
       if (selected !== null) assign(at, selected);
-      else openPicker(at);
+      else openPicker(at, btn);
     }
   });
   dialog.addEventListener("close", () => {
-    host.querySelector('[data-slot="' + dialogSlot + '"]')?.focus();
+    pickerTrigger?.focus();
+    pickerTrigger = null;
     dialogSlot = null;
   });
   const dragType = "application/x-csmpa-team";

@@ -101,3 +101,25 @@ test("dragging a placed sticker swaps the picks and keeps both teams", async ({
   await expect(page.locator(".pick-count")).toHaveText("10 / 10 picks");
   await expect(page.locator(".board-mode")).toHaveText("Model recommendations");
 });
+
+test("home entry opens the board and lets a keyboard user compare teams by slot", async ({
+  page,
+}) => {
+  await page.goto("./");
+  await page.getByRole("link", { name: /Open Pick’Em board/ }).click();
+  const edit = page.getByRole("button", { name: "Edit picks", exact: true });
+  await edit.focus();
+  await page.keyboard.press("Enter");
+  const dialog = page.getByRole("dialog");
+  await dialog
+    .getByRole("combobox", { name: "Prediction slot" })
+    .selectOption("9");
+  const odds = await dialog.locator("[data-pick] b").allTextContents();
+  expect(odds).toHaveLength(16);
+  const values = odds.map(parseFloat);
+  expect(values).toEqual([...values].sort((a, b) => b - a));
+  await page.keyboard.press("Escape");
+  await expect(edit).toBeFocused();
+  await page.getByRole("link", { name: "Compare teams", exact: true }).click();
+  await expect(page.locator("#field")).toBeInViewport();
+});

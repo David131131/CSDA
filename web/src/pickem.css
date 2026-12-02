@@ -217,10 +217,9 @@
 }
 .swiss-route {
   display: grid;
-  grid-template-columns: minmax(124px, 1.18fr) minmax(66px, 0.62fr) minmax(
-      66px,
-      0.62fr
-    ) minmax(124px, 1.26fr) minmax(190px, 1.8fr);
+  grid-template-columns:
+    minmax(124px, 1.18fr) minmax(66px, 0.62fr) minmax(66px, 0.62fr)
+    minmax(124px, 1.26fr) minmax(190px, 1.8fr);
   gap: clamp(8px, 1.15vw, 22px);
   align-items: stretch;
 }
@@ -717,5 +716,206 @@
   .team-slot:hover .sticker,
   .pool-grid button:hover .sticker {
     transform: translateY(-2px) rotate(-3deg);
+  }
+}
+
+#major-hub {
+  border-radius: var(--panel-radius);
+}
+#major-hub .hub-hero {
+  align-items: center;
+}
+.hub-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.hub-actions button,
+.hub-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 9px 16px;
+  border-radius: 7px;
+  font:
+    600 0.91rem/1.1 "DM Sans",
+    sans-serif;
+  text-decoration: none;
+}
+.hub-actions button {
+  background: #efce94;
+  color: #2d2117;
+  border: 1px solid #ffe2af;
+}
+.hub-actions button:hover {
+  background: #ffe1ab;
+}
+.hub-actions a {
+  color: #ffebd3;
+  background: #221b20d9;
+  border: 1px solid #ad97806b;
+}
+.hub-actions a:hover {
+  border-color: #dbb683;
+}
+.board-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px clamp(14px, 2vw, 28px);
+  border-bottom: 1px solid var(--fine);
+  background: #2c2322;
+}
+.board-toolbar .board-hint {
+  background: none;
+  color: #f1dec3;
+  padding: 0;
+  min-height: 0;
+  font-size: 0.9rem;
+}
+.board-toolbar .hub-time {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px;
+  color: #e1cdb9;
+  font-size: 0.82rem;
+}
+.board-mode {
+  border-radius: 20px;
+  padding: 4px 10px;
+}
+.team-slot {
+  border-color: #fff1;
+}
+.team-slot:hover,
+.pool-grid button:hover {
+  box-shadow: inset 0 0 0 1px #ebd3a75c;
+}
+.slot-name {
+  font-size: 0.82rem;
+}
+.team-slot > b,
+.record-node small {
+  font-size: 0.75rem;
+}
+.hub .route-col h3 {
+  letter-spacing: 0.07em;
+  font-size: 0.77rem;
+}
+.pick-card {
+  overflow: hidden;
+  border-radius: 7px;
+}
+.pick-card header {
+  background: #ffffff06;
+}
+.arena-main .pick-card header > b {
+  font-size: 1.35rem;
+}
+.sticker-picker {
+  width: min(650px, calc(100vw - 24px));
+  padding: 20px;
+  border-radius: 14px;
+}
+.picker-head {
+  border-bottom: 1px solid #ffffff24;
+  padding-bottom: 9px;
+}
+.picker-head button {
+  min-width: 44px;
+  min-height: 44px;
+}
+.picker-slot {
+  color: #dfc8a8;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-weight: 600;
+}
+.picker-slot select {
+  background-color: #342b2c;
+  color: #fff2dd;
+  border-color: #756252;
+}
+.picker-caption {
+  font-size: 0.87rem;
+  line-height: 1.45;
+  color: #d4c3b0;
+  margin: 12px 0;
+}
+.picker-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+.picker-grid button {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr) auto;
+  align-items: center;
+  padding: 6px 10px;
+  gap: 8px;
+  border-radius: 6px;
+  text-align: left;
+}
+.picker-grid button span {
+  display: grid;
+  gap: 1px;
+}
+.picker-grid button strong {
+  font-size: 0.9rem;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+.picker-grid button small {
+  font-size: 0.75rem;
+  color: #decebb;
+}
+.picker-grid button b {
+  font-size: 0.82rem;
+}
+.clear-slot,
+.restore {
+  min-height: 40px;
+}
+@media (max-width: 760px) {
+  #major-hub .hub-hero {
+    align-items: flex-start;
+    gap: 14px;
+    padding-block: 20px;
+  }
+  .board-toolbar {
+    align-items: start;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .board-toolbar .hub-time {
+    font-size: 0.76rem;
+  }
+  .board-toolbar .board-hint {
+    font-size: 0.85rem;
+  }
+  .team-pool h2 {
+    font-size: 1.15rem;
+  }
+}
+@media (max-width: 500px) {
+  .sticker-picker {
+    padding: 14px;
+  }
+  .picker-grid button {
+    grid-template-columns: 27px minmax(0, 1fr);
+    column-gap: 5px;
+    padding: 7px 5px;
+  }
+  .picker-grid button img {
+    grid-row: 1 / span 2;
+  }
+  .picker-grid button b {
+    grid-column: 2;
   }
 }

@@ -296,3 +296,28 @@ test("legacy exports can omit maps, players and veto metrics", async ({
   ).toBeVisible();
   await expect(page.getByText("No graded live predictions yet.")).toBeVisible();
 });
+
+test("long event and team names fit narrow phone filters", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 720 });
+  for (const [view, selector] of [
+    ["record", ".filters select"],
+    ["teams", ".team-controls select"],
+  ]) {
+    await page.goto("?view=" + view);
+    const selects = page.locator(selector);
+    await expect(selects.first()).toBeVisible();
+    await selects.evaluateAll((controls) =>
+      controls.forEach((control) =>
+        control.add(
+          new Option(
+            "International championship with a long tournament name",
+            "long-name",
+          ),
+        ),
+      ),
+    );
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(320);
+  }
+});

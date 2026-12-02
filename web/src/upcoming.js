@@ -11,7 +11,8 @@ import {
   options,
 } from "./ui.js";
 import { lineup } from "./lineup.js";
-import courtyard from "./assets/courtyard.webp";
+import arena from "./assets/arena-cup.jpg";
+import emblem from "./assets/singapore/pgl.webp";
 
 function factors(match, featured) {
   const top = (match.factors || []).slice(0, 3);
@@ -84,7 +85,7 @@ function scouting(match) {
 }
 function featuredMatch(m) {
   return `<article class="match featured">
-    <div class="cover"><img class="cover-art" src="${courtyard}" alt="" fetchpriority="high">
+    <div class="cover"><img class="cover-art" src="${arena}" alt="" fetchpriority="high">
       <div class="cover-content"><div class="cover-meta"><span class="next">${icon("signal")} Next match</span>${tags(m)}</div>
       <div class="cover-teams"><h2><span>${e(m.team1.name)}</span> <i>vs</i> <span>${e(m.team2.name)}</span></h2>
       <p>${icon("trophy")} ${e(m.event.name)}${stage(m) ? " · " + e(stage(m)) : ""}</p></div>
@@ -121,17 +122,31 @@ export async function upcoming(root) {
   root.innerHTML =
     heading(
       "Upcoming matches",
-      "Pre-match probabilities for the S-tier Counter-Strike 2 circuit.",
+      "Compare win chances, map forecasts and lineups before each match.",
     ) +
     (next
       ? featuredMatch(next)
       : empty("No upcoming S-tier matches are scheduled.")) +
     (remaining.length
-      ? `<section class="schedule"><header class="schedule-head"><div><h2>Match schedule</h2><span class="zone">${icon("clock")} ${e(zone)}</span></div>
+      ? `<section class="schedule" id="schedule" tabindex="-1"><header class="schedule-head"><div><h2>Match schedule</h2><span class="zone">${icon("clock")} ${e(zone)}</span></div>
       <label class="day-filter"><span class="sr">Filter schedule by day</span>${icon("calendar")}<select>${options([["", "All dates"], ...days.map((d) => [d, d])])}</select></label></header>
       <div class="days">${[...groups].map(([d, events]) => `<section class="day" data-date="${e(d)}"><h3>${e(d)}</h3>${[...events.values()].map((rows) => `<div class="event-name">${icon("trophy")} ${e(rows[0].event.name)}</div>${rows.map(scheduleCard).join("")}`).join("")}</section>`).join("")}</div></section>`
       : "") +
     notice(source, source.data.model_version);
+  const header = root.querySelector(".page-head");
+  header.insertAdjacentHTML(
+    "beforeend",
+    `<a class="event-entry" href="?view=pickem">
+    <img src="${emblem}" alt="" width="52" height="52"><span><small>Singapore Major · Stage 3</small><strong>Open Pick’Em board</strong></span></a>`,
+  );
+  if (days.length) {
+    header
+      .querySelector("p")
+      .insertAdjacentHTML(
+        "afterend",
+        `<a class="schedule-jump" href="#schedule">${icon("calendar")} View match schedule</a>`,
+      );
+  }
   const select = root.querySelector(".day-filter select");
   if (select)
     select.onchange = () => {
