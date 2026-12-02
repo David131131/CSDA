@@ -15,6 +15,15 @@ def test_match_page_core_fields():
     assert (m["team1_hltv_rank"], m["team2_hltv_rank"], m["team1_vrs_rank"]) == (4, 2, 2)
 
 
+def test_format_note_ignores_veto_prediction_widget():
+    html = (FIX / "match_2383844_trimmed.html").read_text().replace(
+        '<div class="standard-box veto-box"><div class="padding preformatted-text">',
+        '<div class="standard-box veto-box"><div class="veto-simulation">Veto simulation 1. MOUZ removes Cache 91%</div>'
+        '<div class="padding preformatted-text">')
+    assert "veto-simulation" in html
+    assert parse_match_page(html, 2383844)["match"]["format_note"] == "Best of 5 (LAN) * Grand final"
+
+
 def test_veto_and_maps():
     data = parse_match_page((FIX / "match_2383844_trimmed.html").read_text(), 2383844)
     assert data["veto"][0] == {"step": 1, "action": "removed", "map": "Dust2", "team_id": 4494}
