@@ -1,11 +1,16 @@
-import sqlite3, sys
-import numpy as np, pandas as pd
+import sqlite3
+import sys
+
+import numpy as np
+
 sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parents[1]))
 from sklearn.metrics import log_loss
-from csmpa.features.build import build_features, load_tables
-import csmpa.model.train as tr
+
 import csmpa.model.map_model as mm
+import csmpa.model.train as tr
+from csmpa.features.build import build_features, load_tables
 from csmpa.model.walk_forward import walk_forward
+
 db = sys.argv[1]
 tables = load_tables(sqlite3.connect(db))
 print('roles', len(tables['roles']), int(tables['roles'].awp.sum()) if len(tables['roles']) else 0)

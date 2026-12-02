@@ -116,6 +116,8 @@ Walk-forward on single S-tier maps, 2026: map model log loss 0.647 vs 0.660 for 
 
 Also tested and not adopted: regressing a team's Elo toward the average when two or more of its five players change (`EloConfig.roster_regress`). It fires about 90 times in the data and did not change validation log loss (0.6159 without, 0.6154 to 0.6162 with), probably because Elo recovers within a few maps and the player-skill features already see the new lineup. It stays off by default.
 
+Also tested and not adopted: AWPer and rifler matchups. `python -m csmpa.scraper roles` reads each player's role pills (AWPer, IGL) from HLTV player pages into `player_roles` (726 players). `csmpa/features/build.py` turns them into AWPer-vs-AWPer skill, rifler-vs-rifler skill, best-rifler-vs-best-rifler and has-a-dedicated-AWPer differences, using our own historical player skill, not HLTV's attribute scores. In the walk-forward check (`scripts/role_eval.py`), adding them lowered 2025 log loss by about 0.005 but cost 1 to 2 points of accuracy in 2026 with no log-loss gain, and replacing the supporting-cast feature with them did no better. Rifler skill is 0.96 correlated with the supporting-cast feature, so most of the signal was already in the model. The features are computed and stored but are not in `MODEL_FEATURES`. The role labels are also a current snapshot, which adds a little noise for older matches.
+
 ### A leak worth knowing about
 
 HLTV match pages show a VRS rank next to each team. It is recomputed daily and already includes results from the match day, so using it directly made the model look 75.6% accurate. The pipeline only uses the VRS rank from a team's previous match day, and `tests/test_model.py::test_same_day_vrs_rank_is_not_used` guards against this.

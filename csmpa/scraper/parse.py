@@ -7,6 +7,7 @@ be tested offline against saved pages in tests/fixtures.
 from __future__ import annotations
 
 import re
+
 from bs4 import BeautifulSoup, Tag
 
 ID_RE = {

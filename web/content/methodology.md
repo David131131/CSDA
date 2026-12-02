@@ -33,6 +33,8 @@ A single split leaves too few matches to tell a 1-point edge from luck, so the m
 
 One finding from the map model: once overall strength is known, a team's "strong maps" and "weak maps" add very little. The best teams are favourites on almost every map.
 
+Role matchups (comparing the two AWPers, the riflers, and the best rifler on each side) were also tested. They did not help on 2026 matches: accuracy dropped by 1 to 2 points and log loss stayed flat. How good a team's riflers are is almost the same information as the supporting-cast feature the model already uses, so they were left out.
+
 The live track record, built from predictions published before each match starts, is the honest number and grows over time.
 
 ### A leak worth knowing about
