@@ -303,5 +303,14 @@
   "{slot}, {current}. Choose team": "{slot}，{current}。选择战队",
   "{start}–{end} of {total} predictions": "第 {start}–{end} 条，共 {total} 条预测",
   "{teams} Elo history": "{teams}的 Elo 历史",
-  "{team} selected. Choose a prediction slot.": "已选中 {team}，请选择一个竞猜槽。"
+  "{team} selected. Choose a prediction slot.": "已选中 {team}，请选择一个竞猜槽。",
+  "Export draft": "导出草稿",
+  "Import draft": "导入草稿",
+  "Draft download started.": "已开始下载草稿。",
+  "Choose a CSMPA Pick’Em draft file.": "请选择 CSMPA 竞猜草稿文件。",
+  "This draft is for a different event or stage.": "这份草稿属于其他赛事或阶段。",
+  "This draft has invalid or duplicate team picks.": "草稿中的队伍无效、重复或槽位数量有误。",
+  "Replace your current picks with this draft?": "用这份草稿替换当前竞猜吗？",
+  "Draft imported and saved on this browser.": "草稿已导入并保存到此浏览器。",
+  "Draft imported for this visit.": "草稿已导入，当前访问期间有效。"
 }
