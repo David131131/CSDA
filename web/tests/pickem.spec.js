@@ -1,5 +1,6 @@
 import { test, expect } from "@playwright/test";
 import { readFileSync } from "node:fs";
+import { readFile } from "node:fs/promises";
 import { chanceOfFive, collectOutcomes } from "../pickem/score.js";
 import { forecast, allocate } from "../pickem/swiss.js";
 const stage = JSON.parse(
@@ -171,4 +172,84 @@ test("home entry opens the board and lets a keyboard user compare teams by slot"
   await expect(edit).toBeFocused();
   await page.getByRole("link", { name: "Compare teams", exact: true }).click();
   await expect(page.locator("#field")).toBeInViewport();
+});
+
+test("an exported partial draft restores the same slots and odds on a new host", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("./?view=pickem");
+  const slots = page.locator(".team-slot");
+  await slots.nth(0).click();
+  await page.getByRole("dialog").locator('[data-pick="5995"]').click();
+  await slots.nth(1).click();
+  await page.getByRole("button", { name: "Clear slot" }).click();
+  const expectedSlots = await slots.allTextContents();
+  const expectedChance = await page.locator(".pick-pass").innerText();
+  const [download] = await Promise.all([
+    page.waitForEvent("download"),
+    page.getByRole("button", { name: "Export draft" }).click(),
+  ]);
+  expect(download.suggestedFilename()).toBe("csmpa-pickem-draft.json");
+  const file = await download.path();
+  const draft = JSON.parse(await readFile(file, "utf8"));
+  expect(draft).toMatchObject({ format: "csmpa-pickem", version: 1, event: stage.event, stage: stage.stage });
+  expect(draft.picks).toHaveLength(10);
+  expect(draft.picks.slice(0, 2)).toEqual([5995, null]);
+
+  const movedSite = new URL(page.url());
+  movedSite.hostname = "localhost";
+  await page.goto(movedSite.href);
+  await expect(slots.nth(0)).toHaveAccessibleName(/Vitality/);
+  await expect(page.locator(".pick-count")).toHaveText("10 / 10 picks");
+  const [chooser] = await Promise.all([
+    page.waitForEvent("filechooser"),
+    page.getByRole("button", { name: "Import draft" }).click(),
+  ]);
+  await chooser.setFiles(file);
+  await expect(page.locator(".draft-status")).toHaveText("Draft imported and saved on this browser.");
+  await expect(page.locator(".pick-count")).toHaveText("9 / 10 picks");
+  await expect(slots).toHaveText(expectedSlots);
+  await expect(page.locator(".pick-pass")).toHaveText(expectedChance);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  await page.reload();
+  await expect(slots).toHaveText(expectedSlots);
+  await expect(page.locator(".pick-pass")).toHaveText(expectedChance);
+});
+
+test("import validates the stage and teams and confirms overwriting a custom draft", async ({ page }) => {
+  await page.goto("./?view=pickem&lang=zh-CN");
+  const [download] = await Promise.all([
+    page.waitForEvent("download"),
+    page.getByRole("button", { name: "导出草稿" }).click(),
+  ]);
+  const draft = JSON.parse(await readFile(await download.path(), "utf8"));
+  const slots = page.locator(".team-slot");
+  await slots.nth(0).click();
+  await page.getByRole("button", { name: "清空槽位" }).click();
+  const input = page.locator(".draft-file");
+  const upload = (value) => input.setInputFiles({
+    name: "draft.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify(value)),
+  });
+  const status = page.locator(".draft-status");
+  await upload({ ...draft, version: 99 });
+  await expect(status).toHaveText("请选择 CSMPA 竞猜草稿文件。");
+  await upload({ ...draft, stage: "Stage 1" });
+  await expect(status).toHaveText("这份草稿属于其他赛事或阶段。");
+  await upload({ ...draft, picks: [draft.picks[1], ...draft.picks.slice(1)] });
+  await expect(status).toHaveText("草稿中的队伍无效、重复或槽位数量有误。");
+  await expect(page.locator(".pick-count")).toHaveText("已选 9 / 10");
+
+  const dismissed = page.waitForEvent("dialog").then(async (dialog) => {
+    expect(dialog.message()).toBe("用这份草稿替换当前竞猜吗？");
+    await dialog.dismiss();
+  });
+  await Promise.all([dismissed, upload(draft)]);
+  await expect(page.locator(".pick-count")).toHaveText("已选 9 / 10");
+  await Promise.all([
+    page.waitForEvent("dialog").then((dialog) => dialog.accept()),
+    upload(draft),
+  ]);
+  await expect(page.locator(".pick-count")).toHaveText("已选 10 / 10");
+  await expect(status).toHaveText("草稿已导入并保存到此浏览器。");
 });

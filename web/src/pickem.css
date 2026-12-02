@@ -382,7 +382,7 @@
 .mobile-route {
   display: none;
 }
-.hub-foot > div {
+.pick-tally {
   display: flex;
   align-items: baseline;
   gap: 14px;
@@ -395,7 +395,7 @@
 .hub-foot .pick-save-status {
   font: 500 0.8rem var(--mono);
 }
-.restore,
+.draft-actions button,
 .clear-slot {
   font-size: 0.82rem;
   border: 1px solid #a3835b;
@@ -408,6 +408,30 @@
   color: #b9a994;
   border-color: #695847;
   cursor: default;
+}
+.hub-foot {
+  flex-wrap: wrap;
+}
+.draft-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.draft-actions button {
+  min-height: 40px;
+}
+.draft-status {
+  flex-basis: 100%;
+  margin: 0;
+  color: #f4dcc0;
+  font-size: 0.82rem;
+}
+.draft-status:empty {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 .board-hint {
   background: #201a1a;
@@ -682,9 +706,12 @@
   .mobile-route[open] summary::after {
     content: "−";
   }
-  .hub-foot > div {
+  .pick-tally {
     display: grid;
     gap: 0;
+  }
+  .draft-actions {
+    flex-basis: 100%;
   }
   .hub-foot .pick-save-status {
     font-size: 0.68rem;
@@ -868,8 +895,7 @@
 .picker-grid button b {
   font-size: 0.82rem;
 }
-.clear-slot,
-.restore {
+.clear-slot {
   min-height: 40px;
 }
 @media (max-width: 760px) {
