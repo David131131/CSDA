@@ -2,9 +2,9 @@
   "event": "PGL Major Singapore 2026",
   "stage": "Stage 3",
   "firstMatch": "2026-12-02T04:00:00Z",
-  "asOf": "2026-12-01T22:30:13Z",
-  "model": "logreg-2026-12-01",
-  "commit": "abd7f2f75c467f9dca38e7ad08d20e3fa4c3c12c",
+  "asOf": "2026-12-02T00:59:42Z",
+  "model": "ensemble-2026-12-01",
+  "commit": "579859db0f6371e3b27a087d98fadadbc085bdbf",
   "openers": [
     {
       "higherSeed": {
@@ -17,7 +17,7 @@
         "name": "FUT",
         "elo": 1654
       },
-      "winProbability": 0.633,
+      "winProbability": 0.6701,
       "matchId": 2400759
     },
     {
@@ -31,7 +31,7 @@
         "name": "G2",
         "elo": 1608
       },
-      "winProbability": 0.7028,
+      "winProbability": 0.7565,
       "matchId": 2400760
     },
     {
@@ -45,7 +45,7 @@
         "name": "Ninjas in Pyjamas",
         "elo": 1513
       },
-      "winProbability": 0.768,
+      "winProbability": 0.8036,
       "matchId": 2400762
     },
     {
@@ -59,7 +59,7 @@
         "name": "1win",
         "elo": 1564
       },
-      "winProbability": 0.5262,
+      "winProbability": 0.5378,
       "matchId": 2400763
     },
     {
@@ -73,7 +73,7 @@
         "name": "Astralis",
         "elo": 1552
       },
-      "winProbability": 0.6991,
+      "winProbability": 0.7414,
       "matchId": 2400758
     },
     {
@@ -87,7 +87,7 @@
         "name": "Nemiga",
         "elo": 1579
       },
-      "winProbability": 0.5631,
+      "winProbability": 0.5691,
       "matchId": 2400757
     },
     {
@@ -101,7 +101,7 @@
         "name": "100 Thieves",
         "elo": 1517
       },
-      "winProbability": 0.6829,
+      "winProbability": 0.7296,
       "matchId": 2400756
     },
     {
@@ -115,7 +115,7 @@
         "name": "Natus Vincere",
         "elo": 1688
       },
-      "winProbability": 0.3048,
+      "winProbability": 0.274,
       "matchId": 2400761
     }
   ]
