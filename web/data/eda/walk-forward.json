@@ -1,0 +1,332 @@
+{
+ "id": "walk-forward",
+ "title": "Month by month: model vs baselines",
+ "description": "Walk-forward backtest over 1375 S-tier matches: before each month the model is retrained on everything played earlier, then predicts that month's matches. Overall: model 67.3%, Elo 66.5%, higher HLTV rank 66.2%. The model's edge over the ranking is +1.1 points (95% interval -0.9 to +3.1), so it is not yet clearly better than the simple baselines. Single months are noisy; months with fewer than 15 matches are hidden.",
+ "chart": "line",
+ "x": {
+  "label": "Month",
+  "field": "month"
+ },
+ "y": {
+  "label": "Accuracy",
+  "field": "accuracy",
+  "format": "percent"
+ },
+ "series": [
+  {
+   "name": "Model",
+   "points": [
+    {
+     "month": "2025-02",
+     "accuracy": 0.686,
+     "n": 70
+    },
+    {
+     "month": "2025-03",
+     "accuracy": 0.739,
+     "n": 69
+    },
+    {
+     "month": "2025-04",
+     "accuracy": 0.662,
+     "n": 74
+    },
+    {
+     "month": "2025-05",
+     "accuracy": 0.709,
+     "n": 79
+    },
+    {
+     "month": "2025-06",
+     "accuracy": 0.632,
+     "n": 106
+    },
+    {
+     "month": "2025-07",
+     "accuracy": 0.75,
+     "n": 24
+    },
+    {
+     "month": "2025-08",
+     "accuracy": 0.607,
+     "n": 28
+    },
+    {
+     "month": "2025-09",
+     "accuracy": 0.667,
+     "n": 45
+    },
+    {
+     "month": "2025-10",
+     "accuracy": 0.8,
+     "n": 55
+    },
+    {
+     "month": "2025-11",
+     "accuracy": 0.67,
+     "n": 100
+    },
+    {
+     "month": "2025-12",
+     "accuracy": 0.551,
+     "n": 49
+    },
+    {
+     "month": "2026-02",
+     "accuracy": 0.754,
+     "n": 65
+    },
+    {
+     "month": "2026-03",
+     "accuracy": 0.676,
+     "n": 37
+    },
+    {
+     "month": "2026-04",
+     "accuracy": 0.763,
+     "n": 38
+    },
+    {
+     "month": "2026-05",
+     "accuracy": 0.632,
+     "n": 106
+    },
+    {
+     "month": "2026-06",
+     "accuracy": 0.66,
+     "n": 106
+    },
+    {
+     "month": "2026-08",
+     "accuracy": 0.762,
+     "n": 80
+    },
+    {
+     "month": "2026-09",
+     "accuracy": 0.737,
+     "n": 19
+    },
+    {
+     "month": "2026-10",
+     "accuracy": 0.625,
+     "n": 96
+    },
+    {
+     "month": "2026-11",
+     "accuracy": 0.594,
+     "n": 106
+    }
+   ]
+  },
+  {
+   "name": "Elo",
+   "points": [
+    {
+     "month": "2025-02",
+     "accuracy": 0.671,
+     "n": 70
+    },
+    {
+     "month": "2025-03",
+     "accuracy": 0.768,
+     "n": 69
+    },
+    {
+     "month": "2025-04",
+     "accuracy": 0.595,
+     "n": 74
+    },
+    {
+     "month": "2025-05",
+     "accuracy": 0.696,
+     "n": 79
+    },
+    {
+     "month": "2025-06",
+     "accuracy": 0.604,
+     "n": 106
+    },
+    {
+     "month": "2025-07",
+     "accuracy": 0.792,
+     "n": 24
+    },
+    {
+     "month": "2025-08",
+     "accuracy": 0.571,
+     "n": 28
+    },
+    {
+     "month": "2025-09",
+     "accuracy": 0.622,
+     "n": 45
+    },
+    {
+     "month": "2025-10",
+     "accuracy": 0.782,
+     "n": 55
+    },
+    {
+     "month": "2025-11",
+     "accuracy": 0.61,
+     "n": 100
+    },
+    {
+     "month": "2025-12",
+     "accuracy": 0.714,
+     "n": 49
+    },
+    {
+     "month": "2026-02",
+     "accuracy": 0.785,
+     "n": 65
+    },
+    {
+     "month": "2026-03",
+     "accuracy": 0.676,
+     "n": 37
+    },
+    {
+     "month": "2026-04",
+     "accuracy": 0.816,
+     "n": 38
+    },
+    {
+     "month": "2026-05",
+     "accuracy": 0.679,
+     "n": 106
+    },
+    {
+     "month": "2026-06",
+     "accuracy": 0.642,
+     "n": 106
+    },
+    {
+     "month": "2026-08",
+     "accuracy": 0.75,
+     "n": 80
+    },
+    {
+     "month": "2026-09",
+     "accuracy": 0.684,
+     "n": 19
+    },
+    {
+     "month": "2026-10",
+     "accuracy": 0.604,
+     "n": 96
+    },
+    {
+     "month": "2026-11",
+     "accuracy": 0.538,
+     "n": 106
+    }
+   ]
+  },
+  {
+   "name": "Higher HLTV rank",
+   "points": [
+    {
+     "month": "2025-02",
+     "accuracy": 0.629,
+     "n": 70
+    },
+    {
+     "month": "2025-03",
+     "accuracy": 0.783,
+     "n": 69
+    },
+    {
+     "month": "2025-04",
+     "accuracy": 0.649,
+     "n": 74
+    },
+    {
+     "month": "2025-05",
+     "accuracy": 0.684,
+     "n": 79
+    },
+    {
+     "month": "2025-06",
+     "accuracy": 0.623,
+     "n": 106
+    },
+    {
+     "month": "2025-07",
+     "accuracy": 0.708,
+     "n": 24
+    },
+    {
+     "month": "2025-08",
+     "accuracy": 0.571,
+     "n": 28
+    },
+    {
+     "month": "2025-09",
+     "accuracy": 0.689,
+     "n": 45
+    },
+    {
+     "month": "2025-10",
+     "accuracy": 0.673,
+     "n": 55
+    },
+    {
+     "month": "2025-11",
+     "accuracy": 0.64,
+     "n": 100
+    },
+    {
+     "month": "2025-12",
+     "accuracy": 0.673,
+     "n": 49
+    },
+    {
+     "month": "2026-02",
+     "accuracy": 0.769,
+     "n": 65
+    },
+    {
+     "month": "2026-03",
+     "accuracy": 0.649,
+     "n": 37
+    },
+    {
+     "month": "2026-04",
+     "accuracy": 0.684,
+     "n": 38
+    },
+    {
+     "month": "2026-05",
+     "accuracy": 0.642,
+     "n": 106
+    },
+    {
+     "month": "2026-06",
+     "accuracy": 0.66,
+     "n": 106
+    },
+    {
+     "month": "2026-08",
+     "accuracy": 0.762,
+     "n": 80
+    },
+    {
+     "month": "2026-09",
+     "accuracy": 0.579,
+     "n": 19
+    },
+    {
+     "month": "2026-10",
+     "accuracy": 0.625,
+     "n": 96
+    },
+    {
+     "month": "2026-11",
+     "accuracy": 0.604,
+     "n": 106
+    }
+   ]
+  }
+ ]
+}

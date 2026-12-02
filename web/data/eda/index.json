@@ -1,5 +1,6 @@
 {
  "charts": [
+  "walk-forward",
   "rank-gap-vs-winrate",
   "elo-gap-vs-winrate",
   "pick-advantage",

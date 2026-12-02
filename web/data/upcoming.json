@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-01T22:37:58Z",
- "model_version": "logreg-2026-12-01",
+ "generated_at": "2026-12-02T00:59:42Z",
+ "model_version": "ensemble-2026-12-01",
  "matches": [
   {
    "match_id": 2400756,
@@ -10,7 +10,7 @@
     "name": "PGL Major Singapore 2026",
     "is_major": true
    },
-   "stage": "Veto simulation starts · 21% starts · 79% Falcons starts 100 Thieves starts Confidence ? 1. Falcons removes Cache 91% 2. 100 Thieves removes Anubis 47% 3. Falcons picks Ancient 23% 4. 100 Thieves picks Dust2 86% 5. 100 Thieves removes Nuke 34% 6. Falcons removes Inferno 32% 7. Mirage is left over 37% Ancient, Dust2 and Mirage played in 18% of simulations 1. 100 Thieves removes Anubis 48% 2. Falcons removes Cache 92% 3. 100 Thieves picks Dust2 90% 4. Falcons picks Ancient 22% 5. Falcons removes Nuke 45% 6. 100 Thieves removes Inferno 21% 7. Mirage is left over 35% Dust2, Ancient and Mirage played in 18% of simulations Map chances ? Dust2 96% Mirage 58% Ancient 44% Inferno 43% Anubis 37% Nuke 20% Cache 2% How often this step happens just as shown, in 1000 simulated vetoes this team starts How likely each map is to be played at all in this match, in any order: the share of simulated vetoes that play it, whichever team starts. Unlike the veto shown, it counts every way the veto can go Best of 3 (LAN) * Swiss round 1",
+   "stage": "Veto simulation starts · 21% starts · 79% Falcons starts 100 Thieves starts Confidence ? 1. Falcons removes Cache 91% 2. 100 Thieves removes Anubis 47% 3. Falcons picks Ancient 23% 4. 100 Thieves picks Dust2 86% 5. 100 Thieves removes Nuke 34% 6. Falcons removes Inferno 31% 7. Mirage is left over 37% Ancient, Dust2 and Mirage played in 19% of simulations 1. 100 Thieves removes Anubis 48% 2. Falcons removes Cache 92% 3. 100 Thieves picks Dust2 90% 4. Falcons picks Ancient 22% 5. Falcons removes Nuke 46% 6. 100 Thieves removes Inferno 21% 7. Mirage is left over 35% Dust2, Ancient and Mirage played in 18% of simulations Map chances ? Dust2 96% Mirage 58% Ancient 43% Inferno 43% Anubis 37% Nuke 20% Cache 2% How often this step happens just as shown, in 1000 simulated vetoes this team starts How likely each map is to be played at all in this match, in any order: the share of simulated vetoes that play it, whichever team starts. Unlike the veto shown, it counts every way the veto can go Best of 3 (LAN) * Swiss round 1",
    "best_of": 3,
    "lan": true,
    "team1": {
@@ -91,7 +91,7 @@
      }
     ]
    },
-   "p_team1": 0.6829,
+   "p_team1": 0.7296,
    "factors": [
     {
      "label": "Map pool and expected veto",
@@ -116,37 +116,37 @@
     {
      "map": "Dust2",
      "p_played": 0.947,
-     "p_team1": 0.716
+     "p_team1": 0.692
     },
     {
      "map": "Anubis",
      "p_played": 0.57,
-     "p_team1": 0.752
+     "p_team1": 0.701
     },
     {
      "map": "Ancient",
      "p_played": 0.397,
-     "p_team1": 0.712
+     "p_team1": 0.685
     },
     {
      "map": "Inferno",
      "p_played": 0.37,
-     "p_team1": 0.692
+     "p_team1": 0.696
     },
     {
      "map": "Mirage",
      "p_played": 0.37,
-     "p_team1": 0.719
+     "p_team1": 0.695
     },
     {
      "map": "Nuke",
      "p_played": 0.273,
-     "p_team1": 0.812
+     "p_team1": 0.698
     },
     {
      "map": "Cache",
      "p_played": 0.073,
-     "p_team1": 0.71
+     "p_team1": 0.689
     }
    ],
    "hltv_url": "https://www.hltv.org/matches/2400756/x"
@@ -159,7 +159,7 @@
     "name": "PGL Major Singapore 2026",
     "is_major": true
    },
-   "stage": "Veto simulation starts · 21% starts · 79% BETBOOM starts Nemiga starts Confidence ? 1. BETBOOM removes Inferno 64% 2. Nemiga removes Mirage 30% 3. BETBOOM picks Nuke 23% 4. Nemiga picks Ancient 55% 5. Nemiga removes Dust2 31% 6. BETBOOM removes Cache 40% 7. Anubis is left over 27% Nuke, Ancient and Anubis played in 16% of simulations 1. Nemiga removes Inferno 48% 2. BETBOOM removes Cache 36% 3. Nemiga picks Ancient 54% 4. BETBOOM picks Mirage 46% 5. BETBOOM removes Dust2 16% 6. Nemiga removes Nuke 27% 7. Anubis is left over 30% Ancient, Mirage and Anubis played in 17% of simulations Map chances ? Ancient 74% Mirage 56% Anubis 55% Nuke 54% Dust2 33% Cache 25% Inferno 2% How often this step happens just as shown, in 1000 simulated vetoes this team starts How likely each map is to be played at all in this match, in any order: the share of simulated vetoes that play it, whichever team starts. Unlike the veto shown, it counts every way the veto can go Best of 3 (LAN) * Swiss round 1",
+   "stage": "Veto simulation starts · 21% starts · 79% BETBOOM starts Nemiga starts Confidence ? 1. BETBOOM removes Inferno 64% 2. Nemiga removes Mirage 30% 3. BETBOOM picks Nuke 23% 4. Nemiga picks Ancient 55% 5. Nemiga removes Dust2 32% 6. BETBOOM removes Cache 40% 7. Anubis is left over 27% Nuke, Ancient and Anubis played in 15% of simulations 1. Nemiga removes Inferno 48% 2. BETBOOM removes Cache 36% 3. Nemiga picks Ancient 54% 4. BETBOOM picks Mirage 46% 5. BETBOOM removes Dust2 16% 6. Nemiga removes Nuke 27% 7. Anubis is left over 30% Ancient, Mirage and Anubis played in 17% of simulations Map chances ? Ancient 74% Mirage 56% Anubis 55% Nuke 54% Dust2 33% Cache 25% Inferno 2% How often this step happens just as shown, in 1000 simulated vetoes this team starts How likely each map is to be played at all in this match, in any order: the share of simulated vetoes that play it, whichever team starts. Unlike the veto shown, it counts every way the veto can go Best of 3 (LAN) * Swiss round 1",
    "best_of": 3,
    "lan": true,
    "team1": {
@@ -240,7 +240,7 @@
      }
     ]
    },
-   "p_team1": 0.5631,
+   "p_team1": 0.5691,
    "factors": [
     {
      "label": "Map pool and expected veto",
@@ -265,37 +265,37 @@
     {
      "map": "Ancient",
      "p_played": 0.647,
-     "p_team1": 0.482
+     "p_team1": 0.546
     },
     {
      "map": "Anubis",
      "p_played": 0.607,
-     "p_team1": 0.624
+     "p_team1": 0.553
     },
     {
      "map": "Nuke",
      "p_played": 0.517,
-     "p_team1": 0.625
+     "p_team1": 0.543
     },
     {
      "map": "Mirage",
      "p_played": 0.45,
-     "p_team1": 0.605
+     "p_team1": 0.555
     },
     {
      "map": "Cache",
      "p_played": 0.39,
-     "p_team1": 0.529
+     "p_team1": 0.554
     },
     {
      "map": "Dust2",
      "p_played": 0.36,
-     "p_team1": 0.527
+     "p_team1": 0.553
     },
     {
      "map": "Inferno",
      "p_played": 0.03,
-     "p_team1": 0.531
+     "p_team1": 0.556
     }
    ],
    "hltv_url": "https://www.hltv.org/matches/2400757/x"
@@ -308,7 +308,7 @@
     "name": "PGL Major Singapore 2026",
     "is_major": true
    },
-   "stage": "Veto simulation starts · 21% starts · 79% Spirit starts Astralis starts Confidence ? 1. Spirit removes Inferno 96% 2. Astralis removes Anubis 91% 3. Spirit picks Nuke 32% 4. Astralis picks Ancient 29% 5. Astralis removes Mirage 46% 6. Spirit removes Cache 36% 7. Dust2 is left over 37% Nuke, Ancient and Dust2 played in 16% of simulations 1. Astralis removes Anubis 92% 2. Spirit removes Inferno 96% 3. Astralis picks Ancient 35% 4. Spirit picks Nuke 29% 5. Spirit removes Cache 43% 6. Astralis removes Mirage 38% 7. Dust2 is left over 30% Ancient, Nuke and Dust2 played in 18% of simulations Map chances ? Ancient 82% Dust2 64% Cache 55% Nuke 50% Mirage 42% Anubis 4% Inferno 3% How often this step happens just as shown, in 1000 simulated vetoes this team starts How likely each map is to be played at all in this match, in any order: the share of simulated vetoes that play it, whichever team starts. Unlike the veto shown, it counts every way the veto can go Best of 3 (LAN) * Swiss round 1",
+   "stage": "Veto simulation starts · 21% starts · 79% Spirit starts Astralis starts Confidence ? 1. Spirit removes Inferno 96% 2. Astralis removes Anubis 91% 3. Spirit picks Nuke 32% 4. Astralis picks Ancient 29% 5. Astralis removes Mirage 45% 6. Spirit removes Cache 36% 7. Dust2 is left over 37% Nuke, Ancient and Dust2 played in 16% of simulations 1. Astralis removes Anubis 92% 2. Spirit removes Inferno 96% 3. Astralis picks Ancient 35% 4. Spirit picks Nuke 29% 5. Spirit removes Cache 43% 6. Astralis removes Mirage 38% 7. Dust2 is left over 30% Ancient, Nuke and Dust2 played in 18% of simulations Map chances ? Ancient 82% Dust2 64% Cache 55% Nuke 50% Mirage 42% Anubis 4% Inferno 3% How often this step happens just as shown, in 1000 simulated vetoes this team starts How likely each map is to be played at all in this match, in any order: the share of simulated vetoes that play it, whichever team starts. Unlike the veto shown, it counts every way the veto can go Best of 3 (LAN) * Swiss round 1",
    "best_of": 3,
    "lan": true,
    "team1": {
@@ -389,7 +389,7 @@
      }
     ]
    },
-   "p_team1": 0.6991,
+   "p_team1": 0.7414,
    "factors": [
     {
      "label": "Map pool and expected veto",
@@ -414,37 +414,37 @@
     {
      "map": "Ancient",
      "p_played": 0.863,
-     "p_team1": 0.689
+     "p_team1": 0.699
     },
     {
      "map": "Dust2",
      "p_played": 0.563,
-     "p_team1": 0.882
+     "p_team1": 0.694
     },
     {
      "map": "Mirage",
      "p_played": 0.42,
-     "p_team1": 0.751
+     "p_team1": 0.702
     },
     {
      "map": "Nuke",
      "p_played": 0.4,
-     "p_team1": 0.698
+     "p_team1": 0.707
     },
     {
      "map": "Cache",
      "p_played": 0.383,
-     "p_team1": 0.677
+     "p_team1": 0.697
     },
     {
      "map": "Anubis",
      "p_played": 0.223,
-     "p_team1": 0.745
+     "p_team1": 0.704
     },
     {
      "map": "Inferno",
      "p_played": 0.147,
-     "p_team1": 0.673
+     "p_team1": 0.698
     }
    ],
    "hltv_url": "https://www.hltv.org/matches/2400758/x"
@@ -538,7 +538,7 @@
      }
     ]
    },
-   "p_team1": 0.633,
+   "p_team1": 0.6701,
    "factors": [
     {
      "label": "Map pool and expected veto",
@@ -563,37 +563,37 @@
     {
      "map": "Mirage",
      "p_played": 0.877,
-     "p_team1": 0.66
+     "p_team1": 0.642
     },
     {
      "map": "Nuke",
      "p_played": 0.633,
-     "p_team1": 0.777
+     "p_team1": 0.642
     },
     {
      "map": "Ancient",
      "p_played": 0.613,
-     "p_team1": 0.498
+     "p_team1": 0.648
     },
     {
      "map": "Cache",
      "p_played": 0.387,
-     "p_team1": 0.584
+     "p_team1": 0.636
     },
     {
      "map": "Dust2",
      "p_played": 0.23,
-     "p_team1": 0.672
+     "p_team1": 0.639
     },
     {
      "map": "Inferno",
      "p_played": 0.157,
-     "p_team1": 0.712
+     "p_team1": 0.641
     },
     {
      "map": "Anubis",
      "p_played": 0.103,
-     "p_team1": 0.635
+     "p_team1": 0.641
     }
    ],
    "hltv_url": "https://www.hltv.org/matches/2400759/x"
@@ -687,7 +687,7 @@
      }
     ]
    },
-   "p_team1": 0.7028,
+   "p_team1": 0.7565,
    "factors": [
     {
      "label": "Map pool and expected veto",
@@ -712,37 +712,37 @@
     {
      "map": "Inferno",
      "p_played": 0.927,
-     "p_team1": 0.712
+     "p_team1": 0.723
     },
     {
      "map": "Dust2",
      "p_played": 0.747,
-     "p_team1": 0.803
+     "p_team1": 0.721
     },
     {
      "map": "Mirage",
      "p_played": 0.483,
-     "p_team1": 0.694
+     "p_team1": 0.718
     },
     {
      "map": "Cache",
      "p_played": 0.36,
-     "p_team1": 0.75
+     "p_team1": 0.724
     },
     {
      "map": "Anubis",
      "p_played": 0.273,
-     "p_team1": 0.689
+     "p_team1": 0.72
     },
     {
      "map": "Ancient",
      "p_played": 0.137,
-     "p_team1": 0.7
+     "p_team1": 0.719
     },
     {
      "map": "Nuke",
      "p_played": 0.073,
-     "p_team1": 0.8
+     "p_team1": 0.723
     }
    ],
    "hltv_url": "https://www.hltv.org/matches/2400760/x"
@@ -836,7 +836,7 @@
      }
     ]
    },
-   "p_team1": 0.3048,
+   "p_team1": 0.274,
    "factors": [
     {
      "label": "Supporting cast (other four players)",
@@ -861,37 +861,37 @@
     {
      "map": "Mirage",
      "p_played": 0.757,
-     "p_team1": 0.381
+     "p_team1": 0.322
     },
     {
      "map": "Ancient",
      "p_played": 0.61,
-     "p_team1": 0.218
+     "p_team1": 0.317
     },
     {
      "map": "Inferno",
      "p_played": 0.59,
-     "p_team1": 0.369
+     "p_team1": 0.318
     },
     {
      "map": "Cache",
      "p_played": 0.453,
-     "p_team1": 0.329
+     "p_team1": 0.324
     },
     {
      "map": "Dust2",
      "p_played": 0.377,
-     "p_team1": 0.248
+     "p_team1": 0.328
     },
     {
      "map": "Nuke",
      "p_played": 0.133,
-     "p_team1": 0.414
+     "p_team1": 0.315
     },
     {
      "map": "Anubis",
      "p_played": 0.08,
-     "p_team1": 0.267
+     "p_team1": 0.325
     }
    ],
    "hltv_url": "https://www.hltv.org/matches/2400761/x"
@@ -985,7 +985,7 @@
      }
     ]
    },
-   "p_team1": 0.768,
+   "p_team1": 0.8036,
    "factors": [
     {
      "label": "Map pool and expected veto",
@@ -1010,37 +1010,37 @@
     {
      "map": "Nuke",
      "p_played": 0.88,
-     "p_team1": 0.796
+     "p_team1": 0.744
     },
     {
      "map": "Mirage",
      "p_played": 0.557,
-     "p_team1": 0.781
+     "p_team1": 0.739
     },
     {
      "map": "Cache",
      "p_played": 0.47,
-     "p_team1": 0.818
+     "p_team1": 0.755
     },
     {
      "map": "Ancient",
      "p_played": 0.41,
-     "p_team1": 0.729
+     "p_team1": 0.757
     },
     {
      "map": "Inferno",
      "p_played": 0.357,
-     "p_team1": 0.82
+     "p_team1": 0.739
     },
     {
      "map": "Dust2",
      "p_played": 0.21,
-     "p_team1": 0.897
+     "p_team1": 0.745
     },
     {
      "map": "Anubis",
      "p_played": 0.117,
-     "p_team1": 0.753
+     "p_team1": 0.745
     }
    ],
    "hltv_url": "https://www.hltv.org/matches/2400762/x"
@@ -1134,7 +1134,7 @@
      }
     ]
    },
-   "p_team1": 0.5262,
+   "p_team1": 0.5378,
    "factors": [
     {
      "label": "Map pool and expected veto",
@@ -1159,37 +1159,37 @@
     {
      "map": "Dust2",
      "p_played": 0.713,
-     "p_team1": 0.64
+     "p_team1": 0.535
     },
     {
      "map": "Anubis",
      "p_played": 0.683,
-     "p_team1": 0.686
+     "p_team1": 0.534
     },
     {
      "map": "Cache",
      "p_played": 0.617,
-     "p_team1": 0.529
+     "p_team1": 0.536
     },
     {
      "map": "Mirage",
      "p_played": 0.563,
-     "p_team1": 0.621
+     "p_team1": 0.525
     },
     {
      "map": "Inferno",
      "p_played": 0.21,
-     "p_team1": 0.596
+     "p_team1": 0.541
     },
     {
      "map": "Nuke",
      "p_played": 0.16,
-     "p_team1": 0.594
+     "p_team1": 0.53
     },
     {
      "map": "Ancient",
      "p_played": 0.053,
-     "p_team1": 0.567
+     "p_team1": 0.531
     }
    ],
    "hltv_url": "https://www.hltv.org/matches/2400763/x"
