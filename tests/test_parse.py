@@ -115,3 +115,24 @@ def test_scrape_roles_uses_teammate_pills(tmp_path):
 
     assert scrape_roles(Client(), con, since="2020-01-01") == 1  # one page covers the whole lineup
     assert con.execute("SELECT COUNT(*) FROM player_roles").fetchone()[0] == 5
+
+
+def test_ongoing_event_refreshes_cached_upcoming_match_pages(tmp_path):
+    from csmpa import db
+    from csmpa.scraper.pipeline import scrape_event_results
+
+    finished = (FIX / "match_2383844_trimmed.html").read_text()
+    upcoming = finished.replace('<div class="won">3</div>', '<div class="score">-</div>').replace(
+        '<div class="lost">0</div>', '<div class="score">-</div>').replace("Match over", "Upcoming")
+    results = '<div class="result-con"><a href="/matches/2383844/spirit-vs-mouz">x</a></div>'
+    con = db.connect(tmp_path / "o.db")
+
+    class Client:
+        def get(self, path, use_cache=True):
+            if path.startswith("/results"):
+                return results
+            return upcoming if use_cache else finished  # the cache still holds the pre-match page
+
+    assert scrape_event_results(Client(), con, 8038, refresh=True) == 1
+    row = con.execute("SELECT status, winner_id FROM matches WHERE match_id=2383844").fetchone()
+    assert tuple(row) == ("finished", 7020)
