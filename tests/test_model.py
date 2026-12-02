@@ -186,3 +186,16 @@ def test_map_model_rows_and_series_probability(synthetic_db):
     model = fit_map_model(rows, int(rows.ts.max()))
     p, _ = series_prob(ctx, model, 99999)  # weakest (team1) vs strongest
     assert 0 < p < 0.4
+
+
+def test_history_keeps_one_row_per_match(synthetic_db, tmp_path):
+    out = tmp_path / "web"
+    run(synthetic_db, out)
+    first = json.loads((out / "history.json").read_text())["matches"][0]
+    ts = synthetic_db.execute("SELECT ts FROM matches WHERE match_id=?", (first["match_id"],)).fetchone()[0]
+    synthetic_db.execute("INSERT OR REPLACE INTO predictions (match_id, made_at, model_version, p_team1) VALUES (?,?,?,?)",
+                         (first["match_id"], ts - 3600, "test", 0.42))
+    synthetic_db.commit()
+    run(synthetic_db, out)
+    rows = [h for h in json.loads((out / "history.json").read_text())["matches"] if h["match_id"] == first["match_id"]]
+    assert [(r["source"], r["p_team1"]) for r in rows] == [("live", 0.42)]

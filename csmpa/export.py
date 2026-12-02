@@ -141,6 +141,7 @@ def run(con: sqlite3.Connection, out_dir: Path) -> dict:
     live = pd.read_sql_query("SELECT p.match_id, p.p_team1 AS p FROM predictions p JOIN matches m USING (match_id) "
                              "WHERE m.status = 'finished' AND p.made_at < m.ts", con)
     live["source"] = "live"
+    bt = bt[~bt.match_id.isin(live.match_id)]  # one row per match: the real pre-match prediction wins
     for r in pd.concat([bt, live]).itertuples(index=False):
         if r.match_id not in done.index:
             continue
