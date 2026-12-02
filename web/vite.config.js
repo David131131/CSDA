@@ -1,5 +1,6 @@
 import { defineConfig } from "vite";
-import { cp, stat } from "node:fs/promises";
+import { cp, stat, readFile } from "node:fs/promises";
+import { forecast } from "./pickem/swiss.js";
 import { resolve } from "node:path";
 
 // Keep exports at their contract paths, including files added after the app was built.
@@ -12,6 +13,19 @@ export default defineConfig({
     ),
   },
   plugins: [
+    {
+      name: "major-pickem-snapshot",
+      resolveId(id) {
+        if (id === "virtual:major-pickem") return "\0" + id;
+      },
+      async load(id) {
+        if (id !== "\0virtual:major-pickem") return;
+        const input = resolve("pickem/singapore-stage3.json");
+        this.addWatchFile(input);
+        const board = forecast(JSON.parse(await readFile(input, "utf8")));
+        return "export default " + JSON.stringify(board);
+      },
+    },
     {
       name: "copy-site-feeds",
       async writeBundle({ dir }) {

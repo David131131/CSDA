@@ -13,3 +13,13 @@ The build copies `data/`, `mock/` and `content/` into the static artifact. Add m
 Run `npm run build`, `npx playwright install chromium` and `npm test`. Browser tests serve the artifact at `/CSMPA/` and exercise mock, live, mixed and failed exports.
 
 Select **GitHub Actions** under the repository's **Settings → Pages → Build and deployment**. Merging website changes into `main` triggers the Pages workflow. Data updates take the same path.
+
+## Major Pick’Em
+
+The Stage 3 board uses a frozen pre-stage snapshot in `pickem/singapore-stage3.json`. The eight opening probabilities and team Elo values come from the linked CSMPA export. The first eight seeds follow the invited teams’ [Valve pre-event order](https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/standings_global_2026_11_02.md). Each opener pairs seed 1–8 with its counterpart 9–16. Singapore Stage 3 uses BO3 throughout.
+
+Vite computes the static board during the build. Later daily exports leave these pre-stage picks reproducible. The board targets expected correct slots and reports the five-hit rate on a separate set of simulated stages.
+
+The interactive board starts with the recommendations. Click a slot or drag a team sticker to edit it. Moving an already placed team swaps the two slots. Drafts are saved in the visitor’s browser for this stage and data snapshot. Submit official picks in CS2.
+
+Singapore 2026 sticker art comes from the Steam Community image CDN, matched to the event items in the [CSGO-API sticker catalog](https://github.com/ByMykel/CSGO-API/blob/main/public/api/en/stickers.json). The original ImageGen banner depicts Marina Bay at night with copper lighting, a red beam and open space to the left of the skyline. The compressed artwork ships with the site.

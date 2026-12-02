@@ -9,6 +9,7 @@ import { upcoming } from "./upcoming.js";
 
 const pages = [
   ["upcoming", "Upcoming matches"],
+  ["pickem", "Major Pick’Em"],
   ["record", "Track record"],
   ["teams", "Team rankings"],
   ["model", "Model"],
@@ -79,6 +80,7 @@ async function render() {
   try {
     let mock = false;
     if (key === "upcoming") mock = await upcoming(root);
+    else if (key === "pickem") (await import("./pickem.js")).render(root);
     else if (key === "about") {
       root.innerHTML =
         heading(
