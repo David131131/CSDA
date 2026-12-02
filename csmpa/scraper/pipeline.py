@@ -100,7 +100,8 @@ def scrape_event_results(client: HltvClient, con: sqlite3.Connection, event_id: 
         if link["match_id"] in done:
             continue
         try:
-            parsed = parse.parse_match_page(client.get(link["url"]), link["match_id"])
+            # The same URL was usually cached while the match was still upcoming; refresh it.
+            parsed = parse.parse_match_page(client.get(link["url"], use_cache=not refresh), link["match_id"])
         except FileNotFoundError:
             log.warning("match %s disappeared", link["match_id"])
             continue
@@ -149,7 +150,8 @@ def update_upcoming(client: HltvClient, con: sqlite3.Connection) -> list[int]:
     # Ongoing / just-finished S-tier events: pick up new results.
     now = int(time.time())
     for (event_id,) in con.execute(
-        "SELECT event_id FROM events WHERE start_ts <= ? AND end_ts >= ?", (now, now - 3 * 86400)
+        # HLTV's event start date can be later than the first match (time zones), so allow a day of slack.
+        "SELECT event_id FROM events WHERE start_ts <= ? AND end_ts >= ?", (now + 86400, now - 3 * 86400)
     ).fetchall():
         scrape_event_results(client, con, event_id, refresh=True)
 
