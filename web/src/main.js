@@ -23,7 +23,7 @@ const key = names.has(requested) ? requested : "upcoming";
 const main = document.querySelector("#main");
 const rail = document.querySelector("#rail");
 rail.innerHTML = `<div class="nav-inner"><a class="brand" href="./" aria-label="CSMPA home"><i aria-hidden="true"></i>CSMPA</a>
-  <button id="nav-toggle" aria-expanded="false" aria-controls="navigation" aria-label="Toggle navigation">${icon("menu")}</button>
+  <span class="mobile-location">${names.get(key)}</span><button id="nav-toggle" aria-expanded="false" aria-controls="navigation" aria-label="Toggle navigation">${icon("menu")}</button>
   <div id="navigation"><nav aria-label="Main navigation">${pages.map(([id, label]) => `<a href="${id === "upcoming" ? "./" : "?view=" + id}" ${id === key ? 'aria-current="page"' : ""}>${label}</a>`).join("")}</nav>
   <div class="nav-tools"><a href="${repositoryUrl}" aria-label="Project on GitHub" title="Project on GitHub">${icon("github")}</a><button id="theme"></button></div></div></div>`;
 const toggle = rail.querySelector("#nav-toggle");

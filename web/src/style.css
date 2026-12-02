@@ -1670,3 +1670,238 @@ figure {
     font-size: 1.2rem;
   }
 }
+
+/* The reading order follows a broadcast desk: the fixture, then its evidence. */
+:root {
+  --panel-radius: 14px;
+  --canvas: #f3f5f2;
+  --line: #ccd6d0;
+  --shadow: 0 1px 2px #11261d08, 0 8px 18px -16px #102d245c;
+}
+:root[data-theme="dark"] {
+  --canvas: #0e1718;
+  --paper: #182425;
+  --line: #344646;
+  --shadow: 0 2px 9px #030c0b26;
+}
+.mobile-location {
+  display: none;
+}
+#rail {
+  background: #10211e;
+}
+.page-head:not(.hub-hero) h1 {
+  font-size: clamp(2.9rem, 5vw, 4.6rem);
+  line-height: 1;
+}
+.page-head:not(.hub-hero) p {
+  max-width: 64ch;
+  text-wrap: pretty;
+}
+main :is(.panel, .stat, .feature-side, .fixture, .cover, .about-cover) {
+  border-radius: var(--panel-radius);
+}
+.schedule-jump,
+.event-entry {
+  text-decoration: none;
+}
+.schedule-jump {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+.schedule-jump:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+[data-view="upcoming"] .page-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 20px;
+  row-gap: 0;
+}
+[data-view="upcoming"] #feed-status {
+  grid-column: 1;
+  grid-row: 2;
+}
+#feed-status:empty {
+  display: none;
+}
+.event-entry {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  color: #ffebd0;
+  background:
+    linear-gradient(100deg, #271f25f5 10%, #291d24dd 62%, #33202466),
+    url("./assets/singapore/skyline.webp") 75% center/cover;
+  border: 1px solid #6d5242;
+  box-shadow: var(--shadow);
+  border-radius: 12px;
+  padding: 14px 22px 14px 14px;
+}
+.event-entry span {
+  display: grid;
+  gap: 3px;
+}
+.event-entry small {
+  color: #edcda0;
+  font: 500 0.75rem var(--mono);
+}
+.event-entry strong {
+  font: 600 1.5rem/1.1 var(--display);
+}
+.event-entry:hover {
+  border-color: #b59062;
+  box-shadow: 0 4px 14px #39251924;
+}
+.cover-art {
+  object-position: 69% 44%;
+}
+.cover::before {
+  background:
+    linear-gradient(90deg, #071816c2, transparent 72%),
+    linear-gradient(0deg, #061513a6, transparent 66%);
+}
+.featured .cover {
+  border: 1px solid #314340;
+}
+.cover .prob {
+  margin-bottom: 11px;
+}
+.cover-odds {
+  background: #101f1ef0;
+}
+.cover-meta .next {
+  border-radius: 20px;
+  padding-inline: 11px;
+}
+.side-foot .match-link {
+  color: var(--accent);
+  font-weight: 600;
+  min-height: 34px;
+}
+select {
+  appearance: none;
+  padding-right: 36px;
+  min-height: 44px;
+  border-radius: 8px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 16 16'%3E%3Cpath d='m3 6 5 5 5-5' fill='none' stroke='%23667973' stroke-width='1.8'/%3E%3C/svg%3E");
+  background-position: right 12px center;
+  background-repeat: no-repeat;
+}
+.filters label,
+.team-controls label,
+.single {
+  font-weight: 600;
+}
+.panel .scroll {
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+.panel thead th {
+  font-size: 0.84rem;
+}
+.panel tbody td {
+  line-height: 1.4;
+}
+.panel .scroll tbody tr:nth-child(even) {
+  background: color-mix(in srgb, var(--soft) 36%, var(--paper));
+}
+.panel .scroll tbody tr:hover {
+  background: var(--soft);
+}
+.panel .team-choice {
+  text-underline-offset: 3px;
+}
+.stats .stat {
+  border-top: 3px solid var(--chart1);
+}
+.stats .stat:last-child {
+  border-top-color: var(--chart2);
+}
+.featured .scouting summary,
+.feature-side summary {
+  min-height: 44px;
+}
+.scouting summary:hover,
+.ratings summary:hover,
+.breakdown summary:hover {
+  color: var(--accent);
+}
+@media (min-width: 901px) {
+  .nav-inner {
+    gap: clamp(22px, 3vw, 46px);
+  }
+  nav {
+    gap: clamp(9px, 1.4vw, 25px);
+  }
+  nav a {
+    padding-inline: 4px;
+  }
+}
+@media (max-width: 900px) {
+  .mobile-location {
+    display: block;
+    margin-left: auto;
+    color: #cedbd3;
+    font-size: 0.85rem;
+  }
+  .nav-inner {
+    gap: 10px;
+  }
+}
+@media (max-width: 640px) {
+  [data-view="upcoming"] .page-head {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .event-entry {
+    grid-column: 1;
+    grid-row: 3;
+    padding: 7px 12px;
+    gap: 10px;
+  }
+  .event-entry img {
+    width: 36px;
+    height: 36px;
+  }
+  .event-entry span {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .event-entry small {
+    max-width: 15ch;
+    font-size: 0.73rem;
+  }
+  .event-entry strong {
+    font-size: 1.25rem;
+  }
+  .schedule-jump {
+    min-height: 40px;
+  }
+  #results .scroll:has(.mobile-cards) {
+    border: 0;
+    overflow: visible;
+  }
+}
+
+.filters label,
+.team-controls label,
+.team-controls select,
+.filters select {
+  min-width: 0;
+}
+.filters select,
+.team-controls select {
+  width: 100%;
+}
