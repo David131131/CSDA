@@ -179,6 +179,7 @@ test("schedule filter opens a fixture's own detail page", async ({ page }) => {
 test("a direct match link opens archived odds and final score when the match is over", async ({ page }) => {
   await page.goto("?view=match&id=2383844");
   await expect(page.getByRole("heading", { name: "Spirit vs MOUZ" })).toBeVisible();
+  await expect(page.locator(".score-row.team2")).toContainText("MOUZ2");
   await expect(page.locator(".detail-result")).toContainText("1-2");
   await expect(page.locator(".detail-result")).toContainText("MOUZ won");
   await expect(page.locator(".detail-summary .prob")).toContainText("54%");
@@ -228,7 +229,7 @@ test("phone schedule and results remain readable without a side scroll", async (
   const jump = page.getByRole("navigation", { name: "Match sections" });
   await jump.getByRole("link", { name: "Player lineups" }).click();
   await expect(page).toHaveURL(/#player-lineups$/);
-  await expect(page.getByRole("region", { name: "Player lineups" }).getByRole("table").first()).toBeInViewport();
+  await expect(page.getByRole("figure", { name: "Player form comparison" })).toBeInViewport();
   await page.reload();
   await expect(page.locator("#player-lineups h2")).toBeInViewport();
   await page.goto("?view=record");
@@ -275,6 +276,13 @@ test("CSMPA handoff fields render map odds, stars, live and veto scores", async 
   await page.goto("./");
   await expect(page).toHaveTitle(/CSMPA/);
   await page.getByRole("link", { name: "View details for Spirit vs MOUZ" }).click();
+  const chart = page.getByRole("figure", { name: "Map win odds" });
+  const nukeOdds = chart.getByRole("listitem").filter({ hasText: "Nuke" });
+  await expect(nukeOdds).toContainText("Spirit 44%");
+  await expect(nukeOdds).toContainText("MOUZ 56%");
+  const form = page.getByRole("figure", { name: "Player form comparison" });
+  await expect(form.getByRole("listitem").first()).toContainText("donk · Spirit");
+  await page.getByText("Map probabilities table", { exact: true }).click();
   const maps = page.getByRole("table", { name: "Map forecast" });
   const nuke = maps.getByRole("row").filter({ hasText: "Nuke" });
   await expect(nuke.getByRole("cell", { name: "64%", exact: true })).toBeVisible();

@@ -1,4 +1,5 @@
 import { t, viewLink } from "./i18n.js";
+import { mapChart, playerChart, resultCharts } from "./match-charts.js";
 import { lineup } from "./lineup.js";
 import { matchName, probability, stage, tags } from "./match-ui.js";
 import { day, empty, escape as e, feed, icon, notice, pct, time } from "./ui.js";
@@ -32,7 +33,9 @@ function detailNavigation() {
 }
 
 function factors(match) {
-  const items = (match.factors || []).map((item) => {
+  const factors = match.factors || [];
+  const scale = Math.max(0, ...factors.map(f => Number.isFinite(f.weight) ? Math.abs(f.weight) : 0));
+  const items = factors.map((item) => {
     const side = ["team1", "team2"].includes(item.favors) ? item.favors : "neutral";
     const direction = side === "neutral"
       ? t("Neutral")
@@ -41,10 +44,12 @@ function factors(match) {
       /([\d.]+%) series win on likely maps$/,
       (_, percent) => t("{percent} series win on likely maps", { percent }),
     );
-    return `<li class="factor ${side}"><div><span>${e(t(item.label))}</span><strong>${e(value)}</strong></div><small>${e(direction)}</small></li>`;
+    const impact = scale && Number.isFinite(item.weight) && side !== "neutral"
+      ? `<span class="impact-track" aria-hidden="true"><i style="width:${Math.abs(item.weight) / scale * 50}%"></i></span>` : "";
+    return `<li class="factor ${side}"><div><span>${e(t(item.label))}</span><strong>${e(value)}</strong></div>${impact}<small>${e(direction)}</small></li>`;
   });
   return section("prediction-factors",
-    items.length ? `<ul class="factor-list">${items.join("")}</ul>` : empty(t("No factors available for this prediction.")));
+    items.length ? `${scale ? `<p class="detail-note">${t("Bars compare the strength of each factor in the match model.")}</p>` : ""}<ul class="factor-list">${items.join("")}</ul>` : empty(t("No factors available for this prediction.")));
 }
 
 const validChance = (value) => Number.isFinite(value) && value >= 0 && value <= 1;
@@ -71,7 +76,8 @@ function mapForecast(match) {
       <td class="team2" headers="${rowId} map-odds map-team2">${comparison(secondLabel, distinct && second > first)}</td></tr>`;
   });
   return section("map-forecast", rows.length
-    ? `<p class="detail-note">${t("Map win odds assume a neutral pick.")}</p>
+    ? `${mapChart(match)}
+      <details class="duel-data" ${(match.maps || []).some(map => validChance(map.p_team1)) ? "" : "open"}><summary>${t("Map probabilities table")}</summary>
       <table class="detail-table map-forecast-table">
         <caption class="sr">${t("Map forecast")}</caption>
         <colgroup><col><col class="map-play-column"></colgroup><colgroup span="2"></colgroup>
@@ -81,7 +87,7 @@ function mapForecast(match) {
           <tr><th scope="col" class="team1" id="map-team1">${e(match.team1.name)}</th>
             <th scope="col" class="team2" id="map-team2">${e(match.team2.name)}</th></tr>
         </thead><tbody>${rows.join("")}</tbody>
-      </table>`
+      </table></details>`
     : empty(t("Not enough veto history for a forecast.")));
 }
 
@@ -148,6 +154,7 @@ export async function matchDetail(root, id) {
           <div class="detail-column">
             ${mapForecast(match)}
             ${section("player-lineups", `<p class="detail-note">${t("Opponent-adjusted K/D form · 1.00 is neutral.")}</p>
+              ${playerChart(match)}
               <div class="rosters">${lineup(match.team1, { inMatch: true })}${lineup(match.team2, { inMatch: true })}</div>`)}
           </div>
           <div class="detail-column">
@@ -155,7 +162,7 @@ export async function matchDetail(root, id) {
             ${ratings(match)}
           </div>
         </div>`
-      : "") + notice(source, source.data.model_version);
+      : resultCharts(match, source.data.matches)) + notice(source, source.data.model_version);
   const fragment = location.hash.slice(1);
   if (isUpcoming && Object.hasOwn(sections, fragment))
     document.getElementById(fragment).scrollIntoView();
