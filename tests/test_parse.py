@@ -133,7 +133,7 @@ def test_ongoing_event_refreshes_cached_upcoming_match_pages(tmp_path):
                 return results
             return upcoming if use_cache else finished  # the cache still holds the pre-match page
 
-    assert scrape_event_results(Client(), con, 8038, refresh=True) == 1
+    assert scrape_event_results(Client(), con, 8038, refresh=True).added == 1
     row = con.execute("SELECT status, winner_id FROM matches WHERE match_id=2383844").fetchone()
     assert tuple(row) == ("finished", 7020)
 
@@ -167,3 +167,67 @@ def test_map_rating_snapshots_use_collection_time_and_keep_same_version_revision
     assert tuple(db.rating_before(con, *args, ts + 7000)) == initial
     assert tuple(db.rating_before(con, *args, ts + 7201)) == (ts + 7200, row["rating_version"], row["rating"])
     assert con.execute("SELECT COUNT(*) FROM player_rating_snapshots WHERE match_id=? AND mapstats_id=? AND player_id=?", args).fetchone()[0] == 2
+
+
+def test_backfill_retries_stale_and_missing_result_pages(tmp_path):
+    from csmpa import db
+    from csmpa.scraper.pipeline import backfill
+
+    finished = (FIX / "match_2383844_trimmed.html").read_text()
+    upcoming = finished.replace("Match over", "Upcoming")
+    result_list = '<div class="result-con"><a href="/matches/2383844/example">x</a></div>'
+    con = db.connect(tmp_path / "backfill.db")
+    db.upsert(con, "events", {"event_id": 8038, "name": "Test event", "end_ts": 1754233200})
+    # This event was marked complete by the previous implementation.
+    db.upsert(con, "matches", {"match_id": 2383844, "event_id": 8038, "status": "upcoming"})
+    con.execute("UPDATE events SET results_scraped_at=1760000000")
+    con.execute("PRAGMA user_version=0")
+    con.commit()
+    con.close()
+    con = db.connect(tmp_path / "backfill.db")
+
+    class Client:
+        fresh_match = None
+
+        def get(self, path, use_cache=True):
+            if path.startswith("/results"):
+                assert not use_cache
+                return result_list
+            if use_cache:
+                return upcoming
+            if self.fresh_match is None:
+                raise FileNotFoundError(path)
+            return self.fresh_match
+
+    client = Client()
+    for payload in (None, upcoming, "<html>Unexpected response</html>"):
+        client.fresh_match = payload
+        backfill(client, con)
+        assert con.execute("SELECT results_scraped_at FROM events").fetchone()[0] is None
+        assert tuple(con.execute("SELECT status, winner_id FROM matches").fetchone()) == ("upcoming", None)
+    client.fresh_match = finished
+    backfill(client, con)
+    assert con.execute("SELECT results_scraped_at FROM events").fetchone()[0] is not None
+    assert tuple(con.execute("SELECT status, winner_id FROM matches").fetchone()) == ("finished", 7020)
+
+
+def test_incomplete_result_list_preserves_finished_matches_for_retry(tmp_path):
+    from csmpa import db
+    from csmpa.scraper.pipeline import scrape_event_results
+
+    fixture = (FIX / "match_2383844_trimmed.html").read_text()
+    first_page = ('<span class="pagination-data">1 - 1 of 2</span>'
+                  '<div class="result-con"><a href="/matches/2383844/example">x</a></div>')
+    con = db.connect(tmp_path / "pagination.db")
+
+    class Client:
+        def get(self, path, use_cache=True):
+            if path.endswith("offset=0"):
+                return first_page
+            if path.endswith("offset=1"):
+                raise FileNotFoundError(path)
+            return fixture
+
+    result = scrape_event_results(Client(), con, 8038)
+    assert result.added == 1 and not result.complete
+    assert con.execute("SELECT winner_id FROM matches").fetchone()[0] == 7020

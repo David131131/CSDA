@@ -18,6 +18,7 @@ import logging
 import re
 import sqlite3
 import time
+from dataclasses import dataclass
 
 from csmpa import db
 from csmpa.scraper import parse
@@ -82,33 +83,76 @@ def scrape_events(client: HltvClient, con: sqlite3.Connection, since: str, until
     return found
 
 
-def scrape_event_results(client: HltvClient, con: sqlite3.Connection, event_id: int, refresh: bool = False) -> int:
-    """Fetch every finished match of one event."""
-    match_links, offset = [], 0
-    while True:
-        html = client.get(f"/results?event={event_id}&offset={offset}", use_cache=not refresh)
-        page = parse.parse_results_list(html)
-        match_links.extend(page)
-        pg = parse.parse_pagination(html)
-        if not pg or pg[1] >= pg[2] or not page:
-            break
-        offset = pg[1]
+@dataclass
+class EventResults:
+    added: int
+    complete: bool
 
-    done = {r[0] for r in con.execute("SELECT match_id FROM matches WHERE event_id=? AND status='finished'", (event_id,))}
-    n = 0
-    for link in match_links:
-        if link["match_id"] in done:
+
+def _finished_result(parsed: dict) -> bool:
+    match = parsed["match"]
+    required = ("team1_id", "team2_id", "team1_score", "team2_score", "ts")
+    return match["status"] == "finished" and all(match[field] is not None for field in required)
+
+
+def _fetch_result(client, url, match_id, refresh):
+    if not refresh:
+        try:
+            cached = parse.parse_match_page(client.get(url), match_id)
+        except (FileNotFoundError, ValueError):
+            pass
+        else:
+            if _finished_result(cached):
+                return cached
+    return parse.parse_match_page(client.get(url, use_cache=False), match_id)
+
+
+def scrape_event_results(client: HltvClient, con: sqlite3.Connection, event_id: int, refresh: bool = False) -> EventResults:
+    """Save available results and report whether all entries in the live result list were resolved."""
+    links, offset, expected = {}, 0, 0
+    listing_available = True
+    while True:
+        try:
+            html = client.get(f"/results?event={event_id}&offset={offset}", use_cache=False)
+        except FileNotFoundError:
+            log.warning("Could not find the result list for event %s", event_id)
+            listing_available = False
+            break
+        page = parse.parse_results_list(html)
+        if not page:
+            break
+        links.update((match["match_id"], match["url"]) for match in page)
+        pagination = parse.parse_pagination(html)
+        if not pagination:
+            break
+        _, page_end, total = pagination
+        expected = max(expected, total)
+        if page_end >= total or page_end <= offset:
+            break
+        offset = page_end
+
+    complete = listing_available and bool(links) and len(links) >= expected
+    done = {row[0] for row in con.execute("""SELECT match_id FROM matches WHERE event_id=? AND status='finished'
+        AND team1_id IS NOT NULL AND team2_id IS NOT NULL AND team1_score IS NOT NULL
+        AND team2_score IS NOT NULL AND ts IS NOT NULL""", (event_id,))}
+    added = 0
+    for match_id, url in links.items():
+        if match_id in done:
             continue
         try:
-            # The same URL was usually cached while the match was still upcoming; refresh it.
-            parsed = parse.parse_match_page(client.get(link["url"], use_cache=not refresh), link["match_id"])
-        except FileNotFoundError:
-            log.warning("match %s disappeared", link["match_id"])
+            parsed = _fetch_result(client, url, match_id, refresh)
+        except (FileNotFoundError, ValueError) as exc:
+            log.warning("Will retry event %s match %s: %s", event_id, match_id, exc)
+            complete = False
             continue
-        db.save_match(con, parsed)
-        con.commit()
-        n += 1
-    return n
+        if not _finished_result(parsed):
+            log.warning("Will retry event %s match %s without a final result", event_id, match_id)
+            complete = False
+            continue
+        with con:
+            db.save_match(con, parsed)
+        added += 1
+    return EventResults(added, complete)
 
 
 def backfill(client: HltvClient, con: sqlite3.Connection, limit: int | None = None) -> None:
@@ -120,10 +164,12 @@ def backfill(client: HltvClient, con: sqlite3.Connection, limit: int | None = No
     ).fetchall()
     for i, ev in enumerate(events[:limit] if limit else events, start=1):
         log.info("[%d/%d] %s", i, len(events), ev["name"])
-        n = scrape_event_results(client, con, ev["event_id"])
-        con.execute("UPDATE events SET results_scraped_at=? WHERE event_id=?", (int(time.time()), ev["event_id"]))
-        con.commit()
-        log.info("    %d new matches", n)
+        result = scrape_event_results(client, con, ev["event_id"])
+        if result.complete:
+            with con:
+                con.execute("UPDATE events SET results_scraped_at=? WHERE event_id=?",
+                            (int(time.time()), ev["event_id"]))
+        log.info("    %d new matches, event %s", result.added, "complete" if result.complete else "queued for retry")
     classify_events(con)
 
 

@@ -21,7 +21,7 @@ CSMPA predicts **Counter-Strike 2** matches at Majors and top international LANs
 
 1. **Collect.** The Python pipeline gathers schedules, results, vetoes, rankings, lineups, and player statistics from [HLTV](https://www.hltv.org/) and stores them locally in SQLite.
 2. **Predict.** The published ensemble averages a series-level logistic regression and a map-level logistic regression. It uses team Elo, map-specific strength, recent veto habits, player form, and event form. A simulated veto estimates which maps enter the series.
-3. **Evaluate.** Historical evaluation uses chronological splits and reports accuracy, log loss, and Brier score alongside simple baselines. The site also reports forecasts captured before kickoff as a separate live record.
+3. **Evaluate.** Historical evaluation uses chronological splits and reports accuracy, log loss, and Brier score alongside simple baselines. The live record uses forecasts with a successful GitHub Pages deployment before kickoff.
 4. **Publish.** The pipeline exports JSON to `web/data/`. GitHub Actions builds the static Vite site and publishes it to GitHub Pages.
 
 For Major Pick’Em, the opening matches use a frozen pre-stage forecast. Later pairings use Elo-based odds. When you change picks, the site rescans complete Swiss-stage simulations and reports the share in which your draft scores at least five correct slots. Official entries are submitted in CS2.
@@ -70,7 +70,7 @@ python -m csmpa.export --out web/data
 python -m pytest
 ```
 
-The scraper is designed to run on the data collection machine. It caches pages in `data/cache/` and stores the database at `data/csmpa.db`. New clones can use the website immediately. Rebuilding the predictions requires populating the database first. The scheduled update entry point is [`scripts/daily_update.sh`](scripts/daily_update.sh).
+The scraper is designed to run on the data collection machine. It caches pages in `data/cache/` and stores the database at `data/csmpa.db`. New clones can use the website immediately. Rebuilding the predictions requires populating the database first. The scheduled update entry point is [`scripts/daily_update.sh`](scripts/daily_update.sh). It also verifies past forecasts against GitHub Pages deployments. To perform that check in a manual export, pass `--sync-pages`.
 
 ## Repository guide
 
