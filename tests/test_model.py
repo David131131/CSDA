@@ -107,6 +107,9 @@ def test_export_end_to_end(synthetic_db, tmp_path):
     assert {"models", "calibration", "accuracy_by_month", "test_period"} <= set(metrics)
     # An export creates a portable snapshot. Only a deployment can enter the live ledger.
     assert m["forecast_snapshot"]["match_id"] == m["match_id"]
+    inputs = m["forecast_snapshot"]["inputs"]
+    trial = inputs["challenger"]
+    assert trial["p_team1"] == pytest.approx((trial["p_match"] + inputs["p_map"]) / 2)
     assert not db.forecast_snapshots(synthetic_db)
     assert metrics["prospective"]["n"] == 0
     assert m["team1"]["lineup_source"] == "last_match"

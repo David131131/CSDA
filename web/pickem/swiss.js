@@ -88,8 +88,35 @@ export function allocate(teams) {
   return states.get("2,6,2").picks;
 }
 
-export function forecast(stage, runs = 50000) {
-  const { openers } = stage;
+function matrixOdds(matrix, field, firstMatch) {
+  const cutoff = Date.parse(matrix.asOf);
+  const generated = Date.parse(matrix.generatedAt);
+  const kickoff = Date.parse(firstMatch);
+  if (
+    !["frozen", "replay"].includes(matrix.mode) ||
+    !(cutoff < kickoff && generated >= cutoff) ||
+    (matrix.mode === "frozen" && generated >= kickoff)
+  )
+    throw Error("Invalid matrix dates");
+  const order = new Map(field.map((team, i) => [team.id, i]));
+  const odds = field.map(() => Array(field.length).fill(null));
+  for (const [a, b, p] of matrix.probabilities) {
+    const i = order.get(a), j = order.get(b);
+    if (
+      i === undefined || j === undefined || i === j ||
+      odds[i][j] !== null || !Number.isFinite(p) || p < 0 || p > 1
+    )
+      throw Error("Invalid matchup probability");
+    odds[i][j] = p;
+    odds[j][i] = 1 - p;
+  }
+  if (odds.some((row, i) => row.some((p, j) => i !== j && p === null)))
+    throw Error("Incomplete matchup matrix");
+  return odds;
+}
+
+export function forecast(stage, runs = 50000, { useMatrix = Boolean(stage.matrix) } = {}) {
+  const { openers, matrix } = stage;
   const field = [
     ...openers.map((m) => m.higherSeed),
     ...openers.map((m) => m.lowerSeed),
@@ -107,12 +134,13 @@ export function forecast(stage, runs = 50000) {
     !(Date.parse(stage.asOf) < Date.parse(stage.firstMatch))
   )
     throw Error("Incomplete or late stage snapshot");
-  const odds = field.map((a) =>
+  const odds = useMatrix ? matrixOdds(matrix, field, stage.firstMatch) : field.map((a) =>
     field.map((b) => {
       const p = 1 / (1 + 10 ** ((b.elo - a.elo) / 400));
       return p * p * (3 - 2 * p);
     }),
   );
+  const openings = openers.map((m, i) => useMatrix ? odds[i][i + 8] : m.winProbability);
   const random = randomSource(20261202);
   const counts = field.map(() => ({ unbeaten: 0, advance: 0, winless: 0 }));
   function simulateStage() {
@@ -126,7 +154,7 @@ export function forecast(stage, runs = 50000) {
       opponents[a] |= 1 << b;
       opponents[b] |= 1 << a;
     }
-    openers.forEach((m, i) => play(i, i + 8, m.winProbability));
+    openings.forEach((p, i) => play(i, i + 8, p));
     for (let round = 2; round <= 5; round++) {
       const pools = new Map();
       const difficulty = field.map((_, i) =>
@@ -170,7 +198,7 @@ export function forecast(stage, runs = 50000) {
       seed: i + 1,
       opponent: field[(i + 8) % 16].name,
       opener:
-        i < 8 ? openers[i].winProbability : 1 - openers[i - 8].winProbability,
+        i < 8 ? openings[i] : 1 - openings[i - 8],
       ...probabilities,
       qualify: probabilities.advance + probabilities.unbeaten,
     };
@@ -180,9 +208,12 @@ export function forecast(stage, runs = 50000) {
   const checkRuns = 20000;
   const samples = collectOutcomes(checkRuns, simulateStage);
 
-  const { openers: unused, ...metadata } = stage;
+  const { openers: unused, matrix: unusedMatrix, ...metadata } = stage;
   return {
     ...metadata,
+    matrixMode: matrix?.mode,
+    usesMatrix: useMatrix,
+    ...(useMatrix ? { asOf: matrix.asOf, model: matrix.model, matrixMatches: matrix.probabilities.length } : {}),
     runs,
     teams,
     checkRuns,

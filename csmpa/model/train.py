@@ -76,10 +76,10 @@ def recency_weights(ts: np.ndarray, ref_ts: int, half_life_days: float) -> np.nd
     return 0.5 ** ((ref_ts - ts) / (half_life_days * 86400))
 
 
-def fit_tuned(train: pd.DataFrame, ref_ts: int) -> SymmetricModel:
+def fit_tuned(train: pd.DataFrame, ref_ts: int, columns=MODEL_FEATURES) -> SymmetricModel:
     model = SymmetricModel(lambda: make_logreg(TUNED["C"]), temperature=TUNED["temperature"])
     w = recency_weights(train.ts.to_numpy(), ref_ts, TUNED["half_life_days"])
-    return model.fit(train[MODEL_FEATURES].to_numpy(), train.y.astype(int).to_numpy(), w)
+    return model.fit(train[columns].to_numpy(), train.y.astype(int).to_numpy(), w)
 
 
 def make_gbm():
@@ -195,12 +195,12 @@ def evaluate(feats: pd.DataFrame, cutoff_ts: int | None = None, warmup_days: int
     return Evaluation(cutoff_ts, table, pred_df, calibration(y, pred_df[f"p_{published}"].to_numpy()), published)
 
 
-def fit_final(feats: pd.DataFrame) -> SymmetricModel:
+def fit_final(feats: pd.DataFrame, columns=MODEL_FEATURES) -> SymmetricModel:
     """The published model, trained on every finished match (after the warm-up)."""
     done = feats[feats.y.notna()]
     start = done.ts.min() + 60 * 86400
     train = done[done.ts >= start] if (done.ts >= start).sum() >= 50 else done
-    return fit_tuned(train, int(done.ts.max()))
+    return fit_tuned(train, int(done.ts.max()), columns)
 
 
 def explain(model: SymmetricModel, x: np.ndarray, cols: list[str] = MODEL_FEATURES) -> list[tuple[str, float]]:

@@ -24,7 +24,17 @@ CSMPA predicts **Counter-Strike 2** matches at Majors and top international LANs
 3. **Evaluate.** Historical evaluation uses chronological splits and reports accuracy, log loss, and Brier score alongside simple baselines. The live record uses forecasts with a successful GitHub Pages deployment before kickoff.
 4. **Publish.** The pipeline exports JSON to `web/data/`. GitHub Actions builds the static Vite site and publishes it to GitHub Pages.
 
-For Major Pick’Em, the opening matches use a frozen pre-stage forecast. Later pairings use Elo-based odds. When you change picks, the site rescans complete Swiss-stage simulations and reports the share in which your draft scores at least five correct slots. Official entries are submitted in CS2.
+The original Singapore Stage 3 Pick’Em board uses the published opening forecasts and Elo for later pairings. The full-model replay uses a 120-pair BO3 matrix reconstructed after kickoff from results observed by the original cutoff. A matrix generated before kickoff drives every round for a future stage with one available. When you change picks, the site rescans complete Swiss-stage simulations and reports the share in which your draft scores at least five correct slots. Official entries are submitted in CS2.
+
+The Model page compares the VRS trial with the published model on the same verified pre-kickoff forecasts. The trial adds the log ratio of both teams’ VRS ranks from an earlier UTC day, requiring each observation to be at most 90 days old. The nightly export keeps both probabilities in the same forecast snapshot, so both are graded on an identical set of completed matches.
+
+Generate a full-model matrix for a future all-BO3 Swiss stage from its opening fixtures and kickoff metadata:
+
+```sh
+python -m csmpa.major_matrix --db data/csmpa.db --stage stage.json --event-id <event_id> --out stage-with-matrix.json
+```
+
+Install the generated manifest as `web/pickem/stage.json` before building the Pick’Em page. For a past stage, `--replay` uses its recorded `asOf` cutoff and labels the matrix as a reconstruction.
 
 <details>
 <summary>Event coverage and model inputs</summary>

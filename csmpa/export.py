@@ -20,6 +20,7 @@ import numpy as np
 import pandas as pd
 
 from csmpa import db
+from csmpa.model import vrs_trial
 from csmpa.features.build import FEATURE_LABELS, build_features, load_tables
 from csmpa.model.map_model import MapContext, fit_final_map_model, series_prob
 from csmpa.model.protocol import DEVELOPMENT_END, REVISION
@@ -110,8 +111,11 @@ def run(con: sqlite3.Connection, out_dir: Path) -> dict:
     matches = tables["matches"].set_index("match_id")
     upcoming = []
     if len(up):
+        vrs = vrs_trial.rank_features(tables["matches"])
+        trial_rows, trial = vrs_trial.fit_trial(feats, vrs)
+        trial_probs = trial.predict_proba(trial_rows.loc[up.index, vrs_trial.FEATURES].to_numpy())
         match_probs = final.predict_proba(up[MODEL_FEATURES].to_numpy())
-        for (row_index, row), p_match in zip(up.iterrows(), match_probs):
+        for (row_index, row), p_match, trial_p_match in zip(up.iterrows(), match_probs, trial_probs):
             # Published probability: average of the match model and the map model (see README).
             p_map, sim = series_prob(ctx, map_final, row.match_id)
             p = (p_match + p_map) / 2
@@ -156,6 +160,8 @@ def run(con: sqlite3.Connection, out_dir: Path) -> dict:
                 "veto_stage": row.veto_stage,
                 "veto_order": ctx.veto.order_for(_rank(row.best_of) or 3, row.ts, row.event_id, row.is_major, row.veto_stage),
                 "p_match": float(p_match), "p_map": float(p_map),
+                "challenger": {"revision": vrs_trial.REVISION, "p_team1": float((trial_p_match + p_map) / 2),
+                               "p_match": float(trial_p_match), "vrs": vrs[row.match_id]},
                 "veto_habits": {str(team): [dict(counts) for counts in ctx.veto.habits(team, int(row.ts))]
                                 for team in (row.team1_id, row.team2_id)},
                 "map_inputs": {mp: list(map(float, ctx.row(row.match_id, mp, 0))) for mp in ctx.veto.active_pool(row.ts)},
@@ -238,6 +244,7 @@ def run(con: sqlite3.Connection, out_dir: Path) -> dict:
         "calibration": evaluation.calibration,
         "live": live_metrics,
         "prospective": prospective,
+        "vrs_trial": vrs_trial.grade_trial(done, db.forecast_snapshots(con, REVISION, challenger=vrs_trial.REVISION)),
         "evaluation_kind": "development_replay",
         "accuracy_by_month": [{"month": k, "n": len(v), "accuracy": float(np.mean(v))} for k, v in sorted(by_month.items())
                               if len(v) >= 10],  # a month with a handful of matches is noise

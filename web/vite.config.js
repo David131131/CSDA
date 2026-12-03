@@ -16,15 +16,18 @@ export default defineConfig({
     {
       name: "major-pickem-snapshot",
       resolveId(id) {
-        if (id === "virtual:major-pickem") return "\0" + id;
+        if (["virtual:major-pickem", "virtual:major-pickem-matrix"].includes(id)) return "\0" + id;
       },
       async load(id) {
-        if (id !== "\0virtual:major-pickem") return;
-        const input = resolve("pickem/singapore-stage3.json");
+        if (!["\0virtual:major-pickem", "\0virtual:major-pickem-matrix"].includes(id)) return;
+        const input = resolve("pickem/stage.json");
         this.addWatchFile(input);
-        const { samples, ...board } = forecast(
-          JSON.parse(await readFile(input, "utf8")),
-        );
+        const stage = JSON.parse(await readFile(input, "utf8"));
+        const matrixView = id.endsWith("-matrix");
+        if (matrixView && stage.matrix?.mode !== "replay") return "export default null";
+        const { samples, ...board } = forecast(stage, 50000, {
+          useMatrix: Boolean(stage.matrix && (matrixView || stage.matrix.mode === "frozen")),
+        });
         // Serialize the scoring samples compactly in the lazy-loaded Pick’Em view.
         return (
           "export default " +

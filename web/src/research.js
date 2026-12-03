@@ -248,6 +248,17 @@ export async function model(root) {
             : empty(t("Awaiting the first graded forecast from this model version."))),
       )
     : "";
+  const challenger = data.vrs_trial;
+  const vrsComparison = challenger ? panel(
+    t("VRS pre-match trial"),
+    challenger.n
+      ? `<p>${t("{count} of {total} paired forecasts used VRS", { count: e(challenger.vrs_covered), total: e(challenger.n) })}</p>` +
+        table([t("Model"), t("Matches"), t("Accuracy"), t("Log loss"), t("Brier score")],
+          [[t("Published model"), challenger.current], [t("VRS challenger"), challenger.candidate]].map(([label, m]) =>
+            [label, e(m.n), rateCell(m.accuracy), metric(m.log_loss), metric(m.brier)]),
+          t("VRS pre-match trial"))
+      : empty(t("Waiting for the first completed match with both forecasts published before kickoff.")),
+  ) : "";
   root.innerHTML =
     heading(
       t("Model"),
@@ -256,6 +267,7 @@ export async function model(root) {
       ),
     ) +
     prospective +
+    vrsComparison +
     panel(
       t(data.evaluation_kind === "development_replay" ? "Historical development replay" : "Benchmark results"),
       `<p>${t("{from} to {to}", { from: e(data.test_period.from ?? "—"), to: e(data.test_period.to ?? "—") })} · ${e(data.model_version)}</p>` +
