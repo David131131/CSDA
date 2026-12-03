@@ -17,7 +17,7 @@ from csmpa.model.train import MODEL_FEATURES, SymmetricModel
 MIN_MAPS = 60  # hide maps with too few games to say anything
 
 SHORT_LABELS = {  # chart axes need short names; the full labels are on the match cards
-    "veto_logit": "Veto & map pool", "map_adv": "Map strength", "player_rating_diff": "Player form",
+    "veto_logit": "Veto & map pool", "map_adv": "Map strength", "player_form_diff": "Player form",
     "depth_diff": "Supporting cast", "star_diff": "Star player", "experience_diff": "Experience",
     "event_form_diff": "Event form", "load_7d_diff": "Maps last 7d",
 }

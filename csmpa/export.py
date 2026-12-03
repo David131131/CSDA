@@ -9,7 +9,10 @@ import argparse
 import datetime as dt
 import json
 import logging
+import os
+import tempfile
 import sqlite3
+import stat
 import time
 from pathlib import Path
 
@@ -17,9 +20,10 @@ import numpy as np
 import pandas as pd
 
 from csmpa import db
-from csmpa.features.build import FEATURE_LABELS, build_features, fill_missing_lineups, load_tables
+from csmpa.features.build import FEATURE_LABELS, build_features, load_tables
 from csmpa.model.map_model import MapContext, fit_final_map_model, series_prob
-from csmpa.model.train import MODEL_FEATURES, evaluate, explain, fit_final, metrics
+from csmpa.model.protocol import DEVELOPMENT_END, REVISION
+from csmpa.model.train import MODEL_FEATURES, elo_prob, evaluate, explain, fit_final, metrics, rank_pick
 
 log = logging.getLogger(__name__)
 
@@ -30,7 +34,15 @@ def iso(ts: float | int) -> str:
 
 def _write(path: Path, data: dict) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(data, ensure_ascii=False, indent=1, default=_json_default))
+    mode = stat.S_IMODE(path.stat().st_mode) if path.exists() else 0o644
+    with tempfile.NamedTemporaryFile(dir=path.parent, mode="w", encoding="utf-8", delete=False) as temp:
+        try:
+            json.dump(data, temp, ensure_ascii=False, indent=1, default=_json_default, allow_nan=False)
+            os.chmod(temp.name, mode)
+            temp.close()
+            os.replace(temp.name, path)
+        finally:
+            Path(temp.name).unlink(missing_ok=True)
 
 
 def _json_default(o):
@@ -46,7 +58,7 @@ def _fmt_factor(name: str, value: float) -> str:
         return f"{value:+.0f}"
     if name in ("map_winrate_diff", "roster_stability_diff"):
         return f"{value * 100:+.0f} pts"
-    if name in ("player_rating_diff", "star_diff", "depth_diff", "weakest_diff"):
+    if name in ("player_form_diff", "star_diff", "depth_diff", "weakest_diff"):
         return f"{value:+.2f}"
     if name == "veto_logit":
         return f"{100 / (1 + 2.718281828 ** -value):.0f}% series win on likely maps"
@@ -62,6 +74,13 @@ def _fmt_factor(name: str, value: float) -> str:
 def run(con: sqlite3.Connection, out_dir: Path) -> dict:
     now = int(time.time())
     generated = iso(now)
+    # A fresh checkout/database can recover the records included in the last public batch.
+    previous = out_dir / "upcoming.json"
+    if previous.exists():
+        with con:
+            for match in json.loads(previous.read_text())["matches"]:
+                if snapshot := match.get("forecast_snapshot"):
+                    db.record_forecast(con, snapshot)
     tables = load_tables(con)
     feats, elo = build_features(tables)
     teams = tables["teams"].set_index("team_id")["name"].to_dict()
@@ -69,7 +88,10 @@ def run(con: sqlite3.Connection, out_dir: Path) -> dict:
     team_name = lambda t: teams.get(t, f"Team {t}")  # noqa: E731
     nicks = tables["players"].set_index("player_id")["nick"].to_dict()
     lineup_of = tables["lineups"].groupby(["match_id", "team_id"])["player_id"].apply(list).to_dict()
-    fill_missing_lineups(tables["matches"].sort_values(["ts", "match_id"]), lineup_of)
+    # Team rankings show the most recent actual roster when it is available.
+    for key, players in elo.lineups.items():
+        if not lineup_of.get(key):
+            lineup_of[key] = players
 
     def players_json(player_ids, ts):
         out = []
@@ -88,15 +110,15 @@ def run(con: sqlite3.Connection, out_dir: Path) -> dict:
     evaluation = evaluate(feats, ctx=ctx)
     final = fit_final(feats)
     map_final = fit_final_map_model(ctx, feats)
-    version = f"ensemble-{dt.date.today().isoformat()}"
+    version = f"{REVISION}-{generated[:10]}"
 
     # ---------------------------------------------------------------- upcoming.json
-    up = feats[(feats.status == "upcoming") & (feats.is_s_tier == 1) & (feats.ts >= now - 3 * 3600)].sort_values("ts")
+    up = feats[(feats.status == "upcoming") & (feats.is_s_tier == 1) & (feats.ts > now)].sort_values("ts")
     matches = tables["matches"].set_index("match_id")
     upcoming = []
     if len(up):
         match_probs = final.predict_proba(up[MODEL_FEATURES].to_numpy())
-        for (_, row), p_match in zip(up.iterrows(), match_probs):
+        for (row_index, row), p_match in zip(up.iterrows(), match_probs):
             # Published probability: average of the match model and the map model (see README).
             p_map, sim = series_prob(ctx, map_final, row.match_id)
             p = (p_match + p_map) / 2
@@ -108,6 +130,9 @@ def run(con: sqlite3.Connection, out_dir: Path) -> dict:
                     continue
                 factors.append({"label": FEATURE_LABELS[name], "value": _fmt_factor(name, row[name]),
                                 "favors": "team1" if c > 0 else "team2", "weight": round(float(c), 3)})
+            made_at = int(time.time())
+            if made_at >= row.ts:
+                continue
             upcoming.append({
                 "match_id": int(row.match_id),
                 "start_time": iso(row.ts),
@@ -117,20 +142,37 @@ def run(con: sqlite3.Connection, out_dir: Path) -> dict:
                 "lan": bool(row.lan),
                 "team1": {"id": int(row.team1_id), "name": team_name(row.team1_id), "hltv_rank": _rank(m.team1_hltv_rank),
                           "vrs_rank": _rank(m.team1_vrs_rank), "elo": round(float(row.team1_elo)),
-                          "players": players_json(lineup_of.get((row.match_id, row.team1_id), []), row.ts)},
+                          "lineup_source": elo.lineup_sources[(row.match_id, row.team1_id)],
+                          "players": players_json(elo.lineups[(row.match_id, row.team1_id)], row.ts)},
                 "team2": {"id": int(row.team2_id), "name": team_name(row.team2_id), "hltv_rank": _rank(m.team2_hltv_rank),
                           "vrs_rank": _rank(m.team2_vrs_rank), "elo": round(float(row.team2_elo)),
-                          "players": players_json(lineup_of.get((row.match_id, row.team2_id), []), row.ts)},
+                          "lineup_source": elo.lineup_sources[(row.match_id, row.team2_id)],
+                          "players": players_json(elo.lineups[(row.match_id, row.team2_id)], row.ts)},
                 "p_team1": round(float(p), 4),
                 "factors": factors,
                 "maps": [{"map": d["map"], "p_played": round(d["p_played"], 3), "p_team1": round(d["p_team1"], 3)}
                          for d in (sim or {}).get("maps", [])],
                 "hltv_url": f"https://www.hltv.org/matches/{int(row.match_id)}/x",
             })
-            if row.ts > now:  # only log predictions made before the match starts
-                db.upsert(con, "predictions", {"match_id": int(row.match_id), "made_at": now, "model_version": version, "p_team1": float(p)})
-        con.commit()
-    _write(out_dir / "upcoming.json", {"generated_at": generated, "model_version": version, "matches": upcoming})
+            inputs = {
+                "lineups": [{"team_id": int(team), "players": [int(pid) for pid in elo.lineups[row.match_id, team]],
+                             "source": elo.lineup_sources[row.match_id, team]} for team in (row.team1_id, row.team2_id)],
+                "features": {key: float(row[key]) for key in MODEL_FEATURES},
+                "player_form": "2*(kills+1)/(kills+deaths+2)",
+                "best_of": _rank(row.best_of),
+                "veto_stage": row.veto_stage,
+                "veto_order": ctx.veto.order_for(_rank(row.best_of) or 3, row.ts, row.event_id, row.is_major, row.veto_stage),
+                "p_match": float(p_match), "p_map": float(p_map),
+                "veto_habits": {str(team): [dict(counts) for counts in ctx.veto.habits(team, int(row.ts))]
+                                for team in (row.team1_id, row.team2_id)},
+                "map_inputs": {mp: list(map(float, ctx.row(row.match_id, mp, 0))) for mp in ctx.veto.active_pool(row.ts)},
+                "map_forecast": upcoming[-1]["maps"],
+                "p_elo": float(elo_prob(up.loc[[row_index]])[0]), "p_rank": float(rank_pick(up.loc[[row_index]])[0]),
+            }
+            snapshot = {"match_id": int(row.match_id), "revision": REVISION, "made_at": made_at,
+                        "start_ts": int(row.ts), "team1_id": int(row.team1_id), "team2_id": int(row.team2_id),
+                        "p_team1": float(p), "inputs": inputs}
+            upcoming[-1]["forecast_snapshot"] = snapshot
 
     # ---------------------------------------------------------------- history.json
     done = feats[feats.y.notna()].set_index("match_id")
@@ -140,6 +182,34 @@ def run(con: sqlite3.Connection, out_dir: Path) -> dict:
     bt["source"] = "backtest"
     live = pd.read_sql_query("SELECT p.match_id, p.p_team1 AS p FROM predictions p JOIN matches m USING (match_id) "
                              "WHERE m.status = 'finished' AND p.made_at < m.ts", con)
+    # The current protocol grades the first immutable pre-start forecast. Legacy records
+    # remain visible in history without joining the independent cohort.
+    frozen = tables["forecast_snapshots"]
+    prospective_rows = []
+    recorded = []
+    for snapshot in frozen:
+        mid = snapshot["match_id"]
+        if mid not in done.index:
+            continue
+        f = done.loc[mid]
+        p = snapshot["p_team1"]
+        same_order = snapshot["team1_id"] == f.team1_id
+        recorded.append({"match_id": mid, "p": p if same_order else 1 - p})
+    for snapshot in db.forecast_snapshots(con, REVISION):
+        mid = snapshot["match_id"]
+        if mid in done.index and done.loc[mid, "ts"] >= DEVELOPMENT_END:
+            f = done.loc[mid]
+            y = int(f.y) if snapshot["team1_id"] == f.team1_id else 1 - int(f.y)
+            prospective_rows.append((y, snapshot["p_team1"],
+                                     snapshot["inputs"]["p_elo"], snapshot["inputs"]["p_rank"]))
+    if recorded:
+        archived = pd.DataFrame(recorded)
+        live = pd.concat([live[~live.match_id.isin(archived.match_id)], archived], ignore_index=True)
+    prospective = {"revision": REVISION, "from": iso(DEVELOPMENT_END)[:10], "n": len(prospective_rows)}
+    if prospective_rows:
+        y, model_p, elo_p, rank_p = np.asarray(prospective_rows).T
+        prospective.update(model=metrics(y, model_p), elo=metrics(y, elo_p),
+                           rank=metrics(y, rank_p, probabilistic=False))
     live["source"] = "live"
     bt = bt[~bt.match_id.isin(live.match_id)]  # one row per match: the real pre-match prediction wins
     for r in pd.concat([bt, live]).itertuples(index=False):
@@ -171,17 +241,19 @@ def run(con: sqlite3.Connection, out_dir: Path) -> dict:
     for h in history:
         if h["source"] == "backtest":
             by_month.setdefault(h["start_time"][:7], []).append(h["correct"])
-    test_ts = feats[(feats.ts >= evaluation.cutoff_ts) & feats.y.notna()].ts
+    test_ts = feats[feats.match_id.isin(evaluation.test_predictions.match_id)].ts
     _write(out_dir / "metrics.json", {
         "generated_at": generated,
         "model_version": version,
-        "test_period": {"from": iso(evaluation.cutoff_ts)[:10], "to": iso(test_ts.max())[:10] if len(test_ts) else None},
+        "test_period": {"from": iso(evaluation.cutoff_ts)[:10] if len(test_ts) else None, "to": iso(test_ts.max())[:10] if len(test_ts) else None},
         "models": evaluation.table,
         "calibration": evaluation.calibration,
         "live": live_metrics,
+        "prospective": prospective,
+        "evaluation_kind": "development_replay",
         "accuracy_by_month": [{"month": k, "n": len(v), "accuracy": float(np.mean(v))} for k, v in sorted(by_month.items())
                               if len(v) >= 10],  # a month with a handful of matches is noise
-        "veto": veto_accuracy(tables, elo.veto, feats[(feats.ts >= evaluation.cutoff_ts) & (feats.is_s_tier == 1)]),
+        "veto": veto_accuracy(tables, elo.veto, feats[feats.match_id.isin(evaluation.test_predictions.match_id)]),
     })
 
     # ---------------------------------------------------------------- teams.json
@@ -215,6 +287,16 @@ def run(con: sqlite3.Connection, out_dir: Path) -> dict:
 
     charts = write_eda(tables, feats, final, out_dir, ctx)
 
+    # Write the portable batch last. On a crash between file and database commits the
+    # next export imports this exact batch. A failure earlier leaves no new graded picks.
+    ready = int(time.time())
+    upcoming = [m for m in upcoming if m["forecast_snapshot"]["start_ts"] > ready]
+    for match in upcoming:
+        match["forecast_snapshot"]["made_at"] = ready
+    with con:
+        _write(out_dir / "upcoming.json", {"generated_at": iso(ready), "model_version": version, "matches": upcoming})
+        for match in upcoming:
+            db.record_forecast(con, match["forecast_snapshot"])
     summary = {"upcoming": len(upcoming), "charts": len(charts), "history": len(history), "teams": len(team_rows[:50]), "models": evaluation.table}
     log.info("export: %s", {k: v for k, v in summary.items() if k != "models"})
     return summary

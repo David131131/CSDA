@@ -16,6 +16,7 @@ from sklearn.metrics import brier_score_loss, log_loss
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
+from csmpa.model.protocol import DEVELOPMENT_END
 from csmpa.features.build import FEATURE_NAMES
 from csmpa.features.elo import expected, series_win_prob
 
@@ -59,10 +60,12 @@ def make_logreg(C: float = 0.5):
     return make_pipeline(StandardScaler(with_mean=False), LogisticRegression(C=C, fit_intercept=False, max_iter=2000))
 
 
-# Published model, chosen by scripts/tune.py on the validation period (2025-05-24 to 2025-12-03),
-# never on the test period. Backward elimination kept these seven features.
-MODEL_FEATURES = ["veto_logit", "map_adv", "player_rating_diff", "depth_diff",
+# Seven inputs and hyperparameters inherited from development experiments.
+# The frozen revision replaces the historical HLTV form input with raw kill/death form.
+MODEL_FEATURES = ["veto_logit", "map_adv", "player_form_diff", "depth_diff",
                   "experience_diff", "event_form_diff", "load_7d_diff"]
+ROLE_FEATURES = {"awp_skill_diff", "rifle_skill_diff", "top_rifler_diff", "has_awper_diff"}
+HISTORICAL_FEATURES = [f for f in FEATURE_NAMES if f not in ROLE_FEATURES]
 TUNED = {"C": 0.02, "half_life_days": 180, "temperature": 0.88}
 PUBLISHED_MODEL = "Logistic regression (tuned)"  # the match-level model
 ENSEMBLE = "Ensemble: match + map model"       # what the site publishes when map data is available
@@ -101,10 +104,10 @@ def rank_pick(df: pd.DataFrame) -> np.ndarray:
 def metrics(y: np.ndarray, p: np.ndarray, probabilistic: bool = True) -> dict:
     # A coin-flip prediction (p == 0.5) counts as half right.
     out = {"n": int(len(y)), "accuracy": float(np.mean(np.where(p == 0.5, 0.5, (p > 0.5) == (y == 1))))}
-    if probabilistic and len(np.unique(y)) > 1:
+    if probabilistic and len(y):
         pc = np.clip(p, EPS, 1 - EPS)
         out["log_loss"] = float(log_loss(y, pc, labels=[0, 1]))
-        out["brier"] = float(brier_score_loss(y, pc))
+        out["brier"] = float(brier_score_loss(y, pc, pos_label=1))
     else:
         out["log_loss"] = out["brier"] = None
     return out
@@ -143,9 +146,12 @@ def split_cutoff(feats: pd.DataFrame, test_share: float = 0.35) -> int:
 
 def evaluate(feats: pd.DataFrame, cutoff_ts: int | None = None, warmup_days: int = 60, ctx=None) -> Evaluation:
     """`ctx` (a csmpa.model.map_model.MapContext) adds the map model and the published ensemble."""
-    done = feats[feats.y.notna()].copy()
+    done = feats[feats.y.notna() & (feats.ts < DEVELOPMENT_END)].copy()
     done["y"] = done.y.astype(int)
-    cutoff_ts = cutoff_ts or split_cutoff(feats)
+    if done[done.is_s_tier == 1].empty:
+        published = ENSEMBLE if ctx is not None else PUBLISHED_MODEL
+        return Evaluation(0, [], pd.DataFrame(columns=["match_id", f"p_{published}"]), [], published)
+    cutoff_ts = cutoff_ts or split_cutoff(done)
     start = done.ts.min() + warmup_days * 86400  # skip the first weeks: ratings have not settled yet
     train = done[(done.ts < cutoff_ts) & (done.ts >= start)]
     if len(train) < 100:  # small samples (development): keep the warm-up period rather than train on nothing
@@ -159,9 +165,10 @@ def evaluate(feats: pd.DataFrame, cutoff_ts: int | None = None, warmup_days: int
         {"name": "Elo", "kind": "baseline", **metrics(y, elo_prob(test))},
     ]
     preds["p_Elo"] = elo_prob(test)
+    # The currently scraped player roles have no historical effective dates.
     for name, make in MODELS.items():
-        model = SymmetricModel(make).fit(train[FEATURE_NAMES].to_numpy(), train.y.to_numpy())
-        p = model.predict_proba(test[FEATURE_NAMES].to_numpy())
+        model = SymmetricModel(make).fit(train[HISTORICAL_FEATURES].to_numpy(), train.y.to_numpy())
+        p = model.predict_proba(test[HISTORICAL_FEATURES].to_numpy())
         preds[f"p_{name}"] = p
         table.append({"name": name, "kind": "model", **metrics(y, p)})
     p = fit_tuned(train, cutoff_ts).predict_proba(test[MODEL_FEATURES].to_numpy())

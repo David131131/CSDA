@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-02T17:33:49Z",
+ "generated_at": "2026-12-02T23:03:16Z",
  "teams": [
   {
    "id": 9565,
@@ -836,33 +836,33 @@
    ],
    "players": [
     {
-     "id": 11893,
-     "nick": "ZywOo",
-     "skill": 1.364,
+     "id": 11816,
+     "nick": "ropz",
+     "skill": 1.21,
      "maps": 80
     },
     {
-     "id": 11816,
-     "nick": "ropz",
-     "skill": 1.307,
+     "id": 11893,
+     "nick": "ZywOo",
+     "skill": 1.205,
      "maps": 80
     },
     {
      "id": 16693,
      "nick": "flameZ",
-     "skill": 1.285,
+     "skill": 1.124,
      "maps": 80
     },
     {
      "id": 18462,
      "nick": "mezii",
-     "skill": 1.186,
+     "skill": 1.096,
      "maps": 80
     },
     {
      "id": 7322,
      "nick": "apEX",
-     "skill": 1.054,
+     "skill": 1.036,
      "maps": 80
     }
    ]
@@ -1770,33 +1770,33 @@
    ],
    "players": [
     {
-     "id": 18221,
-     "nick": "Spinx",
-     "skill": 1.327,
+     "id": 18072,
+     "nick": "torzsi",
+     "skill": 1.2,
      "maps": 80
     },
     {
-     "id": 20312,
-     "nick": "xertioN",
-     "skill": 1.244,
+     "id": 18221,
+     "nick": "Spinx",
+     "skill": 1.184,
      "maps": 80
     },
     {
      "id": 22279,
      "nick": "PR",
-     "skill": 1.234,
+     "skill": 1.15,
+     "maps": 80
+    },
+    {
+     "id": 20312,
+     "nick": "xertioN",
+     "skill": 1.132,
      "maps": 80
     },
     {
      "id": 24457,
      "nick": "xelex",
-     "skill": 1.233,
-     "maps": 80
-    },
-    {
-     "id": 18072,
-     "nick": "torzsi",
-     "skill": 1.221,
+     "skill": 1.124,
      "maps": 80
     }
    ]
@@ -2636,33 +2636,33 @@
    ],
    "players": [
     {
-     "id": 15631,
-     "nick": "KSCERATO",
-     "skill": 1.356,
+     "id": 24144,
+     "nick": "molodoy",
+     "skill": 1.21,
      "maps": 80
     },
     {
-     "id": 24144,
-     "nick": "molodoy",
-     "skill": 1.326,
+     "id": 15631,
+     "nick": "KSCERATO",
+     "skill": 1.207,
      "maps": 80
     },
     {
      "id": 13915,
      "nick": "YEKINDAR",
-     "skill": 1.271,
+     "skill": 1.107,
      "maps": 80
     },
     {
      "id": 12553,
      "nick": "yuurih",
-     "skill": 1.132,
+     "skill": 1.098,
      "maps": 80
     },
     {
      "id": 2023,
      "nick": "FalleN",
-     "skill": 1.098,
+     "skill": 1.045,
      "maps": 80
     }
    ]
@@ -3402,33 +3402,33 @@
    ],
    "players": [
     {
-     "id": 21167,
-     "nick": "donk",
-     "skill": 1.367,
+     "id": 16920,
+     "nick": "sh1ro",
+     "skill": 1.184,
      "maps": 80
     },
     {
-     "id": 16920,
-     "nick": "sh1ro",
-     "skill": 1.208,
+     "id": 21167,
+     "nick": "donk",
+     "skill": 1.18,
      "maps": 80
     },
     {
      "id": 19808,
      "nick": "tN1R",
-     "skill": 1.169,
+     "skill": 1.084,
      "maps": 80
     },
     {
      "id": 20423,
      "nick": "zont1x",
-     "skill": 1.152,
+     "skill": 1.07,
      "maps": 80
     },
     {
      "id": 18317,
      "nick": "magixx",
-     "skill": 1.127,
+     "skill": 1.058,
      "maps": 80
     }
    ]
@@ -4230,31 +4230,31 @@
     {
      "id": 20127,
      "nick": "w0nderful",
-     "skill": 1.327,
+     "skill": 1.22,
      "maps": 80
     },
     {
      "id": 18987,
      "nick": "b1t",
-     "skill": 1.316,
+     "skill": 1.17,
      "maps": 80
     },
     {
      "id": 22673,
      "nick": "makazze",
-     "skill": 1.239,
+     "skill": 1.117,
      "maps": 80
     },
     {
      "id": 14759,
      "nick": "iM",
-     "skill": 1.143,
+     "skill": 1.09,
      "maps": 80
     },
     {
      "id": 9816,
      "nick": "Aleksib",
-     "skill": 1.082,
+     "skill": 1.035,
      "maps": 80
     }
    ]
@@ -4960,31 +4960,31 @@
     {
      "id": 19230,
      "nick": "m0NESY",
-     "skill": 1.354,
+     "skill": 1.218,
      "maps": 80
     },
     {
      "id": 24177,
      "nick": "kyousuke",
-     "skill": 1.252,
+     "skill": 1.12,
      "maps": 80
     },
     {
      "id": 3741,
      "nick": "NiKo",
-     "skill": 1.244,
+     "skill": 1.119,
      "maps": 80
     },
     {
      "id": 12018,
      "nick": "TeSeS",
-     "skill": 1.14,
+     "skill": 1.085,
      "maps": 80
     },
     {
      "id": 429,
      "nick": "karrigan",
-     "skill": 0.963,
+     "skill": 0.972,
      "maps": 80
     }
    ]
@@ -5220,33 +5220,33 @@
    ],
    "players": [
     {
-     "id": 20584,
-     "nick": "dem0n",
-     "skill": 1.308,
-     "maps": 80
-    },
-    {
      "id": 19164,
      "nick": "SunPayus",
-     "skill": 1.229,
+     "skill": 1.187,
      "maps": 80
     },
     {
-     "id": 22203,
-     "nick": "Krabeni",
-     "skill": 1.189,
-     "maps": 80
-    },
-    {
-     "id": 19187,
-     "nick": "xfl0ud",
-     "skill": 1.176,
+     "id": 20584,
+     "nick": "dem0n",
+     "skill": 1.16,
      "maps": 80
     },
     {
      "id": 23553,
      "nick": "dziugss",
-     "skill": 1.17,
+     "skill": 1.094,
+     "maps": 80
+    },
+    {
+     "id": 22203,
+     "nick": "Krabeni",
+     "skill": 1.091,
+     "maps": 80
+    },
+    {
+     "id": 19187,
+     "nick": "xfl0ud",
+     "skill": 1.074,
      "maps": 80
     }
    ]
@@ -5560,32 +5560,32 @@
     {
      "id": 20123,
      "nick": "regali",
-     "skill": 1.127,
+     "skill": 1.087,
      "maps": 61
     },
     {
      "id": 22361,
      "nick": "jottAAA",
-     "skill": 1.122,
+     "skill": 1.038,
      "maps": 80
-    },
-    {
-     "id": 21452,
-     "nick": "Kvem",
-     "skill": 1.118,
-     "maps": 51
     },
     {
      "id": 20968,
      "nick": "soulfly",
-     "skill": 1.107,
+     "skill": 1.032,
      "maps": 80
     },
     {
      "id": 16811,
      "nick": "MisteM",
-     "skill": 1.068,
+     "skill": 1.023,
      "maps": 13
+    },
+    {
+     "id": 21452,
+     "nick": "Kvem",
+     "skill": 1.011,
+     "maps": 51
     }
    ]
   },
@@ -6134,31 +6134,31 @@
     {
      "id": 18850,
      "nick": "Jimpphat",
-     "skill": 1.188,
-     "maps": 80
-    },
-    {
-     "id": 21243,
-     "nick": "Wicadia",
-     "skill": 1.153,
+     "skill": 1.11,
      "maps": 80
     },
     {
      "id": 8574,
      "nick": "woxic",
-     "skill": 1.103,
+     "skill": 1.099,
+     "maps": 80
+    },
+    {
+     "id": 21243,
+     "nick": "Wicadia",
+     "skill": 1.083,
      "maps": 80
     },
     {
      "id": 7938,
      "nick": "XANTARES",
-     "skill": 1.069,
+     "skill": 1.034,
      "maps": 80
     },
     {
      "id": 19677,
      "nick": "kyxsan",
-     "skill": 1.033,
+     "skill": 0.968,
      "maps": 80
     }
    ]
@@ -6974,33 +6974,33 @@
    ],
    "players": [
     {
-     "id": 9436,
-     "nick": "NertZ",
-     "skill": 1.212,
+     "id": 20425,
+     "nick": "r1nkle",
+     "skill": 1.095,
      "maps": 80
     },
     {
      "id": 20447,
      "nick": "HeavyGod",
-     "skill": 1.207,
+     "skill": 1.094,
+     "maps": 80
+    },
+    {
+     "id": 9436,
+     "nick": "NertZ",
+     "skill": 1.089,
      "maps": 80
     },
     {
      "id": 21062,
      "nick": "MATYS",
-     "skill": 1.159,
-     "maps": 80
-    },
-    {
-     "id": 20425,
-     "nick": "r1nkle",
-     "skill": 1.115,
+     "skill": 1.068,
      "maps": 80
     },
     {
      "id": 3972,
      "nick": "huNter-",
-     "skill": 1.037,
+     "skill": 1.015,
      "maps": 80
     }
    ]
@@ -7364,33 +7364,33 @@
    ],
    "players": [
     {
+     "id": 15662,
+     "nick": "zorte",
+     "skill": 1.135,
+     "maps": 80
+    },
+    {
      "id": 21667,
      "nick": "Magnojez",
-     "skill": 1.239,
+     "skill": 1.1,
      "maps": 80
     },
     {
      "id": 18506,
      "nick": "S1ren",
-     "skill": 1.187,
-     "maps": 80
-    },
-    {
-     "id": 15662,
-     "nick": "zorte",
-     "skill": 1.181,
+     "skill": 1.099,
      "maps": 80
     },
     {
      "id": 20357,
      "nick": "d1Ledez",
-     "skill": 1.122,
+     "skill": 1.06,
      "maps": 80
     },
     {
      "id": 11840,
      "nick": "Boombl4",
-     "skill": 1.111,
+     "skill": 1.032,
      "maps": 80
     }
    ]
@@ -8204,31 +8204,31 @@
     {
      "id": 21809,
      "nick": "910",
-     "skill": 1.197,
+     "skill": 1.136,
      "maps": 80
     },
     {
      "id": 20275,
      "nick": "Techno",
-     "skill": 1.183,
-     "maps": 80
-    },
-    {
-     "id": 20194,
-     "nick": "bLitz",
-     "skill": 1.162,
+     "skill": 1.091,
      "maps": 80
     },
     {
      "id": 23402,
      "nick": "cobrazera",
-     "skill": 1.143,
+     "skill": 1.065,
+     "maps": 80
+    },
+    {
+     "id": 20194,
+     "nick": "bLitz",
+     "skill": 1.059,
      "maps": 80
     },
     {
      "id": 15072,
      "nick": "nin9",
-     "skill": 1.033,
+     "skill": 1.002,
      "maps": 61
     }
    ]
@@ -8380,34 +8380,34 @@
    ],
    "players": [
     {
-     "id": 23319,
-     "nick": "syph0",
-     "skill": 1.207,
-     "maps": 30
-    },
-    {
      "id": 23317,
      "nick": "khaN",
-     "skill": 1.155,
+     "skill": 1.122,
      "maps": 66
+    },
+    {
+     "id": 23319,
+     "nick": "syph0",
+     "skill": 1.091,
+     "maps": 30
     },
     {
      "id": 19920,
      "nick": "KaiR0N-",
-     "skill": 1.131,
+     "skill": 1.052,
      "maps": 74
-    },
-    {
-     "id": 20387,
-     "nick": "Xant3r",
-     "skill": 1.125,
-     "maps": 66
     },
     {
      "id": 22864,
      "nick": "robo",
-     "skill": 1.089,
+     "skill": 1.052,
      "maps": 30
+    },
+    {
+     "id": 20387,
+     "nick": "Xant3r",
+     "skill": 1.019,
+     "maps": 66
     }
    ]
   },
@@ -8462,33 +8462,33 @@
    ],
    "players": [
     {
+     "id": 21348,
+     "nick": "ArtFr0st",
+     "skill": 1.159,
+     "maps": 70
+    },
+    {
      "id": 20101,
      "nick": "fame",
-     "skill": 1.174,
+     "skill": 1.078,
      "maps": 80
     },
     {
      "id": 16555,
      "nick": "Ax1Le",
-     "skill": 1.165,
+     "skill": 1.074,
      "maps": 80
-    },
-    {
-     "id": 21348,
-     "nick": "ArtFr0st",
-     "skill": 1.158,
-     "maps": 70
     },
     {
      "id": 19235,
      "nick": "BELCHONOKK",
-     "skill": 1.088,
+     "skill": 1.022,
      "maps": 80
     },
     {
      "id": 16921,
      "nick": "nafany",
-     "skill": 1.015,
+     "skill": 0.971,
      "maps": 64
     }
    ]
@@ -8930,31 +8930,31 @@
     {
      "id": 19045,
      "nick": "latto",
-     "skill": 1.209,
+     "skill": 1.118,
      "maps": 80
     },
     {
      "id": 19869,
      "nick": "try",
-     "skill": 1.134,
+     "skill": 1.111,
      "maps": 80
     },
     {
      "id": 15698,
      "nick": "dumau",
-     "skill": 1.121,
+     "skill": 1.047,
      "maps": 80
     },
     {
      "id": 22182,
      "nick": "ksloks",
-     "skill": 1.065,
+     "skill": 1.009,
      "maps": 24
     },
     {
      "id": 12521,
      "nick": "arT",
-     "skill": 0.966,
+     "skill": 0.959,
      "maps": 80
     }
    ]
@@ -9540,31 +9540,31 @@
     {
      "id": 20304,
      "nick": "Staehr",
-     "skill": 1.193,
-     "maps": 80
-    },
-    {
-     "id": 21217,
-     "nick": "ryu",
-     "skill": 1.147,
-     "maps": 80
-    },
-    {
-     "id": 16726,
-     "nick": "phzy",
-     "skill": 1.121,
+     "skill": 1.061,
      "maps": 80
     },
     {
      "id": 20417,
      "nick": "Anlelele",
-     "skill": 1.074,
+     "skill": 1.056,
      "maps": 9
+    },
+    {
+     "id": 16726,
+     "nick": "phzy",
+     "skill": 1.055,
+     "maps": 80
+    },
+    {
+     "id": 21217,
+     "nick": "ryu",
+     "skill": 1.043,
+     "maps": 80
     },
     {
      "id": 16820,
      "nick": "siuhy",
-     "skill": 0.951,
+     "skill": 0.929,
      "maps": 80
     }
    ]
@@ -9624,33 +9624,33 @@
    ],
    "players": [
     {
-     "id": 7443,
-     "nick": "twist",
-     "skill": 1.094,
+     "id": 16487,
+     "nick": "eraa",
+     "skill": 1.063,
      "maps": 21
     },
     {
-     "id": 16487,
-     "nick": "eraa",
-     "skill": 1.087,
+     "id": 7443,
+     "nick": "twist",
+     "skill": 1.007,
      "maps": 21
     },
     {
      "id": 21159,
      "nick": "bobeksde",
-     "skill": 1.066,
+     "skill": 0.979,
      "maps": 33
     },
     {
      "id": 22760,
      "nick": "upE",
-     "skill": 1.029,
+     "skill": 0.974,
      "maps": 21
     },
     {
      "id": 22860,
      "nick": "avid",
-     "skill": 0.983,
+     "skill": 0.964,
      "maps": 21
     }
    ]
@@ -10030,33 +10030,33 @@
    ],
    "players": [
     {
-     "id": 12732,
-     "nick": "FL1T",
-     "skill": 1.142,
+     "id": 13776,
+     "nick": "Jame",
+     "skill": 1.117,
      "maps": 80
     },
     {
-     "id": 13776,
-     "nick": "Jame",
-     "skill": 1.119,
+     "id": 12732,
+     "nick": "FL1T",
+     "skill": 1.059,
      "maps": 80
     },
     {
      "id": 22471,
      "nick": "xiELO",
-     "skill": 1.103,
+     "skill": 1.031,
      "maps": 80
     },
     {
      "id": 8528,
      "nick": "HObbit",
-     "skill": 1.089,
+     "skill": 1.029,
      "maps": 80
     },
     {
      "id": 23685,
      "nick": "zweih",
-     "skill": 1.045,
+     "skill": 1.022,
      "maps": 80
     }
    ]
@@ -10898,31 +10898,31 @@
     {
      "id": 9960,
      "nick": "frozen",
-     "skill": 1.218,
-     "maps": 80
-    },
-    {
-     "id": 10394,
-     "nick": "Twistzz",
-     "skill": 1.171,
+     "skill": 1.088,
      "maps": 80
     },
     {
      "id": 22866,
      "nick": "JBOEN",
-     "skill": 1.112,
+     "skill": 1.075,
      "maps": 42
+    },
+    {
+     "id": 10394,
+     "nick": "Twistzz",
+     "skill": 1.054,
+     "maps": 80
     },
     {
      "id": 22383,
      "nick": "jcobbb",
-     "skill": 1.07,
+     "skill": 1.013,
      "maps": 80
     },
     {
      "id": 21972,
      "nick": "Neityu",
-     "skill": 1.034,
+     "skill": 0.998,
      "maps": 58
     }
    ]
@@ -11364,31 +11364,31 @@
     {
      "id": 20994,
      "nick": "FL4MUS",
-     "skill": 1.149,
-     "maps": 80
-    },
-    {
-     "id": 9278,
-     "nick": "REZ",
-     "skill": 1.149,
-     "maps": 80
-    },
-    {
-     "id": 20301,
-     "nick": "Tauson",
-     "skill": 1.119,
+     "skill": 1.064,
      "maps": 80
     },
     {
      "id": 23766,
      "nick": "hypex",
-     "skill": 1.084,
+     "skill": 1.06,
+     "maps": 80
+    },
+    {
+     "id": 20301,
+     "nick": "Tauson",
+     "skill": 1.043,
+     "maps": 80
+    },
+    {
+     "id": 9278,
+     "nick": "REZ",
+     "skill": 1.043,
      "maps": 80
     },
     {
      "id": 18465,
      "nick": "Grashog",
-     "skill": 0.88,
+     "skill": 0.911,
      "maps": 5
     }
    ]
@@ -11522,31 +11522,31 @@
     {
      "id": 19926,
      "nick": "afro",
-     "skill": 1.076,
+     "skill": 1.053,
      "maps": 71
     },
     {
      "id": 17145,
      "nick": "Rainwaker",
-     "skill": 1.063,
+     "skill": 1.016,
      "maps": 38
-    },
-    {
-     "id": 22106,
-     "nick": "AZUWU",
-     "skill": 1.053,
-     "maps": 58
     },
     {
      "id": 21816,
      "nick": "Gizmy",
-     "skill": 1.039,
+     "skill": 0.989,
      "maps": 68
+    },
+    {
+     "id": 22106,
+     "nick": "AZUWU",
+     "skill": 0.987,
+     "maps": 58
     },
     {
      "id": 19015,
      "nick": "Bymas",
-     "skill": 0.991,
+     "skill": 0.975,
      "maps": 38
     }
    ]
@@ -11894,33 +11894,33 @@
    ],
    "players": [
     {
-     "id": 21708,
-     "nick": "npl",
-     "skill": 1.165,
+     "id": 25619,
+     "nick": "s1zzi",
+     "skill": 1.068,
      "maps": 80
     },
     {
-     "id": 25619,
-     "nick": "s1zzi",
-     "skill": 1.105,
+     "id": 21708,
+     "nick": "npl",
+     "skill": 1.054,
      "maps": 80
     },
     {
      "id": 23643,
      "nick": "esenthial",
-     "skill": 1.062,
+     "skill": 1.024,
      "maps": 80
     },
     {
      "id": 22842,
      "nick": "kensizor",
-     "skill": 1.05,
+     "skill": 1.003,
      "maps": 80
     },
     {
      "id": 20112,
      "nick": "alex666",
-     "skill": 1.032,
+     "skill": 0.971,
      "maps": 80
     }
    ]
@@ -11990,32 +11990,32 @@
     {
      "id": 23397,
      "nick": "poiii",
-     "skill": 1.165,
+     "skill": 1.085,
+     "maps": 23
+    },
+    {
+     "id": 7592,
+     "nick": "device",
+     "skill": 1.084,
+     "maps": 80
+    },
+    {
+     "id": 22695,
+     "nick": "sirah",
+     "skill": 1.048,
      "maps": 23
     },
     {
      "id": 8183,
      "nick": "rain",
-     "skill": 1.13,
-     "maps": 80
-    },
-    {
-     "id": 7592,
-     "nick": "device",
-     "skill": 1.113,
+     "skill": 1.028,
      "maps": 80
     },
     {
      "id": 21816,
      "nick": "Gizmy",
-     "skill": 1.039,
+     "skill": 0.989,
      "maps": 68
-    },
-    {
-     "id": 22695,
-     "nick": "sirah",
-     "skill": 1.035,
-     "maps": 23
     }
    ]
   },
@@ -12418,33 +12418,33 @@
    ],
    "players": [
     {
-     "id": 21037,
-     "nick": "insani",
-     "skill": 1.237,
+     "id": 19694,
+     "nick": "nqz",
+     "skill": 1.108,
      "maps": 80
     },
     {
-     "id": 19694,
-     "nick": "nqz",
-     "skill": 1.165,
+     "id": 21037,
+     "nick": "insani",
+     "skill": 1.063,
      "maps": 80
     },
     {
      "id": 22570,
      "nick": "tomaszin",
-     "skill": 1.101,
+     "skill": 1.033,
      "maps": 29
     },
     {
      "id": 21288,
      "nick": "venomzera",
-     "skill": 1.091,
+     "skill": 0.981,
      "maps": 80
     },
     {
      "id": 19310,
      "nick": "LNZ",
-     "skill": 1.049,
+     "skill": 0.976,
      "maps": 80
     }
    ]
@@ -12736,33 +12736,33 @@
    ],
    "players": [
     {
-     "id": 23372,
-     "nick": "xKacpersky",
-     "skill": 1.159,
-     "maps": 80
-    },
-    {
      "id": 10994,
      "nick": "stavn",
-     "skill": 1.127,
+     "skill": 1.077,
      "maps": 80
-    },
-    {
-     "id": 20878,
-     "nick": "adamb",
-     "skill": 1.102,
-     "maps": 30
     },
     {
      "id": 14148,
      "nick": "sjuush",
-     "skill": 1.095,
+     "skill": 1.034,
      "maps": 80
     },
     {
      "id": 19899,
      "nick": "Krimbo",
-     "skill": 1.081,
+     "skill": 1.034,
+     "maps": 80
+    },
+    {
+     "id": 20878,
+     "nick": "adamb",
+     "skill": 1.03,
+     "maps": 30
+    },
+    {
+     "id": 23372,
+     "nick": "xKacpersky",
+     "skill": 1.022,
      "maps": 80
     }
    ]
@@ -13046,33 +13046,33 @@
    ],
    "players": [
     {
+     "id": 14736,
+     "nick": "dgt",
+     "skill": 1.066,
+     "maps": 80
+    },
+    {
      "id": 22613,
      "nick": "HUASOPEEK",
-     "skill": 1.19,
+     "skill": 1.042,
      "maps": 80
     },
     {
      "id": 20394,
      "nick": "luchov",
-     "skill": 1.119,
-     "maps": 80
-    },
-    {
-     "id": 14736,
-     "nick": "dgt",
-     "skill": 1.108,
+     "skill": 1.007,
      "maps": 80
     },
     {
      "id": 20939,
      "nick": "history",
-     "skill": 1.024,
+     "skill": 1.004,
      "maps": 13
     },
     {
      "id": 12092,
      "nick": "max",
-     "skill": 0.975,
+     "skill": 0.965,
      "maps": 80
     }
    ]
@@ -13602,31 +13602,31 @@
     {
      "id": 8520,
      "nick": "NAF",
-     "skill": 1.155,
-     "maps": 80
-    },
-    {
-     "id": 8738,
-     "nick": "EliGE",
-     "skill": 1.149,
-     "maps": 80
-    },
-    {
-     "id": 11617,
-     "nick": "malbsMd",
-     "skill": 1.143,
+     "skill": 1.052,
      "maps": 80
     },
     {
      "id": 24203,
      "nick": "Jorko",
-     "skill": 1.087,
+     "skill": 1.04,
      "maps": 47
+    },
+    {
+     "id": 11617,
+     "nick": "malbsMd",
+     "skill": 1.039,
+     "maps": 80
+    },
+    {
+     "id": 8738,
+     "nick": "EliGE",
+     "skill": 1.036,
+     "maps": 80
     },
     {
      "id": 11630,
      "nick": "JT",
-     "skill": 1.03,
+     "skill": 0.975,
      "maps": 80
     }
    ]
@@ -13714,33 +13714,33 @@
    ],
    "players": [
     {
-     "id": 19874,
-     "nick": "MaSvAl",
-     "skill": 1.162,
+     "id": 23858,
+     "nick": "mo0N",
+     "skill": 1.063,
      "maps": 42
     },
     {
      "id": 24173,
      "nick": "tenzy",
-     "skill": 1.121,
+     "skill": 1.043,
      "maps": 42
     },
     {
-     "id": 23858,
-     "nick": "mo0N",
-     "skill": 1.097,
+     "id": 19874,
+     "nick": "MaSvAl",
+     "skill": 1.041,
      "maps": 42
     },
     {
      "id": 22075,
      "nick": "sFade8",
-     "skill": 0.996,
+     "skill": 0.967,
      "maps": 46
     },
     {
      "id": 22074,
      "nick": "eksiver",
-     "skill": 0.941,
+     "skill": 0.958,
      "maps": 5
     }
    ]
@@ -14232,34 +14232,34 @@
    ],
    "players": [
     {
-     "id": 20119,
-     "nick": "nilo",
-     "skill": 1.121,
+     "id": 21239,
+     "nick": "MartinezSa",
+     "skill": 1.073,
      "maps": 80
     },
     {
-     "id": 21239,
-     "nick": "MartinezSa",
-     "skill": 1.103,
+     "id": 20119,
+     "nick": "nilo",
+     "skill": 1.039,
      "maps": 80
     },
     {
      "id": 13666,
      "nick": "Brollan",
-     "skill": 1.1,
-     "maps": 80
-    },
-    {
-     "id": 21163,
-     "nick": "susp",
-     "skill": 1.084,
+     "skill": 1.032,
      "maps": 80
     },
     {
      "id": 21983,
      "nick": "Chr1zN",
-     "skill": 1.029,
+     "skill": 0.981,
      "maps": 65
+    },
+    {
+     "id": 21163,
+     "nick": "susp",
+     "skill": 0.977,
+     "maps": 80
     }
    ]
   },
@@ -14318,33 +14318,33 @@
    ],
    "players": [
     {
-     "id": 24282,
-     "nick": "Dawy",
-     "skill": 1.098,
-     "maps": 25
-    },
-    {
      "id": 19592,
      "nick": "headtr1ck",
-     "skill": 1.064,
+     "skill": 1.062,
      "maps": 80
+    },
+    {
+     "id": 24282,
+     "nick": "Dawy",
+     "skill": 1.018,
+     "maps": 25
     },
     {
      "id": 16147,
      "nick": "cptkurtka023",
-     "skill": 1.061,
+     "skill": 1.007,
      "maps": 16
     },
     {
      "id": 24168,
      "nick": "onic",
-     "skill": 0.978,
+     "skill": 0.957,
      "maps": 25
     },
     {
      "id": 23415,
      "nick": "zeRRoFIX",
-     "skill": 0.965,
+     "skill": 0.942,
      "maps": 25
     }
    ]
@@ -14382,31 +14382,31 @@
     {
      "id": 23047,
      "nick": "Sdaim",
-     "skill": 1.179,
+     "skill": 1.017,
      "maps": 17
+    },
+    {
+     "id": 22536,
+     "nick": "mag1k3Y",
+     "skill": 1.013,
+     "maps": 11
     },
     {
      "id": 20709,
      "nick": "r3salt",
-     "skill": 1.072,
+     "skill": 1.011,
      "maps": 23
     },
     {
      "id": 22930,
      "nick": "tex1y",
-     "skill": 1.066,
-     "maps": 11
-    },
-    {
-     "id": 22536,
-     "nick": "mag1k3Y",
-     "skill": 1.038,
+     "skill": 1.003,
      "maps": 11
     },
     {
      "id": 18670,
      "nick": "SELLTER",
-     "skill": 0.968,
+     "skill": 0.937,
      "maps": 21
     }
    ]
@@ -14856,31 +14856,31 @@
     {
      "id": 20171,
      "nick": "snow",
-     "skill": 1.099,
-     "maps": 80
-    },
-    {
-     "id": 18714,
-     "nick": "piriajr",
-     "skill": 1.086,
-     "maps": 61
-    },
-    {
-     "id": 18141,
-     "nick": "biguzera",
-     "skill": 1.067,
+     "skill": 1.018,
      "maps": 80
     },
     {
      "id": 18835,
      "nick": "saffee",
-     "skill": 1.028,
+     "skill": 1.012,
+     "maps": 80
+    },
+    {
+     "id": 18714,
+     "nick": "piriajr",
+     "skill": 1.011,
+     "maps": 61
+    },
+    {
+     "id": 18141,
+     "nick": "biguzera",
+     "skill": 0.997,
      "maps": 80
     },
     {
      "id": 16816,
      "nick": "vsm",
-     "skill": 1.0,
+     "skill": 0.96,
      "maps": 48
     }
    ]
@@ -15170,32 +15170,32 @@
     {
      "id": 15165,
      "nick": "blameF",
-     "skill": 1.192,
+     "skill": 1.106,
      "maps": 80
+    },
+    {
+     "id": 22884,
+     "nick": "gr1ks",
+     "skill": 1.042,
+     "maps": 49
     },
     {
      "id": 5794,
      "nick": "tabseN",
-     "skill": 1.11,
-     "maps": 80
-    },
-    {
-     "id": 14929,
-     "nick": "JDC",
-     "skill": 1.057,
+     "skill": 1.001,
      "maps": 80
     },
     {
      "id": 14932,
      "nick": "faveN",
-     "skill": 1.035,
+     "skill": 0.996,
      "maps": 44
     },
     {
-     "id": 22884,
-     "nick": "gr1ks",
-     "skill": 1.029,
-     "maps": 49
+     "id": 14929,
+     "nick": "JDC",
+     "skill": 0.989,
+     "maps": 80
     }
    ]
   },
@@ -15458,33 +15458,33 @@
    ],
    "players": [
     {
+     "id": 15370,
+     "nick": "slaxz-",
+     "skill": 1.042,
+     "maps": 80
+    },
+    {
      "id": 21665,
      "nick": "JBa",
-     "skill": 1.106,
+     "skill": 1.017,
      "maps": 80
     },
     {
      "id": 16599,
      "nick": "Swisher",
-     "skill": 1.102,
-     "maps": 80
-    },
-    {
-     "id": 22921,
-     "nick": "Lake",
-     "skill": 1.083,
-     "maps": 80
-    },
-    {
-     "id": 15370,
-     "nick": "slaxz-",
-     "skill": 1.055,
+     "skill": 1.013,
      "maps": 80
     },
     {
      "id": 20104,
      "nick": "s1n",
-     "skill": 1.029,
+     "skill": 1.005,
+     "maps": 80
+    },
+    {
+     "id": 22921,
+     "nick": "Lake",
+     "skill": 0.997,
      "maps": 80
     }
    ]
@@ -15520,33 +15520,33 @@
    ],
    "players": [
     {
-     "id": 20625,
-     "nick": "Banjo",
-     "skill": 1.172,
-     "maps": 13
+     "id": 24203,
+     "nick": "Jorko",
+     "skill": 1.04,
+     "maps": 47
     },
     {
-     "id": 24332,
-     "nick": "Matheos",
-     "skill": 1.107,
+     "id": 20625,
+     "nick": "Banjo",
+     "skill": 1.037,
      "maps": 13
     },
     {
      "id": 20358,
      "nick": "volt",
-     "skill": 1.1,
+     "skill": 1.006,
      "maps": 66
     },
     {
-     "id": 24203,
-     "nick": "Jorko",
-     "skill": 1.087,
-     "maps": 47
+     "id": 24332,
+     "nick": "Matheos",
+     "skill": 0.998,
+     "maps": 13
     },
     {
      "id": 16486,
      "nick": "ztr",
-     "skill": 0.971,
+     "skill": 0.925,
      "maps": 80
     }
    ]
@@ -15608,31 +15608,31 @@
     {
      "id": 20879,
      "nick": "maxster",
-     "skill": 1.093,
+     "skill": 1.009,
      "maps": 63
     },
     {
      "id": 7528,
      "nick": "KRIMZ",
-     "skill": 1.093,
+     "skill": 1.008,
      "maps": 80
     },
     {
      "id": 3849,
      "nick": "JW",
-     "skill": 1.033,
+     "skill": 0.992,
      "maps": 22
     },
     {
      "id": 21012,
      "nick": "Ro1f",
-     "skill": 1.006,
+     "skill": 0.962,
      "maps": 22
     },
     {
      "id": 22914,
      "nick": "dex",
-     "skill": 0.941,
+     "skill": 0.945,
      "maps": 22
     }
    ]
@@ -15904,33 +15904,33 @@
    ],
    "players": [
     {
-     "id": 17384,
-     "nick": "Vexite",
-     "skill": 1.13,
+     "id": 4679,
+     "nick": "jks",
+     "skill": 1.044,
      "maps": 80
     },
     {
-     "id": 4679,
-     "nick": "jks",
-     "skill": 1.126,
+     "id": 17384,
+     "nick": "Vexite",
+     "skill": 0.994,
      "maps": 80
     },
     {
      "id": 18214,
      "nick": "nettik",
-     "skill": 1.092,
+     "skill": 0.993,
      "maps": 64
     },
     {
      "id": 11140,
      "nick": "INS",
-     "skill": 1.033,
+     "skill": 0.968,
      "maps": 80
     },
     {
      "id": 11139,
      "nick": "aliStair",
-     "skill": 0.97,
+     "skill": 0.961,
      "maps": 70
     }
    ]
@@ -16048,31 +16048,31 @@
     {
      "id": 19869,
      "nick": "try",
-     "skill": 1.134,
+     "skill": 1.111,
      "maps": 80
     },
     {
      "id": 21452,
      "nick": "Kvem",
-     "skill": 1.118,
+     "skill": 1.011,
      "maps": 51
     },
     {
      "id": 11630,
      "nick": "JT",
-     "skill": 1.03,
+     "skill": 0.975,
      "maps": 80
     },
     {
      "id": 21620,
      "nick": "nicx",
-     "skill": 1.008,
+     "skill": 0.97,
      "maps": 80
     },
     {
      "id": 12731,
      "nick": "sdy",
-     "skill": 1.0,
+     "skill": 0.965,
      "maps": 39
     }
    ]
@@ -16170,31 +16170,31 @@
     {
      "id": 21239,
      "nick": "MartinezSa",
-     "skill": 1.103,
-     "maps": 80
-    },
-    {
-     "id": 9254,
-     "nick": "mopoz",
-     "skill": 1.07,
-     "maps": 59
-    },
-    {
-     "id": 8371,
-     "nick": "alex",
-     "skill": 1.058,
+     "skill": 1.073,
      "maps": 80
     },
     {
      "id": 18749,
      "nick": "sausol",
-     "skill": 1.057,
+     "skill": 1.012,
      "maps": 49
+    },
+    {
+     "id": 8371,
+     "nick": "alex",
+     "skill": 0.995,
+     "maps": 80
+    },
+    {
+     "id": 9254,
+     "nick": "mopoz",
+     "skill": 0.977,
+     "maps": 59
     },
     {
      "id": 19509,
      "nick": "dav1g",
-     "skill": 1.007,
+     "skill": 0.957,
      "maps": 59
     }
    ]
@@ -16260,32 +16260,32 @@
     {
      "id": 18865,
      "nick": "dav1deuS",
-     "skill": 1.073,
+     "skill": 1.033,
      "maps": 80
+    },
+    {
+     "id": 25777,
+     "nick": "reNTU",
+     "skill": 1.004,
+     "maps": 8
     },
     {
      "id": 20085,
      "nick": "kauez",
-     "skill": 1.036,
+     "skill": 0.999,
      "maps": 80
     },
     {
      "id": 20026,
      "nick": "chayJESUS",
-     "skill": 1.014,
+     "skill": 0.994,
      "maps": 26
     },
     {
      "id": 19750,
      "nick": "drop",
-     "skill": 0.984,
+     "skill": 0.976,
      "maps": 72
-    },
-    {
-     "id": 25777,
-     "nick": "reNTU",
-     "skill": 0.983,
-     "maps": 8
     }
    ]
   },
@@ -16322,32 +16322,32 @@
     {
      "id": 19926,
      "nick": "afro",
-     "skill": 1.076,
+     "skill": 1.053,
      "maps": 71
     },
     {
      "id": 17145,
      "nick": "Rainwaker",
-     "skill": 1.063,
+     "skill": 1.016,
      "maps": 38
-    },
-    {
-     "id": 20563,
-     "nick": "lux",
-     "skill": 1.053,
-     "maps": 80
     },
     {
      "id": 22106,
      "nick": "AZUWU",
-     "skill": 1.053,
+     "skill": 0.987,
      "maps": 58
     },
     {
      "id": 19015,
      "nick": "Bymas",
-     "skill": 0.991,
+     "skill": 0.975,
      "maps": 38
+    },
+    {
+     "id": 20563,
+     "nick": "lux",
+     "skill": 0.969,
+     "maps": 80
     }
    ]
   },
@@ -16672,31 +16672,31 @@
     {
      "id": 19645,
      "nick": "JamYoung",
-     "skill": 1.167,
+     "skill": 1.033,
+     "maps": 80
+    },
+    {
+     "id": 20702,
+     "nick": "Jee",
+     "skill": 1.012,
      "maps": 80
     },
     {
      "id": 24857,
      "nick": "Zero",
-     "skill": 1.104,
+     "skill": 1.011,
      "maps": 68
-    },
-    {
-     "id": 20702,
-     "nick": "Jee",
-     "skill": 1.018,
-     "maps": 80
     },
     {
      "id": 21621,
      "nick": "Moseyuh",
-     "skill": 1.004,
+     "skill": 0.957,
      "maps": 80
     },
     {
      "id": 20895,
      "nick": "Mercury",
-     "skill": 0.976,
+     "skill": 0.943,
      "maps": 80
     }
    ]
@@ -16914,31 +16914,31 @@
     {
      "id": 22965,
      "nick": "saadzin",
-     "skill": 1.142,
+     "skill": 1.102,
      "maps": 80
     },
     {
      "id": 20183,
      "nick": "decenty",
-     "skill": 1.043,
+     "skill": 1.012,
      "maps": 78
     },
     {
      "id": 22564,
      "nick": "noway",
-     "skill": 1.042,
+     "skill": 0.985,
      "maps": 80
     },
     {
      "id": 12822,
      "nick": "VINI",
-     "skill": 1.004,
+     "skill": 0.938,
      "maps": 80
     },
     {
      "id": 10566,
      "nick": "chelo",
-     "skill": 0.979,
+     "skill": 0.937,
      "maps": 80
     }
    ]
@@ -17434,33 +17434,33 @@
    ],
    "players": [
     {
-     "id": 13497,
-     "nick": "Lucky",
-     "skill": 1.086,
-     "maps": 80
-    },
-    {
      "id": 13138,
      "nick": "Maka",
-     "skill": 1.038,
+     "skill": 1.011,
      "maps": 80
     },
     {
      "id": 20482,
      "nick": "Kursy",
-     "skill": 1.013,
+     "skill": 1.002,
      "maps": 38
+    },
+    {
+     "id": 13497,
+     "nick": "Lucky",
+     "skill": 0.99,
+     "maps": 80
     },
     {
      "id": 14176,
      "nick": "misutaaa",
-     "skill": 1.001,
+     "skill": 0.964,
      "maps": 39
     },
     {
      "id": 21969,
      "nick": "Graviti",
-     "skill": 0.989,
+     "skill": 0.954,
      "maps": 80
     }
    ]
@@ -17520,33 +17520,33 @@
    ],
    "players": [
     {
-     "id": 21385,
-     "nick": "mizu",
-     "skill": 1.168,
-     "maps": 24
-    },
-    {
      "id": 16612,
      "nick": "n0rb3r7",
-     "skill": 1.099,
+     "skill": 1.044,
      "maps": 80
     },
     {
      "id": 24806,
      "nick": "frontales",
-     "skill": 1.083,
+     "skill": 1.04,
      "maps": 15
+    },
+    {
+     "id": 21385,
+     "nick": "mizu",
+     "skill": 1.036,
+     "maps": 24
     },
     {
      "id": 19823,
      "nick": "dukefissura",
-     "skill": 1.042,
+     "skill": 1.017,
      "maps": 24
     },
     {
      "id": 21692,
      "nick": "kAlash",
-     "skill": 0.95,
+     "skill": 0.934,
      "maps": 10
     }
    ]
@@ -17600,31 +17600,31 @@
     {
      "id": 21170,
      "nick": "koala",
-     "skill": 1.097,
+     "skill": 1.032,
      "maps": 23
-    },
-    {
-     "id": 22911,
-     "nick": "doc",
-     "skill": 1.058,
-     "maps": 30
-    },
-    {
-     "id": 21921,
-     "nick": "rdnzao",
-     "skill": 1.035,
-     "maps": 30
     },
     {
      "id": 21221,
      "nick": "maxxkor",
-     "skill": 0.998,
+     "skill": 1.004,
      "maps": 23
+    },
+    {
+     "id": 21921,
+     "nick": "rdnzao",
+     "skill": 0.991,
+     "maps": 30
+    },
+    {
+     "id": 22911,
+     "nick": "doc",
+     "skill": 0.98,
+     "maps": 30
     },
     {
      "id": 20558,
      "nick": "gafolo",
-     "skill": 0.978,
+     "skill": 0.937,
      "maps": 23
     }
    ]
@@ -17654,31 +17654,31 @@
     {
      "id": 20992,
      "nick": "ivz",
-     "skill": 1.13,
+     "skill": 1.074,
      "maps": 7
     },
     {
      "id": 24749,
      "nick": "guty",
-     "skill": 1.081,
+     "skill": 1.046,
      "maps": 7
     },
     {
      "id": 21155,
      "nick": "naz",
-     "skill": 1.057,
+     "skill": 1.034,
      "maps": 7
     },
     {
      "id": 20451,
      "nick": "abizz",
-     "skill": 1.025,
+     "skill": 1.009,
      "maps": 7
     },
     {
      "id": 18554,
      "nick": "tom1jed",
-     "skill": 1.013,
+     "skill": 1.007,
      "maps": 7
     }
    ]
@@ -17712,31 +17712,31 @@
     {
      "id": 15861,
      "nick": "rate",
-     "skill": 1.11,
+     "skill": 1.034,
+     "maps": 9
+    },
+    {
+     "id": 24303,
+     "nick": "hoolig4n",
+     "skill": 0.997,
      "maps": 9
     },
     {
      "id": 18150,
      "nick": "clouden",
-     "skill": 1.078,
+     "skill": 0.997,
      "maps": 9
     },
     {
      "id": 15060,
      "nick": "NEUZ",
-     "skill": 1.039,
+     "skill": 0.995,
      "maps": 17
-    },
-    {
-     "id": 24303,
-     "nick": "hoolig4n",
-     "skill": 0.981,
-     "maps": 9
     },
     {
      "id": 21396,
      "nick": "ariucle",
-     "skill": 0.941,
+     "skill": 0.897,
      "maps": 28
     }
    ]
@@ -17806,31 +17806,31 @@
     {
      "id": 19537,
      "nick": "cool4st",
-     "skill": 1.024,
+     "skill": 0.974,
      "maps": 27
     },
     {
      "id": 18638,
      "nick": "sk0R",
-     "skill": 1.006,
+     "skill": 0.955,
      "maps": 34
-    },
-    {
-     "id": 19229,
-     "nick": "ROUX",
-     "skill": 0.956,
-     "maps": 27
     },
     {
      "id": 25510,
      "nick": "tikuak",
-     "skill": 0.935,
+     "skill": 0.909,
      "maps": 24
+    },
+    {
+     "id": 19229,
+     "nick": "ROUX",
+     "skill": 0.884,
+     "maps": 27
     },
     {
      "id": 21428,
      "nick": "fury5k",
-     "skill": 0.908,
+     "skill": 0.854,
      "maps": 16
     }
    ]
@@ -17884,31 +17884,31 @@
     {
      "id": 21113,
      "nick": "MoDo",
-     "skill": 1.039,
+     "skill": 0.997,
      "maps": 26
+    },
+    {
+     "id": 23459,
+     "nick": "stressarN",
+     "skill": 0.967,
+     "maps": 16
     },
     {
      "id": 12810,
      "nick": "SHOCK",
-     "skill": 0.975,
+     "skill": 0.939,
      "maps": 16
     },
     {
      "id": 23295,
      "nick": "kisserek",
-     "skill": 0.963,
+     "skill": 0.917,
      "maps": 21
-    },
-    {
-     "id": 23459,
-     "nick": "stressarN",
-     "skill": 0.949,
-     "maps": 16
     },
     {
      "id": 11199,
      "nick": "beastik",
-     "skill": 0.909,
+     "skill": 0.9,
      "maps": 16
     }
    ]

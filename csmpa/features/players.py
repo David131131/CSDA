@@ -1,6 +1,6 @@
 """Long-term individual skill for every player, and team features built from it.
 
-A player's skill is an exponentially weighted average of their per-map HLTV rating,
+A player's skill is an exponentially weighted average of their per-map kill/death form,
   * adjusted for opponent strength: a 1.10 against a top team is worth more than a
     1.10 against a weak one;
   * shrunk toward an average player (1.00) when there are few maps, so one great
@@ -32,15 +32,15 @@ class SkillConfig:
 
 class PlayerSkill:
     def __init__(self, player_maps: pd.DataFrame, opp_elo: dict[tuple[int, int], float], cfg: SkillConfig | None = None):
-        """`player_maps`: match_id, player_id, team_id, rating, ts (one row per player per map).
+        """`player_maps`: match_id, player_id, team_id, form, ts (one row per player per map).
         `opp_elo`: (match_id, team_id) -> pre-match Elo of that team's opponent."""
         self.cfg = cfg or SkillConfig()
         self.ts: dict[int, list[int]] = defaultdict(list)
         self.val: dict[int, list[float]] = defaultdict(list)
-        for r in player_maps.sort_values("ts").itertuples(index=False):
+        for r in player_maps.sort_values("ts", kind="stable").itertuples(index=False):
             opp = opp_elo.get((r.match_id, r.team_id), 1500.0)
             self.ts[r.player_id].append(int(r.ts))
-            self.val[r.player_id].append(float(r.rating) + self.cfg.opp_adjust * (opp - 1500.0) / 100.0)
+            self.val[r.player_id].append(float(r.form) + self.cfg.opp_adjust * (opp - 1500.0) / 100.0)
         self.decay = 0.5 ** (1.0 / self.cfg.half_life_maps)
 
     def skill(self, player_id: int, ts: int) -> tuple[float, int]:
