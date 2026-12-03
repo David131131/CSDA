@@ -90,6 +90,14 @@ def test_feature_symmetry(synthetic_db):
 
 
 def test_export_end_to_end(synthetic_db, tmp_path):
+    import time
+
+    recent = int(time.time())
+    for mid, status in ((90001, "finished"), (90002, "live"), (90003, "upcoming")):
+        db.upsert(synthetic_db, "matches", {"match_id": mid, "event_id": 9, "ts": recent - 1800,
+                  "team1_id": 100, "team2_id": 101, "status": status, "best_of": 3, "lan": 1,
+                  "scraped_at": recent, "format_note": "Best of 3 (LAN)", "team1_score": 2 if status == "finished" else None,
+                  "team2_score": 1 if status == "finished" else None, "winner_id": 100 if status == "finished" else None})
     out = tmp_path / "web"
     summary = run(synthetic_db, out)
     by_name = {m["name"]: m for m in summary["models"]}
@@ -97,6 +105,11 @@ def test_export_end_to_end(synthetic_db, tmp_path):
 
     up = json.loads((out / "upcoming.json").read_text())
     assert len(up["matches"]) == 1
+    recent_matches = {m["match_id"]: m for m in up["schedule"]}
+    assert recent_matches[90001]["score"] == "2-1"
+    assert recent_matches[90001]["p_team1"] is None
+    assert recent_matches[90002]["status"] == "live"
+    assert recent_matches[90003]["status"] == "pending_result"
     m = up["matches"][0]
     assert m["team2"]["id"] == 100 and m["p_team1"] < 0.3  # weakest vs strongest
     assert m["factors"] and all(f["favors"] in ("team1", "team2") for f in m["factors"])

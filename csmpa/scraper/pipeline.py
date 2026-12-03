@@ -223,7 +223,7 @@ def update_upcoming(client: HltvClient, con: sqlite3.Connection) -> list[int]:
 
     Returns the match ids of upcoming S-tier matches with both teams known.
     """
-    upcoming = parse.parse_upcoming_matches(client.get("/matches", use_cache=False))
+    upcoming = parse.parse_upcoming_matches(client.get("/matches", use_cache=False), include_live=True)
 
     candidates = {r["event_id"]: r["coverage"] is not None
                   for r in con.execute("SELECT event_id, coverage FROM events")}
@@ -234,10 +234,20 @@ def update_upcoming(client: HltvClient, con: sqlite3.Connection) -> list[int]:
             _save_event(con, ev)
     con.commit()
 
+    finished = {row[0] for row in con.execute("SELECT match_id FROM matches WHERE status='finished'")}
     for m in upcoming:
-        if candidates.get(m["event_id"]):
+        if candidates.get(m["event_id"]) and m["match_id"] not in finished:
             path = m["url"]
-            parsed = parse.parse_match_page(client.get(path, use_cache=False), m["match_id"])
+            try:
+                parsed = parse.parse_match_page(client.get(path, use_cache=False), m["match_id"])
+            except (FileNotFoundError, ValueError) as exc:
+                if not m.get("live"):
+                    raise
+                log.info("Live match %s moved or became unavailable: %s", m["match_id"], exc)
+                continue
+            if parsed["match"]["status"] == "live":
+                # Keep live status for the schedule. Partial results enter the model only after the match.
+                parsed.update(maps=[], veto=[], player_stats=[])
             db.save_match(con, parsed, source_path=path)
     con.commit()
 
@@ -251,7 +261,7 @@ def update_upcoming(client: HltvClient, con: sqlite3.Connection) -> list[int]:
 
     classify_events(con)
     s_tier = {r[0] for r in con.execute("SELECT event_id FROM events WHERE is_s_tier=1")}
-    return [m["match_id"] for m in upcoming if m["event_id"] in s_tier]
+    return [m["match_id"] for m in upcoming if m["event_id"] in s_tier and not m.get("live")]
 
 
 def scrape_roles(client: HltvClient, con: sqlite3.Connection, since: str = "2024-01-01", limit: int | None = None) -> int:

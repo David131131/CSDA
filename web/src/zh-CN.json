@@ -363,5 +363,18 @@
   "{team} won": "{team} 获胜",
   "This match is unavailable in the current schedule and track record.": "当前赛程和历史战绩中找不到这场比赛。",
   "{round} (teams with a {record} record)": "{round}（{record} 战队）",
-  "Pre-match win probability": "赛前获胜概率"
+  "Pre-match win probability": "赛前获胜概率",
+  "Current event": "当前赛事",
+  "Next event": "即将举行的赛事",
+  "Singapore Major 2026": "2026 新加坡 Major",
+  "1 match today": "今日 1 场",
+  "{n} matches today": "今日 {n} 场",
+  "View today’s matches": "查看今日比赛",
+  "Today’s matches": "今日比赛",
+  "Today": "今天",
+  "No S-tier matches are scheduled for today.": "今天没有安排 S 级比赛。",
+  "Scheduled": "未开赛",
+  "Completed": "已结束",
+  "In progress": "比赛进行中",
+  "Awaiting result": "等待赛果"
 }

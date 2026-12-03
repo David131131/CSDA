@@ -1,0 +1,205 @@
+.event-banner {
+  --event-ink: #f8fbf4;
+  --event-accent: #d1f58a;
+  position: relative;
+  display: grid;
+  align-items: center;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 280px;
+  border: 1px solid #304b42;
+  border-radius: var(--panel-radius);
+  background: #122d23;
+  color: var(--event-ink);
+  box-shadow: var(--shadow);
+}
+.event-banner--singapore {
+  --event-accent: #ffd99e;
+  background: #241a21;
+  border-color: #684a3c;
+}
+.event-banner-art,
+.event-banner::before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.event-banner-art {
+  z-index: -2;
+  object-fit: cover;
+  object-position: center 52%;
+}
+.event-banner::before {
+  content: "";
+  z-index: -1;
+  background:
+    linear-gradient(90deg, #10241eee 0%, #10241ee3 30%, #10241e55 74%, #10241e28 100%),
+    linear-gradient(0deg, #101d19c9, transparent 70%);
+}
+.event-banner--singapore::before {
+  background:
+    linear-gradient(90deg, #201820f5 0%, #201820e8 27%, #20182060 76%, #2018204f),
+    linear-gradient(0deg, #1a141cb8, transparent 80%);
+}
+.event-banner-content {
+  display: grid;
+  justify-items: start;
+  align-content: center;
+  gap: 14px;
+  min-width: 0;
+  padding: clamp(22px, 4vw, 54px);
+}
+.event-banner-kicker,
+.event-banner-meta,
+.event-banner-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.event-banner-kicker {
+  gap: 8px;
+  font: 500 0.8rem/1.2 var(--mono);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--event-accent);
+}
+.event-banner-kicker .icon {
+  width: 17px;
+  height: 17px;
+}
+.event-banner h2 {
+  max-width: 20ch;
+  font: 700 clamp(2.8rem, 6.5vw, 6rem)/0.94 var(--display);
+  letter-spacing: -0.028em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+.event-banner-meta {
+  gap: 8px 18px;
+  color: #f3e8d9;
+  font: 500 0.88rem/1.5 var(--mono);
+}
+.event-banner-meta span + span::before {
+  content: "·";
+  margin-right: 12px;
+  opacity: 0.75;
+}
+.event-banner-actions {
+  gap: 8px 12px;
+  margin-top: 6px;
+}
+.event-banner-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: var(--event-accent);
+  color: #221a15;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.event-banner-actions a + a {
+  background: #241b24aa;
+  color: var(--event-ink);
+  border-color: #fff6;
+}
+.event-banner-actions a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.event-banner-actions a:focus-visible {
+  outline: 2px solid var(--event-accent);
+  outline-offset: 3px;
+}
+.event-banner-actions .icon {
+  width: 16px;
+  height: 16px;
+}
+.event-banner-emblem {
+  position: absolute;
+  right: clamp(26px, 6.5vw, 92px);
+  top: 50%;
+  translate: 0 -50%;
+  width: clamp(64px, 9vw, 120px);
+  height: auto;
+  filter: drop-shadow(0 8px 15px #0d0811d9);
+}
+.event-banner--singapore h2 {
+  max-width: min(18ch, 78%);
+}
+#schedule {
+  scroll-margin-top: 90px;
+}
+.fixture-main {
+  min-block-size: 104px;
+}
+.fixture-opponents > div {
+  flex-wrap: wrap;
+}
+.fixture-stage {
+  color: var(--muted);
+  font-size: 0.82rem;
+  overflow-wrap: anywhere;
+}
+.kickoff .fixture-state--live {
+  color: var(--accent);
+  font-weight: 600;
+}
+.fixture-result {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.fixture-result strong {
+  font: 600 1.45rem/1 var(--display);
+  color: var(--ink);
+}
+[data-view="upcoming"] .page-head {
+  padding-block: 24px 15px;
+}
+[data-view="upcoming"] .page-head h1 {
+  font-size: clamp(1.45rem, 2vw, 2rem);
+  letter-spacing: -0.012em;
+}
+[data-view="upcoming"] .page-head p:empty {
+  display: none;
+}
+@media (max-width: 780px) {
+  .fixture-result {
+    grid-column: 1 / 3;
+  }
+}
+@media (max-width: 640px) {
+  .event-banner {
+    min-height: 238px;
+  }
+  .event-banner h2 {
+    font-size: clamp(2.45rem, 9vw, 4rem);
+  }
+  .event-banner-emblem {
+    top: 22px;
+    right: 18px;
+    translate: none;
+    width: 52px;
+  }
+  .event-banner-art {
+    object-position: 62% center;
+  }
+  .event-banner--singapore::before {
+    background:
+      linear-gradient(90deg, #201820e8, #20182083 100%),
+      linear-gradient(0deg, #1a141cc7, transparent 75%);
+  }
+  .fixture-open {
+    gap: 4px;
+  }
+}

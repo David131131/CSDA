@@ -116,28 +116,36 @@ function ratings(match) {
 }
 
 function matchSummary(match) {
-  const finished = match.winner === "team1" || match.winner === "team2";
+  const finished = match.status === "finished" || match.winner === "team1" || match.winner === "team2";
   const kickoff = e(day(match.start_time)) + " · " + e(time(match.start_time));
   return `<section class="detail-summary" aria-label="${t("Match overview")}">
     <div class="detail-kickoff">
-      <div class="detail-meta">${tags(match)}<time datetime="${e(match.start_time)}">${icon("clock")}${kickoff}</time></div>
+      <div class="detail-meta">${tags(match)}${match.status === "live" ? `<span class="tag">${t("In progress")}</span>` :
+      match.status === "pending_result" ? `<span class="tag">${t("Awaiting result")}</span>` : ""}<time datetime="${e(match.start_time)}">${icon("clock")}${kickoff}</time></div>
       <a class="match-link detail-hltv" href="https://www.hltv.org/matches/${encodeURIComponent(match.match_id)}/x" target="_blank" rel="noopener noreferrer">${t("Match on HLTV")} ${icon("external")}</a>
     </div>
-    ${finished
-      ? `<div class="detail-result"><strong>${e(match.score)}</strong><span>${t("Final score")} · ${e(t("{team} won", { team: match[match.winner].name }))}</span></div>`
+    ${finished && match.score
+      ? `<div class="detail-result"><strong>${e(match.score)}</strong><span>${t("Final score")}${match[match.winner] ? ` · ${e(t("{team} won", { team: match[match.winner].name }))}` : ""}</span></div>`
       : ""}
-    ${probability(match)}
+    ${!finished || Number.isFinite(match.p_team1) ? probability(match) : ""}
   </section>`;
 }
 
 export async function matchDetail(root, id) {
-  let source, match;
+  let source, match, related = [];
   if (/^\d+$/.test(id ?? "")) {
     source = await feed("upcoming");
     match = source.data.matches.find((row) => String(row.match_id) === id);
     if (!match) {
-      source = await feed("history");
-      match = source.data.matches.find((row) => String(row.match_id) === id);
+      const scheduled = source.data.schedule?.find((row) => String(row.match_id) === id);
+      const archive = await feed("history").catch((error) => {
+        if (!scheduled) throw error;
+        return null;
+      });
+      if (archive && (!archive.mock || source.mock)) related = archive.data.matches;
+      const archived = related.find((row) => String(row.match_id) === id);
+      match = archived ? { ...scheduled, ...archived } : scheduled;
+      if (archived) source = archive;
     }
   }
   if (!match) {
@@ -146,7 +154,8 @@ export async function matchDetail(root, id) {
   }
   const title = matchName(match);
   const description = [displayEvent(match).name, stage(match)].filter(Boolean).join(" · ");
-  const isUpcoming = !match.winner;
+  const isUpcoming = !match.winner && (!match.status || match.status === "upcoming");
+  const isFinished = match.winner || match.status === "finished";
   document.title = title + " · CSMPA";
   root.innerHTML = detailHeader(title, description) + matchSummary(match) +
     (isUpcoming
@@ -162,7 +171,7 @@ export async function matchDetail(root, id) {
             ${ratings(match)}
           </div>
         </div>`
-      : resultCharts(match, source.data.matches)) + notice(source, source.data.model_version);
+      : isFinished ? resultCharts(match, related) : "") + notice(source, source.data.model_version);
   const fragment = location.hash.slice(1);
   if (isUpcoming && Object.hasOwn(sections, fragment))
     document.getElementById(fragment).scrollIntoView();

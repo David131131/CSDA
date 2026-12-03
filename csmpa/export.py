@@ -287,7 +287,33 @@ def run(con: sqlite3.Connection, out_dir: Path) -> dict:
     upcoming = [m for m in upcoming if m["forecast_snapshot"]["start_ts"] > ready]
     for match in upcoming:
         match["forecast_snapshot"]["made_at"] = ready
-    _write(out_dir / "upcoming.json", {"generated_at": iso(ready), "model_version": version, "matches": upcoming})
+    # The schedule also needs today's results without a published forecast and matches awaiting a result.
+    recent = tables["matches"].merge(tables["events"][["event_id", "is_s_tier"]], on="event_id")
+    recent = recent[(recent.is_s_tier == 1) & (recent.ts >= ready - 2 * 86400)
+                    & ((recent.ts <= ready) | recent.status.isin(["live", "finished"]))]
+    schedule = []
+    for m in recent.sort_values(["ts", "match_id"]).itertuples(index=False):
+        status = m.status if m.status == "finished" or (m.status == "live" and m.scraped_at >= now - 3600) else "pending_result"
+        snapshot = frozen.get(m.match_id)
+        p = snapshot["p_team1"] if snapshot else None
+        if p is not None and snapshot["team1_id"] != m.team1_id:
+            p = 1 - p
+        winner = "team1" if m.winner_id == m.team1_id else "team2" if m.winner_id == m.team2_id else None
+        schedule.append({
+            "match_id": int(m.match_id), "start_time": iso(m.ts), "event": event_info(m.event_id),
+            "team1": {"id": int(m.team1_id), "name": team_name(m.team1_id)},
+            "team2": {"id": int(m.team2_id), "name": team_name(m.team2_id)},
+            "status": status, "stage": m.format_note or "", "best_of": _rank(m.best_of), "lan": bool(m.lan),
+            "p_team1": p, "winner": winner if status == "finished" else None,
+            "score": f"{_int(m.team1_score)}-{_int(m.team2_score)}"
+            if status == "finished" and pd.notna(m.team1_score) and pd.notna(m.team2_score) else None,
+        })
+    event_schedule = [{**event_info(eid),
+                       "start_date": iso(event.start_ts)[:10] if pd.notna(event.start_ts) else None,
+                       "end_date": iso(event.end_ts)[:10]}
+                      for eid, event in events[(events.is_s_tier == 1) & (events.end_ts >= ready - 2 * 86400)].iterrows()]
+    _write(out_dir / "upcoming.json", {"generated_at": iso(ready), "model_version": version,
+                                      "matches": upcoming, "schedule": schedule, "events": event_schedule})
     summary = {"upcoming": len(upcoming), "charts": len(charts), "history": len(history), "teams": len(team_rows[:50]), "models": evaluation.table}
     log.info("export: %s", {k: v for k, v in summary.items() if k != "models"})
     return summary

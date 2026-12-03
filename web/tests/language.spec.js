@@ -9,12 +9,12 @@ test("English is the default, Chinese stays selected across navigation, and Engl
   await page.goto("./");
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   await expect(
-    page.getByRole("heading", { name: "Upcoming matches" }),
+    page.getByRole("heading", { name: "Schedule", exact: true }),
   ).toBeVisible();
   await page.getByRole("button", { name: "切换为中文" }).click();
   await expect(page.locator("html")).toHaveAttribute("lang", "zh-CN");
   await expect(
-    page.getByRole("heading", { name: "即将开始的比赛" }),
+    page.getByRole("heading", { name: "赛程", exact: true }),
   ).toBeVisible();
   await page.getByRole("link", { name: /打开竞猜面板/ }).click();
   await page.getByRole("button", { name: "编辑竞猜" }).click();
@@ -76,5 +76,5 @@ test("a Chinese match link keeps the match ID and language on mobile", async ({ 
   await page.reload();
   await expect(page.getByRole("heading", { name: "战队评分" })).toBeVisible();
   await page.getByRole("link", { name: "返回赛程" }).click();
-  await expect(page.getByRole("heading", { name: "即将开始的比赛" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "赛程", exact: true })).toBeVisible();
 });

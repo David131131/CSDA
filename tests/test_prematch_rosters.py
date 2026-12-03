@@ -28,7 +28,7 @@ def test_upcoming_scrape_preserves_roster_observations(monkeypatch, tmp_path):
 
     path = "/matches/44/red-vs-blue"
     monkeypatch.setattr(pipeline.parse, "parse_upcoming_matches",
-                        lambda html: [{"match_id": 44, "event_id": 8, "url": path}])
+                        lambda html, **options: [{"match_id": 44, "event_id": 8, "url": path}])
     page = match_page()
     monkeypatch.setattr(pipeline.parse, "parse_match_page", lambda html, mid: page)
     monkeypatch.setattr(db.time, "time", lambda: 1000)
