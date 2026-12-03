@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 import { chanceOfFive, collectOutcomes } from "../pickem/score.js";
 import { forecast, allocate } from "../pickem/swiss.js";
 const stage = JSON.parse(
-  readFileSync(new URL("../pickem/singapore-stage3.json", import.meta.url)),
+  readFileSync(new URL("../pickem/stage.json", import.meta.url)),
 );
 
 test("Swiss record totals and slot allocation conserve the sixteen-team field", () => {
@@ -252,4 +252,35 @@ test("import validates the stage and teams and confirms overwriting a custom dra
   ]);
   await expect(page.locator(".pick-count")).toHaveText("已选 10 / 10");
   await expect(status).toHaveText("草稿已导入并保存到此浏览器。");
+});
+
+test("a full matchup table is required and used in every Swiss round", () => {
+  expect(stage.matrix.probabilities).toHaveLength(120);
+  const alwaysLowerId = {
+    ...stage.matrix,
+    probabilities: stage.matrix.probabilities.map(([a, b]) => [a, b, 1]),
+  };
+  const board = forecast({ ...stage, matrix: alwaysLowerId }, 1);
+  const strongest = board.teams.reduce((a, b) => a.id < b.id ? a : b);
+  const weakest = board.teams.reduce((a, b) => a.id > b.id ? a : b);
+  expect(strongest.opener).toBe(1);
+  expect(strongest.unbeaten).toBe(1);
+  expect(weakest.winless).toBe(1);
+  const incomplete = { ...stage.matrix, probabilities: stage.matrix.probabilities.slice(1) };
+  expect(() => forecast({ ...stage, matrix: incomplete }, 1)).toThrow(/Incomplete matchup matrix/);
+  const falselyFrozen = { ...stage.matrix, mode: "frozen", generatedAt: stage.firstMatch };
+  expect(() => forecast({ ...stage, matrix: falselyFrozen }, 1)).toThrow(/Invalid matrix dates/);
+});
+
+test("Singapore full-model replay is labeled and can switch back to the published archive", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 800 });
+  await page.goto("?view=pickem&lang=zh-CN");
+  await page.getByRole("link", { name: "试用完整模型回放" }).click();
+  await expect(page).toHaveURL(/odds=matrix/);
+  await expect(page.locator(".matrix-replay-note")).toContainText("阶段开赛后重建");
+  await expect(page.locator("#pick-method")).toContainText("120 组 BO3");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
+  await page.getByRole("link", { name: "查看原始赛前预测" }).click();
+  await expect(page.locator(".matrix-replay-note")).toHaveCount(0);
+  await expect(page.locator(".pick-pass")).toBeVisible();
 });

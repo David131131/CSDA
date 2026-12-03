@@ -378,3 +378,18 @@ test("the frozen cohort and the development benchmark are independently labeled"
   await page.reload();
   await expect(page.getByRole("table", { name: "独立赛前评估" }).locator("tbody tr")).toHaveCount(3);
 });
+
+test("the Model page compares both VRS trial scores on the same matches", async ({ page }) => {
+  const data = await fixture("metrics");
+  data.vrs_trial = {
+    revision: "ensemble-kd-vrs90-v1", n: 5, vrs_covered: 4,
+    current: { n: 5, accuracy: 0.6, log_loss: 0.65, brier: 0.22 },
+    candidate: { n: 5, accuracy: 0.6, log_loss: 0.62, brier: 0.21 },
+  };
+  await page.route("**/data/metrics.json", route => route.fulfill({ json: data }));
+  await page.goto("?view=model&lang=zh-CN");
+  const trial = page.getByRole("table", { name: "VRS 赛前并行验证" });
+  await expect(trial.getByRole("row").filter({ hasText: "当前发布模型" })).toContainText("0.650");
+  await expect(trial.getByRole("row").filter({ hasText: "VRS 候选模型" })).toContainText("0.620");
+  await expect(page.getByText("共 5 场配对预测，其中 4 场具备可用的双方 VRS 排名。")).toBeVisible();
+});

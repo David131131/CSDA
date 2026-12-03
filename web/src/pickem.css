@@ -999,3 +999,11 @@
     text-underline-offset: 3px;
   }
 }
+
+.matrix-replay-note {
+  margin: 0;
+  padding: 9px 16px;
+  background: var(--soft);
+  color: var(--ink);
+  font-size: 0.85rem;
+}

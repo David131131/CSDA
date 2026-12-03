@@ -90,7 +90,7 @@ async function render() {
     let mock = false;
     if (key === "upcoming") mock = await upcoming(root);
     else if (key === "match") mock = await (await import("./match-detail.js")).matchDetail(root, params.get("id"));
-    else if (key === "pickem") (await import("./pickem.js")).render(root);
+    else if (key === "pickem") await (await import("./pickem.js")).render(root);
     else if (key === "about") {
       root.innerHTML =
         heading(

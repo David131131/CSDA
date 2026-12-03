@@ -233,7 +233,7 @@ def save_match(con: sqlite3.Connection, parsed: dict) -> None:
 LEGACY_REVISION = "legacy"
 
 
-def forecast_snapshots(con: sqlite3.Connection, revision: str | None = None) -> list[dict]:
+def forecast_snapshots(con: sqlite3.Connection, revision: str | None = None, *, challenger: str | None = None) -> list[dict]:
     """First published forecast per match. Legacy forecasts retain their last-pick convention."""
     if not con.execute("SELECT 1 FROM sqlite_master WHERE name='published_forecasts'").fetchone():
         return []
@@ -247,6 +247,9 @@ def forecast_snapshots(con: sqlite3.Connection, revision: str | None = None) -> 
     else:
         sql += " AND s.revision=?"
         args = (revision,)
+    if challenger is not None:
+        sql += " AND json_extract(s.inputs, '$.challenger.revision')=?"
+        args += (challenger,)
     order = "s.made_at DESC, s.published_at, s.deployment_id" if revision == LEGACY_REVISION else "s.published_at, s.deployment_id"
     cur = con.execute(sql + " ORDER BY s.match_id, " + order, args)
     columns = [c[0] for c in cur.description]
