@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-03T18:14:06Z",
+ "generated_at": "2026-12-03T18:27:02Z",
  "model_version": "ensemble-kd-v1-2026-12-03",
  "matches": [
   {
@@ -155,7 +155,7 @@
    "forecast_snapshot": {
     "match_id": 2400772,
     "revision": "ensemble-kd-v1",
-    "made_at": 1796321646,
+    "made_at": 1796322422,
     "start_ts": 1796356800,
     "team1_id": 4494,
     "team2_id": 7969,
@@ -559,7 +559,7 @@
    "forecast_snapshot": {
     "match_id": 2400773,
     "revision": "ensemble-kd-v1",
-    "made_at": 1796321646,
+    "made_at": 1796322422,
     "start_ts": 1796356800,
     "team1_id": 5995,
     "team2_id": 12468,
@@ -965,7 +965,7 @@
    "forecast_snapshot": {
     "match_id": 2400774,
     "revision": "ensemble-kd-v1",
-    "made_at": 1796321646,
+    "made_at": 1796322422,
     "start_ts": 1796365800,
     "team1_id": 4608,
     "team2_id": 9565,
@@ -1373,7 +1373,7 @@
    "forecast_snapshot": {
     "match_id": 2400775,
     "revision": "ensemble-kd-v1",
-    "made_at": 1796321646,
+    "made_at": 1796322422,
     "start_ts": 1796365800,
     "team1_id": 11283,
     "team2_id": 4411,
@@ -1777,7 +1777,7 @@
    "forecast_snapshot": {
     "match_id": 2400776,
     "revision": "ensemble-kd-v1",
-    "made_at": 1796321646,
+    "made_at": 1796322422,
     "start_ts": 1796374800,
     "team1_id": 13286,
     "team2_id": 7020,
@@ -2180,7 +2180,7 @@
    "forecast_snapshot": {
     "match_id": 2400777,
     "revision": "ensemble-kd-v1",
-    "made_at": 1796321646,
+    "made_at": 1796322422,
     "start_ts": 1796374800,
     "team1_id": 6665,
     "team2_id": 12394,
@@ -2582,7 +2582,7 @@
    "forecast_snapshot": {
     "match_id": 2400778,
     "revision": "ensemble-kd-v1",
-    "made_at": 1796321646,
+    "made_at": 1796322422,
     "start_ts": 1796383800,
     "team1_id": 8297,
     "team2_id": 10621,
@@ -2982,7 +2982,7 @@
    "forecast_snapshot": {
     "match_id": 2400779,
     "revision": "ensemble-kd-v1",
-    "made_at": 1796321646,
+    "made_at": 1796322422,
     "start_ts": 1796383800,
     "team1_id": 11861,
     "team2_id": 8474,
@@ -3230,6 +3230,401 @@
      "p_rank": 1.0
     }
    }
+  }
+ ],
+ "schedule": [
+  {
+   "match_id": 2400756,
+   "start_time": "2026-12-02T04:00:00Z",
+   "event": {
+    "id": 8302,
+    "name": "PGL Major Singapore 2026",
+    "is_major": true
+   },
+   "team1": {
+    "id": 11283,
+    "name": "Falcons"
+   },
+   "team2": {
+    "id": 8474,
+    "name": "100 Thieves"
+   },
+   "status": "finished",
+   "stage": "Best of 3 (LAN) * Swiss round 1",
+   "best_of": 3,
+   "lan": true,
+   "p_team1": 0.7296,
+   "winner": "team1",
+   "score": "2-1"
+  },
+  {
+   "match_id": 2400757,
+   "start_time": "2026-12-02T04:00:00Z",
+   "event": {
+    "id": 8302,
+    "name": "PGL Major Singapore 2026",
+    "is_major": true
+   },
+   "team1": {
+    "id": 12394,
+    "name": "BETBOOM"
+   },
+   "team2": {
+    "id": 7969,
+    "name": "Nemiga"
+   },
+   "status": "finished",
+   "stage": "Best of 3 (LAN) * Swiss round 1",
+   "best_of": 3,
+   "lan": true,
+   "p_team1": 0.5691,
+   "winner": "team2",
+   "score": "1-2"
+  },
+  {
+   "match_id": 2400759,
+   "start_time": "2026-12-02T07:15:00Z",
+   "event": {
+    "id": 8302,
+    "name": "PGL Major Singapore 2026",
+    "is_major": true
+   },
+   "team1": {
+    "id": 4494,
+    "name": "MOUZ"
+   },
+   "team2": {
+    "id": 13286,
+    "name": "FUT"
+   },
+   "status": "finished",
+   "stage": "Best of 3 (LAN) * Swiss round 1",
+   "best_of": 3,
+   "lan": true,
+   "p_team1": 0.6701,
+   "winner": "team2",
+   "score": "0-2"
+  },
+  {
+   "match_id": 2400758,
+   "start_time": "2026-12-02T07:20:00Z",
+   "event": {
+    "id": 8302,
+    "name": "PGL Major Singapore 2026",
+    "is_major": true
+   },
+   "team1": {
+    "id": 7020,
+    "name": "Spirit"
+   },
+   "team2": {
+    "id": 6665,
+    "name": "Astralis"
+   },
+   "status": "finished",
+   "stage": "Best of 3 (LAN) * Swiss round 1",
+   "best_of": 3,
+   "lan": true,
+   "p_team1": 0.7414,
+   "winner": "team1",
+   "score": "2-0"
+  },
+  {
+   "match_id": 2400761,
+   "start_time": "2026-12-02T09:25:00Z",
+   "event": {
+    "id": 8302,
+    "name": "PGL Major Singapore 2026",
+    "is_major": true
+   },
+   "team1": {
+    "id": 12468,
+    "name": "Legacy"
+   },
+   "team2": {
+    "id": 4608,
+    "name": "Natus Vincere"
+   },
+   "status": "finished",
+   "stage": "Best of 3 (LAN) * Swiss round 1",
+   "best_of": 3,
+   "lan": true,
+   "p_team1": 0.274,
+   "winner": "team2",
+   "score": "0-2"
+  },
+  {
+   "match_id": 2400760,
+   "start_time": "2026-12-02T09:30:00Z",
+   "event": {
+    "id": 8302,
+    "name": "PGL Major Singapore 2026",
+    "is_major": true
+   },
+   "team1": {
+    "id": 9565,
+    "name": "Vitality"
+   },
+   "team2": {
+    "id": 5995,
+    "name": "G2"
+   },
+   "status": "finished",
+   "stage": "Best of 3 (LAN) * Swiss round 1",
+   "best_of": 3,
+   "lan": true,
+   "p_team1": 0.7565,
+   "winner": "team2",
+   "score": "1-2"
+  },
+  {
+   "match_id": 2400763,
+   "start_time": "2026-12-02T11:40:00Z",
+   "event": {
+    "id": 8302,
+    "name": "PGL Major Singapore 2026",
+    "is_major": true
+   },
+   "team1": {
+    "id": 11861,
+    "name": "Aurora"
+   },
+   "team2": {
+    "id": 10621,
+    "name": "1win"
+   },
+   "status": "finished",
+   "stage": "Best of 3 (LAN) * Swiss round 1",
+   "best_of": 3,
+   "lan": true,
+   "p_team1": 0.5378,
+   "winner": "team2",
+   "score": "0-2"
+  },
+  {
+   "match_id": 2400762,
+   "start_time": "2026-12-02T13:00:00Z",
+   "event": {
+    "id": 8302,
+    "name": "PGL Major Singapore 2026",
+    "is_major": true
+   },
+   "team1": {
+    "id": 8297,
+    "name": "FURIA"
+   },
+   "team2": {
+    "id": 4411,
+    "name": "Ninjas in Pyjamas"
+   },
+   "status": "finished",
+   "stage": "Best of 3 (LAN) * Swiss round 1",
+   "best_of": 3,
+   "lan": true,
+   "p_team1": 0.8036,
+   "winner": "team1",
+   "score": "2-0"
+  },
+  {
+   "match_id": 2400764,
+   "start_time": "2026-12-03T04:00:00Z",
+   "event": {
+    "id": 8302,
+    "name": "PGL Major Singapore 2026",
+    "is_major": true
+   },
+   "team1": {
+    "id": 7020,
+    "name": "Spirit"
+   },
+   "team2": {
+    "id": 7969,
+    "name": "Nemiga"
+   },
+   "status": "finished",
+   "stage": "Best of 3 (LAN) * Swiss round 2 (teams with a 1-0 record)",
+   "best_of": 3,
+   "lan": true,
+   "p_team1": 0.6764108927487945,
+   "winner": "team1",
+   "score": "2-0"
+  },
+  {
+   "match_id": 2400765,
+   "start_time": "2026-12-03T04:00:00Z",
+   "event": {
+    "id": 8302,
+    "name": "PGL Major Singapore 2026",
+    "is_major": true
+   },
+   "team1": {
+    "id": 4494,
+    "name": "MOUZ"
+   },
+   "team2": {
+    "id": 8474,
+    "name": "100 Thieves"
+   },
+   "status": "finished",
+   "stage": "Best of 3 (LAN) * Swiss round 2 (teams with a 0-1 record)",
+   "best_of": 3,
+   "lan": true,
+   "p_team1": 0.8146787381912564,
+   "winner": "team1",
+   "score": "2-1"
+  },
+  {
+   "match_id": 2400766,
+   "start_time": "2026-12-03T06:30:00Z",
+   "event": {
+    "id": 8302,
+    "name": "PGL Major Singapore 2026",
+    "is_major": true
+   },
+   "team1": {
+    "id": 13286,
+    "name": "FUT"
+   },
+   "team2": {
+    "id": 5995,
+    "name": "G2"
+   },
+   "status": "finished",
+   "stage": "Best of 3 (LAN) * Swiss round 2 (teams with a 1-0 record)",
+   "best_of": 3,
+   "lan": true,
+   "p_team1": 0.6203089121861006,
+   "winner": "team1",
+   "score": "2-0"
+  },
+  {
+   "match_id": 2400767,
+   "start_time": "2026-12-03T07:10:00Z",
+   "event": {
+    "id": 8302,
+    "name": "PGL Major Singapore 2026",
+    "is_major": true
+   },
+   "team1": {
+    "id": 12394,
+    "name": "BETBOOM"
+   },
+   "team2": {
+    "id": 12468,
+    "name": "Legacy"
+   },
+   "status": "finished",
+   "stage": "Best of 3 (LAN) * Swiss round 2 (teams with a 0-1 record)",
+   "best_of": 3,
+   "lan": true,
+   "p_team1": 0.6084139977221871,
+   "winner": "team2",
+   "score": "1-2"
+  },
+  {
+   "match_id": 2400768,
+   "start_time": "2026-12-03T08:35:00Z",
+   "event": {
+    "id": 8302,
+    "name": "PGL Major Singapore 2026",
+    "is_major": true
+   },
+   "team1": {
+    "id": 11283,
+    "name": "Falcons"
+   },
+   "team2": {
+    "id": 10621,
+    "name": "1win"
+   },
+   "status": "finished",
+   "stage": "Best of 3 (LAN) * Swiss round 2 (teams with a 1-0 record)",
+   "best_of": 3,
+   "lan": true,
+   "p_team1": 0.6469642828998234,
+   "winner": "team2",
+   "score": "0-2"
+  },
+  {
+   "match_id": 2400769,
+   "start_time": "2026-12-03T10:45:00Z",
+   "event": {
+    "id": 8302,
+    "name": "PGL Major Singapore 2026",
+    "is_major": true
+   },
+   "team1": {
+    "id": 9565,
+    "name": "Vitality"
+   },
+   "team2": {
+    "id": 6665,
+    "name": "Astralis"
+   },
+   "status": "finished",
+   "stage": "Best of 3 (LAN) * Swiss round 2 (teams with a 0-1 record)",
+   "best_of": 3,
+   "lan": true,
+   "p_team1": 0.7928591670392052,
+   "winner": "team1",
+   "score": "2-0"
+  },
+  {
+   "match_id": 2400770,
+   "start_time": "2026-12-03T11:25:00Z",
+   "event": {
+    "id": 8302,
+    "name": "PGL Major Singapore 2026",
+    "is_major": true
+   },
+   "team1": {
+    "id": 8297,
+    "name": "FURIA"
+   },
+   "team2": {
+    "id": 4608,
+    "name": "Natus Vincere"
+   },
+   "status": "finished",
+   "stage": "Best of 3 (LAN) * Swiss round 2 (teams with a 1-0 record)",
+   "best_of": 3,
+   "lan": true,
+   "p_team1": 0.5547512904645278,
+   "winner": "team1",
+   "score": "2-1"
+  },
+  {
+   "match_id": 2400771,
+   "start_time": "2026-12-03T13:35:00Z",
+   "event": {
+    "id": 8302,
+    "name": "PGL Major Singapore 2026",
+    "is_major": true
+   },
+   "team1": {
+    "id": 11861,
+    "name": "Aurora"
+   },
+   "team2": {
+    "id": 4411,
+    "name": "Ninjas in Pyjamas"
+   },
+   "status": "finished",
+   "stage": "Best of 3 (LAN) * Swiss round 2 (teams with a 0-1 record)",
+   "best_of": 3,
+   "lan": true,
+   "p_team1": 0.6035584217456655,
+   "winner": "team2",
+   "score": "1-2"
+  }
+ ],
+ "events": [
+  {
+   "id": 8302,
+   "name": "PGL Major Singapore 2026",
+   "is_major": true,
+   "start_date": "2026-12-02",
+   "end_date": "2026-12-13"
   }
  ]
 }
