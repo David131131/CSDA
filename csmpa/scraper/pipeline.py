@@ -9,6 +9,13 @@ events are classified in two passes:
      S_TIER_MIN_TOP10 distinct teams ranked HLTV top 10 at match time took part.
 
 Non-S-tier candidates are still kept: their matches help the ratings and form features.
+
+Coverage. Events scraped by the rules above have coverage 'core'. A wider second ring
+('extended': A-tier and second-tier events) adds every other event with a prize pool of
+at least A_TIER_MIN_PRIZE: international LANs below $250,000, regional LANs and online
+events. Extended events are stored but left out of the model's tables unless they are
+asked for (see csmpa.features.build.load_tables), so collecting them does not change
+the published forecasts until they have been evaluated.
 """
 
 from __future__ import annotations
@@ -28,14 +35,40 @@ log = logging.getLogger(__name__)
 
 S_TIER_MIN_PRIZE = 250_000
 S_TIER_MIN_TOP10 = 4
+A_TIER_MIN_PRIZE = 100_000
+
+# HLTV archive queries per coverage ring: (eventType, extra query string).
+ARCHIVE_QUERIES = {
+    "core": [("MAJOR", ""), ("INTLLAN", f"&prizeMin={S_TIER_MIN_PRIZE}&prizeMax=10000000")],
+    "extended": [
+        ("INTLLAN", f"&prizeMin={A_TIER_MIN_PRIZE}&prizeMax={S_TIER_MIN_PRIZE - 1}"),
+        ("REGIONALLAN", f"&prizeMin={A_TIER_MIN_PRIZE}&prizeMax=10000000"),
+        ("ONLINE", f"&prizeMin={A_TIER_MIN_PRIZE}&prizeMax=10000000"),
+    ],
+}
 
 
 def is_major(event: dict) -> bool:
     return event.get("event_type") == "MAJOR" or "major" in (event.get("name") or "").lower()
 
 
+def is_online(event: dict) -> bool:
+    return event.get("event_type") == "ONLINE" or "online" in (event.get("location") or "").lower()
+
+
+def coverage(event: dict) -> str | None:
+    """'core' (the original S-tier candidates), 'extended' (A-tier and below), or None (not scraped)."""
+    prize = event.get("prize_usd") or 0
+    if is_major(event) or (prize >= S_TIER_MIN_PRIZE and not is_online(event)
+                           and event.get("event_type") not in ("REGIONALLAN", "LOCALLAN")):
+        return "core"
+    if prize >= A_TIER_MIN_PRIZE:
+        return "extended"
+    return None
+
+
 def is_candidate(event: dict) -> bool:
-    return is_major(event) or (event.get("prize_usd") or 0) >= S_TIER_MIN_PRIZE
+    return coverage(event) is not None
 
 
 def classify_events(con: sqlite3.Connection) -> None:
@@ -48,6 +81,7 @@ def classify_events(con: sqlite3.Connection) -> None:
                 SELECT team2_id FROM matches WHERE event_id = events.event_id AND team2_hltv_rank <= 10))""")
     con.execute(
         """UPDATE events SET is_s_tier = CASE
+               WHEN COALESCE(coverage, 'core') != 'core' THEN 0  -- extended events are never prediction targets
                WHEN event_type = 'MAJOR' OR LOWER(name) LIKE '%major%' THEN 1
                WHEN COALESCE(prize_usd, 0) >= ? AND top10_teams >= ? THEN 1
                ELSE 0 END""",
@@ -56,7 +90,20 @@ def classify_events(con: sqlite3.Connection) -> None:
     con.commit()
 
 
-def scrape_events(client: HltvClient, con: sqlite3.Connection, since: str, until: str | None = None) -> int:
+def _save_event(con: sqlite3.Connection, ev: dict) -> None:
+    """Upsert an event row, keeping scrape state, tier flags and an existing coverage label."""
+    existing = con.execute("SELECT results_scraped_at, is_s_tier, top10_teams, coverage FROM events WHERE event_id=?",
+                           (ev["event_id"],)).fetchone()
+    for col in ("results_scraped_at", "is_s_tier", "top10_teams"):
+        ev[col] = existing[col] if existing else None
+    # Coverage is decided once, when an event is first seen, so later prize edits on HLTV
+    # cannot silently move an event in or out of the model's data.
+    ev["coverage"] = (existing["coverage"] if existing and existing["coverage"] else None) or coverage(ev)
+    db.upsert(con, "events", ev)
+
+
+def scrape_events(client: HltvClient, con: sqlite3.Connection, since: str, until: str | None = None,
+                  rings: tuple[str, ...] = ("core",)) -> int:
     """Fill the events table from the HLTV archive, one calendar year at a time."""
     start = dt.date.fromisoformat(since)
     end = dt.date.fromisoformat(until) if until else dt.date.today()
@@ -64,16 +111,14 @@ def scrape_events(client: HltvClient, con: sqlite3.Connection, since: str, until
     for year in range(start.year, end.year + 1):
         y0 = max(start, dt.date(year, 1, 1))
         y1 = min(end, dt.date(year, 12, 31))
-        for event_type, extra in (("MAJOR", ""), ("INTLLAN", f"&prizeMin={S_TIER_MIN_PRIZE}&prizeMax=10000000")):
+        for event_type, extra in [q for ring in rings for q in ARCHIVE_QUERIES[ring]]:
             offset = 0
             while True:
                 path = f"/events/archive?startDate={y0}&endDate={y1}&eventType={event_type}{extra}&offset={offset}"
                 rows = parse.parse_events_archive(client.get(path, use_cache=y1 < dt.date.today()), event_type)
                 for ev in rows:
-                    existing = con.execute("SELECT results_scraped_at, is_s_tier, top10_teams FROM events WHERE event_id=?", (ev["event_id"],)).fetchone()
-                    for col in ("results_scraped_at", "is_s_tier", "top10_teams"):
-                        ev[col] = existing[col] if existing else None
-                    db.upsert(con, "events", ev)
+                    if coverage(ev) in rings:
+                        _save_event(con, ev)
                 found += len(rows)
                 con.commit()
                 if len(rows) < 50:
@@ -180,12 +225,13 @@ def update_upcoming(client: HltvClient, con: sqlite3.Connection) -> list[int]:
     """
     upcoming = parse.parse_upcoming_matches(client.get("/matches", use_cache=False))
 
-    candidates = {r["event_id"]: is_candidate(dict(r)) for r in con.execute("SELECT event_id, name, event_type, prize_usd FROM events")}
+    candidates = {r["event_id"]: r["coverage"] is not None
+                  for r in con.execute("SELECT event_id, coverage FROM events")}
     for event_id in {m["event_id"] for m in upcoming if m["event_id"]} - set(candidates):
         ev = parse.parse_event_page(client.get(f"/events/{event_id}/x", use_cache=False), event_id)
         candidates[event_id] = is_candidate(ev)
         if candidates[event_id]:
-            db.upsert(con, "events", ev)
+            _save_event(con, ev)
     con.commit()
 
     for m in upcoming:
