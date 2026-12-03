@@ -5,17 +5,17 @@
 
 CSMPA predicts **Counter-Strike 2** matches at Majors and top international LANs using public HLTV data. The site publishes pre-match win probabilities, explains the model, and keeps a record of its predictions.
 
-**[Open the match desk](https://david131131.github.io/CSMPA/)** · **[Try Major Pick’Em](https://david131131.github.io/CSMPA/?view=pickem)** · [简体中文](https://david131131.github.io/CSMPA/?lang=zh-CN)
+**[Open the match desk](https://csmpa.cn/)** · **[Try Major Pick’Em](https://csmpa.cn/?view=pickem)** · [简体中文](https://csmpa.cn/?lang=zh-CN)
 
 ## Explore the site
 
 | View | What you can do |
 | --- | --- |
-| [Upcoming matches](https://david131131.github.io/CSMPA/) | Compare series win probabilities, likely maps, and lineups. |
-| [Major Pick’Em](https://david131131.github.io/CSMPA/?view=pickem) | Drag teams into your own picks and see the estimated chance of **five or more correct picks** as soon as you drop a team. Export or import a draft for the same stage. |
-| [Track record](https://david131131.github.io/CSMPA/?view=record) | Filter results by event, team, or prediction source. Find published pre-match forecasts and historical backtests. |
-| [Team rankings](https://david131131.github.io/CSMPA/?view=teams) | Compare team Elo histories, recent map performance, and player lineups. |
-| [Model](https://david131131.github.io/CSMPA/?view=model) and [Analysis](https://david131131.github.io/CSMPA/?view=analysis) | Compare against Elo and HLTV rank baselines. Explore calibration, map trends, and month-by-month results. |
+| [Upcoming matches](https://csmpa.cn/) | Compare series win probabilities, likely maps, and lineups. |
+| [Major Pick’Em](https://csmpa.cn/?view=pickem) | Drag teams into your own picks and see the estimated chance of **five or more correct picks** as soon as you drop a team. Export or import a draft for the same stage. |
+| [Track record](https://csmpa.cn/?view=record) | Filter results by event, team, or prediction source. Find published pre-match forecasts and historical backtests. |
+| [Team rankings](https://csmpa.cn/?view=teams) | Compare team Elo histories, recent map performance, and player lineups. |
+| [Model](https://csmpa.cn/?view=model) and [Analysis](https://csmpa.cn/?view=analysis) | Compare against Elo and HLTV rank baselines. Explore calibration, map trends, and month-by-month results. |
 
 ## How the predictions work
 
@@ -36,7 +36,7 @@ The pipeline collects Majors and international LANs with a prize pool of at leas
 - **Schedule and context.** Tournament form, experience, rest days, recent maps played, and recorded stand-ins.
 - **Map selection.** Ban and pick habits from the previous 180 days and the recently observed seven-map pool. The map model also accounts for which team picked each map.
 
-For the current benchmark and fuller methodology, see the [Model page](https://david131131.github.io/CSMPA/?view=model) and the [analysis charts](https://david131131.github.io/CSMPA/?view=analysis).
+For the current benchmark and fuller methodology, see the [Model page](https://csmpa.cn/?view=model) and the [analysis charts](https://csmpa.cn/?view=analysis).
 
 </details>
 
