@@ -19,9 +19,10 @@ export function t(message, values = {}) {
   );
 }
 
-export function viewLink(view) {
+export function viewLink(view, values = {}) {
   const params = new URLSearchParams();
   if (view !== "upcoming") params.set("view", view);
+  for (const [key, value] of Object.entries(values)) params.set(key, value);
   if (requested !== null) params.set("lang", isChinese ? "zh-CN" : "en");
   return params.size ? "?" + params : "./";
 }

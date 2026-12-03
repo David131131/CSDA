@@ -13,7 +13,7 @@ test.beforeEach(async ({ page }) => {
     route.fulfill({ status: 404 }),
   );
 });
-test("home shows local time, mock provenance, groups and factors", async ({
+test("home shows local time, match links and summary probabilities", async ({
   page,
 }) => {
   await page.goto("./");
@@ -23,7 +23,9 @@ test("home shows local time, mock provenance, groups and factors", async ({
   await expect(page.locator(".match")).toHaveCount(3);
   await expect(page.locator(".day")).toHaveCount(2);
   await expect(page.locator(".featured time")).toHaveText("4:00 AM");
-  await expect(page.locator(".featured .factors li")).toHaveCount(3);
+  await expect(page.getByRole("link", { name: /View details for/ })).toHaveCount(3);
+  await expect(page.getByText("Prediction factors", { exact: true })).toHaveCount(0);
+  await expect(page.getByText("Player lineups", { exact: true })).toHaveCount(0);
   await expect(page.locator("#feed-status")).toContainText("Sample data");
   await expect(page.locator(".featured .prob")).toContainText("56%");
 });
@@ -159,21 +161,35 @@ for (const chart of ["bar", "line", "scatter", "heatmap"]) {
   );
 }
 
-test("schedule day selection and comparison preserve the featured match", async ({
-  page,
-}) => {
+test("schedule filter opens a fixture's own detail page", async ({ page }) => {
   await page.goto("./");
   const filter = page.getByRole("combobox", { name: "Filter schedule by day" });
   await filter.selectOption({ index: 2 });
   await expect(page.locator(".day:visible")).toHaveCount(1);
   await expect(page.locator(".fixture:visible")).toHaveCount(1);
-  await page.getByText("Compare team ratings").click();
-  await expect(
-    page.getByRole("table", { name: "Pre-match team ratings" }),
-  ).toContainText("1712");
-  await filter.selectOption("");
+  await page.getByRole("link", { name: "View details for G2 vs FaZe" }).click();
+  await expect(page).toHaveURL(/view=match&id=2401236/);
+  await expect(page.getByRole("heading", { name: "G2 vs FaZe" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Map forecast" })).toBeVisible();
+  await page.getByRole("link", { name: "Back to schedule" }).click();
+  await expect(page.getByRole("heading", { name: "Upcoming matches" })).toBeVisible();
   await expect(page.locator(".day:visible")).toHaveCount(2);
 });
+
+test("a direct match link opens archived odds and final score when the match is over", async ({ page }) => {
+  await page.goto("?view=match&id=2383844");
+  await expect(page.getByRole("heading", { name: "Spirit vs MOUZ" })).toBeVisible();
+  await expect(page.locator(".detail-result")).toContainText("1-2");
+  await expect(page.locator(".detail-result")).toContainText("MOUZ won");
+  await expect(page.locator(".detail-summary .prob")).toContainText("54%");
+  await expect(page.getByRole("link", { name: "Match on HLTV" })).toHaveAttribute(
+    "href", "https://www.hltv.org/matches/2383844/x",
+  );
+  await page.goto("?view=match&id=1111111");
+  await expect(page.getByText("This match is unavailable in the current schedule and track record.")).toBeVisible();
+  await expect(page.getByRole("link", { name: "Back to schedule" })).toBeVisible();
+});
+
 test("history pagination resets when the filters change", async ({ page }) => {
   await page.goto("?view=record");
   await expect(page.locator("#results tbody tr")).toHaveCount(12);
@@ -204,10 +220,11 @@ test("phone schedule and results remain readable without a side scroll", async (
 }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto("./");
-  const factors = page.locator(".featured .insight");
-  await expect(factors).not.toHaveAttribute("open", "");
-  await factors.locator("summary").click();
-  await expect(factors.locator("li").first()).toBeVisible();
+  await expect(page.locator(".featured .cover")).toBeVisible();
+  await page.getByRole("link", { name: "View details for Spirit vs MOUZ" }).click();
+  await expect(page.locator("#prediction-factors li").first()).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Spirit vs MOUZ" })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
   await page.goto("?view=record");
   const first = page.locator("#results tbody tr").first();
   await expect(first).toHaveCSS("display", "grid");
@@ -251,13 +268,11 @@ test("CSMPA handoff fields render map odds, stars, live and veto scores", async 
 }) => {
   await page.goto("./");
   await expect(page).toHaveTitle(/CSMPA/);
-  const match = page.locator(".featured");
-  await match.locator("summary").filter({ hasText: "Map forecast" }).click();
-  await expect(match.locator(".map-list li").nth(1)).toContainText("MOUZ 56%");
-  await match.locator("summary").filter({ hasText: "Player lineups" }).click();
-  await expect(
-    match.locator(".roster").first().locator("li").first(),
-  ).toContainText("donk Star");
+  await page.getByRole("link", { name: "View details for Spirit vs MOUZ" }).click();
+  await expect(page.locator(".map-list li").nth(1)).toContainText("MOUZ 56%");
+  await expect(page.locator(".roster").first().locator("li").first()).toContainText("donk Star");
+  await expect(page.getByRole("table", { name: "Pre-match team ratings" })).toContainText("1712");
+  await expect(page.locator("#prediction-factors li")).toHaveCount(3);
   await page.goto("?view=model");
   await expect(
     page.getByRole("table", { name: "Map veto accuracy by format" }),
@@ -281,10 +296,9 @@ test("legacy exports can omit maps, players and veto metrics", async ({
     r.fulfill({ json: upcoming }),
   );
   await page.goto("./");
-  const match = page.locator(".featured");
-  await match.locator("summary").filter({ hasText: "Map forecast" }).click();
+  await page.getByRole("link", { name: "View details for Spirit vs MOUZ" }).click();
   await expect(
-    match.getByText("Not enough veto history for a forecast."),
+    page.getByText("Not enough veto history for a forecast."),
   ).toBeVisible();
   const metrics = await fixture("metrics");
   metrics.veto = null;

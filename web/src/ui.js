@@ -12,6 +12,8 @@ import sun from "lucide/icons/sun.svg?raw";
 import moon from "lucide/icons/moon.svg?raw";
 import menu from "lucide/icons/menu.svg?raw";
 import down from "lucide/icons/chevron-down.svg?raw";
+import right from "lucide/icons/arrow-right.svg?raw";
+import left from "lucide/icons/arrow-left.svg?raw";
 import layers from "lucide/icons/layers.svg?raw";
 
 import signal from "lucide/icons/radio.svg?raw";
@@ -37,6 +39,8 @@ const icons = {
   moon,
   menu,
   down,
+  right,
+  left,
   layers,
 };
 export const icon = (key) =>
