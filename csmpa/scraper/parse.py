@@ -303,18 +303,24 @@ def _parse_stats_table(table: Tag, match_id: int, mapstats_id: int | None) -> li
 # --------------------------------------------------------------------------- upcoming
 
 
-def parse_upcoming_matches(html: str) -> list[dict]:
-    """Upcoming (not live) matches on /matches, with both teams known."""
-    out = []
+def parse_upcoming_matches(html: str, *, include_live: bool = False) -> list[dict]:
+    """Matches on /matches with both teams known, optionally including live matches."""
+    out, seen = [], set()
     for w in _soup(html).select(".match-wrapper"):
-        if w.get("live") == "true" or not w.get("team1") or not w.get("team2"):
+        live = w.get("live") == "true"
+        mid = w.get("data-match-id")
+        if (live and not include_live) or not (mid and w.get("team1") and w.get("team2")) or mid in seen:
             continue
         link = w.select_one("a[href^='/matches/']")
+        if not link:
+            continue
+        seen.add(mid)
         meta = [_text(m) for m in w.select(".match-meta")]
         bo = next((int(m[2:]) for m in meta if re.fullmatch(r"bo\d", m)), None)
         out.append(
             {
-                "match_id": int(w["data-match-id"]),
+                "match_id": int(mid),
+                "live": live,
                 "event_id": int(w["data-event-id"]) if w.get("data-event-id") else None,
                 "team1_id": int(w["team1"]),
                 "team2_id": int(w["team2"]),

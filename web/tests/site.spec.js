@@ -18,17 +18,61 @@ test("home shows local time, match links and summary probabilities", async ({
 }) => {
   await page.goto("./");
   await expect(
-    page.getByRole("heading", { name: "Upcoming matches" }),
+    page.getByRole("heading", { name: "Schedule", exact: true }),
   ).toBeVisible();
   await expect(page.locator(".match")).toHaveCount(3);
   await expect(page.locator(".day")).toHaveCount(2);
-  await expect(page.locator(".featured time")).toHaveText("4:00 AM");
-  await expect(page.getByRole("link", { name: /View details for/ })).toHaveCount(3);
+  await expect(page.getByRole("heading", { name: "Singapore Major 2026" })).toBeVisible();
+  await expect(page.locator(".event-banner")).not.toContainText("Spirit");
+  await expect(page.locator(".fixture:visible")).toHaveCount(2);
+  await expect(page.locator(".fixture:visible time").first()).toHaveText("4:00 AM");
+  await expect(page.getByRole("link", { name: /View details for/ })).toHaveCount(2);
   await expect(page.getByText("Prediction factors", { exact: true })).toHaveCount(0);
   await expect(page.getByText("Player lineups", { exact: true })).toHaveCount(0);
   await expect(page.locator("#feed-status")).toContainText("Sample data");
-  await expect(page.locator(".featured .prob")).toContainText("56%");
+  await expect(page.locator(".fixture:visible .prob").first()).toContainText("56%");
 });
+test("today includes results and next matches on the local date, with equal detail links", async ({ page }) => {
+  await page.clock.setFixedTime(new Date("2026-12-03T20:00:00Z"));
+  const feed = await fixture("upcoming");
+  const [first, second, third] = feed.matches;
+  first.start_time = "2026-12-04T00:00:00Z"; // still December 3 in New York
+  feed.matches = [first, { ...third, start_time: "2026-12-04T13:00:00Z" }];
+  feed.schedule = [
+    { ...second, match_id: 5000, start_time: "2026-12-03T12:00:00Z", status: "finished", winner: "team2", score: "1-2", p_team1: null },
+    { ...second, match_id: 5001, start_time: "2026-12-03T19:30:00Z", status: "live", p_team1: null },
+  ];
+  await page.route("**/data/upcoming.json", route => route.fulfill({ json: feed }));
+  await page.goto("./");
+  await expect(page.getByRole("heading", { name: "Today’s matches" })).toBeVisible();
+  await expect(page.locator(".fixture:visible")).toHaveCount(3);
+  await expect(page.locator(".fixture:visible").first()).toContainText("1 – 2");
+  await expect(page.locator(".fixture:visible").nth(1)).toContainText("In progress");
+  await expect(page.locator(".fixture:visible").nth(2)).toContainText("7:00 PM");
+
+  const date = page.getByRole("combobox", { name: "Filter schedule by day" });
+  await date.selectOption("");
+  await expect(page.locator(".fixture:visible")).toHaveCount(4);
+  await page.getByRole("link", { name: "View today’s matches" }).click();
+  await expect(page.locator(".fixture:visible")).toHaveCount(3);
+  await page.locator(".fixture:visible a").first().click();
+  await expect(page).toHaveURL(/view=match&id=5000/);
+  await expect(page.locator(".detail-result")).toContainText("1-2");
+});
+
+test("an active event remains featured on a day with no matches", async ({ page }) => {
+  await page.clock.setFixedTime(new Date("2026-12-08T17:00:00Z"));
+  await page.route("**/data/upcoming.json", route => route.fulfill({
+    json: { generated_at: "2026-12-08T16:00:00Z", matches: [], schedule: [], events: [
+      { id: 8302, name: "PGL Major Singapore 2026", is_major: true, start_date: "2026-12-02", end_date: "2026-12-13" },
+    ] },
+  }));
+  await page.goto("./?lang=zh-CN");
+  await expect(page.getByRole("heading", { name: "2026 新加坡 Major" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "今日比赛" })).toBeVisible();
+  await expect(page.locator(".fixture:visible")).toHaveCount(0);
+});
+
 test("history filters compose and chart data is accessible", async ({
   page,
 }) => {
@@ -172,8 +216,9 @@ test("schedule filter opens a fixture's own detail page", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "G2 vs FaZe" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Map forecast" })).toBeVisible();
   await page.getByRole("link", { name: "Back to schedule" }).click();
-  await expect(page.getByRole("heading", { name: "Upcoming matches" })).toBeVisible();
-  await expect(page.locator(".day:visible")).toHaveCount(2);
+  await expect(page.getByRole("heading", { name: "Schedule", exact: true })).toBeVisible();
+  await expect(page.locator(".day:visible")).toHaveCount(1);
+  await expect(page.locator(".fixture:visible")).toHaveCount(2);
 });
 
 test("a direct match link opens archived odds and final score when the match is over", async ({ page }) => {
@@ -221,7 +266,8 @@ test("phone schedule and results remain readable without a side scroll", async (
 }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto("./");
-  await expect(page.locator(".featured .cover")).toBeVisible();
+  await expect(page.locator(".event-banner")).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
   await page.getByRole("link", { name: "View details for Spirit vs MOUZ" }).click();
   await expect(page.locator("#prediction-factors li").first()).toBeVisible();
   await expect(page.getByRole("heading", { name: "Spirit vs MOUZ" })).toBeVisible();
@@ -313,6 +359,7 @@ test("CSMPA handoff fields render map odds, stars, live and veto scores", async 
 test("legacy exports can omit maps, players and veto metrics", async ({
   page,
 }) => {
+  await page.clock.setFixedTime(new Date("2026-12-02T06:00:00Z"));
   const upcoming = await fixture("upcoming");
   for (const m of upcoming.matches) {
     delete m.maps;

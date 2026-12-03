@@ -21,7 +21,7 @@ export function displayEvent(match) {
   }
   const title = t(explicit ? explicit[1] : name);
   return phase
-    ? { id: `${id}:${phase}`, name: `${title} · ${t(phase)}` }
+    ? { id: `${id}:${phase}`, name: `${title} · ${t(phase)}`, phase: t(phase) }
     : { id, name: title };
 }
 
@@ -45,7 +45,7 @@ export function probability(match, compact = false) {
   const p = match.p_team1;
   if (!Number.isFinite(p) || p < 0 || p > 1)
     return empty(t("Win probability pending."));
-  const label = t(match.winner ? "Pre-match win probability" : "Win probability");
+  const label = t(match.winner || (match.status && match.status !== "upcoming") ? "Pre-match win probability" : "Win probability");
   const name = (team) => compact ? "" : `<small>${e(team.name)}</small>`;
   return `<div class="probability"><div class="prob"><b>${pct(p)} ${name(match.team1)}</b><span>${label}</span><b>${name(match.team2)} ${pct(1 - p)}</b></div>
     <div class="meter" aria-hidden="true"><i style="width:${p * 100}%"></i></div></div>`;

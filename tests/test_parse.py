@@ -231,3 +231,15 @@ def test_incomplete_result_list_preserves_finished_matches_for_retry(tmp_path):
     result = scrape_event_results(Client(), con, 8038)
     assert result.added == 1 and not result.complete
     assert con.execute("SELECT winner_id FROM matches").fetchone()[0] == 7020
+
+
+def test_match_listing_can_include_live_without_duplicate_requests():
+    from csmpa.scraper.parse import parse_upcoming_matches
+
+    live = """<div class="match-wrapper" live="true" team1="1" team2="2" data-match-id="10">
+      <a href="/matches/10/red-v-blue">match</a></div>"""
+    scheduled = """<div class="match-wrapper" live="false" team1="1" team2="3" data-match-id="11">
+      <a href="/matches/11/red-v-green">match</a></div>"""
+    assert [m["match_id"] for m in parse_upcoming_matches(live + scheduled)] == [11]
+    listed = parse_upcoming_matches(live + scheduled + live, include_live=True)
+    assert [(m["match_id"], m["live"]) for m in listed] == [(10, True), (11, False)]
