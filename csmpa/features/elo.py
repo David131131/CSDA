@@ -51,6 +51,8 @@ class EloResult:
     pre_match_offsets: dict[int, tuple[dict[str, float], dict[str, float]]] = field(default_factory=dict)
     map_offsets: dict[int, dict[str, float]] = field(default_factory=dict)
     veto: dict[int, dict | None] = field(default_factory=dict)  # filled in by build_features
+    lineups: dict = field(default_factory=dict)
+    lineup_sources: dict = field(default_factory=dict)
     skill: object = None                                        # PlayerSkill, filled in by build_features
 
 

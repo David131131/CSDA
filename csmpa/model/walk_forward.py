@@ -4,11 +4,8 @@
 
 For every calendar month from --from on, the published model is retrained on all finished
 matches before the first day of that month and scored on that month's S-tier matches.
-This uses many more test matches than a single split, and every prediction is still made
-with information from the past only.
-
-Note: the model settings were tuned on 2025-05-24 to 2025-12-03, so months in that window
-are slightly optimistic. The script reports them separately.
+The historical cohorts were inspected during model selection. This is a development
+diagnostic. Independent scoring uses archived forecasts of the frozen revision.
 """
 
 from __future__ import annotations
@@ -23,16 +20,17 @@ import pandas as pd
 
 from csmpa.features.build import build_features, load_tables
 from csmpa.model.map_model import MapContext, fit_map_model, series_prob
+from csmpa.model.protocol import DEVELOPMENT_END
 from csmpa.model.train import MODEL_FEATURES, elo_prob, fit_tuned, rank_pick
 
 DAY = 86400
-TUNING_WINDOW = ("2025-05-24", "2025-12-03")
+
 
 
 def walk_forward(feats: pd.DataFrame, start_month: str, warmup_days: int = 60, ctx=None) -> pd.DataFrame:
     """With `ctx` (MapContext), p_model is the published ensemble of the match and map models;
     p_match and p_map hold its two halves."""
-    done = feats[feats.y.notna()].copy()
+    done = feats[feats.y.notna() & (feats.ts < DEVELOPMENT_END)].copy()
     done["y"] = done.y.astype(int)
     done["month"] = pd.to_datetime(done.ts, unit="s").dt.strftime("%Y-%m")
     first = done.ts.min() + warmup_days * DAY
@@ -102,12 +100,16 @@ def chart(df: pd.DataFrame) -> dict:
             pts[k].append({"month": month, "accuracy": round(float(_acc(y, g[f"p_{k}"].to_numpy()).mean()), 3), "n": len(g)})
     names = {"model": "Model", "elo": "Elo", "rank": "Higher HLTV rank"}
     return {"id": "walk-forward", "title": "Month by month: model vs baselines",
-            "description": f"Walk-forward backtest over {s['n']} S-tier matches: before each month the model is retrained "
+            "description": f"Development replay over {s['n']} S-tier matches: before each month the model is retrained "
                            f"on everything played earlier, then predicts that month's matches. Overall: model "
                            f"{pct(acc['model'][0])}, Elo {pct(acc['elo'][0])}, higher HLTV rank {pct(acc['rank'][0])}. "
                            f"The model's edge over the ranking is {gap[0] * 100:+.1f} points (95% interval "
-                           f"{gap[1] * 100:+.1f} to {gap[2] * 100:+.1f}), so it is not yet clearly better than the "
-                           f"simple baselines. Single months are noisy; months with fewer than 15 matches are hidden.",
+                           f"{gap[1] * 100:+.1f} to {gap[2] * 100:+.1f}). These matches informed model design. "
+                           "Months with fewer than 15 matches are hidden.",
+            "description_zh": f"开发期逐月回测共 {s['n']} 场 S 级比赛。每月开始前用此前比赛重新训练。"
+                              f"总体准确率为模型 {pct(acc['model'][0])}、Elo {pct(acc['elo'][0])}、排名基线 {pct(acc['rank'][0])}。"
+                              f"模型与排名的差值为 {gap[0]*100:+.1f} 个百分点，95% 区间为 {gap[1]*100:+.1f} 至 {gap[2]*100:+.1f}。"
+                              "这些比赛参与过模型设计。图中仅显示至少有 15 场比赛的月份。",
             "chart": "line", "x": {"label": "Month", "field": "month"},
             "y": {"label": "Accuracy", "field": "accuracy", "format": "percent"},
             "series": [{"name": names[k], "points": v} for k, v in pts.items()]}
@@ -122,11 +124,8 @@ def main() -> None:
     tables = load_tables(sqlite3.connect(args.db))
     feats, elo = build_features(tables)
     df = walk_forward(feats, args.start, ctx=MapContext(tables, feats, elo))
-    lo, hi = TUNING_WINDOW
-    in_tuning = (df.month >= lo[:7]) & (df.month <= hi[:7])
-    report = {"all": summarize(df), "outside_tuning_window": summarize(df[~in_tuning])}
-    print(json.dumps(report, indent=1))
-    if args.out:
+    print(json.dumps({"development_replay": summarize(df) if len(df) else None}, indent=1))
+    if args.out and len(df):
         Path(args.out, "walk-forward.json").write_text(json.dumps(chart(df), indent=1))
 
 

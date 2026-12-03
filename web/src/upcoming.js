@@ -86,7 +86,7 @@ function scouting(match) {
     .join("");
   return `<div class="scouting"><details><summary><span><b>${t("Map forecast")}</b><small>${previews || t("Veto history unavailable")}</small></span>${icon("down")}</summary>
     ${maps.length ? `<div class="scout-content"><div class="map-head"><span>${t("Map")}</span><span>${t("In series")}</span><span>${t("Map favorite")}</span></div><ul class="map-list">${mapRows}</ul></div>` : empty(t("Not enough veto history for a forecast."))}</details>
-    <details><summary><span><b>${t("Player lineups")}</b><small>${stars.length ? stars.map(e).join(" · ") : t("Awaiting lineups")}</small></span>${icon("down")}</summary><div class="scout-content"><p class="skill-note">${t("Opponent-adjusted player rating · 1.00 is average.")}</p><div class="rosters">${lineup(match.team1)}${lineup(match.team2)}</div></div></details></div>`;
+    <details><summary><span><b>${t("Player lineups")}</b><small>${stars.length ? stars.map(e).join(" · ") : t("Awaiting lineups")}</small></span>${icon("down")}</summary><div class="scout-content"><p class="skill-note">${t("Opponent-adjusted K/D form · 1.00 is neutral.")}</p><div class="rosters">${lineup(match.team1)}${lineup(match.team2)}</div></div></details></div>`;
 }
 function featuredMatch(m) {
   return `<article class="match featured">

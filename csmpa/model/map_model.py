@@ -26,7 +26,7 @@ from csmpa.features.veto import VetoModel
 from csmpa.model.train import SymmetricModel, make_logreg, recency_weights
 
 DAY = 86400
-MATCH_FEATURES = ["player_rating_diff", "depth_diff", "experience_diff", "event_form_diff", "load_7d_diff"]
+MATCH_FEATURES = ["player_form_diff", "depth_diff", "experience_diff", "event_form_diff", "load_7d_diff"]
 MAP_FEATURES = ["elo_diff", "map_offset_diff", "map_record_diff", "pick", *MATCH_FEATURES]
 MAP_MODEL = {"C": 0.05, "half_life_days": 180}
 
@@ -110,7 +110,8 @@ def series_prob(ctx: MapContext, model: SymmetricModel, match_id: int) -> tuple[
     lookup = dict(zip(grid, probs))
     off1, off2 = ctx.offsets.get(match_id, ({}, {}))
     sim = ctx.veto.simulate(int(f.team1_id), int(f.team2_id), ts, bo, f.team1_elo, f.team2_elo, off1, off2,
-                            seed=int(match_id), map_prob=lambda m, pick: lookup[(m, pick)])
+                            seed=int(match_id), map_prob=lambda m, pick: lookup[(m, pick)],
+                            event_id=f.event_id, is_major=f.is_major, stage=f.veto_stage)
     if sim is None:
         p = float(model.predict_proba(np.array([ctx.row(match_id, "", 0)], dtype=float))[0])
         return series_win_prob(p, bo), None

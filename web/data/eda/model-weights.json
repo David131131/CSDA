@@ -17,31 +17,31 @@
    "points": [
     {
      "feature": "Veto & map pool",
-     "weight": 0.355
+     "weight": 0.356
     },
     {
      "feature": "Supporting cast",
-     "weight": 0.267
+     "weight": 0.262
     },
     {
      "feature": "Player form",
-     "weight": 0.081
+     "weight": 0.048
     },
     {
      "feature": "Event form",
-     "weight": -0.034
-    },
-    {
-     "feature": "Experience",
-     "weight": -0.016
+     "weight": -0.025
     },
     {
      "feature": "Map strength",
-     "weight": -0.015
+     "weight": -0.024
+    },
+    {
+     "feature": "Experience",
+     "weight": -0.009
     },
     {
      "feature": "Maps last 7d",
-     "weight": -0.01
+     "weight": -0.004
     }
    ]
   }

@@ -8,5 +8,6 @@ export function lineup(team) {
         `<li><div><strong>${e(p.nick)}</strong> ${i === 0 ? `<span class="star-pick">${t("Star")}</span>` : ""}</div><div class="player-numbers"><b>${Number.isFinite(p.skill) ? p.skill.toFixed(2) : "—"}</b><small>${t("{count} maps", { count: e(p.maps ?? "—") })}</small></div></li>`,
     )
     .join("");
-  return `<section class="roster"><h4>${e(team.name)}</h4>${rows ? "<ul>" + rows + "</ul>" : empty(t("Lineup unavailable."))}</section>`;
+  const source = {reported: "Reported before start", last_match: "Last completed lineup", unknown: "Lineup unknown"}[team.lineup_source];
+  return `<section class="roster"><h4>${e(team.name)}</h4>${source ? `<p class="skill-note">${t(source)}</p>` : ""}${rows ? "<ul>" + rows + "</ul>" : empty(t("Lineup unavailable."))}</section>`;
 }

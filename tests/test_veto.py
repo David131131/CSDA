@@ -41,3 +41,39 @@ def test_veto_simulation_follows_habits():
 def test_veto_needs_history():
     vetoes, matches = _history()
     assert VetoModel(vetoes, matches).simulate(1, 2, 0, 3, 1500, 1500, {}, {}) is None
+
+
+def test_major_and_event_orders_respect_event_and_time():
+    # Singapore Stage 1 #2400601 and Stage 3 #2400756, relative to the first actor.
+    vetoes, matches = _history()
+    matches = matches.assign(event_id=7, best_of=3, status="finished", team1_id=1, team2_id=2)
+    vetoes.loc[vetoes.step == 5, "team_id"] = 2
+    vetoes.loc[vetoes.step == 6, "team_id"] = 1
+    model = VetoModel(vetoes, matches)
+    major_bo1 = model.order_for(1, 0, 99, True)
+    major_bo3 = model.order_for(3, 0, 99, True)
+    assert major_bo1 == [(actor, "removed") for actor in "AABBBA"]
+    assert major_bo3 == list(zip("ABABBA", ["removed", "removed", "picked", "picked", "removed", "removed"]))
+    assert list(model.order_for(3, 1, 7)) == major_bo3
+    assert model.order_for(3, 0, 7) != major_bo3  # the first game cannot supply its own order
+    assert model.order_for(3, DAY, 8) != major_bo3
+    assert list(model.order_for(3, DAY, 7, stage="playoffs")) != major_bo3
+    model.cfg.stage_orders[7, "playoffs", 3] = major_bo3
+    assert model.order_for(3, DAY, 7, stage="playoffs") == major_bo3
+
+
+@pytest.mark.parametrize("match_id,event_id,bo,actual", [
+    (2400601, 9303, 1, [(12774, "removed", "Ancient"), (12774, "removed", "Mirage"),
+                         (6248, "removed", "Anubis"), (6248, "removed", "Cache"),
+                         (6248, "removed", "Dust2"), (12774, "removed", "Nuke")]),
+    (2400756, 8302, 3, [(8474, "removed", "Anubis"), (11283, "removed", "Dust2"),
+                         (8474, "picked", "Cache"), (11283, "picked", "Mirage"),
+                         (11283, "removed", "Ancient"), (8474, "removed", "Inferno")]),
+])
+def test_singapore_observed_veto(match_id, event_id, bo, actual):
+    vetoes, matches = _history()
+    assert match_id not in set(matches.match_id)
+    model = VetoModel(vetoes, matches)
+    predicted = model.order_for(bo, 0, event_id, True, "swiss")
+    assert len({mp for _, _, mp in actual}) == 6
+    assert predicted == [("A" if team == actual[0][0] else "B", action) for team, action, _ in actual]

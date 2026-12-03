@@ -229,6 +229,24 @@ export async function model(root) {
   else if (response.status === 404)
     methodology = `<p>${t("CSMPA compares pre-match predictions against ranking and Elo baselines using a time-based test period. Accuracy measures correct picks. Log loss and Brier score measure the quality of the probabilities, with lower values indicating better predictions.")}</p>`;
   else throw new Error("Could not load the methodology.");
+  const trial = data.prospective;
+  const prospective = trial
+    ? panel(
+        t("Prospective evaluation"),
+        `<p>${e(trial.revision)} · ${t("Matches starting on or after {date} UTC", { date: e(trial.from) })}</p>` +
+          (trial.n
+            ? table(
+                [t("Model"), t("Matches"), t("Accuracy"), t("Log loss")],
+                [
+                  [t("Model"), trial.model],
+                  [t("Elo"), trial.elo],
+                  [t("Higher HLTV rank"), trial.rank],
+                ].map(([label, m]) => [label, e(m.n), rateCell(m.accuracy), metric(m.log_loss)]),
+                t("Prospective evaluation"),
+              )
+            : empty(t("Awaiting the first graded forecast from this model version."))),
+      )
+    : "";
   root.innerHTML =
     heading(
       t("Model"),
@@ -236,8 +254,9 @@ export async function model(root) {
         "Evaluate the prediction model against simple baselines on the same test period.",
       ),
     ) +
+    prospective +
     panel(
-      t("Benchmark results"),
+      t(data.evaluation_kind === "development_replay" ? "Historical development replay" : "Benchmark results"),
       `<p>${t("{from} to {to}", { from: e(data.test_period.from ?? "—"), to: e(data.test_period.to ?? "—") })} · ${e(data.model_version)}</p>` +
         (data.models.length
           ? table(
@@ -363,7 +382,7 @@ export async function teams(root) {
         );
       const selection = other ? [team, other] : [team];
       root.querySelector("#team-lineups").innerHTML =
-        `<h3>${t("Player lineups")}</h3><p class="skill-note">${t("Opponent-adjusted player rating · 1.00 is average.")}</p><div class="rosters">` +
+        `<h3>${t("Player lineups")}</h3><p class="skill-note">${t("Opponent-adjusted K/D form · 1.00 is neutral.")}</p><div class="rosters">` +
         selection.map(lineup).join("") +
         "</div>";
       draw(root.querySelector("#elo"), {
@@ -431,7 +450,7 @@ export async function analysis(root) {
       panel(
         t(spec.title),
         "<p>" +
-          e(t(spec.description)) +
+          e(isChinese && spec.description_zh ? spec.description_zh : t(spec.description)) +
           '</p><div class="plot"></div>' +
           notice(source),
       ),

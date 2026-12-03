@@ -15,9 +15,10 @@ from collections import defaultdict
 import numpy as np
 import pandas as pd
 
+from csmpa import db
 from csmpa.features.elo import EloConfig, compute_elo, expected, series_win_prob
 from csmpa.features.players import PlayerSkill
-from csmpa.features.veto import VetoModel
+from csmpa.features.veto import VetoModel, veto_stage
 
 DAY = 86400
 UNRANKED = 60  # rank used for teams outside the HLTV/VRS lists shown on the match page
@@ -30,7 +31,7 @@ FEATURES: list[tuple[str, str]] = [
     ("log_rank_ratio", "HLTV ranking"),
     ("log_vrs_ratio", "Valve (VRS) ranking"),
     ("map_winrate_diff", "Recent form (last 15 maps)"),
-    ("player_rating_diff", "Player form (avg rating, last 10 maps)"),
+    ("player_form_diff", "Player form (last 10 maps)"),
     ("star_diff", "Star player (best long-term skill)"),
     ("depth_diff", "Supporting cast (other four players)"),
     ("weakest_diff", "Weakest link"),
@@ -60,16 +61,22 @@ def load_tables(con: sqlite3.Connection) -> dict[str, pd.DataFrame]:
         "matches": q("SELECT * FROM matches WHERE team1_id IS NOT NULL AND team2_id IS NOT NULL AND ts IS NOT NULL"),
         "maps": q("SELECT * FROM match_maps WHERE played = 1"),
         "lineups": q("SELECT * FROM lineups"),
+        "forecast_snapshots": db.forecast_snapshots(con),
         "player_maps": q(
-            "SELECT ps.match_id, ps.player_id, ps.team_id, ps.rating, m.ts FROM player_stats ps "
-            "JOIN matches m USING (match_id) WHERE ps.mapstats_id != 0 AND ps.rating IS NOT NULL"
+            """SELECT ps.match_id, ps.player_id, ps.team_id, m.ts,
+                      COALESCE(mp.map_order, ps.mapstats_id) AS map_order,
+                      2.0 * (ps.kills + 1) / (ps.kills + ps.deaths + 2) AS form
+               FROM player_stats ps JOIN matches m USING (match_id)
+               LEFT JOIN match_maps mp ON mp.match_id=ps.match_id AND mp.mapstats_id=ps.mapstats_id
+               WHERE ps.mapstats_id != 0 AND m.status='finished' AND ps.kills >= 0 AND ps.deaths >= 0
+               ORDER BY m.ts, m.match_id, map_order, ps.player_id"""
         ),
         "teams": q("SELECT * FROM teams"),
         "vetoes": q("SELECT * FROM vetoes"),
         "players": q("SELECT * FROM players"),
-        "roles": q("SELECT player_id, awp, igl FROM player_roles")
+        "roles": q("SELECT player_id, awp, igl, scraped_at FROM player_roles")
         if q("SELECT name FROM sqlite_master WHERE name = 'player_roles'").shape[0]
-        else pd.DataFrame(columns=["player_id", "awp", "igl"]),
+        else pd.DataFrame(columns=["player_id", "awp", "igl", "scraped_at"]),
     }
 
 
@@ -100,17 +107,32 @@ def _stage_flags(note: str) -> tuple[int, int]:
     return playoff, standin_text
 
 
-def fill_missing_lineups(matches: pd.DataFrame, lineups: dict) -> None:
-    """HLTV lists lineups for upcoming matches only shortly before they start. Until then, assume each team
-    plays with the lineup of its most recent earlier match, so player features are not silently zero."""
-    last: dict[int, list[int]] = {}
-    for m in matches.itertuples(index=False):  # sorted by time
-        for team in (m.team1_id, m.team2_id):
-            key = (m.match_id, team)
-            if lineups.get(key):
-                last[team] = lineups[key]
-            elif team in last:
-                lineups[key] = last[team]
+def prediction_lineups(matches: pd.DataFrame, actual: dict, snapshots: list[dict]):
+    """Use the archived inputs for finished matches, or reconstruct the last known five."""
+    frozen = {}
+    for snapshot in snapshots:
+        for side in snapshot["inputs"]["lineups"]:
+            frozen[snapshot["match_id"], side["team_id"]] = (side["players"], side["source"])
+    chosen, sources, previous = {}, {}, {}
+    for _, batch in matches.groupby("ts", sort=True):
+        for match in batch.itertuples(index=False):
+            for team in (match.team1_id, match.team2_id):
+                key = (match.match_id, team)
+                players, source = previous.get(team, []), "last_match"
+                if match.status == "finished" and key in frozen:
+                    players, source = frozen[key]
+                elif (match.status == "upcoming" and match.scraped_at is not None
+                      and match.scraped_at < match.ts and len(actual.get(key, [])) == 5):
+                    players, source = actual[key], "reported"
+                chosen[key], sources[key] = players, source if players else "unknown"
+        # A match at the same start time cannot supply the lineup for its peer.
+        for match in batch.itertuples(index=False):
+            if match.status == "finished":
+                for team in (match.team1_id, match.team2_id):
+                    players = actual.get((match.match_id, team), [])
+                    if len(players) == 5:
+                        previous[team] = players
+    return chosen, sources
 
 
 def build_features(tables: dict[str, pd.DataFrame], elo_cfg: EloConfig | None = None) -> tuple[pd.DataFrame, object]:
@@ -118,7 +140,8 @@ def build_features(tables: dict[str, pd.DataFrame], elo_cfg: EloConfig | None = 
     matches = tables["matches"].sort_values(["ts", "match_id"]).reset_index(drop=True)
     maps = tables["maps"]
     roster = tables["lineups"].groupby(["match_id", "team_id"])["player_id"].apply(list).to_dict()
-    elo = compute_elo(matches, maps, elo_cfg, roster)
+    lineups, lineup_sources = prediction_lineups(matches, roster, tables.get("forecast_snapshots", []))
+    elo = compute_elo(matches, maps, elo_cfg, lineups)
     df = matches.merge(elo.pre_match, on="match_id", how="left")
     events = tables["events"].set_index("event_id")
     veto_model = VetoModel(tables["vetoes"], matches)
@@ -165,15 +188,12 @@ def build_features(tables: dict[str, pd.DataFrame], elo_cfg: EloConfig | None = 
         opp_elo[(r.match_id, r.team2_id)] = r.team1_elo
     skill = PlayerSkill(tables["player_maps"], opp_elo)
 
-    pm = tables["player_maps"].sort_values("ts")
+    pm = tables["player_maps"]
     p_ts: dict[int, list[int]] = defaultdict(list)
     p_rt: dict[int, list[float]] = defaultdict(list)
     for r in pm.itertuples(index=False):
         p_ts[r.player_id].append(r.ts)
-        p_rt[r.player_id].append(r.rating)
-
-    lineups = tables["lineups"].groupby(["match_id", "team_id"])["player_id"].apply(list).to_dict()
-    fill_missing_lineups(matches, lineups)
+        p_rt[r.player_id].append(r.form)
 
     # --- match log per team: team -> [(ts, match_id, opponent, won)]
     team_matches: dict[int, list[tuple[int, int, int, int | None]]] = defaultdict(list)
@@ -208,7 +228,7 @@ def build_features(tables: dict[str, pd.DataFrame], elo_cfg: EloConfig | None = 
         prev = [x[1] for x in prior(team_matches[team], ts)][-3:]
         if not now or not prev:
             return 0.6
-        overlap = [len(now & set(lineups.get((pmid, team), []))) / 5 for pmid in prev]
+        overlap = [len(now & set(roster.get((pmid, team), []))) / 5 for pmid in prev]
         return float(np.mean(overlap))
 
     def experience(team, ts):
@@ -245,7 +265,9 @@ def build_features(tables: dict[str, pd.DataFrame], elo_cfg: EloConfig | None = 
         return log[i - 1][1] if i else None
 
     roles = tables.get("roles")
-    awpers = set(roles[roles.awp == 1].player_id) if roles is not None and len(roles) else set()
+    awpers = {}
+    if roles is not None:
+        awpers = {r.player_id: r.scraped_at for r in roles.itertuples() if r.awp == 1 and pd.notna(r.scraped_at)}
 
     def role_profile(lineup, ts):
         """(AWPer skill, mean rifler skill, best rifler skill, has AWPer) from our own historical ratings.
@@ -253,9 +275,11 @@ def build_features(tables: dict[str, pd.DataFrame], elo_cfg: EloConfig | None = 
         if not lineup:
             return 1.0, 1.0, 1.0, 0
         sk = {pid: skill.skill(pid, ts)[0] for pid in lineup}
-        awp = [pid for pid in lineup if pid in awpers]
+        awp = [pid for pid in lineup if pid in awpers and awpers[pid] < ts]
         awp_pid = max(awp, key=sk.get) if awp else None
         rifles = [v for pid, v in sk.items() if pid != awp_pid]
+        if not rifles:
+            return sk[awp_pid], 1.0, 1.0, 1
         return (sk[awp_pid] if awp_pid else float(np.mean(rifles)), float(np.mean(rifles)), max(rifles),
                 int(awp_pid is not None))
 
@@ -280,11 +304,13 @@ def build_features(tables: dict[str, pd.DataFrame], elo_cfg: EloConfig | None = 
             s1, s2 = roster_stability(m.match_id, t1, ts), roster_stability(m.match_id, t2, ts)
             st1, st2 = (1, 0) if s1 < s2 else (0, 1) if s2 < s1 else (0, 0)
         ev = events.loc[m.event_id] if m.event_id in events.index else None
+        is_major = ev is not None and (ev["event_type"] == "MAJOR" or "major" in str(ev["name"]).lower())
         prof1 = skill.team_profile(lineups.get((m.match_id, t1), []), ts)
         prof2 = skill.team_profile(lineups.get((m.match_id, t2), []), ts)
         off1, off2 = elo.pre_match_offsets.get(m.match_id, ({}, {}))
         sim = veto_model.simulate(t1, t2, ts, None if pd.isna(m.best_of) else int(m.best_of), m.team1_elo, m.team2_elo,
-                                  off1, off2, seed=int(m.match_id))
+                                  off1, off2, seed=int(m.match_id), event_id=m.event_id, is_major=is_major,
+                                  stage=veto_stage(m.format_note))
         veto_out[m.match_id] = sim
         bo = 3 if pd.isna(m.best_of) else int(m.best_of)
         p_series = sim["p_series"] if sim else series_win_prob(expected(m.team1_elo, m.team2_elo), bo)
@@ -297,6 +323,8 @@ def build_features(tables: dict[str, pd.DataFrame], elo_cfg: EloConfig | None = 
                 "event_id": m.event_id,
                 "is_s_tier": int(ev["is_s_tier"]) if ev is not None and not pd.isna(ev["is_s_tier"]) else 0,
                 "status": m.status,
+                "is_major": is_major,
+                "veto_stage": veto_stage(m.format_note),
                 "best_of": m.best_of,
                 "lan": m.lan,
                 "playoff": playoff,
@@ -313,7 +341,7 @@ def build_features(tables: dict[str, pd.DataFrame], elo_cfg: EloConfig | None = 
                 "log_rank_ratio": np.log(r2) - np.log(r1),
                 "log_vrs_ratio": np.log(v2) - np.log(v1),
                 "map_winrate_diff": map_winrate(t1, ts) - map_winrate(t2, ts),
-                "player_rating_diff": player_form(m.match_id, t1, ts) - player_form(m.match_id, t2, ts),
+                "player_form_diff": player_form(m.match_id, t1, ts) - player_form(m.match_id, t2, ts),
                 "star_diff": prof1["star"] - prof2["star"],
                 "depth_diff": prof1["depth"] - prof2["depth"],
                 "weakest_diff": prof1["weakest"] - prof2["weakest"],
@@ -330,6 +358,7 @@ def build_features(tables: dict[str, pd.DataFrame], elo_cfg: EloConfig | None = 
                 **role_matchup(lineups.get((m.match_id, t1), []), lineups.get((m.match_id, t2), []), ts),
             }
         )
+    elo.lineups, elo.lineup_sources = lineups, lineup_sources
     elo.veto = veto_out  # per-match simulated veto, used by the export
     elo.skill = skill    # player skill model, used by the export
     return pd.DataFrame(rows), elo
