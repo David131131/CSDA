@@ -1,7 +1,7 @@
 import { t, viewLink } from "./i18n.js";
 import { lineup } from "./lineup.js";
 import { matchName, probability, stage, tags } from "./match-ui.js";
-import { day, empty, escape as e, feed, icon, notice, pct, table, time } from "./ui.js";
+import { day, empty, escape as e, feed, icon, notice, pct, time } from "./ui.js";
 import "./match-detail.css";
 
 function detailHeader(title, description = "") {
@@ -11,8 +11,24 @@ function detailHeader(title, description = "") {
   </header>`;
 }
 
-function section(id, title, content) {
-  return `<section id="${id}" class="panel detail-panel"><h2>${t(title)}</h2>${content}</section>`;
+const sections = {
+  "map-forecast": ["Map forecast", "map"],
+  "player-lineups": ["Player lineups", "players"],
+  "prediction-factors": ["Prediction factors", "analysis"],
+  "team-ratings": ["Team ratings", "trophy"],
+};
+
+function section(id, content) {
+  const [title, symbol] = sections[id];
+  return `<section id="${id}" class="panel detail-panel" aria-labelledby="${id}-title" tabindex="-1">
+    <h2 id="${id}-title">${icon(symbol)}${t(title)}</h2>${content}</section>`;
+}
+
+function detailNavigation() {
+  return `<nav class="detail-nav" aria-label="${t("Match sections")}">
+    ${Object.entries(sections).map(([id, [title, symbol]]) =>
+      `<a href="#${id}">${icon(symbol)}${t(title)}</a>`).join("")}
+  </nav>`;
 }
 
 function factors(match) {
@@ -27,47 +43,84 @@ function factors(match) {
     );
     return `<li class="factor ${side}"><div><span>${e(t(item.label))}</span><strong>${e(value)}</strong></div><small>${e(direction)}</small></li>`;
   });
-  return section("prediction-factors", "Prediction factors",
+  return section("prediction-factors",
     items.length ? `<ul class="factor-list">${items.join("")}</ul>` : empty(t("No factors available for this prediction.")));
 }
 
+const validChance = (value) => Number.isFinite(value) && value >= 0 && value <= 1;
+
+function comparison(value, leads) {
+  return `<span class="comparison-value${leads ? " leads" : ""}">
+    ${leads ? `<span class="sr">${t("Leads")} </span>` : ""}${e(value ?? "—")}</span>`;
+}
+
 function mapForecast(match) {
-  const maps = match.maps || [];
-  const rows = maps.map((map) => {
-    const p = map.p_team1;
-    const valid = Number.isFinite(p) && p >= 0 && p <= 1;
-    const favorite = !valid ? "—" : p === 0.5 ? t("Even") : (p > 0.5 ? match.team1 : match.team2).name;
-    const inclusion = Number.isFinite(map.p_played) ? Math.min(1, Math.max(0, map.p_played)) : 0;
-    return `<li><strong>${e(map.map)}</strong><div class="map-chance"><span>${pct(map.p_played)}</span>
-      <i aria-hidden="true"><b style="width:${100 * inclusion}%"></b></i></div>
-      <span>${e(favorite)}${valid ? " " + pct(Math.max(p, 1 - p)) : ""}</span></li>`;
+  const rows = (match.maps || []).map((map, index) => {
+    const picked = validChance(map.p_played) ? map.p_played : null;
+    const first = validChance(map.p_team1) ? map.p_team1 : null;
+    const second = first === null ? null : 1 - first;
+    const rowId = `map-row-${index}`;
+    const firstLabel = pct(first);
+    const secondLabel = pct(second);
+    const distinct = firstLabel !== secondLabel;
+    return `<tr><th scope="row" id="${rowId}">${e(map.map)}</th>
+      <td><div class="detail-inclusion">${pct(picked)}
+        ${picked !== null ? `<span aria-hidden="true"><i style="width:${100 * picked}%"></i></span>` : ""}
+      </div></td>
+      <td class="team1" headers="${rowId} map-odds map-team1">${comparison(firstLabel, distinct && first > second)}</td>
+      <td class="team2" headers="${rowId} map-odds map-team2">${comparison(secondLabel, distinct && second > first)}</td></tr>`;
   });
-  return section("map-forecast", "Map forecast", rows.length ? `<div class="map-head">
-    <span>${t("Map")}</span><span>${t("In series")}</span><span>${t("Map favorite")}</span></div>
-    <ul class="map-list">${rows.join("")}</ul>` : empty(t("Not enough veto history for a forecast.")));
+  return section("map-forecast", rows.length
+    ? `<p class="detail-note">${t("Map win odds assume a neutral pick.")}</p>
+      <table class="detail-table map-forecast-table">
+        <caption class="sr">${t("Map forecast")}</caption>
+        <colgroup><col><col class="map-play-column"></colgroup><colgroup span="2"></colgroup>
+        <thead>
+          <tr><th scope="col" rowspan="2">${t("Map")}</th><th scope="col" rowspan="2">${t("Play chance")}</th>
+            <th scope="colgroup" colspan="2" id="map-odds">${t("Map win odds")}</th></tr>
+          <tr><th scope="col" class="team1" id="map-team1">${e(match.team1.name)}</th>
+            <th scope="col" class="team2" id="map-team2">${e(match.team2.name)}</th></tr>
+        </thead><tbody>${rows.join("")}</tbody>
+      </table>`
+    : empty(t("Not enough veto history for a forecast.")));
 }
 
 function ratings(match) {
   const fields = [["elo", "Elo"], ["hltv_rank", t("HLTV rank")], ["vrs_rank", t("VRS rank")]];
-  const rows = fields.filter(([key]) => match.team1[key] != null || match.team2[key] != null)
-    .map(([key, label]) => [e(label), e(match.team1[key] ?? "—"), e(match.team2[key] ?? "—")]);
-  return section("team-ratings", "Team ratings",
-    rows.length ? table([t("Rating"), match.team1.name, match.team2.name], rows, t("Pre-match team ratings"))
-      : empty(t("Pre-match team ratings are unavailable.")));
+  const rows = fields.map(([key, label]) => {
+    const first = match.team1[key];
+    const second = match.team2[key];
+    if (first == null && second == null) return "";
+    const diff = Number.isFinite(first) && Number.isFinite(second)
+      ? (first - second) * (key === "elo" ? 1 : -1)
+      : 0;
+    return `<tr><th scope="row">${e(label)}</th>
+      <td class="team1">${comparison(first, diff > 0)}</td>
+      <td class="team2">${comparison(second, diff < 0)}</td></tr>`;
+  }).join("");
+  return section("team-ratings", rows.length
+    ? `<table class="detail-table rating-table">
+        <caption class="sr">${t("Pre-match team ratings")}</caption>
+        <thead><tr><th scope="col">${t("Rating")}</th>
+          <th scope="col" class="team1">${e(match.team1.name)}</th>
+          <th scope="col" class="team2">${e(match.team2.name)}</th>
+        </tr></thead><tbody>${rows}</tbody>
+      </table>`
+    : empty(t("Pre-match team ratings are unavailable.")));
 }
 
 function matchSummary(match) {
   const finished = match.winner === "team1" || match.winner === "team2";
   const kickoff = e(day(match.start_time)) + " · " + e(time(match.start_time));
   return `<section class="detail-summary" aria-label="${t("Match overview")}">
-    <div class="detail-summary-content">
-      <div class="detail-meta">${tags(match)}<time datetime="${e(match.start_time)}">${kickoff}</time></div>
-      ${finished
-        ? `<div class="detail-result"><strong>${e(match.score)}</strong><span>${t("Final score")} · ${e(t("{team} won", { team: match[match.winner].name }))}</span></div>`
-        : ""}
-      ${probability(match)}
+    <div class="detail-kickoff">
+      <div class="detail-meta">${tags(match)}<time datetime="${e(match.start_time)}">${icon("clock")}${kickoff}</time></div>
+      <a class="match-link detail-hltv" href="https://www.hltv.org/matches/${encodeURIComponent(match.match_id)}/x" target="_blank" rel="noopener noreferrer">${t("Match on HLTV")} ${icon("external")}</a>
     </div>
-    <a class="match-link detail-hltv" href="https://www.hltv.org/matches/${encodeURIComponent(match.match_id)}/x" target="_blank" rel="noopener noreferrer">${t("Match on HLTV")} ${icon("external")}</a>
+    ${finished
+      ? `<div class="detail-result"><strong>${e(match.score)}</strong><span>${t("Final score")} · ${e(t("{team} won", { team: match[match.winner].name }))}</span></div>`
+      : ""}
+    ${probability(match)}
   </section>`;
 }
 
@@ -91,13 +144,20 @@ export async function matchDetail(root, id) {
   document.title = title + " · CSMPA";
   root.innerHTML = detailHeader(title, description) + matchSummary(match) +
     (isUpcoming
-      ? `<div class="detail-grid">
-          ${mapForecast(match)}
-          ${factors(match)}
-          ${section("player-lineups", "Player lineups", `<p class="skill-note">${t("Opponent-adjusted K/D form · 1.00 is neutral.")}</p>
-            <div class="rosters">${lineup(match.team1, { inMatch: true })}${lineup(match.team2, { inMatch: true })}</div>`)}
-          ${ratings(match)}
+      ? detailNavigation() + `<div class="detail-grid">
+          <div class="detail-column">
+            ${mapForecast(match)}
+            ${section("player-lineups", `<p class="detail-note">${t("Opponent-adjusted K/D form · 1.00 is neutral.")}</p>
+              <div class="rosters">${lineup(match.team1, { inMatch: true })}${lineup(match.team2, { inMatch: true })}</div>`)}
+          </div>
+          <div class="detail-column">
+            ${factors(match)}
+            ${ratings(match)}
+          </div>
         </div>`
       : "") + notice(source, source.data.model_version);
+  const fragment = location.hash.slice(1);
+  if (isUpcoming && Object.hasOwn(sections, fragment))
+    document.getElementById(fragment).scrollIntoView();
   return source.mock;
 }

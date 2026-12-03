@@ -225,6 +225,12 @@ test("phone schedule and results remain readable without a side scroll", async (
   await expect(page.locator("#prediction-factors li").first()).toBeVisible();
   await expect(page.getByRole("heading", { name: "Spirit vs MOUZ" })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
+  const jump = page.getByRole("navigation", { name: "Match sections" });
+  await jump.getByRole("link", { name: "Player lineups" }).click();
+  await expect(page).toHaveURL(/#player-lineups$/);
+  await expect(page.getByRole("region", { name: "Player lineups" }).getByRole("table").first()).toBeInViewport();
+  await page.reload();
+  await expect(page.locator("#player-lineups h2")).toBeInViewport();
   await page.goto("?view=record");
   const first = page.locator("#results tbody tr").first();
   await expect(first).toHaveCSS("display", "grid");
@@ -269,9 +275,22 @@ test("CSMPA handoff fields render map odds, stars, live and veto scores", async 
   await page.goto("./");
   await expect(page).toHaveTitle(/CSMPA/);
   await page.getByRole("link", { name: "View details for Spirit vs MOUZ" }).click();
-  await expect(page.locator(".map-list li").nth(1)).toContainText("MOUZ 56%");
-  await expect(page.locator(".roster").first().locator("li").first()).toContainText("donk Star");
-  await expect(page.getByRole("table", { name: "Pre-match team ratings" })).toContainText("1712");
+  const maps = page.getByRole("table", { name: "Map forecast" });
+  const nuke = maps.getByRole("row").filter({ hasText: "Nuke" });
+  await expect(nuke.getByRole("cell", { name: "64%", exact: true })).toBeVisible();
+  await expect(nuke.getByRole("cell", { name: "44%", exact: true })).toBeVisible();
+  await expect(nuke.getByRole("cell", { name: "Leads 56%" })).toBeVisible();
+  await expect(maps.getByRole("row").filter({ hasText: "Train" }).getByText("Leads")).toHaveCount(0);
+
+  const lineup = page.getByRole("table", { name: "Spirit lineup" });
+  const donk = lineup.getByRole("row").filter({ hasText: "donk" });
+  await expect(donk.getByRole("rowheader", { name: "donk Star" })).toBeVisible();
+  await expect(donk.getByRole("cell", { name: "1.31" })).toBeVisible();
+  await expect(donk.getByRole("cell", { name: "80" })).toBeVisible();
+
+  const ratings = page.getByRole("table", { name: "Pre-match team ratings" });
+  await expect(ratings.getByRole("row").filter({ hasText: "Elo" }).locator(".team1")).toHaveText("Leads 1712");
+  await expect(ratings.getByRole("row").filter({ hasText: "HLTV rank" }).locator(".team2")).toHaveText("Leads 2");
   await expect(page.locator("#prediction-factors li")).toHaveCount(3);
   await page.goto("?view=model");
   await expect(
