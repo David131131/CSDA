@@ -1,6 +1,98 @@
 {
- "generated_at": "2026-12-02T23:03:16Z",
+ "generated_at": "2026-12-03T10:59:52Z",
  "matches": [
+  {
+   "match_id": 2400767,
+   "start_time": "2026-12-03T07:10:00Z",
+   "event": {
+    "id": 8302,
+    "name": "PGL Major Singapore 2026",
+    "is_major": true
+   },
+   "best_of": 3,
+   "team1": {
+    "id": 12394,
+    "name": "BETBOOM"
+   },
+   "team2": {
+    "id": 12468,
+    "name": "Legacy"
+   },
+   "p_team1": 0.6084,
+   "winner": "team2",
+   "score": "1-2",
+   "correct": false,
+   "source": "live"
+  },
+  {
+   "match_id": 2400766,
+   "start_time": "2026-12-03T06:30:00Z",
+   "event": {
+    "id": 8302,
+    "name": "PGL Major Singapore 2026",
+    "is_major": true
+   },
+   "best_of": 3,
+   "team1": {
+    "id": 13286,
+    "name": "FUT"
+   },
+   "team2": {
+    "id": 5995,
+    "name": "G2"
+   },
+   "p_team1": 0.6203,
+   "winner": "team1",
+   "score": "2-0",
+   "correct": true,
+   "source": "live"
+  },
+  {
+   "match_id": 2400764,
+   "start_time": "2026-12-03T04:00:00Z",
+   "event": {
+    "id": 8302,
+    "name": "PGL Major Singapore 2026",
+    "is_major": true
+   },
+   "best_of": 3,
+   "team1": {
+    "id": 7020,
+    "name": "Spirit"
+   },
+   "team2": {
+    "id": 7969,
+    "name": "Nemiga"
+   },
+   "p_team1": 0.6764,
+   "winner": "team1",
+   "score": "2-0",
+   "correct": true,
+   "source": "live"
+  },
+  {
+   "match_id": 2400765,
+   "start_time": "2026-12-03T04:00:00Z",
+   "event": {
+    "id": 8302,
+    "name": "PGL Major Singapore 2026",
+    "is_major": true
+   },
+   "best_of": 3,
+   "team1": {
+    "id": 4494,
+    "name": "MOUZ"
+   },
+   "team2": {
+    "id": 8474,
+    "name": "100 Thieves"
+   },
+   "p_team1": 0.8147,
+   "winner": "team1",
+   "score": "2-1",
+   "correct": true,
+   "source": "live"
+  },
   {
    "match_id": 2400762,
    "start_time": "2026-12-02T13:00:00Z",
