@@ -1,6 +1,7 @@
 """Command line entry point.
 
-    python -m csmpa.scraper events --since 2023-09-01   # list S-tier events
+    python -m csmpa.scraper events --since 2023-09-01   # list S-tier candidate events
+    python -m csmpa.scraper events --ring extended       # also list A-tier and second-tier events
     python -m csmpa.scraper backfill [--limit 3]         # scrape finished events
     python -m csmpa.scraper upcoming                     # upcoming matches + new results
     python -m csmpa.scraper classify                     # recompute S-tier flags
@@ -11,7 +12,10 @@
 from __future__ import annotations
 
 import argparse
+import contextlib
+import fcntl
 import logging
+from pathlib import Path
 
 from csmpa import db
 from csmpa.scraper import pipeline
@@ -26,6 +30,8 @@ def main() -> None:
     ev = sub.add_parser("events")
     ev.add_argument("--since", default="2023-09-01")
     ev.add_argument("--until")
+    ev.add_argument("--ring", action="append", choices=sorted(pipeline.ARCHIVE_QUERIES),
+                    help="Coverage ring(s) to list (default: core). Repeat for several.")
     bf = sub.add_parser("backfill")
     bf.add_argument("--limit", type=int)
     sub.add_parser("upcoming")
@@ -43,6 +49,11 @@ def main() -> None:
         for t in ("events", "teams", "players", "matches", "match_maps", "vetoes", "lineups", "player_stats", "player_roles"):
             print(f"{t:14s} {con.execute(f'SELECT COUNT(*) FROM {t}').fetchone()[0]:>8,}")
         print("s-tier events  ", con.execute("SELECT COUNT(*) FROM events WHERE is_s_tier=1").fetchone()[0])
+        for r in con.execute("""SELECT COALESCE(e.coverage, '?') AS ring, COUNT(*) AS events,
+                                       SUM(e.results_scraped_at IS NOT NULL) AS scraped,
+                                       SUM((SELECT COUNT(*) FROM matches m WHERE m.event_id = e.event_id)) AS matches
+                                FROM events e GROUP BY ring ORDER BY ring"""):
+            print(f"coverage {r['ring']:9s} events {r['events']:>4} (scraped {r['scraped']:>4})  matches {r['matches']:>6,}")
         return
 
     if args.cmd == "classify":
@@ -52,8 +63,25 @@ def main() -> None:
         return
 
     client = HltvClient(cache_dir=args.cache)
+    with _scrape_lock(Path(args.db).with_suffix(".scrape.lock")):
+        _scrape(args, client, con)
+
+
+@contextlib.contextmanager
+def _scrape_lock(path: Path):
+    """One scraper at a time: a long backfill and the daily job must not write the database together."""
+    with path.open("w") as handle:
+        try:
+            fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            logging.info("Another scraper is running; waiting for it to finish (%s)", path)
+            fcntl.flock(handle, fcntl.LOCK_EX)
+        yield
+
+
+def _scrape(args, client, con) -> None:
     if args.cmd == "events":
-        pipeline.scrape_events(client, con, args.since, args.until)
+        pipeline.scrape_events(client, con, args.since, args.until, tuple(args.ring or ["core"]))
     elif args.cmd == "backfill":
         pipeline.backfill(client, con, args.limit)
     elif args.cmd == "upcoming":

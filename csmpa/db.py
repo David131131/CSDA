@@ -20,7 +20,8 @@ CREATE TABLE IF NOT EXISTS events (
     end_ts      INTEGER,
     is_s_tier   INTEGER DEFAULT 0,
     top10_teams INTEGER,       -- distinct teams ranked HLTV top 10 at match time
-    results_scraped_at INTEGER
+    results_scraped_at INTEGER,
+    coverage    TEXT           -- 'core' (original S-tier candidates) / 'extended' (A-tier and below)
 );
 
 CREATE TABLE IF NOT EXISTS teams (
@@ -173,6 +174,10 @@ def connect(path: str | Path = "data/csmpa.db") -> sqlite3.Connection:
     cols = {r[1] for r in con.execute("PRAGMA table_info(events)")}
     if "top10_teams" not in cols:  # databases created before this column existed
         con.execute("ALTER TABLE events ADD COLUMN top10_teams INTEGER")
+    if "coverage" not in cols:  # every event stored before the extended ring was a core candidate
+        with con:
+            con.execute("ALTER TABLE events ADD COLUMN coverage TEXT")
+            con.execute("UPDATE events SET coverage='core'")
     # Legacy rows can attest only to what the scraper saw on the collection date.
     if not con.execute("SELECT 1 FROM player_rating_snapshots LIMIT 1").fetchone():
         with con:

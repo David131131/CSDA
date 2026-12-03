@@ -8,6 +8,7 @@ orientations and keeps predictions independent of HLTV's team order.
 from __future__ import annotations
 
 import bisect
+import os
 import re
 import sqlite3
 from collections import defaultdict
@@ -54,25 +55,50 @@ FEATURE_NAMES = [f for f, _ in FEATURES]
 FEATURE_LABELS = dict(FEATURES)
 
 
-def load_tables(con: sqlite3.Connection) -> dict[str, pd.DataFrame]:
-    q = lambda sql: pd.read_sql_query(sql, con)  # noqa: E731
+# Extended-coverage events (A-tier and below) are collected but kept out of the model until
+# their effect has been evaluated. Set CSMPA_COVERAGE=extended (or pass coverage=) to include them.
+COVERAGE_RINGS = {"core": ("core",), "extended": ("core", "extended")}
+
+
+def load_tables(con: sqlite3.Connection, coverage: str | None = None) -> dict[str, pd.DataFrame]:
+    rings = COVERAGE_RINGS[coverage or os.environ.get("CSMPA_COVERAGE", "core")]
+    has_coverage = any(r[1] == "coverage" for r in con.execute("PRAGMA table_info(events)"))
+    if has_coverage:
+        marks = ",".join("?" * len(rings))
+        # Matches whose event is unknown or unlabelled stay in, as before.
+        excluded = f"""(SELECT x.match_id FROM matches x JOIN events e USING (event_id)
+                        WHERE e.coverage IS NOT NULL AND e.coverage NOT IN ({marks}))"""
+        params = rings
+    else:
+        marks, excluded, params = "", "(SELECT NULL WHERE 0)", ()
+
+    def keep(column="match_id"):
+        return f"{column} NOT IN {excluded}"
+
+    def q(sql, args=()):
+        return pd.read_sql_query(sql, con, params=args)
+
     return {
-        "events": q("SELECT * FROM events"),
-        "matches": q("SELECT * FROM matches WHERE team1_id IS NOT NULL AND team2_id IS NOT NULL AND ts IS NOT NULL"),
-        "maps": q("SELECT * FROM match_maps WHERE played = 1"),
-        "lineups": q("SELECT * FROM lineups"),
+        "events": q(f"SELECT * FROM events WHERE {'coverage IS NULL OR coverage IN (' + marks + ')' if has_coverage else '1=1'}",
+                    params),
+        "matches": q(f"SELECT * FROM matches WHERE team1_id IS NOT NULL AND team2_id IS NOT NULL AND ts IS NOT NULL AND {keep()}",
+                     params),
+        "maps": q(f"SELECT * FROM match_maps WHERE played = 1 AND {keep()}", params),
+        "lineups": q(f"SELECT * FROM lineups WHERE {keep()}", params),
         "forecast_snapshots": db.forecast_snapshots(con),
         "player_maps": q(
-            """SELECT ps.match_id, ps.player_id, ps.team_id, m.ts,
+            f"""SELECT ps.match_id, ps.player_id, ps.team_id, m.ts,
                       COALESCE(mp.map_order, ps.mapstats_id) AS map_order,
                       2.0 * (ps.kills + 1) / (ps.kills + ps.deaths + 2) AS form
                FROM player_stats ps JOIN matches m USING (match_id)
                LEFT JOIN match_maps mp ON mp.match_id=ps.match_id AND mp.mapstats_id=ps.mapstats_id
                WHERE ps.mapstats_id != 0 AND m.status='finished' AND ps.kills >= 0 AND ps.deaths >= 0
-               ORDER BY m.ts, m.match_id, map_order, ps.player_id"""
+                 AND {keep("ps.match_id")}
+               ORDER BY m.ts, m.match_id, map_order, ps.player_id""",
+            params,
         ),
         "teams": q("SELECT * FROM teams"),
-        "vetoes": q("SELECT * FROM vetoes"),
+        "vetoes": q(f"SELECT * FROM vetoes WHERE {keep()}", params),
         "players": q("SELECT * FROM players"),
         "roles": q("SELECT player_id, awp, igl, scraped_at FROM player_roles")
         if q("SELECT name FROM sqlite_master WHERE name = 'player_roles'").shape[0]
