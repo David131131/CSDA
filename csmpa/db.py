@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 import sqlite3
 import time
 from pathlib import Path
@@ -82,6 +83,21 @@ CREATE TABLE IF NOT EXISTS lineups (
     team_id   INTEGER,
     player_id INTEGER,
     PRIMARY KEY (match_id, player_id)
+);
+
+-- Append-only observations from match pages fetched before their scheduled start.
+CREATE TABLE IF NOT EXISTS prematch_roster_observations (
+    match_id     INTEGER NOT NULL REFERENCES matches(match_id),
+    observed_at  INTEGER NOT NULL,
+    start_ts     INTEGER NOT NULL,
+    team1_id     INTEGER NOT NULL,
+    team2_id     INTEGER NOT NULL,
+    best_of      INTEGER NOT NULL CHECK (best_of IN (3, 5)),
+    source_path  TEXT NOT NULL,
+    lineups      TEXT NOT NULL,
+    substitutions TEXT NOT NULL,
+    PRIMARY KEY (match_id, observed_at),
+    CHECK (observed_at < start_ts AND team1_id != team2_id)
 );
 
 -- mapstats_id = 0 means the whole-match totals
@@ -207,7 +223,33 @@ def upsert(con: sqlite3.Connection, table: str, row: dict) -> None:
     )
 
 
-def save_match(con: sqlite3.Connection, parsed: dict) -> None:
+_SUBSTITUTION_NOTE = re.compile(r"\b(?:substitut(?:e|es|ed|ing|ion|ions)|stand[- ]ins?|stands? in)\b", re.I)
+
+
+def _record_prematch_roster(con, match, lineups, source_path):
+    """Archive what the page shows. A listed five is not an organizer confirmation."""
+    team1, team2 = match["team1_id"], match["team2_id"]
+    if (match["status"] != "upcoming" or match["best_of"] not in (3, 5) or not team1 or not team2
+            or team1 == team2 or match["ts"] is None or match["scraped_at"] >= match["ts"]):
+        return
+    sides = []
+    for team in (team1, team2):
+        players = sorted({p["player_id"] for p in lineups if p["team_id"] == team})
+        status = "five_listed" if len(players) == 5 else "incomplete" if players else "missing"
+        sides.append({"team_id": team, "players": players, "status": status})
+    notes = (part.strip() for part in re.split(r"\s*\*+\s*", match["format_note"] or ""))
+    substitutions = [note for note in notes if _SUBSTITUTION_NOTE.search(note)]
+    con.execute(
+        """INSERT INTO prematch_roster_observations
+           (match_id, observed_at, start_ts, team1_id, team2_id, best_of, source_path, lineups, substitutions)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+           ON CONFLICT(match_id, observed_at) DO NOTHING""",
+        (match["match_id"], match["scraped_at"], match["ts"], team1, team2, match["best_of"], source_path,
+         json.dumps(sides), json.dumps(substitutions)),
+    )
+
+
+def save_match(con: sqlite3.Connection, parsed: dict, *, source_path: str | None = None) -> None:
     """Write one parsed match page, replacing anything stored for it before."""
     m = dict(parsed["match"])
     mid = m["match_id"]
@@ -218,6 +260,8 @@ def save_match(con: sqlite3.Connection, parsed: dict) -> None:
     m["lan"] = int(bool(m["lan"]))
     m["scraped_at"] = int(time.time())
     upsert(con, "matches", m)
+    if source_path is not None:
+        _record_prematch_roster(con, m, parsed["lineups"], source_path)
 
     for table in ("vetoes", "match_maps", "lineups", "player_stats"):
         con.execute(f"DELETE FROM {table} WHERE match_id = ?", (mid,))

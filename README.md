@@ -82,6 +82,8 @@ python -m pytest
 
 The scraper is designed to run on the data collection machine. It caches pages in `data/cache/` and stores the database at `data/csmpa.db`. New clones can use the website immediately. Rebuilding the predictions requires populating the database first. The scheduled update entry point is [`scripts/daily_update.sh`](scripts/daily_update.sh). It also verifies past forecasts against GitHub Pages deployments. To perform that check in a manual export, pass `--sync-pages`.
 
+Fresh BO3 and BO5 match pages fetched before kickoff also append a roster observation to the local database. Each observation includes its timestamp, the listed players on each side, and any explicit substitution notes. The archive keeps empty and incomplete listings as observations of availability. It can be compared with the eventual lineup after the match and is independent of the forecast archive.
+
 ## Repository guide
 
 | Path | Role |

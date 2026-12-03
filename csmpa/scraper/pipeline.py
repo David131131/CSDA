@@ -236,7 +236,9 @@ def update_upcoming(client: HltvClient, con: sqlite3.Connection) -> list[int]:
 
     for m in upcoming:
         if candidates.get(m["event_id"]):
-            db.save_match(con, parse.parse_match_page(client.get(m["url"], use_cache=False), m["match_id"]))
+            path = m["url"]
+            parsed = parse.parse_match_page(client.get(path, use_cache=False), m["match_id"])
+            db.save_match(con, parsed, source_path=path)
     con.commit()
 
     # Ongoing / just-finished S-tier events: pick up new results.
