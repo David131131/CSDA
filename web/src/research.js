@@ -12,7 +12,7 @@ import {
   pill,
   icon,
 } from "./ui.js";
-import { matchLink, matchName } from "./match-ui.js";
+import { displayEvent, matchLink, matchName } from "./match-ui.js";
 import { lineup } from "./lineup.js";
 import { draw } from "./charts.js";
 import { marked } from "marked";
@@ -63,9 +63,9 @@ export async function record(root) {
     feed("history"),
     feed("metrics"),
   ]);
-  const rows = [...history.data.matches].sort(
-    (a, b) => new Date(b.start_time) - new Date(a.start_time),
-  );
+  const rows = history.data.matches
+    .map(match => ({ ...match, eventLabel: displayEvent(match) }))
+    .sort((a, b) => new Date(b.start_time) - new Date(a.start_time));
   const scored = rows.filter((r) => typeof r.correct === "boolean");
   const overall = scored.length
     ? scored.filter((r) => r.correct).length / scored.length
@@ -90,7 +90,7 @@ export async function record(root) {
     notice(metrics, t("Performance metrics")) +
     panel(
       t("Prediction history"),
-      `<div class="filters">${filter(t("Event"), "event", t("All events"), catalog(rows.map((r) => ({ ...r.event, name: t(r.event.name) }))))}
+      `<div class="filters">${filter(t("Event"), "event", t("All events"), catalog(rows.map((r) => r.eventLabel)))}
       ${filter(t("Team"), "team", t("All teams"), catalog(rows.flatMap((r) => [r.team1, r.team2])))}
       ${filter(t("Source"), "source", t("All sources"), [
         ["live", t("Live")],
@@ -129,7 +129,7 @@ export async function record(root) {
     );
     const selected = rows.filter(
       (r) =>
-        (!filters.event || String(r.event.id) === filters.event) &&
+        (!filters.event || String(r.eventLabel.id) === filters.event) &&
         (!filters.team ||
           [r.team1.id, r.team2.id].map(String).includes(filters.team)) &&
         (!filters.source || r.source === filters.source) &&
@@ -159,7 +159,7 @@ export async function record(root) {
                   year: "numeric",
                 }) +
                   "<small>" +
-                  e(t(r.event.name)) +
+                  e(r.eventLabel.name) +
                   "</small>",
                 `<a href="${e(matchLink(r))}">${e(matchName(r))}</a>`,
                 e(pick) +
