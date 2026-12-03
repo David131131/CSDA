@@ -20,8 +20,12 @@ import signal from "lucide/icons/radio.svg?raw";
 import github from "lucide/icons/github.svg?raw";
 import close from "lucide/icons/x.svg?raw";
 
+import map from "lucide/icons/map.svg?raw";
+import players from "lucide/icons/users-round.svg?raw";
 import check from "lucide/icons/check.svg?raw";
 const icons = {
+  map,
+  players,
   check,
   signal,
   github,

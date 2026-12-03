@@ -12,6 +12,7 @@ import {
   pill,
   icon,
 } from "./ui.js";
+import { matchLink, matchName } from "./match-ui.js";
 import { lineup } from "./lineup.js";
 import { draw } from "./charts.js";
 import { marked } from "marked";
@@ -160,7 +161,7 @@ export async function record(root) {
                   "<small>" +
                   e(t(r.event.name)) +
                   "</small>",
-                e(r.team1.name) + " " + t("vs") + " " + e(r.team2.name),
+                `<a href="${e(matchLink(r))}">${e(matchName(r))}</a>`,
                 e(pick) +
                   "<small>" +
                   pct(Math.max(r.p_team1, 1 - r.p_team1)) +

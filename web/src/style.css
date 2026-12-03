@@ -1300,47 +1300,10 @@ figure {
   font-size: 0.85rem;
   line-height: 1.45;
 }
-.map-list,
 .roster ul {
   padding: 0;
   margin: 0;
   list-style: none;
-}
-.map-head,
-.map-list li {
-  display: grid;
-  grid-template-columns: 0.85fr 0.85fr 1.3fr;
-  gap: 12px;
-  align-items: center;
-}
-.map-head {
-  color: var(--muted);
-  font-size: 0.79rem;
-  padding-bottom: 5px;
-}
-.map-list li,
-.roster li {
-  border-top: 1px solid var(--line);
-  padding: 8px 0;
-  font-size: 0.9rem;
-}
-.map-head span:last-child,
-.map-list li > span:last-child {
-  text-align: right;
-}
-.map-chance {
-  display: grid;
-  gap: 3px;
-  font: 500 0.78rem var(--mono);
-}
-.map-chance i {
-  height: 3px;
-  background: var(--soft);
-}
-.map-chance b {
-  display: block;
-  height: 100%;
-  background: var(--chart1);
 }
 .rosters {
   display: grid;
@@ -1352,6 +1315,9 @@ figure {
   margin: 8px 0;
 }
 .roster li {
+  border-top: 1px solid var(--line);
+  padding: 8px 0;
+  font-size: 0.9rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
