@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-03T10:59:52Z",
+ "generated_at": "2026-12-03T18:13:45Z",
  "model_version": "ensemble-kd-v1-2026-12-03",
  "test_period": {
   "from": "2025-12-12",
@@ -101,36 +101,49 @@
   }
  ],
  "live": {
-  "n": 12,
-  "accuracy": 0.5833333333333334,
-  "log_loss": 0.6082955000289679
+  "n": 16,
+  "accuracy": 0.5625,
+  "log_loss": 0.6304606536355002
  },
  "prospective": {
   "revision": "ensemble-kd-v1",
   "from": "2026-12-03",
-  "n": 4,
+  "n": 8,
   "model": {
-   "n": 4,
-   "accuracy": 0.75,
-   "log_loss": 0.5027509453207035,
-   "brier": 0.16334669879990318
+   "n": 8,
+   "accuracy": 0.625,
+   "log_loss": 0.5998451848110344,
+   "brier": 0.2096732606288137
   },
   "elo": {
-   "n": 4,
-   "accuracy": 0.75,
-   "log_loss": 0.45570499896542177,
-   "brier": 0.1492805211195944
+   "n": 8,
+   "accuracy": 0.625,
+   "log_loss": 0.6310364693551077,
+   "brier": 0.227852473704298
   },
   "rank": {
-   "n": 4,
-   "accuracy": 0.75,
+   "n": 8,
+   "accuracy": 0.625,
    "log_loss": null,
    "brier": null
   }
  },
  "vrs_trial": {
   "revision": "ensemble-kd-vrs90-v1",
-  "n": 0
+  "n": 2,
+  "current": {
+   "n": 2,
+   "accuracy": 0.5,
+   "log_loss": 0.7559795045322789,
+   "brier": 0.28059066566014507
+  },
+  "candidate": {
+   "n": 2,
+   "accuracy": 0.5,
+   "log_loss": 0.7267623076694546,
+   "brier": 0.2663064465327747
+  },
+  "vrs_covered": 2
  },
  "evaluation_kind": "development_replay",
  "accuracy_by_month": [
