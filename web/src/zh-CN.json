@@ -311,5 +311,14 @@
   "Matches starting on or after {date} UTC": "自 UTC {date} 起开赛的比赛",
   "Awaiting the first graded forecast from this model version.": "等待本版模型的首场赛前预测结算。",
   "Historical development replay": "历史开发回测",
-  "Opponent-adjusted K/D form · 1.00 is neutral.": "按对手强度调整的击杀／死亡状态指数，1.00 为中性。"
+  "Opponent-adjusted K/D form · 1.00 is neutral.": "按对手强度调整的击杀／死亡状态指数，1.00 为中性。",
+  "Export draft": "导出草稿",
+  "Import draft": "导入草稿",
+  "Draft download started.": "已开始下载草稿。",
+  "Choose a CSMPA Pick’Em draft file.": "请选择 CSMPA 竞猜草稿文件。",
+  "This draft is for a different event or stage.": "这份草稿属于其他赛事或阶段。",
+  "This draft has invalid or duplicate team picks.": "草稿中的队伍无效、重复或槽位数量有误。",
+  "Replace your current picks with this draft?": "用这份草稿替换当前竞猜吗？",
+  "Draft imported and saved on this browser.": "草稿已导入并保存到此浏览器。",
+  "Draft imported for this visit.": "草稿已导入，当前访问期间有效。"
 }

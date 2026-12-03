@@ -27,6 +27,10 @@ const label = (group, index) =>
   tr("{record} slot {number}", { record: group.record, number: index + 1 });
 const groupAt = (index) =>
   index < 2 ? groups[0] : index < 8 ? groups[1] : groups[2];
+const draftFormat = "csmpa-pickem";
+const draftVersion = 1;
+const slotCount = groups.reduce((total, group) => total + group.count, 0);
+
 const start = (group) =>
   groups
     .slice(0, groups.indexOf(group))
@@ -105,15 +109,17 @@ export function mountHub(host, board, time) {
     dialogSlot = null,
     pickerTrigger = null,
     savedLocally = false;
+  function validPicks(candidate) {
+    if (!Array.isArray(candidate) || candidate.length !== slotCount) return false;
+    const placed = candidate.filter((id) => id !== null);
+    return (
+      placed.every((id) => teams.has(id)) && new Set(placed).size === placed.length
+    );
+  }
+
   try {
     const saved = JSON.parse(localStorage.getItem(key));
-    if (
-      Array.isArray(saved) &&
-      saved.length === 10 &&
-      saved.every((id) => id === null || teams.has(id)) &&
-      new Set(saved.filter((id) => id !== null)).size ===
-        saved.filter((id) => id !== null).length
-    ) {
+    if (validPicks(saved)) {
       picks = saved;
       savedLocally = true;
     }
@@ -148,11 +154,22 @@ export function mountHub(host, board, time) {
   ${round(5, card(groups[1]) + record(2, 2, 3))}</div>
   <details class="mobile-route"><summary>${tr("Opening round · 8 matches")}</summary><ol>${openings}</ol></details>
   </div></div>
-  <footer class="hub-foot"><div><b class="pick-count"></b><span class="pick-save-status"></span><a class="pick-foot-chance" href="#pick-result"></a></div><button class="restore" type="button">${tr("Restore model picks")}</button></footer>
+  <footer class="hub-foot">
+    <div class="pick-tally"><b class="pick-count"></b><span class="pick-save-status"></span><a class="pick-foot-chance" href="#pick-result"></a></div>
+    <div class="draft-actions">
+      <button class="export-draft" type="button">${tr("Export draft")}</button>
+      <button class="import-draft" type="button">${tr("Import draft")}</button>
+      <input class="draft-file" type="file" accept=".json,application/json" hidden>
+      <button class="restore" type="button">${tr("Restore model picks")}</button>
+    </div>
+    <p class="draft-status" role="status" aria-atomic="true"></p>
+  </footer>
   </section>
   <dialog class="sticker-picker" aria-labelledby="picker-title"><div class="picker-head"><h2 id="picker-title"></h2><button type="button" data-close aria-label="${tr("Close team picker")}">${icon("close")}</button></div><label class="picker-slot">${tr("Prediction slot")}<select></select></label><p class="picker-caption">${tr("Teams ranked by chance of this finish. Choosing a placed team swaps its slot.")}</p><div class="picker-grid"></div><button class="clear-slot" type="button">${tr("Clear slot")}</button></dialog>`;
   const dialog = host.querySelector("dialog"),
     hint = host.querySelector(".board-hint");
+  const draftFile = host.querySelector(".draft-file");
+  const draftStatus = host.querySelector(".draft-status");
   function paint() {
     const isModel = groups.every((group) => {
       const ids = picks.slice(start(group), start(group) + group.count);
@@ -228,6 +245,65 @@ export function mountHub(host, board, time) {
     selected = null;
     paint();
   }
+  function exportDraft() {
+    const draft = {
+      format: draftFormat,
+      version: draftVersion,
+      event: board.event,
+      stage: board.stage,
+      picks,
+    };
+    const file = new Blob([JSON.stringify(draft, null, 2) + "\n"], {
+      type: "application/json",
+    });
+    const url = URL.createObjectURL(file);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "csmpa-pickem-draft.json";
+    host.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    draftStatus.textContent = tr("Draft download started.");
+  }
+
+  draftFile.addEventListener("change", async () => {
+    const [file] = draftFile.files;
+    draftFile.value = "";
+    if (!file) return;
+    draftStatus.textContent = "";
+
+    let draft;
+    try {
+      if (file.size <= 16 * 1024) draft = JSON.parse(await file.text());
+    } catch {
+      // A corrupt or unreadable file is handled like an unsupported format.
+    }
+    if (draft?.format !== draftFormat || draft.version !== draftVersion) {
+      draftStatus.textContent = tr("Choose a CSMPA Pick’Em draft file.");
+      return;
+    }
+    if (draft.event !== board.event || draft.stage !== board.stage) {
+      draftStatus.textContent = tr("This draft is for a different event or stage.");
+      return;
+    }
+    if (!validPicks(draft.picks)) {
+      draftStatus.textContent = tr("This draft has invalid or duplicate team picks.");
+      return;
+    }
+    const custom = picks.some((id, i) => id !== recommended[i]);
+    const different = picks.some((id, i) => id !== draft.picks[i]);
+    if (
+      custom && different &&
+      !window.confirm(tr("Replace your current picks with this draft?"))
+    ) return;
+    picks = draft.picks;
+    save();
+    draftStatus.textContent = savedLocally
+      ? tr("Draft imported and saved on this browser.")
+      : tr("Draft imported for this visit.");
+  });
+
   function assign(at, id) {
     if (id !== null && !teams.has(id)) return;
     const prior = id === null ? -1 : picks.indexOf(id);
@@ -287,8 +363,13 @@ export function mountHub(host, board, time) {
         btn.hasAttribute("data-pick") ? Number(btn.dataset.pick) : null,
       );
       dialog.close();
+    } else if (btn.matches(".export-draft")) {
+      exportDraft();
+    } else if (btn.matches(".import-draft")) {
+      draftFile.click();
     } else if (btn.matches(".restore")) {
       picks = recommended.slice();
+      draftStatus.textContent = "";
       save();
     } else if (btn.hasAttribute("data-team")) {
       const id = Number(btn.dataset.team);
