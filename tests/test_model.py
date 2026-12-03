@@ -105,8 +105,9 @@ def test_export_end_to_end(synthetic_db, tmp_path):
     assert hist["matches"] and {"backtest"} == {h["source"] for h in hist["matches"]}
     metrics = json.loads((out / "metrics.json").read_text())
     assert {"models", "calibration", "accuracy_by_month", "test_period"} <= set(metrics)
-    # the upcoming prediction is logged for the live track record
-    assert synthetic_db.execute("SELECT COUNT(*) FROM forecast_snapshots").fetchone()[0] == 1
+    # An export creates a portable snapshot. Only a deployment can enter the live ledger.
+    assert m["forecast_snapshot"]["match_id"] == m["match_id"]
+    assert not db.forecast_snapshots(synthetic_db)
     assert metrics["prospective"]["n"] == 0
     assert m["team1"]["lineup_source"] == "last_match"
 
@@ -205,8 +206,9 @@ def test_history_keeps_one_row_per_match(synthetic_db, tmp_path):
     run(synthetic_db, out)
     first = json.loads((out / "history.json").read_text())["matches"][0]
     ts = synthetic_db.execute("SELECT ts FROM matches WHERE match_id=?", (first["match_id"],)).fetchone()[0]
-    synthetic_db.execute("INSERT OR REPLACE INTO predictions (match_id, made_at, model_version, p_team1) VALUES (?,?,?,?)",
-                         (first["match_id"], ts - 3600, "test", 0.42))
+    snapshot = {"match_id": first["match_id"], "revision": db.LEGACY_REVISION, "made_at": ts - 3600, "start_ts": ts,
+                "team1_id": first["team1"]["id"], "team2_id": first["team2"]["id"], "p_team1": 0.42, "inputs": {}}
+    db.record_publication(synthetic_db, snapshot, deployment_id=1, published_at=ts - 3540)
     synthetic_db.commit()
     run(synthetic_db, out)
     rows = [h for h in json.loads((out / "history.json").read_text())["matches"] if h["match_id"] == first["match_id"]]
@@ -229,13 +231,16 @@ def test_first_forecast_survives_retry_side_swap_and_reschedule(synthetic_db, tm
     batch = json.loads((out / "upcoming.json").read_text())
     first = batch["matches"][0]["forecast_snapshot"]
     assert first["start_ts"] > first["made_at"]
-    # Emulate deploying the public batch onto an existing database without its local ledger.
-    synthetic_db.execute("DELETE FROM forecast_snapshots")
-    later = {**first, "made_at": first["made_at"] + 1, "p_team1": 0.99}
-    db.record_forecast(synthetic_db, later)
-    db.record_forecast(synthetic_db, later)
     synthetic_db.execute("""UPDATE matches SET team1_id=100, team2_id=115, winner_id=100,
                          team1_score=2, team2_score=0, status='finished' WHERE match_id=99999""")
+    synthetic_db.commit()
+    run(synthetic_db, out)
+    assert json.loads((out / "metrics.json").read_text())["prospective"]["n"] == 0
+    # Prove both snapshots were served, in the opposite order to when they were generated.
+    later = {**first, "made_at": first["made_at"] - 1, "p_team1": 0.99}
+    db.record_publication(synthetic_db, later, deployment_id=2, published_at=first["made_at"] + 2)
+    db.record_publication(synthetic_db, first, deployment_id=1, published_at=first["made_at"] + 1)
+    db.record_publication(synthetic_db, first, deployment_id=3, published_at=first["made_at"] + 3)
     run(synthetic_db, out)
     result = json.loads((out / "metrics.json").read_text())
     assert result["prospective"]["n"] == 1
@@ -245,7 +250,7 @@ def test_first_forecast_survives_retry_side_swap_and_reschedule(synthetic_db, tm
     row = next(m for m in json.loads((out / "history.json").read_text())["matches"] if m["match_id"] == 99999)
     assert row["p_team1"] == round(1 - first["p_team1"], 4)
     assert result["models"][0]["n"] < synthetic_db.execute("SELECT COUNT(*) FROM matches").fetchone()[0]
-    synthetic_db.execute("UPDATE matches SET ts=? WHERE match_id=99999", (first["made_at"],))
+    synthetic_db.execute("UPDATE matches SET ts=? WHERE match_id=99999", (first["made_at"] + 1,))
     assert not db.forecast_snapshots(synthetic_db)
     synthetic_db.execute("UPDATE matches SET ts=?, team2_id=110 WHERE match_id=99999", (DEVELOPMENT_END + 86400,))
     assert not db.forecast_snapshots(synthetic_db)

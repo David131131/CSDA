@@ -140,8 +140,8 @@ CREATE TABLE IF NOT EXISTS predictions (
     p_team1       REAL
 );
 
--- Append-only forecast inputs. The first eligible forecast grades each revision.
-CREATE TABLE IF NOT EXISTS forecast_snapshots (
+-- The deployment receipt is independent of the old local export ledger.
+CREATE TABLE IF NOT EXISTS published_forecasts (
     match_id INTEGER NOT NULL,
     revision TEXT NOT NULL,
     made_at INTEGER NOT NULL,
@@ -150,8 +150,14 @@ CREATE TABLE IF NOT EXISTS forecast_snapshots (
     team2_id INTEGER NOT NULL,
     p_team1 REAL NOT NULL CHECK (p_team1 BETWEEN 0 AND 1),
     inputs TEXT NOT NULL,
-    PRIMARY KEY (match_id, revision, made_at),
-    CHECK (made_at < start_ts AND team1_id != team2_id)
+    deployment_id INTEGER NOT NULL,
+    published_at INTEGER NOT NULL,
+    PRIMARY KEY (match_id, revision, deployment_id),
+    CHECK (made_at <= published_at AND published_at < start_ts AND team1_id != team2_id)
+);
+
+CREATE TABLE IF NOT EXISTS synced_pages_deployments (
+    deployment_id INTEGER PRIMARY KEY
 );
 
 CREATE INDEX IF NOT EXISTS idx_matches_ts ON matches(ts);
@@ -176,6 +182,15 @@ def connect(path: str | Path = "data/csmpa.db") -> sqlite3.Connection:
                        COALESCE(p.rating_version, 'unreported'), p.rating
                 FROM player_stats p JOIN matches m USING(match_id)
                 WHERE m.scraped_at IS NOT NULL AND p.mapstats_id != 0 AND p.rating IS NOT NULL""")
+    with con:
+        # Reopen old backfills that were marked complete with no finished results,
+        # or that saved an unresolved match page before marking the event complete.
+        if con.execute("PRAGMA user_version").fetchone()[0] < 1:
+            con.execute("""UPDATE events SET results_scraped_at=NULL
+                WHERE results_scraped_at IS NOT NULL AND
+                  (NOT EXISTS (SELECT 1 FROM matches m WHERE m.event_id=events.event_id AND m.status='finished')
+                   OR EXISTS (SELECT 1 FROM matches m WHERE m.event_id=events.event_id AND m.status!='finished'))""")
+            con.execute("PRAGMA user_version=1")
     return con
 
 
@@ -215,19 +230,25 @@ def save_match(con: sqlite3.Connection, parsed: dict) -> None:
         upsert(con, "player_stats", row)
 
 
+LEGACY_REVISION = "legacy"
+
+
 def forecast_snapshots(con: sqlite3.Connection, revision: str | None = None) -> list[dict]:
-    """First eligible observation per match, in the final schedule and team pairing."""
-    if not con.execute("SELECT 1 FROM sqlite_master WHERE name='forecast_snapshots'").fetchone():
+    """First published forecast per match. Legacy forecasts retain their last-pick convention."""
+    if not con.execute("SELECT 1 FROM sqlite_master WHERE name='published_forecasts'").fetchone():
         return []
-    sql = """SELECT s.* FROM forecast_snapshots s JOIN matches m USING (match_id)
-             WHERE s.made_at < m.ts AND
+    sql = """SELECT s.* FROM published_forecasts s JOIN matches m USING (match_id)
+             WHERE s.published_at < m.ts AND
              ((s.team1_id=m.team1_id AND s.team2_id=m.team2_id) OR
               (s.team1_id=m.team2_id AND s.team2_id=m.team1_id))"""
-    args = ()
-    if revision is not None:
+    if revision is None:
+        sql += " AND s.revision!=?"
+        args = (LEGACY_REVISION,)
+    else:
         sql += " AND s.revision=?"
         args = (revision,)
-    cur = con.execute(sql + " ORDER BY s.match_id, s.made_at, s.revision", args)
+    order = "s.made_at DESC, s.published_at, s.deployment_id" if revision == LEGACY_REVISION else "s.published_at, s.deployment_id"
+    cur = con.execute(sql + " ORDER BY s.match_id, " + order, args)
     columns = [c[0] for c in cur.description]
     first = {}
     for values in cur:
@@ -238,13 +259,14 @@ def forecast_snapshots(con: sqlite3.Connection, revision: str | None = None) -> 
     return list(first.values())
 
 
-def record_forecast(con, snapshot):
-    """Idempotent for retries and for recovery from the last public export."""
-    con.execute("""INSERT INTO forecast_snapshots
-        (match_id, revision, made_at, start_ts, team1_id, team2_id, p_team1, inputs)
-        VALUES (:match_id, :revision, :made_at, :start_ts, :team1_id, :team2_id, :p_team1, :inputs)
-        ON CONFLICT(match_id, revision, made_at) DO NOTHING""",
-        {**snapshot, "inputs": json.dumps(snapshot["inputs"], allow_nan=False)})
+def record_publication(con, snapshot, deployment_id, published_at):
+    """Record the exact forecast from one successful deployment."""
+    con.execute("""INSERT INTO published_forecasts
+        (match_id, revision, made_at, start_ts, team1_id, team2_id, p_team1, inputs, deployment_id, published_at)
+        VALUES (:match_id, :revision, :made_at, :start_ts, :team1_id, :team2_id, :p_team1, :inputs, :deployment_id, :published_at)
+        ON CONFLICT(match_id, revision, deployment_id) DO NOTHING""",
+        {**snapshot, "inputs": json.dumps(snapshot["inputs"], allow_nan=False),
+         "deployment_id": deployment_id, "published_at": published_at})
 
 
 def rating_before(con, match_id, mapstats_id, player_id, cutoff):

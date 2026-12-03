@@ -7,7 +7,7 @@ source .venv/bin/activate
 
 python -m csmpa.scraper upcoming
 python -m csmpa.scraper backfill          # picks up events that finished since the last run
-python -m csmpa.export --out web/data
+python -m csmpa.export --out web/data --sync-pages
 
 if [[ -n "$(git status --porcelain web/data)" ]]; then
   git add web/data

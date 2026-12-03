@@ -127,6 +127,8 @@ LEFT_RE = re.compile(r"^\d+\.\s+(?P<map>.+?)\s+was left over$")
 def parse_match_page(html: str, match_id: int) -> dict:
     s = _soup(html)
     box = s.select_one(".teamsBox")
+    if box is None:
+        raise ValueError(f"Match {match_id} page is missing the teams box")
     teams = []
     for side in box.select(".team"):
         link = side.select_one("a[href^='/team/']")

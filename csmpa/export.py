@@ -74,13 +74,6 @@ def _fmt_factor(name: str, value: float) -> str:
 def run(con: sqlite3.Connection, out_dir: Path) -> dict:
     now = int(time.time())
     generated = iso(now)
-    # A fresh checkout/database can recover the records included in the last public batch.
-    previous = out_dir / "upcoming.json"
-    if previous.exists():
-        with con:
-            for match in json.loads(previous.read_text())["matches"]:
-                if snapshot := match.get("forecast_snapshot"):
-                    db.record_forecast(con, snapshot)
     tables = load_tables(con)
     feats, elo = build_features(tables)
     teams = tables["teams"].set_index("team_id")["name"].to_dict()
@@ -180,21 +173,19 @@ def run(con: sqlite3.Connection, out_dir: Path) -> dict:
     col = f"p_{evaluation.best_model}"
     bt = evaluation.test_predictions[["match_id", col]].rename(columns={col: "p"})
     bt["source"] = "backtest"
-    live = pd.read_sql_query("SELECT p.match_id, p.p_team1 AS p FROM predictions p JOIN matches m USING (match_id) "
-                             "WHERE m.status = 'finished' AND p.made_at < m.ts", con)
-    # The current protocol grades the first immutable pre-start forecast. Legacy records
-    # remain visible in history without joining the independent cohort.
-    frozen = tables["forecast_snapshots"]
+    # Use historical public exports for legacy odds, and prefer the new protocol when
+    # both are present for a match. Only the frozen revision enters the prospective cohort.
+    frozen = {row["match_id"]: row for row in db.forecast_snapshots(con, db.LEGACY_REVISION)}
+    frozen.update((row["match_id"], row) for row in tables["forecast_snapshots"])
     prospective_rows = []
     recorded = []
-    for snapshot in frozen:
-        mid = snapshot["match_id"]
+    for mid, snapshot in frozen.items():
         if mid not in done.index:
             continue
         f = done.loc[mid]
         p = snapshot["p_team1"]
         same_order = snapshot["team1_id"] == f.team1_id
-        recorded.append({"match_id": mid, "p": p if same_order else 1 - p})
+        recorded.append({"match_id": mid, "p": p if same_order else 1 - p, "source": "live"})
     for snapshot in db.forecast_snapshots(con, REVISION):
         mid = snapshot["match_id"]
         if mid in done.index and done.loc[mid, "ts"] >= DEVELOPMENT_END:
@@ -202,15 +193,12 @@ def run(con: sqlite3.Connection, out_dir: Path) -> dict:
             y = int(f.y) if snapshot["team1_id"] == f.team1_id else 1 - int(f.y)
             prospective_rows.append((y, snapshot["p_team1"],
                                      snapshot["inputs"]["p_elo"], snapshot["inputs"]["p_rank"]))
-    if recorded:
-        archived = pd.DataFrame(recorded)
-        live = pd.concat([live[~live.match_id.isin(archived.match_id)], archived], ignore_index=True)
     prospective = {"revision": REVISION, "from": iso(DEVELOPMENT_END)[:10], "n": len(prospective_rows)}
     if prospective_rows:
         y, model_p, elo_p, rank_p = np.asarray(prospective_rows).T
         prospective.update(model=metrics(y, model_p), elo=metrics(y, elo_p),
                            rank=metrics(y, rank_p, probabilistic=False))
-    live["source"] = "live"
+    live = pd.DataFrame(recorded, columns=["match_id", "p", "source"])
     bt = bt[~bt.match_id.isin(live.match_id)]  # one row per match: the real pre-match prediction wins
     for r in pd.concat([bt, live]).itertuples(index=False):
         if r.match_id not in done.index:
@@ -287,16 +275,12 @@ def run(con: sqlite3.Connection, out_dir: Path) -> dict:
 
     charts = write_eda(tables, feats, final, out_dir, ctx)
 
-    # Write the portable batch last. On a crash between file and database commits the
-    # next export imports this exact batch. A failure earlier leaves no new graded picks.
+    # Only the deployed copy of this batch can enter the published forecast ledger.
     ready = int(time.time())
     upcoming = [m for m in upcoming if m["forecast_snapshot"]["start_ts"] > ready]
     for match in upcoming:
         match["forecast_snapshot"]["made_at"] = ready
-    with con:
-        _write(out_dir / "upcoming.json", {"generated_at": iso(ready), "model_version": version, "matches": upcoming})
-        for match in upcoming:
-            db.record_forecast(con, match["forecast_snapshot"])
+    _write(out_dir / "upcoming.json", {"generated_at": iso(ready), "model_version": version, "matches": upcoming})
     summary = {"upcoming": len(upcoming), "charts": len(charts), "history": len(history), "teams": len(team_rows[:50]), "models": evaluation.table}
     log.info("export: %s", {k: v for k, v in summary.items() if k != "models"})
     return summary
@@ -337,9 +321,15 @@ def main() -> None:
     ap = argparse.ArgumentParser(prog="python -m csmpa.export")
     ap.add_argument("--db", default="data/csmpa.db")
     ap.add_argument("--out", default="web/data")
+    ap.add_argument("--sync-pages", action="store_true", help="verify prior forecasts against GitHub Pages deployments")
     args = ap.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s", datefmt="%H:%M:%S")
-    summary = run(db.connect(args.db), Path(args.out))
+    con = db.connect(args.db)
+    if args.sync_pages:
+        from csmpa.publication import sync_pages
+
+        sync_pages(con)
+    summary = run(con, Path(args.out))
     for r in summary["models"]:
         ll = f"{r['log_loss']:.3f}" if r["log_loss"] is not None else "  -  "
         print(f"{r['name']:24s} n={r['n']:<5d} acc={r['accuracy']:.3f} logloss={ll}")
