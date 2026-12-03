@@ -1,122 +1,83 @@
-# CSMPA: Counter-Strike Match Prediction & Analysis
+# CSMPA · Counter-Strike Match Prediction & Analysis
 
-Predicting the winners of CS2 S-tier matches (Majors and big international LANs) from public HLTV data.
+[![GitHub Pages deployment](https://github.com/David131131/CSMPA/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/David131131/CSMPA/actions/workflows/pages.yml)
+[![Pull request checks](https://github.com/David131131/CSMPA/actions/workflows/ci.yml/badge.svg?event=pull_request)](https://github.com/David131131/CSMPA/actions/workflows/ci.yml)
 
-The project runs in four stages:
+CSMPA predicts **Counter-Strike 2** matches at Majors and top international LANs using public HLTV data. The site publishes pre-match win probabilities, explains the model, and keeps a record of its predictions.
 
-1. **Data collection**: scrape S-tier events, results, map vetoes, map scores, lineups, rankings and per-player stats from HLTV into SQLite. *(in progress)*
-2. **Cleaning, exploratory analysis and feature engineering**: Elo ratings, head-to-head, recent form, player form, map pools, match format.
-3. **Modelling and evaluation**: baselines vs. logistic regression / gradient boosting, time-based splits, accuracy, log loss, Brier score, calibration.
-4. **Website and automation**: a public site that predicts every upcoming S-tier match and tracks its own record.
+**[Open the match desk](https://david131131.github.io/CSMPA/)** · **[Try Major Pick’Em](https://david131131.github.io/CSMPA/?view=pickem)** · [简体中文](https://david131131.github.io/CSMPA/?lang=zh-CN)
 
-## S-tier definition
+## Explore the site
 
-Prize money alone is a poor signal (a $250k regional LAN is not an IEM), so events are classified in two passes:
+| View | What you can do |
+| --- | --- |
+| [Upcoming matches](https://david131131.github.io/CSMPA/) | Compare series win probabilities, likely maps, and lineups. |
+| [Major Pick’Em](https://david131131.github.io/CSMPA/?view=pickem) | Drag teams into your own picks and see the estimated chance of **five or more correct picks** as soon as you drop a team. Export or import a draft for the same stage. |
+| [Track record](https://david131131.github.io/CSMPA/?view=record) | Filter results by event, team, or prediction source. Find published pre-match forecasts and historical backtests. |
+| [Team rankings](https://david131131.github.io/CSMPA/?view=teams) | Compare team Elo histories, recent map performance, and player lineups. |
+| [Model](https://david131131.github.io/CSMPA/?view=model) and [Analysis](https://david131131.github.io/CSMPA/?view=analysis) | Compare against Elo and HLTV rank baselines. Explore calibration, map trends, and month-by-month results. |
 
-1. **Candidates** (scraped): every HLTV Major event, including its stages, and every international LAN with a prize pool of at least $250,000.
-2. **S-tier** (prediction targets): Majors, plus candidates where at least 4 distinct teams ranked in the HLTV top 10 at match time took part.
+## How the predictions work
 
-Non-S-tier candidates are kept because their matches still feed ratings and form features. Data starts at the CS2 release (September 2023).
+1. **Collect.** The Python pipeline gathers schedules, results, vetoes, rankings, lineups, and player statistics from [HLTV](https://www.hltv.org/) and stores them locally in SQLite.
+2. **Predict.** The published ensemble averages a series-level logistic regression and a map-level logistic regression. It uses team Elo, map-specific strength, recent veto habits, player form, and event form. A simulated veto estimates which maps enter the series.
+3. **Evaluate.** Historical evaluation uses chronological splits and reports accuracy, log loss, and Brier score alongside simple baselines. The site also reports forecasts captured before kickoff as a separate live record.
+4. **Publish.** The pipeline exports JSON to `web/data/`. GitHub Actions builds the static Vite site and publishes it to GitHub Pages.
 
-## Running the scraper
+For Major Pick’Em, the opening matches use a frozen pre-stage forecast. Later pairings use Elo-based odds. When you change picks, the site rescans complete Swiss-stage simulations and reports the share in which your draft scores at least five correct slots. Official entries are submitted in CS2.
 
-HLTV is behind Cloudflare and blocks most cloud/datacenter IPs, so the scraper is meant to run on a personal computer.
+<details>
+<summary>Event coverage and model inputs</summary>
+
+The pipeline collects Majors and international LANs with a prize pool of at least **$250,000**. All Majors qualify for published predictions. Other events qualify when at least four distinct HLTV top-ten teams took part. Matches from the other collected events still feed the ratings and recent form.
+
+- **Team strength.** Map-level Elo, map-specific offsets, recent map win rates, and head-to-head history.
+- **Player form.** Recent per-map performance and opponent-adjusted long-term skill, with small samples pulled toward the average. Lineup features capture the strongest player, supporting cast, and weakest link.
+- **Schedule and context.** Tournament form, experience, rest days, recent maps played, and recorded stand-ins.
+- **Map selection.** Ban and pick habits from the previous 180 days and the recently observed seven-map pool. The map model also accounts for which team picked each map.
+
+For the current benchmark and fuller methodology, see the [Model page](https://david131131.github.io/CSMPA/?view=model) and the [analysis charts](https://david131131.github.io/CSMPA/?view=analysis).
+
+</details>
+
+## Run locally
+
+### Website
+
+Use Node.js 24 from the repository root.
 
 ```bash
-python3 -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-
-python -m csmpa.scraper events --since 2023-09-01   # list S-tier events
-python -m csmpa.scraper backfill                     # scrape every finished event (slow, polite: ~3-6 s per page)
-python -m csmpa.scraper upcoming                     # upcoming S-tier matches + fresh results
-python -m csmpa.scraper summary                      # row counts
+cd web
+npm ci
+npm run dev
 ```
 
-Pages are cached under `data/cache/`, so re-runs only fetch what is new. The database lives at `data/csmpa.db`. The whole `data/` folder is git-ignored: the database stays on the machine that scrapes, and only derived outputs (the website's JSON) are committed.
+The site can run from the checked-in data exports. See the [website guide](web/README.md) for the production build, browser tests, and deployment workflow.
 
-## Features and model
+### Data and predictions
 
-`python -m csmpa.export` builds features, evaluates models and writes the website's JSON to `web/data/`.
-
-Features (all team1 minus team2, computed only from information available before the match):
-
-| feature | meaning |
-|---|---|
-| `elo_diff` | map-level Elo, seeded from the HLTV rank at a team's first appearance |
-| `veto_logit` | series win probability from a simulated map veto (see below), as log-odds |
-| `map_adv` | each team's strength on the maps the veto is expected to produce |
-| `log_rank_ratio`, `log_vrs_ratio` | HLTV and Valve rankings at match time (log scale: #1 vs #5 matters more than #31 vs #35) |
-| `map_winrate_diff` | win rate over each team's last 15 maps |
-| `player_form_diff` | mean kill/death form of the forecast lineup over each player's last 10 maps |
-| `star_diff` | long-term skill of each team's best player (see below) |
-| `depth_diff` | mean long-term skill of the other four players |
-| `weakest_diff` | long-term skill of each team's weakest player |
-| `h2h_diff` | head-to-head series wins minus losses over the last 12 months |
-| `roster_stability_diff` | share of today's lineup that also played the team's previous 3 matches |
-| `experience_diff` | matches at big events in the last 180 days |
-| `rest_days_diff` | days since each team's previous match |
-| `standin_diff` | HLTV reports a substitute for the team |
-| `event_form_diff` | series won minus lost earlier in the same event |
-| `load_7d_diff` | maps played in the previous 7 days (fatigue) |
-
-### Player skill
-
-Short-term form (last 10 maps) is noisy, so every player also gets a long-term skill estimate: an exponentially weighted average of their per-map kill/death form, calculated as 2 × (kills + 1) / (kills + deaths + 2) (half-life 25 maps, up to 80 maps). Two adjustments:
-
-- **Opponent strength:** +0.10 rating per 100 Elo the opponent is above 1500, so a 1.10 against Vitality is worth more than a 1.10 against a qualifier team.
-- **Shrinkage:** 8 maps of an average player (1.00) are added to every estimate, so one great event does not make a star.
-
-From today's five players the model takes the star, the supporting cast and the weakest link. A team carried by one star and a team of five solid players can have the same average, and these features tell them apart.
-
-### Map veto model
-
-Maps decide CS matches, so the model has a map layer:
-
-1. **Team-on-map ratings:** next to its overall Elo, every team has an offset per map (e.g. +60 on Nuke, -40 on Ancient), updated after every map it plays and capped so a few results can't dominate.
-2. **Veto habits:** from each team's vetoes over the last 180 days, how often it removes or picks each map, with first bans counted double (a permanent ban is the strongest signal).
-3. **Veto simulation:** the active seven-map pool comes from recent vetoes, so map pool rotations are handled. The Bo1/Bo3/Bo5 veto is simulated 300 times with choices drawn from those habits, nudged towards strong maps for picks and weak maps for bans. Combining the per-map win chances over the simulated map lists gives the series win probability and the chance each map is played.
-
-`metrics.json` reports how often the predicted maps match the real ones, against random guessing.
-
-### Evaluating forecasts
-
-The model revision and cutoff in `csmpa/model/protocol.py` separate the development period from prospective scoring. Historical benchmarks and walk-forward charts use games before 2026-12-03 UTC. These games informed feature and calibration choices, including the 2026 role experiments. For a new match-model comparison, run `python scripts/tune.py --walk-forward`. Each outer month chooses features, regularization, half-life and calibration on an earlier three-month inner validation window, refits on all eligible earlier games, then scores the outer month. Role experiments use the same selection procedure and require dated role observations. The tuning and role scripts only search the development period. The current numbers are exported to `web/data/metrics.json`.
-
-For later games, grade the first saved pre-start forecast of each model revision once. Freeze both team IDs, the scheduled start, lineup sources and player IDs, match and map features, component odds and baseline picks. Refits may use newly finished games under the same specification. Increment the revision when changing the specification. The model page reports the independent cohort separately from the older live record.
-
-Major BO1 and BO3 use the [Valve veto sequence](https://github.com/ValveSoftware/counter-strike_rules_and_regs/blob/main/major-supplemental-rulebook.md#map-pick-ban). Other events use earlier complete vetoes of the same format at the same event and stage when available. Historical features reconstruct the last completed five when no archived pre-start lineup exists.
-
-### Map model
-
-`csmpa/model/map_model.py` trains on one row per played map (5,058 maps vs 2,317 matches): Elo gap, the two teams' Elo offsets and 365-day records on that map, who picked the map (+1/−1/0 for the decider), and the match model's player and form features. Series probabilities come from running the veto simulation with the map model as the per-map probability, including who picked each map. The published probability is the average of this and the match model.
-
-Earlier development experiment on single S-tier maps, 2026 (before the current revision): map model log loss 0.647 vs 0.660 for Elo with map offsets (accuracy 62.5% for both). Picking a map is worth about 52–53% for the picker. Once the overall Elo gap is known, the map-specific offsets and records add very little, which is a finding in itself.
-
-Also tested and not adopted: regressing a team's Elo toward the average when two or more of its five players change (`EloConfig.roster_regress`). It fires about 90 times in the data and did not change validation log loss (0.6159 without, 0.6154 to 0.6162 with), probably because Elo recovers within a few maps and the player-skill features already see the new lineup. It stays off by default.
-
-Also tested and not adopted: AWPer and rifler matchups. `python -m csmpa.scraper roles` reads each player's role pills (AWPer, IGL) from HLTV player pages into `player_roles` (726 players). `csmpa/features/build.py` turns them into AWPer-vs-AWPer skill, rifler-vs-rifler skill, best-rifler-vs-best-rifler and has-a-dedicated-AWPer differences, using our own historical player skill, not HLTV's attribute scores. In the walk-forward check (`scripts/role_eval.py`), adding them lowered 2025 log loss by about 0.005 but cost 1 to 2 points of accuracy in 2026 with no log-loss gain, and replacing the supporting-cast feature with them did no better. Rifler skill is 0.96 correlated with the supporting-cast feature, so most of the signal was already in the model. The features are computed and stored but are not in `MODEL_FEATURES`. The role labels are also a current snapshot, which adds a little noise for older matches.
-
-### A leak worth knowing about
-
-HLTV match pages show a VRS rank next to each team. It is recomputed daily and already includes results from the match day, so using it directly made the model look 75.6% accurate. The pipeline only uses the VRS rank from a team's previous match day, and `tests/test_model.py::test_same_day_vrs_rank_is_not_used` guards against this.
-
-`scripts/daily_update.sh` runs the whole loop on the scraping machine: upcoming matches, new results, export, and a commit of `web/data/`.
-
-## Data model
-
-| table | one row per |
-|---|---|
-| `events` | event (type, prize pool, dates, location) |
-| `matches` | match (teams, score, winner, best-of, LAN, HLTV and VRS rank at match time) |
-| `vetoes` | veto step (team, removed/picked/left over, map) |
-| `match_maps` | map of a match (rounds, picked by, starting side, half scores) |
-| `lineups` | player in a team's lineup for a match |
-| `player_rating_snapshots` | per-map HLTV rating, source version and observation time; old rows are first known at their actual scrape time |
-| `forecast_snapshots` | immutable pre-start model inputs, team IDs, probabilities and baselines by revision |
-| `player_stats` | player per map (`mapstats_id`) and per match (`mapstats_id = 0`): K, D, ADR, KAST, Swing, Rating |
-
-## Tests
+Use Python 3.11 or newer from the repository root.
 
 ```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+
+python -m csmpa.scraper events --since 2023-09-01
+python -m csmpa.scraper backfill
+python -m csmpa.scraper upcoming
+python -m csmpa.export --out web/data
 python -m pytest
 ```
+
+The scraper is designed to run on the data collection machine. It caches pages in `data/cache/` and stores the database at `data/csmpa.db`. New clones can use the website immediately. Rebuilding the predictions requires populating the database first. The scheduled update entry point is [`scripts/daily_update.sh`](scripts/daily_update.sh).
+
+## Repository guide
+
+| Path | Role |
+| --- | --- |
+| [`csmpa/scraper/`](csmpa/scraper/) and [`csmpa/db.py`](csmpa/db.py) | HLTV collection and SQLite schema for events, matches, vetoes, map results, lineups, and player stats. |
+| [`csmpa/features/`](csmpa/features/) and [`csmpa/model/`](csmpa/model/) | Feature engineering, training, evaluation, and series forecasts. |
+| [`web/`](web/) | Bilingual website, Pick’Em simulation, and published JSON feeds. |
+| [`tests/`](tests/) and [`web/tests/`](web/tests/) | Python and Playwright tests. |
+| [`docs/CODEX_HANDOFF.md`](docs/CODEX_HANDOFF.md) | Data formats shared by the pipeline and the website. |
