@@ -47,20 +47,22 @@ function chooseEvent(events, matches, todayMatches, today) {
   return nextEvent ? { event: nextEvent, label: "Next event" } : null;
 }
 
-function eventBanner({ event, representative, label }, todayMatches) {
+function eventBanner({ event, representative, label }, todayMatches, matches) {
   const singapore = isSingapore(event);
   const phase = representative ? displayEvent(representative).phase : null;
-  const count = todayMatches.filter((match) =>
-    singapore ? isSingapore(match.event) : String(match.event.id) === String(event.id),
-  ).length;
+  const belongs = (match) => singapore ? isSingapore(match.event) : String(match.event.id) === String(event.id);
+  const count = todayMatches.filter(belongs).length;
+  const future = matches.filter((match) => match.status === "upcoming" && belongs(match)).length;
+  const later = future > todayMatches.filter((match) => match.status === "upcoming" && belongs(match)).length;
   return `<section class="event-banner${singapore ? " event-banner--singapore" : ""}" aria-labelledby="featured-event">
     <img class="event-banner-art" src="${singapore ? skyline : arena}" alt="" fetchpriority="high">
     <div class="event-banner-content">
       <div class="event-banner-kicker">${icon("trophy")} ${t(label)}</div>
       <h2 id="featured-event">${e(title(event))}</h2>
-      ${phase || count ? `<div class="event-banner-meta">
+      ${phase || count || later ? `<div class="event-banner-meta">
         ${phase ? `<span>${e(phase)}</span>` : ""}
         ${count ? `<span>${e(count === 1 ? t("1 match today") : t("{n} matches today", { n: count }))}</span>` : ""}
+        ${later ? `<span>${e(future === 1 ? t("1 upcoming match") : t("{n} upcoming matches", { n: future }))}</span>` : ""}
       </div>` : ""}
       <div class="event-banner-actions">
         <a href="#schedule">${icon("calendar")} ${t("View today’s matches")}</a>
@@ -131,14 +133,14 @@ export async function upcoming(root) {
   const zone = Intl.DateTimeFormat().resolvedOptions().timeZone.replaceAll("_", " ");
   const dates = [...groups].filter(([key]) => key !== today).map(([key, group]) => [key, group.label]);
   root.innerHTML = heading(t("Schedule"), "") +
-    (highlighted ? eventBanner(highlighted, todayMatches) : "") +
+    (highlighted ? eventBanner(highlighted, todayMatches, matches) : "") +
     `<section class="schedule" id="schedule" tabindex="-1" aria-labelledby="schedule-title">
-      <header class="schedule-head"><div><h2 id="schedule-title">${t("Today’s matches")}</h2><span class="zone">${icon("clock")} ${e(zone)}</span></div>
+      <header class="schedule-head"><div><h2 id="schedule-title">${t(hasLater ? "Match schedule" : "Today’s matches")}</h2><span class="zone">${icon("clock")} ${e(zone)}</span></div>
         ${hasLater ? `<label class="day-filter"><span class="sr">${t("Filter schedule by day")}</span>${icon("calendar")}
-          <select>${options([[today, t("Today")], ["", t("All dates")], ...dates])}</select></label>` : ""}
+          <select>${options([["", t("All dates")], [today, t("Today")], ...dates])}</select></label>` : ""}
       </header>
-      <div class="days">${[...groups].map(([key, group]) => `<section class="day" data-date="${key}"${key === today ? "" : " hidden"}>
-        <h3>${e(group.label)}</h3>
+      <div class="days">${[...groups].map(([key, group]) => `<section class="day" data-date="${key}">
+        <h3>${key === today && hasLater ? e(t("Today")) + " · " : ""}${e(group.label)}</h3>
         ${[...group.events.values()].map(({ label, matches }) => `<div class="event-name">${icon("trophy")} ${e(label)}</div>${matches.map(scheduleCard).join("")}`).join("")
           || empty(t(hasLater || highlighted ? "No S-tier matches are scheduled for today." : "No upcoming S-tier matches are scheduled."))}
       </section>`).join("")}</div>

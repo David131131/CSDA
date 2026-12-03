@@ -24,9 +24,9 @@ test("home shows local time, match links and summary probabilities", async ({
   await expect(page.locator(".day")).toHaveCount(2);
   await expect(page.getByRole("heading", { name: "Singapore Major 2026" })).toBeVisible();
   await expect(page.locator(".event-banner")).not.toContainText("Spirit");
-  await expect(page.locator(".fixture:visible")).toHaveCount(2);
+  await expect(page.locator(".fixture:visible")).toHaveCount(3);
   await expect(page.locator(".fixture:visible time").first()).toHaveText("4:00 AM");
-  await expect(page.getByRole("link", { name: /View details for/ })).toHaveCount(2);
+  await expect(page.getByRole("link", { name: /View details for/ })).toHaveCount(3);
   await expect(page.getByText("Prediction factors", { exact: true })).toHaveCount(0);
   await expect(page.getByText("Player lineups", { exact: true })).toHaveCount(0);
   await expect(page.locator("#feed-status")).toContainText("Sample data");
@@ -44,16 +44,18 @@ test("today includes results and next matches on the local date, with equal deta
   ];
   await page.route("**/data/upcoming.json", route => route.fulfill({ json: feed }));
   await page.goto("./");
-  await expect(page.getByRole("heading", { name: "Today’s matches" })).toBeVisible();
-  await expect(page.locator(".fixture:visible")).toHaveCount(3);
+  await expect(page.getByRole("heading", { name: "Match schedule" })).toBeVisible();
+  await expect(page.locator(".fixture:visible")).toHaveCount(4);
+  await expect(page.locator(".event-banner")).toContainText("2 upcoming matches");
+  await expect(page.locator(".day").first().getByRole("heading", { level: 3 })).toContainText("Today");
   await expect(page.locator(".fixture:visible").first()).toContainText("1 – 2");
   await expect(page.locator(".fixture:visible").nth(1)).toContainText("In progress");
   await expect(page.locator(".fixture:visible").nth(2)).toContainText("7:00 PM");
 
   const date = page.getByRole("combobox", { name: "Filter schedule by day" });
-  await date.selectOption("");
-  await expect(page.locator(".fixture:visible")).toHaveCount(4);
+  await expect(date).toHaveValue("");
   await page.getByRole("link", { name: "View today’s matches" }).click();
+  await expect(page.getByRole("heading", { name: "Today’s matches" })).toBeVisible();
   await expect(page.locator(".fixture:visible")).toHaveCount(3);
   await page.locator(".fixture:visible a").first().click();
   await expect(page).toHaveURL(/view=match&id=5000/);
@@ -217,8 +219,8 @@ test("schedule filter opens a fixture's own detail page", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "Map forecast" })).toBeVisible();
   await page.getByRole("link", { name: "Back to schedule" }).click();
   await expect(page.getByRole("heading", { name: "Schedule", exact: true })).toBeVisible();
-  await expect(page.locator(".day:visible")).toHaveCount(1);
-  await expect(page.locator(".fixture:visible")).toHaveCount(2);
+  await expect(page.locator(".day:visible")).toHaveCount(2);
+  await expect(page.locator(".fixture:visible")).toHaveCount(3);
 });
 
 test("a direct match link opens archived odds and final score when the match is over", async ({ page }) => {
