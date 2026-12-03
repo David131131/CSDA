@@ -4,6 +4,27 @@ import { escape as e, empty, pct } from "./ui.js";
 export const matchName = (match) => `${match.team1.name} ${t("vs")} ${match.team2.name}`;
 export const matchLink = (match) => viewLink("match", { id: match.match_id });
 
+// HLTV event 8302 contains both Stage 3 and the playoffs. PGL publishes
+// the phase boundaries in Singapore time, regardless of the viewer's timezone.
+const singaporePhases = [
+  ["Stage 3", Date.parse("2026-12-02T00:00:00+08:00"), Date.parse("2026-12-07T00:00:00+08:00")],
+  ["Playoffs", Date.parse("2026-12-10T00:00:00+08:00"), Date.parse("2026-12-14T00:00:00+08:00")],
+];
+
+export function displayEvent(match) {
+  const { id, name } = match.event;
+  const explicit = /^(.*?)\s+Stage ([123])$/i.exec(name);
+  let phase = explicit ? `Stage ${explicit[2]}` : null;
+  if (!phase && String(id) === "8302") {
+    const start = Date.parse(match.start_time);
+    phase = singaporePhases.find(([, from, until]) => start >= from && start < until)?.[0];
+  }
+  const title = t(explicit ? explicit[1] : name);
+  return phase
+    ? { id: `${id}:${phase}`, name: `${title} · ${t(phase)}` }
+    : { id, name: title };
+}
+
 export function stage(match) {
   const name = (match.stage || "").split("*").at(-1).trim();
   const swiss = /^Swiss round (\d+)(?: \(teams with a (\d+)[-–](\d+) record\))?$/i.exec(name);

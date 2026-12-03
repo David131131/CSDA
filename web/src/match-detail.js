@@ -1,7 +1,7 @@
 import { t, viewLink } from "./i18n.js";
 import { mapChart, playerChart, resultCharts } from "./match-charts.js";
 import { lineup } from "./lineup.js";
-import { matchName, probability, stage, tags } from "./match-ui.js";
+import { displayEvent, matchName, probability, stage, tags } from "./match-ui.js";
 import { day, empty, escape as e, feed, icon, notice, pct, time } from "./ui.js";
 import "./match-detail.css";
 
@@ -145,7 +145,7 @@ export async function matchDetail(root, id) {
     return false;
   }
   const title = matchName(match);
-  const description = [t(match.event.name), stage(match)].filter(Boolean).join(" · ");
+  const description = [displayEvent(match).name, stage(match)].filter(Boolean).join(" · ");
   const isUpcoming = !match.winner;
   document.title = title + " · CSMPA";
   root.innerHTML = detailHeader(title, description) + matchSummary(match) +

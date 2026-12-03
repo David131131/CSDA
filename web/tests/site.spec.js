@@ -393,3 +393,32 @@ test("the Model page compares both VRS trial scores on the same matches", async 
   await expect(trial.getByRole("row").filter({ hasText: "VRS 候选模型" })).toContainText("0.620");
   await expect(page.getByText("共 5 场配对预测，其中 4 场具备可用的双方 VRS 排名。")).toBeVisible();
 });
+
+test("Singapore Major stages use localized labels and distinct event filters", async ({ page }) => {
+  const history = await fixture("history");
+  const sample = history.matches[0];
+  const major = { id: 8302, name: "PGL Major Singapore 2026", is_major: true };
+  const stage1 = { ...major, id: 9303, name: major.name + " Stage 1" };
+  const stage2 = { ...major, id: 9304, name: major.name + " Stage 2" };
+  history.matches = [
+    { ...sample, match_id: 2400762, event: major, start_time: "2026-12-02T04:00:00Z" },
+    { ...sample, match_id: 2400756, event: major, start_time: "2026-12-02T04:00:00Z" },
+    { ...sample, match_id: 2400755, event: stage2, start_time: "2026-12-01T13:00:00Z" },
+    { ...sample, match_id: 2400738, event: stage1, start_time: "2026-11-27T06:00:00Z" },
+    { ...sample, match_id: 2400789, event: major, start_time: "2026-12-10T04:00:00Z" },
+  ];
+  await page.route("**/data/history.json", route => route.fulfill({ json: history }));
+  await page.goto("?view=record&lang=zh-CN");
+  const rows = page.locator("#results tbody tr");
+  await expect(rows.filter({ hasText: "2026 PGL 新加坡 Major · 第一阶段" })).toHaveCount(1);
+  await expect(rows.filter({ hasText: "2026 PGL 新加坡 Major · 第二阶段" })).toHaveCount(1);
+  const event = page.getByRole("combobox", { name: "赛事", exact: true });
+  await event.selectOption({ label: "2026 PGL 新加坡 Major · 第三阶段" });
+  await expect(rows).toHaveCount(2);
+  await expect(rows.first()).toContainText("2026 PGL 新加坡 Major · 第三阶段");
+  await rows.first().getByRole("link").click();
+  await expect(page.locator(".match-detail-head p")).toHaveText("2026 PGL 新加坡 Major · 第三阶段");
+  await page.goto("?view=record&lang=en");
+  await expect(rows.filter({ hasText: "PGL Major Singapore 2026 · Stage 3" })).toHaveCount(2);
+  await expect(rows.filter({ hasText: "PGL Major Singapore 2026 · Playoffs" })).toHaveCount(1);
+});

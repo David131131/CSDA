@@ -10,7 +10,7 @@ import {
   time,
   options,
 } from "./ui.js";
-import { matchLink, matchName, probability, stage, tags } from "./match-ui.js";
+import { displayEvent, matchLink, matchName, probability, stage, tags } from "./match-ui.js";
 import arena from "./assets/arena-cup.jpg";
 import emblem from "./assets/singapore/pgl.webp";
 
@@ -25,7 +25,7 @@ function featuredMatch(m) {
       <div class="cover-content">
         <div class="cover-meta"><span class="next">${icon("signal")} ${t("Next match")}</span>${tags(m)}</div>
         <div class="cover-teams"><h2><span>${e(m.team1.name)}</span> <i>${t("vs")}</i> <span>${e(m.team2.name)}</span></h2>
-          <p>${icon("trophy")} ${e(t(m.event.name))}${stage(m) ? " · " + e(stage(m)) : ""}</p></div>
+          <p>${icon("trophy")} ${e(displayEvent(m).name)}${stage(m) ? " · " + e(stage(m)) : ""}</p></div>
         <div class="cover-time">${icon("calendar")} ${e(day(m.start_time))} <span>·</span> <time datetime="${e(m.start_time)}">${e(time(m.start_time))}</time></div>
       </div>
       <div class="cover-odds">${probability(m)}<span class="cover-open">${t("Match details")} ${icon("right")}</span></div>
@@ -56,8 +56,9 @@ export async function upcoming(root) {
     const d = day(m.start_time);
     if (!groups.has(d)) groups.set(d, new Map());
     const events = groups.get(d);
-    if (!events.has(m.event.id)) events.set(m.event.id, []);
-    events.get(m.event.id).push(m);
+    const { id } = displayEvent(m);
+    if (!events.has(id)) events.set(id, []);
+    events.get(id).push(m);
   }
   const days = [...groups.keys()];
   const zone = Intl.DateTimeFormat()
@@ -74,7 +75,7 @@ export async function upcoming(root) {
     (remaining.length
       ? `<section class="schedule" id="schedule" tabindex="-1"><header class="schedule-head"><div><h2>${t("Match schedule")}</h2><span class="zone">${icon("clock")} ${e(zone)}</span></div>
       <label class="day-filter"><span class="sr">${t("Filter schedule by day")}</span>${icon("calendar")}<select>${options([["", t("All dates")], ...days.map((d) => [d, d])])}</select></label></header>
-      <div class="days">${[...groups].map(([d, events]) => `<section class="day" data-date="${e(d)}"><h3>${e(d)}</h3>${[...events.values()].map((rows) => `<div class="event-name">${icon("trophy")} ${e(t(rows[0].event.name))}</div>${rows.map(scheduleCard).join("")}`).join("")}</section>`).join("")}</div></section>`
+      <div class="days">${[...groups].map(([d, events]) => `<section class="day" data-date="${e(d)}"><h3>${e(d)}</h3>${[...events.values()].map((rows) => `<div class="event-name">${icon("trophy")} ${e(displayEvent(rows[0]).name)}</div>${rows.map(scheduleCard).join("")}`).join("")}</section>`).join("")}</div></section>`
       : "") +
     notice(source, source.data.model_version);
   const header = root.querySelector(".page-head");
