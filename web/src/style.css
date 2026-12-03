@@ -22,6 +22,8 @@
   --risk: #9d4736;
   --chart1: #4b843a;
   --chart2: #8461bd;
+  --logo-line: #22d3ee;
+  --logo-accent: #f97316;
   --shadow: 0 2px 5px #17251c05, 0 12px 32px -25px #162b2070;
   --display: "Barlow Condensed", "Arial Narrow", sans-serif;
   --mono: "IBM Plex Mono", monospace;
@@ -145,31 +147,15 @@ main {
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
+  gap: 10px;
   text-decoration: none;
-  font: 700 2.3rem/1 var(--display);
-  letter-spacing: -0.045em;
+  font: 800 1.75rem/1 "Montserrat", "DM Sans", sans-serif;
+  letter-spacing: 0.03em;
 }
-.brand i {
-  display: inline-block;
-  position: relative;
-  width: 30px;
-  height: 32px;
-}
-.brand i::before,
-.brand i::after {
-  content: "";
-  position: absolute;
-  transform: skew(-26deg);
-  width: 8px;
-  height: 25px;
-  top: 1px;
-  left: 5px;
-  background: var(--lime);
-}
-.brand i::after {
-  left: 17px;
-  top: 6px;
+.brand svg {
+  width: 38px;
+  height: 38px;
+  flex: none;
 }
 #navigation {
   display: flex;
@@ -1073,7 +1059,11 @@ figure {
     justify-content: space-between;
   }
   .brand {
-    font-size: 2rem;
+    font-size: 1.5rem;
+  }
+  .brand svg {
+    width: 32px;
+    height: 32px;
   }
   #nav-toggle {
     display: flex;
@@ -1973,6 +1963,6 @@ html[lang="zh-CN"] .page-head:not(.hub-hero) h1 {
     padding-inline: 16px;
   }
 }
-html[lang="zh-CN"] :is(.brand, .prob b, .stat strong) {
+html[lang="zh-CN"] :is(.prob b, .stat strong) {
   font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
 }
