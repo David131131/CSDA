@@ -368,6 +368,8 @@
   "Next event": "即将举行的赛事",
   "Singapore Major 2026": "2026 新加坡 Major",
   "1 match today": "今日 1 场",
+  "1 upcoming match": "还有 1 场待开赛",
+  "{n} upcoming matches": "还有 {n} 场待开赛",
   "{n} matches today": "今日 {n} 场",
   "View today’s matches": "查看今日比赛",
   "Today’s matches": "今日比赛",
