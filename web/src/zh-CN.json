@@ -320,5 +320,18 @@
   "This draft has invalid or duplicate team picks.": "草稿中的队伍无效、重复或槽位数量有误。",
   "Replace your current picks with this draft?": "用这份草稿替换当前竞猜吗？",
   "Draft imported and saved on this browser.": "草稿已导入并保存到此浏览器。",
-  "Draft imported for this visit.": "草稿已导入，当前访问期间有效。"
+  "Draft imported for this visit.": "草稿已导入，当前访问期间有效。",
+  "Match details": "比赛详情",
+  "Details": "详情",
+  "View details for {match}": "查看 {match} 的比赛详情",
+  "Back to schedule": "返回赛程",
+  "Browse the schedule and open any match for the full forecast.": "浏览赛程，点开任意比赛查看完整预测。",
+  "Match overview": "比赛概览",
+  "Team ratings": "战队评分",
+  "Pre-match team ratings are unavailable.": "暂无赛前战队评分。",
+  "Final score": "最终比分",
+  "{team} won": "{team} 获胜",
+  "This match is unavailable in the current schedule and track record.": "当前赛程和历史战绩中找不到这场比赛。",
+  "{round} (teams with a {record} record)": "{round}（{record} 战队）",
+  "Pre-match win probability": "赛前获胜概率"
 }

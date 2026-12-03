@@ -1,0 +1,152 @@
+.match-detail-head {
+  display: grid;
+  justify-content: start;
+  gap: 9px;
+  min-width: 0;
+}
+.match-detail-head h1 {
+  overflow-wrap: anywhere;
+}
+.back-to-schedule {
+  display: inline-flex;
+  min-height: 44px;
+  width: fit-content;
+  align-items: center;
+  gap: 7px;
+  color: var(--accent);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.back-to-schedule:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.back-to-schedule .icon {
+  width: 16px;
+}
+.detail-summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 18px 36px;
+  padding: clamp(18px, 3.5vw, 36px);
+  border: 1px solid #32463f;
+  border-radius: var(--panel-radius);
+  background:
+    linear-gradient(90deg, #101e1ffb 12%, #102122f5 58%, #0b191bb9),
+    url("./assets/arena-cup.jpg") 72% 48% / cover;
+  color: #f8faf2;
+  box-shadow: var(--shadow);
+}
+.detail-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 17px;
+  font-size: 0.88rem;
+  color: #dfebe3;
+}
+.detail-meta .tag {
+  color: #eaf5e8;
+  border-color: #688179;
+}
+.detail-summary .prob {
+  align-items: end;
+  margin-bottom: 10px;
+}
+.detail-summary .prob b {
+  display: grid;
+  gap: 5px;
+  color: var(--lime);
+  font-size: clamp(2.5rem, 6vw, 4.1rem);
+}
+.detail-summary .prob b:last-child {
+  color: var(--purple);
+}
+.detail-summary .prob b:last-child small {
+  order: 1;
+}
+.detail-summary .prob small {
+  color: #e0e8dd;
+}
+.detail-summary .prob span {
+  align-self: center;
+  color: #d3dfd6;
+  text-align: center;
+}
+.detail-summary .meter {
+  height: 6px;
+  background: var(--purple);
+}
+.detail-summary .meter i {
+  border-color: #16231f;
+  background: var(--lime);
+}
+.detail-summary .empty {
+  margin: 0;
+}
+.detail-summary .detail-hltv {
+  align-self: start;
+  justify-self: start;
+  min-height: 44px;
+  color: #eaf5e8;
+}
+.detail-result {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 7px 14px;
+  margin-bottom: 15px;
+}
+.detail-result strong {
+  color: #fff;
+  font: 700 2.6rem/1 var(--display);
+}
+.detail-result span {
+  color: #dfebe3;
+  font-size: 0.88rem;
+}
+.detail-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 16px;
+  margin-top: 18px;
+}
+.detail-panel {
+  margin: 0;
+}
+.detail-panel .empty {
+  margin-block: 8px 0;
+}
+.detail-panel .map-head,
+.detail-panel .map-list li {
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 0.75fr) minmax(0, 1.25fr);
+}
+.detail-panel .map-list li {
+  overflow-wrap: anywhere;
+}
+.detail-panel table {
+  table-layout: fixed;
+}
+.detail-panel th,
+.detail-panel td {
+  overflow-wrap: anywhere;
+}
+.detail-panel .roster h3 {
+  margin-block: 8px;
+  font: 600 1.2rem var(--display);
+}
+@media (max-width: 730px) {
+  .detail-grid,
+  .detail-summary {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .detail-grid {
+    gap: 10px;
+  }
+  .detail-summary {
+    gap: 6px;
+  }
+}

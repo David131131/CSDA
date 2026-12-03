@@ -1,7 +1,8 @@
 import { t } from "./i18n.js";
 import { escape as e, empty } from "./ui.js";
 
-export function lineup(team) {
+export function lineup(team, { inMatch = false } = {}) {
+  const level = inMatch ? "h3" : "h4";
   const rows = (team.players || [])
     .map(
       (p, i) =>
@@ -9,5 +10,5 @@ export function lineup(team) {
     )
     .join("");
   const source = {reported: "Reported before start", last_match: "Last completed lineup", unknown: "Lineup unknown"}[team.lineup_source];
-  return `<section class="roster"><h4>${e(team.name)}</h4>${source ? `<p class="skill-note">${t(source)}</p>` : ""}${rows ? "<ul>" + rows + "</ul>" : empty(t("Lineup unavailable."))}</section>`;
+  return `<section class="roster"><${level}>${e(team.name)}</${level}>${source ? `<p class="skill-note">${t(source)}</p>` : ""}${rows ? "<ul>" + rows + "</ul>" : empty(t("Lineup unavailable."))}</section>`;
 }

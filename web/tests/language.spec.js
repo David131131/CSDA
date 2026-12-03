@@ -63,3 +63,18 @@ test("language links still work when browser storage is unavailable", async ({
   await expect(page.locator("html")).toHaveAttribute("lang", "zh-CN");
   await expect(page).toHaveURL(/lang=zh-CN/);
 });
+
+test("a Chinese match link keeps the match ID and language on mobile", async ({ page }) => {
+  await page.route("**/data/upcoming.json", (route) => route.fulfill({ status: 404 }));
+  await page.setViewportSize({ width: 320, height: 760 });
+  await page.goto("./?lang=zh-CN");
+  await page.getByRole("link", { name: /查看 Spirit.*MOUZ 的比赛详情/ }).click();
+  await expect(page).toHaveURL(/view=match&id=2401234&lang=zh-CN/);
+  await expect(page.getByRole("heading", { name: /Spirit.*MOUZ/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "战队评分" })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  await page.reload();
+  await expect(page.getByRole("heading", { name: "战队评分" })).toBeVisible();
+  await page.getByRole("link", { name: "返回赛程" }).click();
+  await expect(page.getByRole("heading", { name: "即将开始的比赛" })).toBeVisible();
+});

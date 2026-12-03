@@ -23,13 +23,16 @@ const pages = [
 ];
 const repositoryUrl = "https://github.com/" + __GITHUB_REPOSITORY__;
 const names = new Map(pages);
-const requested = new URLSearchParams(location.search).get("view");
-const key = names.has(requested) ? requested : "upcoming";
+const params = new URLSearchParams(location.search);
+const requested = params.get("view");
+const key = requested === "match" || names.has(requested) ? requested : "upcoming";
+const pageName = key === "match" ? t("Match details") : names.get(key);
+const activeView = key === "match" ? "upcoming" : key;
 const main = document.querySelector("#main");
 const rail = document.querySelector("#rail");
 rail.innerHTML = `<div class="nav-inner"><a class="brand" href="${viewLink("upcoming")}" aria-label="${t("CSMPA home")}"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><mask id="brand-cut"><rect width="64" height="64" fill="#fff"/><path d="M6 48 24 30l10 10 18-18" fill="none" stroke="#000" stroke-width="10"/></mask></defs><g fill="none" stroke="var(--logo-line)" stroke-width="4"><g mask="url(#brand-cut)"><circle cx="29" cy="35" r="19"/><path d="M29 3v14M29 53v11M1 35h13M44 35h13"/></g><path d="M6 48 24 30l10 10 17-17"/></g><path d="M62 12 46 17l11 11z" fill="var(--logo-accent)"/><circle cx="29" cy="35" r="5" fill="var(--logo-accent)"/></svg>CSMPA</a>
-  <span class="mobile-location">${key === "upcoming" && isChinese ? t("Schedule") : names.get(key)}</span><button id="language" type="button" lang="${isChinese ? "en" : "zh-CN"}" aria-label="${isChinese ? "Switch to English" : "切换为中文"}">${isChinese ? "English" : "中文"}</button><button id="nav-toggle" aria-expanded="false" aria-controls="navigation" aria-label="${t("Toggle navigation")}">${icon("menu")}</button>
-  <div id="navigation"><nav aria-label="${t("Main navigation")}">${pages.map(([id, label]) => `<a href="${viewLink(id)}" ${id === key ? 'aria-current="page"' : ""}>${label}</a>`).join("")}</nav>
+  <span class="mobile-location">${key === "upcoming" && isChinese ? t("Schedule") : pageName}</span><button id="language" type="button" lang="${isChinese ? "en" : "zh-CN"}" aria-label="${isChinese ? "Switch to English" : "切换为中文"}">${isChinese ? "English" : "中文"}</button><button id="nav-toggle" aria-expanded="false" aria-controls="navigation" aria-label="${t("Toggle navigation")}">${icon("menu")}</button>
+  <div id="navigation"><nav aria-label="${t("Main navigation")}">${pages.map(([id, label]) => `<a href="${viewLink(id)}" ${id === activeView ? 'aria-current="page"' : ""}>${label}</a>`).join("")}</nav>
   <div class="nav-tools"><a href="${repositoryUrl}" aria-label="${t("Project on GitHub")}" title="${t("Project on GitHub")}">${icon("github")}</a><button id="theme"></button></div></div></div>`;
 rail.querySelector("#language").onclick = switchLanguage;
 const toggle = rail.querySelector("#nav-toggle");
@@ -78,14 +81,15 @@ theme.onclick = () => {
   } catch {}
   setTheme();
 };
-document.title = names.get(key) + " · CSMPA";
+document.title = pageName + " · CSMPA";
 main.dataset.view = key;
-main.innerHTML = `<div id="page"><p class="empty" role="status">${t("Loading {page}…", { page: names.get(key) })}</p></div>`;
+main.innerHTML = `<div id="page"><p class="empty" role="status">${t("Loading {page}…", { page: pageName })}</p></div>`;
 const root = main.querySelector("#page");
 async function render() {
   try {
     let mock = false;
     if (key === "upcoming") mock = await upcoming(root);
+    else if (key === "match") mock = await (await import("./match-detail.js")).matchDetail(root, params.get("id"));
     else if (key === "pickem") (await import("./pickem.js")).render(root);
     else if (key === "about") {
       root.innerHTML =
@@ -107,7 +111,7 @@ async function render() {
       );
   } catch (error) {
     root.innerHTML =
-      heading(names.get(key), "") +
+      heading(pageName, "") +
       empty(t("This page could not load its data. Please try again.")) +
       `<button class="retry">${t("Retry")}</button>`;
     root.querySelector(".retry").onclick = () => location.reload();
