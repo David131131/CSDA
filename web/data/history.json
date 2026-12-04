@@ -1,6 +1,98 @@
 {
- "generated_at": "2026-12-04T08:52:05Z",
+ "generated_at": "2026-12-04T15:01:10Z",
  "matches": [
+  {
+   "match_id": 2400776,
+   "start_time": "2026-12-04T11:00:00Z",
+   "event": {
+    "id": 8302,
+    "name": "PGL Major Singapore 2026",
+    "is_major": true
+   },
+   "best_of": 3,
+   "team1": {
+    "id": 13286,
+    "name": "FUT"
+   },
+   "team2": {
+    "id": 7020,
+    "name": "Spirit"
+   },
+   "p_team1": 0.4634,
+   "winner": "team1",
+   "score": "2-1",
+   "correct": false,
+   "source": "live"
+  },
+  {
+   "match_id": 2400777,
+   "start_time": "2026-12-04T10:00:00Z",
+   "event": {
+    "id": 8302,
+    "name": "PGL Major Singapore 2026",
+    "is_major": true
+   },
+   "best_of": 3,
+   "team1": {
+    "id": 6665,
+    "name": "Astralis"
+   },
+   "team2": {
+    "id": 12394,
+    "name": "BETBOOM"
+   },
+   "p_team1": 0.4028,
+   "winner": "team2",
+   "score": "1-2",
+   "correct": true,
+   "source": "live"
+  },
+  {
+   "match_id": 2400775,
+   "start_time": "2026-12-04T07:50:00Z",
+   "event": {
+    "id": 8302,
+    "name": "PGL Major Singapore 2026",
+    "is_major": true
+   },
+   "best_of": 3,
+   "team1": {
+    "id": 11283,
+    "name": "Falcons"
+   },
+   "team2": {
+    "id": 4411,
+    "name": "Ninjas in Pyjamas"
+   },
+   "p_team1": 0.679,
+   "winner": "team2",
+   "score": "0-2",
+   "correct": false,
+   "source": "live"
+  },
+  {
+   "match_id": 2400774,
+   "start_time": "2026-12-04T07:10:00Z",
+   "event": {
+    "id": 8302,
+    "name": "PGL Major Singapore 2026",
+    "is_major": true
+   },
+   "best_of": 3,
+   "team1": {
+    "id": 4608,
+    "name": "Natus Vincere"
+   },
+   "team2": {
+    "id": 9565,
+    "name": "Vitality"
+   },
+   "p_team1": 0.4051,
+   "winner": "team2",
+   "score": "1-2",
+   "correct": true,
+   "source": "live"
+  },
   {
    "match_id": 2400772,
    "start_time": "2026-12-04T04:00:00Z",
