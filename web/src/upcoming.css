@@ -1,22 +1,40 @@
+[data-view="upcoming"] .schedule-intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.3rem 1rem;
+  padding-block: 1.4rem 0.825rem;
+}
+[data-view="upcoming"] .schedule-intro h1 {
+  font: 600 clamp(1.25rem, 2.5vw, 1.75rem)/1.25 var(--body-font);
+  letter-spacing: -0.02em;
+  text-transform: none;
+}
+.schedule-intro .source {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
 .event-banner {
   --event-ink: #f8fbf4;
-  --event-accent: #d1f58a;
+  --event-accent: #ddf1b3;
   position: relative;
   display: grid;
   align-items: center;
   isolation: isolate;
   overflow: hidden;
-  min-height: 280px;
+  min-block-size: clamp(18rem, 30vw, 23rem);
   border: 1px solid #304b42;
-  border-radius: var(--panel-radius);
-  background: #122d23;
+  border-radius: clamp(1.25rem, 2.3vw, 1.75rem);
+  background: #122720;
   color: var(--event-ink);
-  box-shadow: var(--shadow);
+  box-shadow: 0 16px 32px -24px #12251d9c;
 }
 .event-banner--singapore {
-  --event-accent: #ffd99e;
+  --event-accent: #ffe0ad;
   background: #241a21;
-  border-color: #684a3c;
+  border-color: #765447;
 }
 .event-banner-art,
 .event-banner::before {
@@ -28,27 +46,27 @@
 .event-banner-art {
   z-index: -2;
   object-fit: cover;
-  object-position: center 52%;
+  object-position: center 55%;
 }
 .event-banner::before {
   content: "";
   z-index: -1;
   background:
-    linear-gradient(90deg, #10241eee 0%, #10241ee3 30%, #10241e55 74%, #10241e28 100%),
-    linear-gradient(0deg, #101d19c9, transparent 70%);
+    linear-gradient(90deg, #10241ef7, #10241ed6 38%, #10241e38 82%),
+    linear-gradient(0deg, #101d19c9, transparent 74%);
 }
 .event-banner--singapore::before {
   background:
-    linear-gradient(90deg, #201820f5 0%, #201820e8 27%, #20182060 76%, #2018204f),
-    linear-gradient(0deg, #1a141cb8, transparent 80%);
+    linear-gradient(90deg, #201820f7, #201820c9 36%, #2018202c 88%),
+    linear-gradient(0deg, #19141ddd, transparent 74%);
 }
 .event-banner-content {
   display: grid;
   justify-items: start;
   align-content: center;
-  gap: 14px;
+  gap: 0.85rem;
   min-width: 0;
-  padding: clamp(22px, 4vw, 54px);
+  padding: clamp(1.25rem, 4.3vw, 3.75rem);
 }
 .event-banner-kicker,
 .event-banner-meta,
@@ -58,148 +76,340 @@
   flex-wrap: wrap;
 }
 .event-banner-kicker {
-  gap: 8px;
-  font: 500 0.8rem/1.2 var(--mono);
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
+  gap: 0.425rem;
   color: var(--event-accent);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.015em;
 }
 .event-banner-kicker .icon {
-  width: 17px;
-  height: 17px;
+  width: 1rem;
+  height: 1rem;
 }
 .event-banner h2 {
-  max-width: 20ch;
-  font: 700 clamp(2.8rem, 6.5vw, 6rem)/0.94 var(--display);
-  letter-spacing: -0.028em;
-  text-transform: uppercase;
+  max-inline-size: min(22ch, 100%);
+  font: 600 clamp(2.5rem, 5.4vw, 5rem)/0.99 var(--body-font);
+  letter-spacing: -0.048em;
   overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+html[lang="zh-CN"] .event-banner h2 {
+  letter-spacing: -0.024em;
+  line-height: 1.14;
 }
 .event-banner-meta {
-  gap: 8px 18px;
-  color: #f3e8d9;
-  font: 500 0.88rem/1.5 var(--mono);
+  gap: 0.35rem 0.85rem;
+  color: #fbede0;
+  font-size: 0.925rem;
+  font-weight: 600;
 }
-.event-banner-meta span + span::before {
-  content: "·";
-  margin-right: 12px;
-  opacity: 0.75;
+.event-phase {
+  padding: 0.23rem 0.65rem;
+  border: 1px solid #ffdc9c5c;
+  border-radius: 999px;
+  background: #241d23e0;
+  color: var(--event-accent);
 }
 .event-banner-actions {
-  gap: 8px 12px;
-  margin-top: 6px;
+  gap: 0.4rem 0.6rem;
+  margin-top: 0.45rem;
 }
 .event-banner-actions a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 0.43rem;
   min-height: 44px;
-  padding: 8px 14px;
+  padding: 0.48rem 0.91rem;
   border: 1px solid transparent;
-  border-radius: 6px;
+  border-radius: 999px;
   background: var(--event-accent);
-  color: #221a15;
-  font-size: 0.88rem;
+  color: #211c16;
+  font-size: 0.875rem;
   font-weight: 600;
+  line-height: 1.25;
   text-decoration: none;
 }
 .event-banner-actions a + a {
-  background: #241b24aa;
+  background: #251e28a3;
   color: var(--event-ink);
   border-color: #fff6;
 }
+.event-banner-actions a:nth-child(3) {
+  background: transparent;
+  border-color: transparent;
+}
 .event-banner-actions a:hover {
   text-decoration: underline;
-  text-underline-offset: 3px;
+  text-underline-offset: 0.2em;
+}
+.event-banner-actions a:active {
+  background: color-mix(in srgb, var(--event-accent) 85%, #221a17);
+}
+.event-banner-actions a + a:active {
+  background: #0e0a11d9;
 }
 .event-banner-actions a:focus-visible {
-  outline: 2px solid var(--event-accent);
-  outline-offset: 3px;
+  outline-color: var(--event-accent);
 }
 .event-banner-actions .icon {
-  width: 16px;
-  height: 16px;
+  width: 1rem;
+  height: 1rem;
 }
 .event-banner-emblem {
   position: absolute;
-  right: clamp(26px, 6.5vw, 92px);
+  right: clamp(1.35rem, 5vw, 4.9rem);
   top: 50%;
   translate: 0 -50%;
-  width: clamp(64px, 9vw, 120px);
+  width: clamp(3.5rem, 8vw, 7rem);
   height: auto;
-  filter: drop-shadow(0 8px 15px #0d0811d9);
+  filter: drop-shadow(0 8px 16px #0d0811d9);
 }
-.event-banner--singapore h2 {
-  max-width: min(18ch, 78%);
+.event-banner--singapore .event-banner-content {
+  padding-inline-end: clamp(6.5rem, 15vw, 14rem);
 }
 #schedule {
-  scroll-margin-top: 90px;
+  scroll-margin-top: 0;
 }
-.fixture-main {
-  min-block-size: 104px;
+#schedule .schedule-head {
+  align-items: center;
+  padding-bottom: 0.6rem;
+  border-bottom: none;
 }
-.fixture-opponents > div {
-  flex-wrap: wrap;
+#schedule .schedule-head > div {
+  display: flex;
+  gap: 0.5rem 0.8rem;
+  align-items: center;
 }
-.fixture-stage {
+#schedule .schedule-head h2 {
+  font: 600 clamp(1.45rem, 3vw, 2rem)/1.15 var(--body-font);
+  letter-spacing: -0.035em;
+}
+#schedule .zone {
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+#schedule .day-filter select {
+  border-radius: 0.8rem;
+}
+.schedule .day {
+  margin-top: 0.9rem;
+}
+.schedule .day + .day {
+  margin-top: 1.75rem;
+}
+.schedule .day h3 {
+  font: 600 0.94rem/1.35 var(--body-font);
+  padding: 0 0.2rem 0.55rem;
+}
+.fixture-group {
+  border: 1px solid var(--line);
+  border-radius: 1.125rem;
+  overflow: hidden;
+  background: var(--paper);
+  box-shadow: var(--shadow);
+}
+.fixture-group + .fixture-group {
+  margin-top: 0.8rem;
+}
+.fixture-group .event-name {
+  margin: 0;
+  padding: 0.63rem clamp(0.8rem, 2.2vw, 1.35rem);
+  background: color-mix(in srgb, var(--soft) 76%, var(--paper));
   color: var(--muted);
-  font-size: 0.82rem;
-  overflow-wrap: anywhere;
+  font-size: 0.83rem;
+  font-weight: 600;
+  line-height: 1.4;
 }
-.kickoff .fixture-state--live {
+.fixture-group .fixture {
+  margin: 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  box-shadow: none;
+}
+.fixture-group .fixture-main {
+  grid-template-columns: minmax(5.1rem, 0.55fr) minmax(10rem, 1.8fr) minmax(8rem, 0.8fr) auto;
+  grid-template-areas: "kickoff teams outcome details";
+  gap: 0.55rem clamp(0.75rem, 2.45vw, 2.25rem);
+  min-block-size: 4.85rem;
+  padding: 0.8rem clamp(0.8rem, 2.2vw, 1.35rem);
+  background: var(--paper);
+}
+.fixture-group .fixture-main:hover {
+  background: color-mix(in srgb, var(--soft) 62%, var(--paper));
+}
+.fixture-group .fixture-main:active {
+  background: var(--soft);
+}
+.fixture-group .fixture-main:focus-visible {
+  outline-offset: -3px;
+  border-radius: 0.6rem;
+}
+.fixture-group .kickoff {
+  grid-area: kickoff;
+  align-content: center;
+  gap: 0.2rem;
+  padding: 0;
+  border: 0;
+}
+.fixture-group .kickoff time {
+  font: 600 0.99rem/1.15 var(--body-font);
+  font-variant-numeric: tabular-nums;
+}
+.fixture-group .fixture-state {
+  font-size: 0.77rem;
+  line-height: 1.25;
+}
+.fixture[data-status="live"] .fixture-state {
   color: var(--accent);
   font-weight: 600;
 }
+.fixture[data-status="live"] .fixture-state::before {
+  content: "";
+  display: inline-block;
+  width: 0.38rem;
+  height: 0.38rem;
+  margin-inline-end: 0.26rem;
+  border-radius: 50%;
+  background: currentColor;
+  vertical-align: 0.05em;
+}
+.fixture-group .fixture-opponents {
+  grid-area: teams;
+  min-width: 0;
+}
+.fixture-group .fixture-opponents h4 {
+  gap: 0.25rem 0.46rem;
+  font: 600 clamp(1.02rem, 1.6vw, 1.25rem)/1.26 var(--body-font);
+  letter-spacing: -0.018em;
+}
+.fixture-group .fixture-opponents h4 span {
+  overflow-wrap: anywhere;
+}
+.fixture-group .fixture-opponents i {
+  font-size: 0.76rem;
+  font-style: normal;
+}
+.fixture-group .fixture-opponents > div {
+  flex-wrap: wrap;
+  gap: 0.25rem 0.4rem;
+  margin-top: 0.33rem;
+}
+.fixture-group .fixture-opponents .tag {
+  border-radius: 0.35rem;
+  background: var(--soft);
+  border-color: transparent;
+}
+.fixture-winner {
+  color: var(--accent);
+}
+.fixture-stage {
+  color: var(--muted);
+  font-size: 0.79rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.fixture-group :is(.probability, .fixture-result, .fixture-main > .empty) {
+  grid-area: outcome;
+  min-width: 0;
+}
+.fixture-group .prob b {
+  font: 600 0.95rem/1 var(--body-font);
+  font-variant-numeric: tabular-nums;
+}
+.fixture-group .prob span {
+  font: 400 0.71rem/1.18 var(--body-font);
+  text-align: center;
+}
+.fixture-group .meter {
+  height: 0.3rem;
+}
 .fixture-result {
   display: flex;
-  align-items: center;
-  gap: 8px;
+  align-items: baseline;
+  gap: 0.45rem;
   flex-wrap: wrap;
+  color: var(--muted);
+  font-size: 0.76rem;
+}
+.fixture-result strong {
+  font: 600 1.15rem/1.1 var(--body-font);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+.fixture-group .fixture-open {
+  grid-area: details;
+  gap: 0.33rem;
+  min-height: 0;
+  justify-self: end;
   color: var(--muted);
   font-size: 0.8rem;
 }
-.fixture-result strong {
-  font: 600 1.45rem/1 var(--display);
-  color: var(--ink);
-}
-[data-view="upcoming"] .page-head {
-  padding-block: 24px 15px;
-}
-[data-view="upcoming"] .page-head h1 {
-  font-size: clamp(1.45rem, 2vw, 2rem);
-  letter-spacing: -0.012em;
-}
-[data-view="upcoming"] .page-head p:empty {
-  display: none;
+.fixture-group .fixture-main:hover .fixture-open {
+  color: var(--accent);
 }
 @media (max-width: 780px) {
-  .fixture-result {
-    grid-column: 1 / 3;
+  .fixture-group .fixture-main {
+    grid-template-columns: minmax(4.3rem, 0.53fr) minmax(0, 1.5fr) minmax(0, 0.86fr) auto;
+  }
+  .fixture-group .fixture-open span:not(.icon) {
+    display: none;
   }
 }
-@media (max-width: 640px) {
+@media (max-width: 620px) {
+  [data-view="upcoming"] .schedule-intro {
+    padding-block-start: 1rem;
+  }
+  .schedule-intro .source {
+    font-size: 0.72rem;
+  }
   .event-banner {
-    min-height: 238px;
+    min-block-size: 16rem;
   }
-  .event-banner h2 {
-    font-size: clamp(2.45rem, 9vw, 4rem);
-  }
-  .event-banner-emblem {
-    top: 22px;
-    right: 18px;
-    translate: none;
-    width: 52px;
+  .event-banner--singapore .event-banner-content {
+    padding-inline-end: clamp(1.25rem, 5vw, 2rem);
   }
   .event-banner-art {
-    object-position: 62% center;
+    object-position: 64% center;
   }
   .event-banner--singapore::before {
-    background:
-      linear-gradient(90deg, #201820e8, #20182083 100%),
-      linear-gradient(0deg, #1a141cc7, transparent 75%);
+    background: linear-gradient(110deg, #201820f2, #20182077), linear-gradient(0deg, #21171ed4, transparent);
   }
-  .fixture-open {
-    gap: 4px;
+  .event-banner h2 {
+    font-size: clamp(2.25rem, 8vw, 3.2rem);
+    text-wrap: wrap;
+  }
+  .event-banner--singapore h2 {
+    max-inline-size: calc(100% - 3.45rem);
+  }
+  .event-banner-emblem {
+    top: 1rem;
+    right: 1rem;
+    width: 3rem;
+    translate: none;
+  }
+  .event-banner-meta {
+    font-size: 0.84rem;
+  }
+  .event-banner-actions a {
+    padding-inline: 0.75rem;
+    font-size: 0.81rem;
+  }
+  .fixture-group .fixture-main {
+    grid-template-columns: minmax(3.85rem, 0.4fr) minmax(0, 1fr) 0.8rem;
+    grid-template-areas: "kickoff teams details" ". outcome outcome";
+    gap: 0.55rem 0.75rem;
+    min-block-size: 4.4rem;
+  }
+  .fixture-group [data-status="finished"] .fixture-main {
+    row-gap: 0.4rem;
+  }
+  .fixture-group .prob b {
+    font-size: 0.86rem;
+  }
+  .fixture-group .fixture-open .icon {
+    width: 0.8rem;
   }
 }

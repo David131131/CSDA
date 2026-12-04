@@ -27,12 +27,11 @@ export function displayEvent(match) {
 
 export function stage(match) {
   const name = (match.stage || "").split("*").at(-1).trim();
-  const swiss = /^Swiss round (\d+)(?: \(teams with a (\d+)[-–](\d+) record\))?$/i.exec(name);
+  const swiss = /^Swiss round (\d+)(?: \(teams with a (\d+)[-–](\d+) record\))?(?:\.\s+(.+))?$/i.exec(name);
   if (!swiss) return t(name);
-  const round = t("Swiss round {n}", { n: swiss[1] });
-  return swiss[2] === undefined
-    ? round
-    : t("{round} (teams with a {record} record)", { round, record: `${swiss[2]}–${swiss[3]}` });
+  let round = t("Swiss round {n}", { n: swiss[1] });
+  if (swiss[2] !== undefined) round = t("{round} (teams with a {record} record)", { round, record: `${swiss[2]}–${swiss[3]}` });
+  return swiss[4] ? t("{round}. {note}", { round, note: t(swiss[4]) }) : round;
 }
 
 export function tags(match) {
