@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-03T18:27:02Z",
- "model_version": "ensemble-kd-v1-2026-12-03",
+ "generated_at": "2026-12-04T00:45:44Z",
+ "model_version": "ensemble-kd-v1-2026-12-04",
  "matches": [
   {
    "match_id": 2400772,
@@ -155,7 +155,7 @@
    "forecast_snapshot": {
     "match_id": 2400772,
     "revision": "ensemble-kd-v1",
-    "made_at": 1796322422,
+    "made_at": 1796345144,
     "start_ts": 1796356800,
     "team1_id": 4494,
     "team2_id": 7969,
@@ -559,7 +559,7 @@
    "forecast_snapshot": {
     "match_id": 2400773,
     "revision": "ensemble-kd-v1",
-    "made_at": 1796322422,
+    "made_at": 1796345144,
     "start_ts": 1796356800,
     "team1_id": 5995,
     "team2_id": 12468,
@@ -965,7 +965,7 @@
    "forecast_snapshot": {
     "match_id": 2400774,
     "revision": "ensemble-kd-v1",
-    "made_at": 1796322422,
+    "made_at": 1796345144,
     "start_ts": 1796365800,
     "team1_id": 4608,
     "team2_id": 9565,
@@ -1373,7 +1373,7 @@
    "forecast_snapshot": {
     "match_id": 2400775,
     "revision": "ensemble-kd-v1",
-    "made_at": 1796322422,
+    "made_at": 1796345144,
     "start_ts": 1796365800,
     "team1_id": 11283,
     "team2_id": 4411,
@@ -1777,7 +1777,7 @@
    "forecast_snapshot": {
     "match_id": 2400776,
     "revision": "ensemble-kd-v1",
-    "made_at": 1796322422,
+    "made_at": 1796345144,
     "start_ts": 1796374800,
     "team1_id": 13286,
     "team2_id": 7020,
@@ -2180,7 +2180,7 @@
    "forecast_snapshot": {
     "match_id": 2400777,
     "revision": "ensemble-kd-v1",
-    "made_at": 1796322422,
+    "made_at": 1796345144,
     "start_ts": 1796374800,
     "team1_id": 6665,
     "team2_id": 12394,
@@ -2582,7 +2582,7 @@
    "forecast_snapshot": {
     "match_id": 2400778,
     "revision": "ensemble-kd-v1",
-    "made_at": 1796322422,
+    "made_at": 1796345144,
     "start_ts": 1796383800,
     "team1_id": 8297,
     "team2_id": 10621,
@@ -2982,7 +2982,7 @@
    "forecast_snapshot": {
     "match_id": 2400779,
     "revision": "ensemble-kd-v1",
-    "made_at": 1796322422,
+    "made_at": 1796345144,
     "start_ts": 1796383800,
     "team1_id": 11861,
     "team2_id": 8474,
