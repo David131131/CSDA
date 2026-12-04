@@ -22,19 +22,19 @@
      "n": 239
     },
     {
+     "map": "Nuke",
+     "ct_share": 0.553,
+     "n": 800
+    },
+    {
      "map": "Train",
      "ct_share": 0.553,
      "n": 165
     },
     {
-     "map": "Nuke",
-     "ct_share": 0.552,
-     "n": 799
-    },
-    {
      "map": "Mirage",
      "ct_share": 0.542,
-     "n": 898
+     "n": 899
     },
     {
      "map": "Cache",
@@ -44,17 +44,17 @@
     {
      "map": "Ancient",
      "ct_share": 0.509,
-     "n": 787
+     "n": 788
     },
     {
      "map": "Inferno",
      "ct_share": 0.505,
-     "n": 772
+     "n": 773
     },
     {
      "map": "Dust2",
      "ct_share": 0.501,
-     "n": 777
+     "n": 779
     },
     {
      "map": "Vertigo",

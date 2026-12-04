@@ -1,6 +1,52 @@
 {
- "generated_at": "2026-12-04T05:16:43Z",
+ "generated_at": "2026-12-04T08:52:05Z",
  "matches": [
+  {
+   "match_id": 2400772,
+   "start_time": "2026-12-04T04:00:00Z",
+   "event": {
+    "id": 8302,
+    "name": "PGL Major Singapore 2026",
+    "is_major": true
+   },
+   "best_of": 3,
+   "team1": {
+    "id": 4494,
+    "name": "MOUZ"
+   },
+   "team2": {
+    "id": 7969,
+    "name": "Nemiga"
+   },
+   "p_team1": 0.7336,
+   "winner": "team1",
+   "score": "2-1",
+   "correct": true,
+   "source": "live"
+  },
+  {
+   "match_id": 2400773,
+   "start_time": "2026-12-04T04:00:00Z",
+   "event": {
+    "id": 8302,
+    "name": "PGL Major Singapore 2026",
+    "is_major": true
+   },
+   "best_of": 3,
+   "team1": {
+    "id": 5995,
+    "name": "G2"
+   },
+   "team2": {
+    "id": 12468,
+    "name": "Legacy"
+   },
+   "p_team1": 0.5861,
+   "winner": "team1",
+   "score": "2-1",
+   "correct": true,
+   "source": "live"
+  },
   {
    "match_id": 2400771,
    "start_time": "2026-12-03T13:35:00Z",
