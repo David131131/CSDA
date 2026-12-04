@@ -13,14 +13,15 @@
   width: fit-content;
   align-items: center;
   gap: 7px;
+  padding-inline: 0.65rem 0.8rem;
+  border-radius: 999px;
   color: var(--accent);
   font-size: 0.9rem;
   font-weight: 600;
   text-decoration: none;
 }
 .back-to-schedule:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+  background: var(--tint);
 }
 .back-to-schedule .icon {
   width: 16px;
@@ -28,7 +29,7 @@
 .detail-summary {
   padding: clamp(18px, 3.5vw, 36px);
   border: 1px solid #32463f;
-  border-radius: var(--panel-radius);
+  border-radius: clamp(1.2rem, 2.4vw, 1.65rem);
   background:
     linear-gradient(90deg, #101e1ffa, #102122ea 53%, #0b191b66),
     url("./assets/arena-cup.jpg") 72% 45% / cover;
@@ -66,7 +67,8 @@
   display: grid;
   gap: 5px;
   color: var(--lime);
-  font-size: clamp(2.5rem, 6vw, 4.1rem);
+  font: 600 clamp(2.3rem, 6vw, 4rem)/1 var(--body-font);
+  letter-spacing: -0.05em;
   overflow-wrap: anywhere;
 }
 .detail-summary .prob b:last-child {
@@ -79,6 +81,7 @@
 .detail-summary .prob small {
   color: #e0e8dd;
   font: 600 clamp(0.85rem, 1.35vw, 1.12rem) var(--body-font);
+  letter-spacing: normal;
 }
 .detail-summary .prob span {
   align-self: center;
@@ -101,7 +104,7 @@
   padding: 0 12px;
   color: #eaf5e8;
   border: 1px solid #c5ded069;
-  border-radius: 8px;
+  border-radius: 999px;
   background: #102321cb;
 }
 .detail-result {
@@ -178,12 +181,15 @@
   color: var(--ink);
   background: var(--paper);
   border: 1px solid var(--line);
-  border-radius: 9px;
+  border-radius: 0.85rem;
   white-space: normal;
 }
 .detail-nav a:hover {
   color: var(--accent);
-  border-color: var(--accent);
+  background: var(--tint);
+}
+.detail-nav a:active {
+  background: var(--soft);
 }
 .detail-nav .icon {
   color: var(--accent);

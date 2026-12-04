@@ -129,6 +129,34 @@ test("slot picker saves a phone draft and restores the pre-stage recommendations
   await expect(pass).toHaveText(modelChance);
 });
 
+test("the phone team sheet follows a drag, returns after a short pull, and dismisses on a full pull", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("./?view=pickem");
+  const edit = page.getByRole("button", { name: "Edit picks", exact: true });
+  const sheet = page.getByRole("dialog");
+  const grip = sheet.locator(".picker-grip");
+  await edit.click();
+  await expect(sheet).toBeVisible();
+  await expect(sheet).toHaveCSS("transform", "none");
+  const settled = await sheet.boundingBox();
+  const handle = await grip.boundingBox();
+  const x = handle.x + handle.width / 2;
+  const y = handle.y + handle.height / 2;
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x, y + 16, { steps: 3 });
+  await expect.poll(async () => (await sheet.boundingBox()).y - settled.y).toBeCloseTo(16, 0);
+  await page.mouse.up();
+  await expect(sheet).toHaveCSS("transform", "none");
+
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x, y + 145, { steps: 6 });
+  await page.mouse.up();
+  await expect(sheet).toBeHidden();
+  await expect(edit).toBeFocused();
+});
+
 test("dragging a placed sticker swaps the picks and keeps both teams", async ({
   page,
 }) => {

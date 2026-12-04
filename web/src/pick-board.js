@@ -1,4 +1,5 @@
 import { sharedPicks, shareUrl } from "./pick-share.js";
+import { pickerSheet } from "./picker-sheet.js";
 import { chanceOfFive } from "../pickem/score.js";
 import { t as tr } from "./i18n.js";
 import { escape as e, pct, icon } from "./ui.js";
@@ -104,6 +105,8 @@ export function mountHub(host, board, time) {
       .map((t) => t.id),
   );
   const key = "csmpa:pickem:" + board.commit + ":" + board.stage;
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  const finePointer = matchMedia("(any-pointer: fine)");
   let scoredPicks;
   let picks = recommended.slice(),
     selected = null,
@@ -173,9 +176,18 @@ export function mountHub(host, board, time) {
     <input class="share-url" type="url" readonly hidden aria-label="${tr("Pick’Em share link")}">
   </footer>
   </section>
-  <dialog class="sticker-picker" aria-labelledby="picker-title"><div class="picker-head"><h2 id="picker-title"></h2><button type="button" data-close aria-label="${tr("Close team picker")}">${icon("close")}</button></div><label class="picker-slot">${tr("Prediction slot")}<select></select></label><p class="picker-caption">${tr("Teams ranked by chance of this finish. Choosing a placed team swaps its slot.")}</p><div class="picker-grid"></div><button class="clear-slot" type="button">${tr("Clear slot")}</button></dialog>`;
+  <dialog class="sticker-picker" aria-labelledby="picker-title">
+    <header class="picker-toolbar">
+      <div class="picker-grip" aria-hidden="true"><span></span></div>
+      <div class="picker-head"><h2 id="picker-title"></h2><button type="button" data-close aria-label="${tr("Close team picker")}">${icon("close")}</button></div>
+      <label class="picker-slot">${tr("Prediction slot")}<select></select></label>
+    </header>
+    <div class="picker-body"><p class="picker-caption">${tr("Teams ranked by chance of this finish. Choosing a placed team swaps its slot.")}</p><div class="picker-grid"></div></div>
+    <footer class="picker-footer"><button class="clear-slot" type="button">${tr("Clear slot")}</button></footer>
+  </dialog>`;
   const dialog = host.querySelector("dialog"),
     hint = host.querySelector(".board-hint");
+  const showPicker = pickerSheet(dialog);
   const draftFile = host.querySelector(".draft-file");
   const draftStatus = host.querySelector(".draft-status");
   const sharedNotice = host.querySelector(".share-preview");
@@ -221,9 +233,10 @@ export function mountHub(host, board, time) {
         ? tr("Saved on this browser")
         : tr("Draft for this visit");
     host.querySelectorAll("[data-slot]").forEach((btn) => {
-      const at = Number(btn.dataset.slot),
-        group = groupAt(at),
-        t = teams.get(picks[at]);
+      const at = Number(btn.dataset.slot), group = groupAt(at), t = teams.get(picks[at]);
+      const id = String(t?.id ?? "");
+      if (btn.dataset.slotTeam === id) return;
+      btn.dataset.slotTeam = id;
       btn.draggable = Boolean(t);
       btn.setAttribute(
         "aria-label",
@@ -243,7 +256,9 @@ export function mountHub(host, board, time) {
     });
     hint.textContent =
       selected === null
-        ? tr("Tap a slot to change its team, or drag a sticker onto the board.")
+        ? tr(finePointer.matches
+            ? "Tap a slot to change its team, or drag a sticker onto the board."
+            : "Tap a slot to change its team, or select a sticker and tap its destination.")
         : tr("{team} selected. Choose a prediction slot.", {
             team: teams.get(selected).name,
           });
@@ -361,11 +376,21 @@ export function mountHub(host, board, time) {
   function assign(at, id) {
     if (id !== null && !teams.has(id)) return;
     const prior = id === null ? -1 : picks.indexOf(id);
+    const previous = picks;
     const next = picks.slice();
     if (prior >= 0 && prior !== at) next[prior] = picks[at];
     next[at] = id;
     picks = next;
     save();
+    if (!reduceMotion.matches) {
+      for (const index of new Set([at, prior])) {
+        if (index < 0 || previous[index] === picks[index]) continue;
+        host.querySelector(`[data-slot="${index}"] :is(.sticker, .empty-sticker)`)?.animate(
+          [{ transform: "translateY(4px) scale(0.92)" }, { transform: "none" }],
+          { duration: 170, easing: "cubic-bezier(0.2, 0.8, 0.3, 1)" },
+        );
+      }
+    }
   }
   function showChoices(at) {
     dialogSlot = at;
@@ -386,6 +411,7 @@ export function mountHub(host, board, time) {
       })
       .join("");
     dialog.querySelector(".clear-slot").disabled = picks[at] === null;
+    dialog.querySelector(".picker-body").scrollTop = 0;
   }
   const slotSelect = dialog.querySelector("select");
   slotSelect.innerHTML = groups
@@ -401,7 +427,7 @@ export function mountHub(host, board, time) {
   function openPicker(at, trigger) {
     pickerTrigger = trigger;
     showChoices(at);
-    dialog.showModal();
+    showPicker();
   }
   host.addEventListener("click", (event) => {
     const jump = event.target.closest('a[href^="#"]');
@@ -458,7 +484,7 @@ export function mountHub(host, board, time) {
     }
   });
   dialog.addEventListener("close", () => {
-    pickerTrigger?.focus();
+    pickerTrigger?.focus({ preventScroll: true });
     pickerTrigger = null;
     dialogSlot = null;
   });

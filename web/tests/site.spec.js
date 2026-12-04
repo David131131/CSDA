@@ -46,7 +46,7 @@ test("today includes results and next matches on the local date, with equal deta
   await page.goto("./");
   await expect(page.getByRole("heading", { name: "Match schedule" })).toBeVisible();
   await expect(page.locator(".fixture:visible")).toHaveCount(4);
-  await expect(page.locator(".event-banner")).toContainText("2 upcoming matches");
+  await expect(page.locator(".event-banner")).toContainText("1 match on a later date");
   await expect(page.locator(".day").first().getByRole("heading", { level: 3 })).toContainText("Today");
   await expect(page.locator(".fixture:visible").first()).toContainText("1 – 2");
   await expect(page.locator(".fixture:visible").nth(1)).toContainText("In progress");

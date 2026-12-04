@@ -1,5 +1,5 @@
-import { localizedPage, t, viewLink } from "./i18n.js";
-import { feed, escape as e, icon, heading, notice, empty, day, time, options } from "./ui.js";
+import { locale, localizedPage, t, viewLink } from "./i18n.js";
+import { feed, escape as e, icon, notice, empty, day, time, options } from "./ui.js";
 import { displayEvent, matchLink, matchName, probability, stage, tags } from "./match-ui.js";
 import arena from "./assets/arena-cup.jpg";
 import skyline from "./assets/singapore/skyline.webp";
@@ -52,20 +52,20 @@ function eventBanner({ event, representative, label, sample }, todayMatches, mat
   const phase = representative ? displayEvent(representative).phase : null;
   const belongs = (match) => singapore ? isSingapore(match.event) : String(match.event.id) === String(event.id);
   const count = todayMatches.filter(belongs).length;
-  const future = matches.filter((match) => match.status === "upcoming" && belongs(match)).length;
-  const later = future > todayMatches.filter((match) => match.status === "upcoming" && belongs(match)).length;
+  const todayIds = new Set(todayMatches.map((match) => match.match_id));
+  const later = matches.filter((match) => match.status === "upcoming" && belongs(match) && !todayIds.has(match.match_id)).length;
   return `<section class="event-banner${singapore ? " event-banner--singapore" : ""}" aria-labelledby="featured-event">
     <img class="event-banner-art" src="${singapore ? skyline : arena}" alt="" fetchpriority="high">
     <div class="event-banner-content">
       <div class="event-banner-kicker">${icon("trophy")} ${t(label)}</div>
       <h2 id="featured-event">${e(title(event))}</h2>
       ${phase || count || later ? `<div class="event-banner-meta">
-        ${phase ? `<span>${e(phase)}</span>` : ""}
+        ${phase ? `<span class="event-phase">${e(phase)}</span>` : ""}
         ${count ? `<span>${e(count === 1 ? t("1 match today") : t("{n} matches today", { n: count }))}</span>` : ""}
-        ${later ? `<span>${e(future === 1 ? t("1 upcoming match") : t("{n} upcoming matches", { n: future }))}</span>` : ""}
+        ${later ? `<span>${e(later === 1 ? t("1 match on a later date") : t("{n} matches on later dates", { n: later }))}</span>` : ""}
       </div>` : ""}
       <div class="event-banner-actions">
-        <a href="#schedule">${icon("calendar")} ${t("View today’s matches")}</a>
+        <a href="#schedule">${icon("calendar")} ${t(todayMatches.length ? "View today’s matches" : "View match schedule")}</a>
         ${singapore ? `<a href="${e(viewLink("pickem"))}">${t("Open Pick’Em board")} ${icon("right")}</a>` : ""}
         ${!sample && Number.isInteger(event.id) ? `<a href="${e(localizedPage(`events/${event.id}/`))}">${t("Event overview")} ${icon("right")}</a>` : ""}
       </div>
@@ -79,21 +79,22 @@ function scheduleCard(match) {
   const result = match.status === "finished";
   const status = { finished: "Completed", live: "In progress", pending_result: "Awaiting result", upcoming: "Scheduled" }[match.status];
   const label = e(t("View details for {match}", { match: matchName(match) }));
+  const team = (id) => `<span${result && match.winner === id ? ' class="fixture-winner"' : ""}>${e(match[id].name)}</span>`;
   const summary = result
     ? `<div class="fixture-result"><strong>${e((match.score || "—").replace("-", " – "))}</strong><span>${t("Final score")}</span></div>`
     : match.status === "upcoming" || Number.isFinite(match.p_team1)
       ? probability(match, true)
       : '<div class="fixture-result"></div>';
-  return `<article class="match fixture">
+  return `<article class="match fixture" data-status="${e(match.status)}">
     <a class="fixture-main" href="${e(matchLink(match))}" aria-label="${label}">
       <div class="kickoff"><time datetime="${e(match.start_time)}">${e(time(match.start_time))}</time>
-        <span class="fixture-state fixture-state--${match.status}">${t(status)}</span></div>
+        <span class="fixture-state">${t(status)}</span></div>
       <div class="fixture-opponents">
-        <h4><span>${e(match.team1.name)}</span><i>${t("vs")}</i><span>${e(match.team2.name)}</span></h4>
+        <h4>${team("team1")}<i>${t("vs")}</i>${team("team2")}</h4>
         <div>${tags(match)}${matchStage ? `<span class="fixture-stage">${e(matchStage)}</span>` : ""}</div>
       </div>
       ${summary}
-      <span class="fixture-open">${t("Details")} ${icon("right")}</span>
+      <span class="fixture-open"><span>${t("Details")}</span>${icon("right")}</span>
     </a>
   </article>`;
 }
@@ -131,19 +132,19 @@ export async function upcoming(root) {
   const hasLater = groups.size > 1;
   const todayMatches = matches.filter((match) => dayKey(match.start_time) === today);
   const highlighted = chooseEvent(source.data.events ?? [], matches, todayMatches, today);
-  const zone = Intl.DateTimeFormat().resolvedOptions().timeZone.replaceAll("_", " ");
+  const zone = new Intl.DateTimeFormat(locale, { timeZoneName: "short" })
+    .formatToParts(now).find((part) => part.type === "timeZoneName")?.value;
   const dates = [...groups].filter(([key]) => key !== today).map(([key, group]) => [key, group.label]);
-  root.innerHTML = heading(t("Schedule"), "") +
+  root.innerHTML = `<header class="page-head schedule-intro"><h1>${t("Schedule")}</h1>${source.mock ? "" : notice(source)}</header>` +
     (highlighted ? eventBanner({ ...highlighted, sample: source.mock }, todayMatches, matches) : "") +
-    notice(source, source.data.model_version) +
     `<section class="schedule" id="schedule" tabindex="-1" aria-labelledby="schedule-title">
-      <header class="schedule-head"><div><h2 id="schedule-title">${t(hasLater ? "Match schedule" : "Today’s matches")}</h2><span class="zone">${icon("clock")} ${e(zone)}</span></div>
+      <header class="schedule-head"><div><h2 id="schedule-title">${t(hasLater ? "Match schedule" : "Today’s matches")}</h2>${zone ? `<span class="zone" title="${e(Intl.DateTimeFormat().resolvedOptions().timeZone)}">${icon("clock")} ${e(zone)}</span>` : ""}</div>
         ${hasLater ? `<label class="day-filter"><span class="sr">${t("Filter schedule by day")}</span>${icon("calendar")}
           <select>${options([["", t("All dates")], [today, t("Today")], ...dates])}</select></label>` : ""}
       </header>
       <div class="days">${[...groups].map(([key, group]) => `<section class="day" data-date="${key}">
         <h3>${key === today && hasLater ? e(t("Today")) + " · " : ""}${e(group.label)}</h3>
-        ${[...group.events.values()].map(({ label, matches }) => `<div class="event-name">${icon("trophy")} ${e(label)}</div>${matches.map(scheduleCard).join("")}`).join("")
+        ${[...group.events.values()].map(({ label, matches }) => `<section class="fixture-group" aria-label="${e(label)}"><div class="event-name">${icon("trophy")} ${e(label)}</div>${matches.map(scheduleCard).join("")}</section>`).join("")
           || empty(t(hasLater || highlighted ? "No S-tier matches are scheduled for today." : "No upcoming S-tier matches are scheduled."))}
       </section>`).join("")}</div>
     </section>`;
@@ -156,7 +157,7 @@ export async function upcoming(root) {
   };
   const jump = root.querySelector(".event-banner a[href='#schedule']");
   if (jump && select) jump.addEventListener("click", () => {
-    select.value = today;
+    select.value = todayMatches.length ? today : "";
     select.onchange();
   });
   return source.mock;

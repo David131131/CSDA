@@ -67,7 +67,7 @@ export async function render(root) {
   const hub = root.querySelector("#major-hub");
   mountHub(hub, board, time);
   if (isReplay) {
-    hub.querySelector(".hub-actions").insertAdjacentHTML("beforeend", switcher);
+    hub.querySelector(".board-toolbar").insertAdjacentHTML("beforeend", switcher);
     const replay = hub.querySelector(".replay-link");
     replay.addEventListener("click", () => {
       url.hash = location.hash.startsWith("#picks=") ? location.hash : "";
