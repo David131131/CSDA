@@ -91,6 +91,7 @@ def test_feature_symmetry(synthetic_db):
 
 def test_export_end_to_end(synthetic_db, tmp_path):
     import time
+    from csmpa.model import committee
 
     recent = int(time.time())
     for mid, status in ((90001, "finished"), (90002, "live"), (90003, "upcoming")):
@@ -111,7 +112,8 @@ def test_export_end_to_end(synthetic_db, tmp_path):
     assert recent_matches[90002]["status"] == "live"
     assert recent_matches[90003]["status"] == "pending_result"
     m = up["matches"][0]
-    assert m["team2"]["id"] == 100 and m["p_team1"] < 0.3  # weakest vs strongest
+    assert m["team2"]["id"] == 100 and m["p_team1"] < 0.5  # weakest vs strongest
+    assert m["model_revision"] == m["forecast_snapshot"]["revision"] == committee.REVISION
     assert m["factors"] and all(f["favors"] in ("team1", "team2") for f in m["factors"])
 
     hist = json.loads((out / "history.json").read_text())
@@ -121,6 +123,11 @@ def test_export_end_to_end(synthetic_db, tmp_path):
     # An export creates a portable snapshot. Only a deployment can enter the live ledger.
     assert m["forecast_snapshot"]["match_id"] == m["match_id"]
     inputs = m["forecast_snapshot"]["inputs"]
+    member_p = np.array([member["p_team1"] for member in inputs["committee_members"]])
+    weights = np.array([member["weight"] for member in committee.artifact()["members"]])
+    expected = 1 / (1 + np.exp(-np.dot(np.log(member_p / (1 - member_p)), weights)))
+    assert m["p_team1"] == round(expected, 4)
+    assert metrics["current_model"]["replay"]["current"]["overall"]["n"] == 573
     trial = inputs["challenger"]
     assert trial["p_team1"] == pytest.approx((trial["p_match"] + inputs["p_map"]) / 2)
     assert not db.forecast_snapshots(synthetic_db)

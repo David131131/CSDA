@@ -13,6 +13,7 @@ import pandas as pd
 
 from csmpa.export import iso
 from csmpa.features.build import build_features, load_tables
+from csmpa.model import committee
 from csmpa.model.map_model import MapContext, fit_final_map_model, series_prob
 from csmpa.model.protocol import REVISION
 from csmpa.model.train import MODEL_FEATURES, fit_final
@@ -43,7 +44,7 @@ def frozen_tables(tables, cutoff):
                                    if s["published_at"] <= cutoff and s["match_id"] in eligible]}
 
 
-def build_matrix(tables, stage, event_id, now, *, replay=False):
+def build_matrix(tables, stage, event_id, now, *, replay=False, extended_tables=None, valve_rankings=None):
     cutoff = stage_cutoff(stage, now, replay)
     ids = sorted(m[seed]["id"] for m in stage["openers"] for seed in ("higherSeed", "lowerSeed"))
     if len(ids) != 16 or len(set(ids)) != 16:
@@ -66,22 +67,31 @@ def build_matrix(tables, stage, event_id, now, *, replay=False):
         for mid, a, b in pairs
     ])
     tables["matches"] = pd.concat([tables["matches"], probes], ignore_index=True)
-    feats, elo = build_features(tables)
-    ctx = MapContext(tables, feats, elo)
-    match_model = fit_final(feats)
-    map_model = fit_final_map_model(ctx, feats)
-    rows = feats.set_index("match_id").loc[[-mid for mid, _, _ in pairs]]
-    match_probs = match_model.predict_proba(rows[MODEL_FEATURES].to_numpy())
-    probabilities = []
-    for (mid, a, b), p_match in zip(pairs, match_probs):
-        p_map, _ = series_prob(ctx, map_model, -mid)
-        probabilities.append([a, b, round(float((p_match + p_map) / 2), 6)])
+    ids = [-mid for mid, _, _ in pairs]
+    if extended_tables is not None and not replay:
+        extended = frozen_tables(extended_tables, cutoff)
+        extended["matches"] = pd.concat([extended["matches"], probes], ignore_index=True)
+        forecasts = committee.predict({"core": tables, "extended": extended}, ids,
+                                      valve_rankings or {"snapshots": []})
+        odds = [forecasts[mid]["p_team1"] for mid in ids]
+        revision = committee.REVISION
+        training_matches = committee.artifact()["training"]["rows"]["member-1"]["series"]
+    else:
+        feats, elo = build_features(tables)
+        ctx = MapContext(tables, feats, elo)
+        match_model = fit_final(feats)
+        map_model = fit_final_map_model(ctx, feats)
+        match_probs = match_model.predict_proba(feats.set_index("match_id").loc[ids, MODEL_FEATURES].to_numpy())
+        odds = [(p + series_prob(ctx, map_model, mid)[0]) / 2 for mid, p in zip(ids, match_probs, strict=True)]
+        revision = REVISION
+        training_matches = int(feats.y.notna().sum())
+    probabilities = [[a, b, round(float(p), 6)] for (_, a, b), p in zip(pairs, odds, strict=True)]
     generated = now if replay else int(time.time())
     if not replay and generated >= timestamp(stage["firstMatch"]):
         raise ValueError("Stage started before the matrix finished.")
-    return {"mode": "replay" if replay else "frozen", "model": REVISION,
+    return {"mode": "replay" if replay else "frozen", "model": revision,
             "asOf": iso(cutoff), "generatedAt": iso(generated),
-            "trainingMatches": len(feats[feats.y.notna()]), "probabilities": probabilities}
+            "trainingMatches": training_matches, "probabilities": probabilities}
 
 
 def main():
@@ -91,13 +101,17 @@ def main():
     parser.add_argument("--event-id", required=True, type=int)
     parser.add_argument("--out", required=True, type=Path, help="New stage manifest with the matrix included")
     parser.add_argument("--replay", action="store_true", help="Reconstruct an archived stage from its original data cutoff")
+    parser.add_argument("--valve-standings", type=Path, default=Path("data/valve-standings.json"))
     args = parser.parse_args()
     if args.out.exists():
         parser.error("Choose a new output path to preserve the existing stage snapshot.")
     stage = json.loads(args.stage.read_text())
     with closing(sqlite3.connect(args.db.resolve().as_uri() + "?mode=ro", uri=True)) as con:
-        tables = load_tables(con)
-    stage["matrix"] = build_matrix(tables, stage, args.event_id, int(time.time()), replay=args.replay)
+        tables = load_tables(con, "core")
+        extended = None if args.replay else load_tables(con, "extended")
+    rankings = json.loads(args.valve_standings.read_text()) if not args.replay and args.valve_standings.exists() else None
+    stage["matrix"] = build_matrix(tables, stage, args.event_id, int(time.time()), replay=args.replay,
+                                  extended_tables=extended, valve_rankings=rankings)
     with args.out.open("x", encoding="utf-8") as output:
         output.write(json.dumps(stage, indent=2, ensure_ascii=False, allow_nan=False) + "\n")
 

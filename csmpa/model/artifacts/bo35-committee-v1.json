@@ -1,0 +1,371 @@
+{
+  "revision": "bo35-committee-v1",
+  "training": {
+    "artifact_sha256": "a96f96baabc8dbd7572d596a51172dce25b8eae4d38fa7bc025ba3edbd4deaeb",
+    "reference_ts": 1796281800,
+    "source": {
+      "database_sha256": "546e462d0ceec261b4d634f74ecf94105e706b3c727dde772e9acc76f9d0d403",
+      "valve_revision": "f8c55f250fdef796d708aa32814587932154fa04",
+      "valve_snapshots": 48,
+      "sklearn": "1.9.1"
+    },
+    "specs": [
+      {
+        "history": "core",
+        "features": "core",
+        "trainer": "logistic",
+        "C": 0.02,
+        "days": 180,
+        "tier": "core",
+        "map_mix": 0.5
+      },
+      {
+        "history": "extended",
+        "features": "rank",
+        "trainer": "logistic",
+        "C": 0.15,
+        "days": 180,
+        "tier": "core",
+        "map_mix": 0.5
+      },
+      {
+        "history": "core",
+        "features": "rating",
+        "trainer": "logistic",
+        "C": 0.15,
+        "days": 180,
+        "tier": "core",
+        "map_mix": 0.0
+      },
+      {
+        "history": "extended",
+        "features": "core_rank",
+        "trainer": "logistic",
+        "C": 0.05,
+        "days": 270,
+        "tier": "s_tier",
+        "map_mix": 0.0
+      },
+      {
+        "history": "core",
+        "features": "full",
+        "trainer": "logistic",
+        "C": 0.15,
+        "days": 365,
+        "tier": "core",
+        "map_mix": 0.0
+      }
+    ],
+    "rows": {
+      "member-1": {
+        "series": 1835,
+        "maps": 4501
+      },
+      "member-2": {
+        "series": 1835,
+        "maps": 4501
+      },
+      "member-3": {
+        "series": 1835,
+        "maps": 0
+      },
+      "member-4": {
+        "series": 1566,
+        "maps": 0
+      },
+      "member-5": {
+        "series": 1835,
+        "maps": 0
+      }
+    }
+  },
+  "replay": {
+    "from": "2026-01-01",
+    "until": "2026-12-03",
+    "kind": "development_replay",
+    "current": {
+      "overall": {
+        "n": 573,
+        "accuracy": 0.6963350785340314,
+        "log_loss": 0.6129503249949464,
+        "brier": 0.21095482762546724
+      },
+      "formats": {
+        "3": {
+          "n": 554,
+          "accuracy": 0.6895306859205776,
+          "log_loss": 0.6169088746345337,
+          "brier": 0.2128152662117439
+        },
+        "5": {
+          "n": 19,
+          "accuracy": 0.8947368421052632,
+          "log_loss": 0.4975273512932938,
+          "brier": 0.15670835516245288
+        }
+      }
+    },
+    "equal_weights": {
+      "overall": {
+        "n": 573,
+        "accuracy": 0.6928446771378709,
+        "log_loss": 0.612760732105061,
+        "brier": 0.21089987623391437
+      },
+      "formats": {
+        "3": {
+          "n": 554,
+          "accuracy": 0.6859205776173285,
+          "log_loss": 0.6166954277647269,
+          "brier": 0.21275642944763445
+        },
+        "5": {
+          "n": 19,
+          "accuracy": 0.8947368421052632,
+          "log_loss": 0.4980332902390132,
+          "brier": 0.156766693054919
+        }
+      }
+    },
+    "previous": {
+      "overall": {
+        "n": 573,
+        "accuracy": 0.68760907504363,
+        "log_loss": 0.6171177786403977,
+        "brier": 0.2127527032313122
+      },
+      "formats": {
+        "3": {
+          "n": 554,
+          "accuracy": 0.6823104693140795,
+          "log_loss": 0.6206858245444282,
+          "brier": 0.2144670865481379
+        },
+        "5": {
+          "n": 19,
+          "accuracy": 0.8421052631578947,
+          "log_loss": 0.5130810717544549,
+          "brier": 0.1627648949407107
+        }
+      }
+    },
+    "vrs": {
+      "overall": {
+        "n": 573,
+        "accuracy": 0.6893542757417103,
+        "log_loss": 0.616393158254557,
+        "brier": 0.21172141029558464
+      },
+      "formats": {
+        "3": {
+          "n": 554,
+          "accuracy": 0.6823104693140795,
+          "log_loss": 0.6206529937771146,
+          "brier": 0.2137440701717423
+        },
+        "5": {
+          "n": 19,
+          "accuracy": 0.8947368421052632,
+          "log_loss": 0.49218532249155783,
+          "brier": 0.1527449065381444
+        }
+      }
+    },
+    "paired_with_vrs": {
+      "accuracy": {
+        "difference": 0.006980802792321117,
+        "event_bootstrap_95": [
+          -0.013266998341625208,
+          0.027398435113606973
+        ]
+      },
+      "log_loss": {
+        "difference": -0.0034428332596105325,
+        "event_bootstrap_95": [
+          -0.010832896107655686,
+          0.0027786203281780627
+        ]
+      },
+      "brier": {
+        "difference": -0.0007665826701173829,
+        "event_bootstrap_95": [
+          -0.003259093585156286,
+          0.001465086158276274
+        ]
+      }
+    }
+  },
+  "members": [
+    {
+      "history": "core",
+      "family": "core",
+      "weight": 0.23078287491995347,
+      "features": [
+        "veto_logit",
+        "map_adv",
+        "player_form_diff",
+        "depth_diff",
+        "experience_diff",
+        "event_form_diff",
+        "load_7d_diff"
+      ],
+      "coefficients": [
+        0.3655062588419971,
+        -0.0016574099847678626,
+        0.3496095851500092,
+        5.298610694787231,
+        0.00014729200165912893,
+        -0.04208903975994063,
+        0.010929490766947113
+      ],
+      "map_mix": 0.5,
+      "map_coefficients": [
+        0.003131466958957849,
+        -0.0001654897685154965,
+        0.00010315320389297797,
+        0.09025829992230036,
+        -0.20213403548582728,
+        4.488090673204573,
+        -0.002862388531400174,
+        -0.10484816631115756,
+        0.004872384716248153
+      ]
+    },
+    {
+      "history": "extended",
+      "family": "rank",
+      "weight": 0.2623435906482144,
+      "features": [
+        "prior_hltv_ratio",
+        "prior_vrs_log_ratio",
+        "valve_points_diff"
+      ],
+      "coefficients": [
+        0.12528767094374504,
+        0.35572131177666333,
+        0.06792671717470648
+      ],
+      "map_mix": 0.5,
+      "map_coefficients": [
+        0.003149649775411935,
+        -0.000548745469141061,
+        0.43067007347204583,
+        0.07154917039913591,
+        0.6013945107484561,
+        3.279777916190513,
+        -0.00027062532006718443,
+        -0.11680114222677296,
+        -0.0038170391544786507
+      ]
+    },
+    {
+      "history": "core",
+      "family": "rating",
+      "weight": 0.14780403540600495,
+      "features": [
+        "prior_hltv_ratio",
+        "prior_vrs_log_ratio",
+        "valve_points_diff",
+        "series_elo_slow",
+        "series_elo_fast",
+        "series_elo_lan",
+        "elo_diff",
+        "veto_logit"
+      ],
+      "coefficients": [
+        -0.009919245079093895,
+        0.29168476456200787,
+        -0.0005427036774007075,
+        0.0012612431283949195,
+        -0.0017415134533927557,
+        -0.0006846417178408761,
+        0.003593788165957449,
+        0.23778172156900942
+      ],
+      "map_mix": 0.0,
+      "map_coefficients": null
+    },
+    {
+      "history": "extended",
+      "family": "core_rank",
+      "weight": 0.20003756707009707,
+      "features": [
+        "veto_logit",
+        "map_adv",
+        "player_form_diff",
+        "depth_diff",
+        "experience_diff",
+        "event_form_diff",
+        "load_7d_diff",
+        "prior_hltv_ratio",
+        "prior_vrs_log_ratio",
+        "valve_points_diff"
+      ],
+      "coefficients": [
+        0.41871299718043736,
+        -0.007213310007045925,
+        1.0355622340401456,
+        3.6866023184896903,
+        -0.0036562560630145125,
+        -0.11906789147071561,
+        0.0037046578979046127,
+        0.03287008796595975,
+        0.1401776156520945,
+        0.025528027919893337
+      ],
+      "map_mix": 0.0,
+      "map_coefficients": null
+    },
+    {
+      "history": "core",
+      "family": "full",
+      "weight": 0.15903193195573018,
+      "features": [
+        "veto_logit",
+        "map_adv",
+        "player_form_diff",
+        "depth_diff",
+        "experience_diff",
+        "event_form_diff",
+        "load_7d_diff",
+        "prior_hltv_ratio",
+        "prior_vrs_log_ratio",
+        "valve_points_diff",
+        "series_elo_slow",
+        "series_elo_fast",
+        "series_elo_lan",
+        "elo_diff",
+        "map_winrate_diff",
+        "h2h_diff",
+        "round_share_diff",
+        "roster_stability_diff",
+        "star_diff",
+        "weakest_diff"
+      ],
+      "coefficients": [
+        0.2613915593140315,
+        -0.0038209356406667416,
+        0.19620640252380378,
+        6.935192427184927,
+        -0.009923133580214578,
+        -0.12789973919334313,
+        0.016005292558958956,
+        -0.014492195885321916,
+        0.35539043993930014,
+        0.017688859299942045,
+        0.0010933622697330242,
+        -0.0023956835376517053,
+        -0.0007331950386465601,
+        0.0027923698831744965,
+        0.184667280114976,
+        -0.032174685867427874,
+        -2.844600833548081,
+        0.9422800237275366,
+        1.9726753304283744,
+        -2.628466624196755
+      ],
+      "map_mix": 0.0,
+      "map_coefficients": null
+    }
+  ]
+}

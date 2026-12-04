@@ -171,7 +171,7 @@ export async function matchDetail(root, id) {
             ${ratings(match)}
           </div>
         </div>`
-      : isFinished ? resultCharts(match, related) : "") + notice(source, source.data.model_version);
+      : isFinished ? resultCharts(match, related) : "") + notice(source, match.model_revision ?? source.data.model_version);
   const fragment = location.hash.slice(1);
   if (isUpcoming && Object.hasOwn(sections, fragment))
     document.getElementById(fragment).scrollIntoView();

@@ -145,8 +145,8 @@ def model_weights(model: SymmetricModel) -> dict:
     w = lr.coef_[0] * model.temperature
     pts = [{"feature": SHORT_LABELS.get(f, FEATURE_LABELS[f]), "weight": round(float(c), 3)} for f, c in zip(MODEL_FEATURES, w)]
     pts.sort(key=lambda p: -abs(p["weight"]))
-    return _spec("model-weights", "What the match model relies on",
-                 "Weight of each feature in the match-level logistic regression (half of the published ensemble), in log-odds per standard deviation. "
+    return _spec("model-weights", "What the previous match model relied on",
+                 "Weight of each feature in the previous match-level logistic regression, in log-odds per standard deviation. "
                  "The veto-based map strength and the supporting cast's skill carry most of the signal. Small weights "
                  "can come out negative because they overlap with the bigger features. Thirteen other candidate "
                  "features were tested and dropped because they did not improve validation log loss.",

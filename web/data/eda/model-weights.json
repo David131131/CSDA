@@ -1,7 +1,7 @@
 {
  "id": "model-weights",
- "title": "What the match model relies on",
- "description": "Weight of each feature in the match-level logistic regression (half of the published ensemble), in log-odds per standard deviation. The veto-based map strength and the supporting cast's skill carry most of the signal. Small weights can come out negative because they overlap with the bigger features. Thirteen other candidate features were tested and dropped because they did not improve validation log loss.",
+ "title": "What the previous match model relied on",
+ "description": "Weight of each feature in the previous match-level logistic regression, in log-odds per standard deviation. The veto-based map strength and the supporting cast's skill carry most of the signal. Small weights can come out negative because they overlap with the bigger features. Thirteen other candidate features were tested and dropped because they did not improve validation log loss.",
  "chart": "bar",
  "x": {
   "label": "Feature",

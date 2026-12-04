@@ -1,4 +1,4 @@
-import { siteUrl, isChinese, t } from "./i18n.js";
+import { siteUrl, isChinese, locale, t } from "./i18n.js";
 import {
   feed,
   escape as e,
@@ -230,6 +230,22 @@ export async function model(root) {
   else if (response.status === 404)
     methodology = `<p>${t("CSMPA compares pre-match predictions against ranking and Elo baselines using a time-based test period. Accuracy measures correct picks. Log loss and Brier score measure the quality of the probabilities, with lower values indicating better predictions.")}</p>`;
   else throw new Error("Could not load the methodology.");
+  const current = data.current_model;
+  const replay = current?.replay;
+  const exactRate = new Intl.NumberFormat(locale, { style: "percent", minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const currentModel = replay ? panel(t("Current BO3 / BO5 model"),
+    `<p>${t("{from} to before {until} UTC · Historical development replay", { from: e(replay.from), until: e(replay.until) })} · ${e(current.revision)}</p>` +
+    table([t("Model"), t("Matches"), t("Accuracy"), t("Log loss"), t("Brier score")],
+      [[t("Five-model weighted ensemble"), replay.current.overall],
+        [t("Previous production model"), replay.previous.overall],
+        [t("VRS challenger"), replay.vrs.overall]].map(([label, row], index) => [
+        e(label), e(row.n), index === 0 ? `<strong>${exactRate.format(row.accuracy)}</strong>` : exactRate.format(row.accuracy),
+        metric(row.log_loss), metric(row.brier),
+      ]), t("BO3 / BO5 historical comparison")) +
+    `<p>${t("Correct picks by format · BO3 {bo3} · BO5 {bo5}", {
+      bo3: `${Math.round(replay.current.formats[3].accuracy * replay.current.formats[3].n)}/${replay.current.formats[3].n}`,
+      bo5: `${Math.round(replay.current.formats[5].accuracy * replay.current.formats[5].n)}/${replay.current.formats[5].n}`,
+    })}</p>`) : "";
   const trial = data.prospective;
   const prospective = trial
     ? panel(
@@ -254,7 +270,7 @@ export async function model(root) {
     challenger.n
       ? `<p>${t("{count} of {total} paired forecasts used VRS", { count: e(challenger.vrs_covered), total: e(challenger.n) })}</p>` +
         table([t("Model"), t("Matches"), t("Accuracy"), t("Log loss"), t("Brier score")],
-          [[t("Published model"), challenger.current], [t("VRS challenger"), challenger.candidate]].map(([label, m]) =>
+          [[t(current ? "Previous production model" : "Published model"), challenger.current], [t("VRS challenger"), challenger.candidate]].map(([label, m]) =>
             [label, e(m.n), rateCell(m.accuracy), metric(m.log_loss), metric(m.brier)]),
           t("VRS pre-match trial"))
       : empty(t("Waiting for the first completed match with both forecasts published before kickoff.")),
@@ -266,11 +282,11 @@ export async function model(root) {
         "Evaluate the prediction model against simple baselines on the same test period.",
       ),
     ) +
-    prospective +
+    currentModel + prospective +
     vrsComparison +
     panel(
       t(data.evaluation_kind === "development_replay" ? "Historical development replay" : "Benchmark results"),
-      `<p>${t("{from} to {to}", { from: e(data.test_period.from ?? "—"), to: e(data.test_period.to ?? "—") })} · ${e(data.model_version)}</p>` +
+      `<p>${t("{from} to {to}", { from: e(data.test_period.from ?? "—"), to: e(data.test_period.to ?? "—") })} · ${e(data.benchmark_revision ?? data.model_version)}</p>` +
         (data.models.length
           ? table(
               [
