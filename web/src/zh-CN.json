@@ -388,5 +388,19 @@
   "Pick’Em share link": "竞猜分享链接",
   "This Pick’Em link is invalid.": "这个竞猜分享链接无效。",
   "Pick’Em link copied.": "已复制竞猜链接。",
-  "Copy the selected link to share your picks.": "复制选中的链接即可分享竞猜。"
+  "Copy the selected link to share your picks.": "复制选中的链接即可分享竞猜。",
+  "Current BO3 / BO5 model": "当前 BO3／BO5 模型",
+  "{from} to before {until} UTC · Historical development replay": "UTC {from} 至 {until} 之前 · 历史开发回测",
+  "Five-model weighted ensemble": "五模型加权组合",
+  "Previous production model": "上一版线上模型",
+  "BO3 / BO5 historical comparison": "BO3／BO5 历史回测对比",
+  "Correct picks by format · BO3 {bo3} · BO5 {bo5}": "分赛制猜中场次 · BO3 {bo3} · BO5 {bo5}",
+  "Prior HLTV ranking": "赛前 HLTV 排名",
+  "Prior VRS ranking": "赛前 VRS 排名",
+  "Valve ranking points": "Valve 榜单积分",
+  "Long-term series Elo": "长期系列赛 Elo",
+  "Recent series Elo": "近期系列赛 Elo",
+  "LAN series Elo": "线下系列赛 Elo",
+  "What the previous match model relied on": "上一版比赛模型依赖的特征",
+  "Weight of each feature in the previous match-level logistic regression, in log-odds per standard deviation. The veto-based map strength and the supporting cast's skill carry most of the signal. Small weights can come out negative because they overlap with the bigger features. Thirteen other candidate features were tested and dropped because they did not improve validation log loss.": "上一版比赛级逻辑回归的各特征权重，单位为每个标准差对应的对数几率变化。选禁图反映的地图实力和其余选手的实力提供了主要信号。某些小权重因信息重叠可能为负。另有 13 项候选特征未改善验证集对数损失。"
 }

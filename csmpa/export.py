@@ -20,10 +20,10 @@ import numpy as np
 import pandas as pd
 
 from csmpa import db
-from csmpa.model import vrs_trial
+from csmpa.model import committee, vrs_trial
 from csmpa.features.build import FEATURE_LABELS, build_features, load_tables
 from csmpa.model.map_model import MapContext, fit_final_map_model, series_prob
-from csmpa.model.protocol import DEVELOPMENT_END, REVISION
+from csmpa.model.protocol import REVISION
 from csmpa.model.train import MODEL_FEATURES, elo_prob, evaluate, explain, fit_final, metrics, rank_pick
 
 log = logging.getLogger(__name__)
@@ -57,6 +57,12 @@ def _json_default(o):
 def _fmt_factor(name: str, value: float) -> str:
     if name == "elo_diff":
         return f"{value:+.0f}"
+    if name.startswith("series_elo_"):
+        return f"{value:+.0f} Elo"
+    if name == "valve_points_diff":
+        return f"{value * 100:+.0f}"
+    if name in ("prior_hltv_ratio", vrs_trial.FEATURE):
+        return f"{np.exp(value):.2f}×"
     if name in ("map_winrate_diff", "roster_stability_diff"):
         return f"{value * 100:+.0f} pts"
     if name in ("player_form_diff", "star_diff", "depth_diff", "weakest_diff"):
@@ -72,7 +78,7 @@ def _fmt_factor(name: str, value: float) -> str:
     return f"{value:+.2f}"
 
 
-def run(con: sqlite3.Connection, out_dir: Path) -> dict:
+def run(con: sqlite3.Connection, out_dir: Path, valve_rankings=None) -> dict:
     now = int(time.time())
     generated = iso(now)
     tables = load_tables(con)
@@ -104,28 +110,39 @@ def run(con: sqlite3.Connection, out_dir: Path) -> dict:
     evaluation = evaluate(feats, ctx=ctx)
     final = fit_final(feats)
     map_final = fit_final_map_model(ctx, feats)
-    version = f"{REVISION}-{generated[:10]}"
+    version = f"{committee.REVISION}-{generated[:10]}"
 
     # ---------------------------------------------------------------- upcoming.json
     up = feats[(feats.status == "upcoming") & (feats.is_s_tier == 1) & (feats.ts > now)].sort_values("ts")
     matches = tables["matches"].set_index("match_id")
     upcoming = []
     if len(up):
+        long_ids = up.loc[up.best_of.isin(committee.FORMATS), "match_id"]
+        committee_forecasts = committee.predict(
+            {ring: load_tables(con, ring) for ring in ("core", "extended")} if len(long_ids) else {},
+            long_ids, valve_rankings or {"snapshots": []},
+        )
         vrs = vrs_trial.rank_features(tables["matches"])
         trial_rows, trial = vrs_trial.fit_trial(feats, vrs)
         trial_probs = trial.predict_proba(trial_rows.loc[up.index, vrs_trial.FEATURES].to_numpy())
         match_probs = final.predict_proba(up[MODEL_FEATURES].to_numpy())
         for (row_index, row), p_match, trial_p_match in zip(up.iterrows(), match_probs, trial_probs):
-            # Published probability: average of the match model and the map model (see README).
             p_map, sim = series_prob(ctx, map_final, row.match_id)
-            p = (p_match + p_map) / 2
+            prediction = committee_forecasts.get(row.match_id)
+            revision = committee.REVISION if prediction else REVISION
+            p = prediction["p_team1"] if prediction else (p_match + p_map) / 2
+            if prediction:
+                sim = prediction["maps"]
             sim = sim or elo.veto.get(row.match_id)
             m = matches.loc[row.match_id]
             factors = []
-            for name, c in explain(final, row[MODEL_FEATURES].to_numpy(dtype=float))[:3]:
+            effects = prediction["factors"] if prediction else [
+                (name, row[name], c) for name, c in explain(final, row[MODEL_FEATURES].to_numpy(dtype=float))[:3]
+            ]
+            for name, value, c in effects:
                 if abs(c) < 0.02:
                     continue
-                factors.append({"label": FEATURE_LABELS[name], "value": _fmt_factor(name, row[name]),
+                factors.append({"label": committee.LABELS.get(name) or FEATURE_LABELS[name], "value": _fmt_factor(name, value),
                                 "favors": "team1" if c > 0 else "team2", "weight": round(float(c), 3)})
             made_at = int(time.time())
             if made_at >= row.ts:
@@ -146,6 +163,7 @@ def run(con: sqlite3.Connection, out_dir: Path) -> dict:
                           "lineup_source": elo.lineup_sources[(row.match_id, row.team2_id)],
                           "players": players_json(elo.lineups[(row.match_id, row.team2_id)], row.ts)},
                 "p_team1": round(float(p), 4),
+                "model_revision": revision,
                 "factors": factors,
                 "maps": [{"map": d["map"], "p_played": round(d["p_played"], 3), "p_team1": round(d["p_team1"], 3)}
                          for d in (sim or {}).get("maps", [])],
@@ -168,7 +186,9 @@ def run(con: sqlite3.Connection, out_dir: Path) -> dict:
                 "map_forecast": upcoming[-1]["maps"],
                 "p_elo": float(elo_prob(up.loc[[row_index]])[0]), "p_rank": float(rank_pick(up.loc[[row_index]])[0]),
             }
-            snapshot = {"match_id": int(row.match_id), "revision": REVISION, "made_at": made_at,
+            if prediction:
+                inputs["committee_members"] = prediction["members"]
+            snapshot = {"match_id": int(row.match_id), "revision": revision, "made_at": made_at,
                         "start_ts": int(row.ts), "team1_id": int(row.team1_id), "team2_id": int(row.team2_id),
                         "p_team1": float(p), "inputs": inputs}
             upcoming[-1]["forecast_snapshot"] = snapshot
@@ -192,14 +212,14 @@ def run(con: sqlite3.Connection, out_dir: Path) -> dict:
         p = snapshot["p_team1"]
         same_order = snapshot["team1_id"] == f.team1_id
         recorded.append({"match_id": mid, "p": p if same_order else 1 - p, "source": "live"})
-    for snapshot in db.forecast_snapshots(con, REVISION):
+    for snapshot in db.forecast_snapshots(con, committee.REVISION):
         mid = snapshot["match_id"]
-        if mid in done.index and done.loc[mid, "ts"] >= DEVELOPMENT_END:
+        if mid in done.index and done.loc[mid, "ts"] >= committee.PROSPECTIVE_START:
             f = done.loc[mid]
             y = int(f.y) if snapshot["team1_id"] == f.team1_id else 1 - int(f.y)
             prospective_rows.append((y, snapshot["p_team1"],
                                      snapshot["inputs"]["p_elo"], snapshot["inputs"]["p_rank"]))
-    prospective = {"revision": REVISION, "from": iso(DEVELOPMENT_END)[:10], "n": len(prospective_rows)}
+    prospective = {"revision": committee.REVISION, "from": iso(committee.PROSPECTIVE_START)[:10], "n": len(prospective_rows)}
     if prospective_rows:
         y, model_p, elo_p, rank_p = np.asarray(prospective_rows).T
         prospective.update(model=metrics(y, model_p), elo=metrics(y, elo_p),
@@ -239,6 +259,9 @@ def run(con: sqlite3.Connection, out_dir: Path) -> dict:
     _write(out_dir / "metrics.json", {
         "generated_at": generated,
         "model_version": version,
+        "benchmark_revision": REVISION,
+        "current_model": {"revision": committee.REVISION, "formats": list(committee.FORMATS),
+                          "replay": committee.artifact()["replay"]},
         "test_period": {"from": iso(evaluation.cutoff_ts)[:10] if len(test_ts) else None, "to": iso(test_ts.max())[:10] if len(test_ts) else None},
         "models": evaluation.table,
         "calibration": evaluation.calibration,
@@ -355,6 +378,7 @@ def main() -> None:
     ap.add_argument("--db", default="data/csmpa.db")
     ap.add_argument("--out", default="web/data")
     ap.add_argument("--sync-pages", action="store_true", help="verify prior forecasts against GitHub Pages deployments")
+    ap.add_argument("--valve-standings", type=Path, default=Path("data/valve-standings.json"))
     args = ap.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s", datefmt="%H:%M:%S")
     con = db.connect(args.db)
@@ -362,7 +386,12 @@ def main() -> None:
         from csmpa.publication import sync_pages
 
         sync_pages(con)
-    summary = run(con, Path(args.out))
+    try:
+        valve_rankings = json.loads(args.valve_standings.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        log.warning("No local Valve standings snapshot. Official ranking points are neutral in this export.")
+        valve_rankings = None
+    summary = run(con, Path(args.out), valve_rankings)
     for r in summary["models"]:
         ll = f"{r['log_loss']:.3f}" if r["log_loss"] is not None else "  -  "
         print(f"{r['name']:24s} n={r['n']:<5d} acc={r['accuracy']:.3f} logloss={ll}")

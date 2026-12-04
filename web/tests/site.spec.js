@@ -443,6 +443,19 @@ test("the Model page compares both VRS trial scores on the same matches", async 
   await expect(page.getByText("共 5 场配对预测，其中 4 场具备可用的双方 VRS 排名。")).toBeVisible();
 });
 
+test("the current BO3 / BO5 model displays the historical result and a separate live cohort", async ({ page }) => {
+  const artifact = JSON.parse(await readFile(new URL("../../csmpa/model/artifacts/bo35-committee-v1.json", import.meta.url), "utf8"));
+  const data = await fixture("metrics");
+  data.current_model = { revision: artifact.revision, replay: artifact.replay };
+  data.prospective = { revision: artifact.revision, from: "2026-12-04", n: 0 };
+  await page.route("**/data/metrics.json", route => route.fulfill({ json: data }));
+  await page.goto("?view=model&lang=zh-CN");
+  const comparison = page.getByRole("table", { name: "BO3／BO5 历史回测对比" });
+  await expect(comparison.getByRole("row").filter({ hasText: "五模型加权组合" })).toContainText("69.63%");
+  await expect(page.getByText("分赛制猜中场次 · BO3 382/554 · BO5 17/19")).toBeVisible();
+  await expect(page.getByText("等待本版模型的首场赛前预测结算。")).toBeVisible();
+});
+
 test("Singapore Major stages use localized labels and distinct event filters", async ({ page }) => {
   const history = await fixture("history");
   const sample = history.matches[0];
