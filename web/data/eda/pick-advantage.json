@@ -19,7 +19,7 @@
     {
      "map": "All maps",
      "win_rate": 0.53,
-     "n": 3902
+     "n": 3906
     },
     {
      "map": "Mirage",
@@ -29,7 +29,7 @@
     {
      "map": "Dust2",
      "win_rate": 0.544,
-     "n": 608
+     "n": 610
     },
     {
      "map": "Inferno",
@@ -38,8 +38,8 @@
     },
     {
      "map": "Nuke",
-     "win_rate": 0.521,
-     "n": 585
+     "win_rate": 0.522,
+     "n": 586
     },
     {
      "map": "Ancient",
@@ -68,8 +68,8 @@
     },
     {
      "map": "Cache",
-     "win_rate": 0.459,
-     "n": 85
+     "win_rate": 0.453,
+     "n": 86
     }
    ]
   }

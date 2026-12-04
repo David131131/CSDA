@@ -1,6 +1,52 @@
 {
- "generated_at": "2026-12-04T15:01:10Z",
+ "generated_at": "2026-12-04T17:16:45Z",
  "matches": [
+  {
+   "match_id": 2400778,
+   "start_time": "2026-12-04T14:20:00Z",
+   "event": {
+    "id": 8302,
+    "name": "PGL Major Singapore 2026",
+    "is_major": true
+   },
+   "best_of": 3,
+   "team1": {
+    "id": 8297,
+    "name": "FURIA"
+   },
+   "team2": {
+    "id": 10621,
+    "name": "1win"
+   },
+   "p_team1": 0.7256,
+   "winner": "team1",
+   "score": "2-0",
+   "correct": true,
+   "source": "live"
+  },
+  {
+   "match_id": 2400779,
+   "start_time": "2026-12-04T13:00:00Z",
+   "event": {
+    "id": 8302,
+    "name": "PGL Major Singapore 2026",
+    "is_major": true
+   },
+   "best_of": 3,
+   "team1": {
+    "id": 11861,
+    "name": "Aurora"
+   },
+   "team2": {
+    "id": 8474,
+    "name": "100 Thieves"
+   },
+   "p_team1": 0.5396,
+   "winner": "team1",
+   "score": "2-0",
+   "correct": true,
+   "source": "live"
+  },
   {
    "match_id": 2400776,
    "start_time": "2026-12-04T11:00:00Z",
