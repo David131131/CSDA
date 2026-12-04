@@ -1,4 +1,4 @@
-import { t, viewLink } from "./i18n.js";
+import { localizedPage, t, viewLink } from "./i18n.js";
 import { feed, escape as e, icon, heading, notice, empty, day, time, options } from "./ui.js";
 import { displayEvent, matchLink, matchName, probability, stage, tags } from "./match-ui.js";
 import arena from "./assets/arena-cup.jpg";
@@ -47,7 +47,7 @@ function chooseEvent(events, matches, todayMatches, today) {
   return nextEvent ? { event: nextEvent, label: "Next event" } : null;
 }
 
-function eventBanner({ event, representative, label }, todayMatches, matches) {
+function eventBanner({ event, representative, label, sample }, todayMatches, matches) {
   const singapore = isSingapore(event);
   const phase = representative ? displayEvent(representative).phase : null;
   const belongs = (match) => singapore ? isSingapore(match.event) : String(match.event.id) === String(event.id);
@@ -67,6 +67,7 @@ function eventBanner({ event, representative, label }, todayMatches, matches) {
       <div class="event-banner-actions">
         <a href="#schedule">${icon("calendar")} ${t("View today’s matches")}</a>
         ${singapore ? `<a href="${e(viewLink("pickem"))}">${t("Open Pick’Em board")} ${icon("right")}</a>` : ""}
+        ${!sample && Number.isInteger(event.id) ? `<a href="${e(localizedPage(`events/${event.id}/`))}">${t("Event overview")} ${icon("right")}</a>` : ""}
       </div>
     </div>
     ${singapore ? `<img class="event-banner-emblem" src="${emblem}" alt="" width="100" height="100">` : ""}
@@ -133,7 +134,8 @@ export async function upcoming(root) {
   const zone = Intl.DateTimeFormat().resolvedOptions().timeZone.replaceAll("_", " ");
   const dates = [...groups].filter(([key]) => key !== today).map(([key, group]) => [key, group.label]);
   root.innerHTML = heading(t("Schedule"), "") +
-    (highlighted ? eventBanner(highlighted, todayMatches, matches) : "") +
+    (highlighted ? eventBanner({ ...highlighted, sample: source.mock }, todayMatches, matches) : "") +
+    notice(source, source.data.model_version) +
     `<section class="schedule" id="schedule" tabindex="-1" aria-labelledby="schedule-title">
       <header class="schedule-head"><div><h2 id="schedule-title">${t(hasLater ? "Match schedule" : "Today’s matches")}</h2><span class="zone">${icon("clock")} ${e(zone)}</span></div>
         ${hasLater ? `<label class="day-filter"><span class="sr">${t("Filter schedule by day")}</span>${icon("calendar")}
@@ -144,7 +146,7 @@ export async function upcoming(root) {
         ${[...group.events.values()].map(({ label, matches }) => `<div class="event-name">${icon("trophy")} ${e(label)}</div>${matches.map(scheduleCard).join("")}`).join("")
           || empty(t(hasLater || highlighted ? "No S-tier matches are scheduled for today." : "No upcoming S-tier matches are scheduled."))}
       </section>`).join("")}</div>
-    </section>` + notice(source, source.data.model_version);
+    </section>`;
   const select = root.querySelector(".day-filter select");
   if (select) select.onchange = () => {
     root.querySelector("#schedule-title").textContent = t(select.value === today ? "Today’s matches" : "Match schedule");

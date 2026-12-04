@@ -1,3 +1,4 @@
+import { sharedPicks, shareUrl } from "./pick-share.js";
 import { chanceOfFive } from "../pickem/score.js";
 import { t as tr } from "./i18n.js";
 import { escape as e, pct, icon } from "./ui.js";
@@ -124,6 +125,10 @@ export function mountHub(host, board, time) {
       savedLocally = true;
     }
   } catch {}
+  const incoming = sharedPicks(location.hash);
+  let preview = validPicks(incoming);
+  let ownPicks = picks;
+  if (preview) picks = incoming;
   const openings = all
     .slice(0, 8)
     .map(
@@ -137,11 +142,13 @@ export function mountHub(host, board, time) {
     `<div class="record-node" data-record="${w}-${l}"><b>${w}–${l}</b><small>${tr("{count} series", { count: matches })}</small></div>`;
   const card = (group) =>
     `<section class="pick-card pick-${group.key}" data-record="${group.key}"><header><b>${group.record}</b><span>${group.label}</span></header><ul>${Array.from({ length: group.count }, (_, i) => `<li><button class="team-slot" data-slot="${start(group) + i}" type="button"></button></li>`).join("")}</ul></section>`;
-  host.innerHTML = `<header class="page-head hub-hero"><div class="hub-event"><img class="event-emblem" src="${art("pgl")}" alt=""><div><h2>${e(tr(board.event))}</h2><h1>${tr("Major Pick’Em")}</h1></div></div><div class="hub-actions"><button type="button" class="edit-picks">${icon("layers")} ${tr("Edit picks")}</button><a href="#field">${tr("Compare teams")}</a></div></header>
+  host.innerHTML = `<header class="page-head hub-hero"><div class="hub-event"><img class="event-emblem" src="${art("pgl")}" alt=""><div><h2>${e(tr(board.event))}</h2><h1>${tr("Major Pick’Em")}</h1></div></div><div class="hub-actions"><button type="button" class="edit-picks">${icon("layers")} ${tr("Edit picks")}</button><button type="button" class="share-picks">${tr("Share picks")}</button><a href="#field">${tr("Compare teams")}</a><span class="share-status" role="status"></span></div></header>
   <section class="hub" aria-label="${tr("Swiss prediction board")}"><header class="hub-bar"><div class="hub-stage">${icon("trophy")} <strong>${e(tr(board.stage))}</strong><span>${tr("Swiss · Best of 3")}</span></div><span class="board-mode"></span></header>
   <div class="board-toolbar"><div class="board-hint" role="status"></div><div class="hub-time"><span>${tr("Opening round")}</span><time datetime="${board.firstMatch}">${e(time.format(new Date(board.firstMatch)))}</time></div></div>
+  <div class="share-preview" hidden><span>${tr("Shared picks preview")}</span><button type="button" class="take-picks">${tr("Use these picks")}</button>
+    <button type="button" class="leave-preview">${tr("Back to my picks")}</button></div>
   <div class="pick-summary">
-    <div id="pick-result" class="pick-result" role="status" aria-atomic="true">
+    <div id="pick-result" class="pick-result" role="status" aria-atomic="true" tabindex="-1">
       <strong class="pick-pass"></strong>
       <div><b>${tr("Chance of 5+ correct picks")}</b><span class="pick-reference"></span></div>
     </div>
@@ -163,6 +170,7 @@ export function mountHub(host, board, time) {
       <button class="restore" type="button">${tr("Restore model picks")}</button>
     </div>
     <p class="draft-status" role="status" aria-atomic="true"></p>
+    <input class="share-url" type="url" readonly hidden aria-label="${tr("Pick’Em share link")}">
   </footer>
   </section>
   <dialog class="sticker-picker" aria-labelledby="picker-title"><div class="picker-head"><h2 id="picker-title"></h2><button type="button" data-close aria-label="${tr("Close team picker")}">${icon("close")}</button></div><label class="picker-slot">${tr("Prediction slot")}<select></select></label><p class="picker-caption">${tr("Teams ranked by chance of this finish. Choosing a placed team swaps its slot.")}</p><div class="picker-grid"></div><button class="clear-slot" type="button">${tr("Clear slot")}</button></dialog>`;
@@ -170,14 +178,19 @@ export function mountHub(host, board, time) {
     hint = host.querySelector(".board-hint");
   const draftFile = host.querySelector(".draft-file");
   const draftStatus = host.querySelector(".draft-status");
+  const sharedNotice = host.querySelector(".share-preview");
+  const shareStatus = host.querySelector(".share-status");
+  const linkField = host.querySelector(".share-url");
+  if (incoming !== undefined && !preview) draftStatus.textContent = tr("This Pick’Em link is invalid.");
   function paint() {
+    sharedNotice.hidden = !preview;
     const isModel = groups.every((group) => {
       const ids = picks.slice(start(group), start(group) + group.count);
       return ids.every((id) => teams.get(id)?.pick === group.key);
     });
-    host.querySelector(".board-mode").textContent = isModel
-      ? tr("Model recommendations")
-      : tr("Your local draft");
+    host.querySelector(".board-mode").textContent = preview
+      ? tr("Shared picks")
+      : isModel ? tr("Model recommendations") : tr("Your local draft");
     host.querySelector(".restore").disabled = picks.every(
       (id, i) => id === recommended[i],
     );
@@ -202,7 +215,7 @@ export function mountHub(host, board, time) {
         : tr("Model picks: {percent}", { percent: pct(board.passChance) });
       scoredPicks = picks;
     }
-    host.querySelector(".pick-save-status").textContent = isModel
+    host.querySelector(".pick-save-status").textContent = preview || isModel
       ? ""
       : savedLocally
         ? tr("Saved on this browser")
@@ -236,14 +249,53 @@ export function mountHub(host, board, time) {
           });
   }
   function save() {
-    try {
-      localStorage.setItem(key, JSON.stringify(picks));
-      savedLocally = true;
-    } catch {
-      savedLocally = false;
+    if (!preview) {
+      try {
+        localStorage.setItem(key, JSON.stringify(picks));
+        savedLocally = true;
+      } catch {
+        savedLocally = false;
+      }
     }
     selected = null;
+    linkField.hidden = true;
+    shareStatus.textContent = "";
     paint();
+  }
+  function exitPreview() {
+    preview = false;
+    const url = new URL(location.href);
+    url.hash = "";
+    history.replaceState(null, "", url);
+  }
+  window.addEventListener("hashchange", () => {
+    const incoming = sharedPicks(location.hash);
+    if (validPicks(incoming)) {
+      if (!preview) ownPicks = picks;
+      preview = true;
+      picks = incoming;
+      draftStatus.textContent = "";
+    } else {
+      if (preview) picks = ownPicks;
+      preview = false;
+      draftStatus.textContent = incoming === undefined ? "" : tr("This Pick’Em link is invalid.");
+    }
+    selected = null;
+    linkField.hidden = true;
+    paint();
+  });
+  async function copyShare() {
+    linkField.value = shareUrl(board, picks);
+    try {
+      await navigator.clipboard.writeText(linkField.value);
+      linkField.hidden = true;
+      shareStatus.textContent = tr("Pick’Em link copied.");
+    } catch {
+      linkField.hidden = false;
+      linkField.focus();
+      linkField.select();
+      draftStatus.textContent = tr("Copy the selected link to share your picks.");
+    }
   }
   function exportDraft() {
     const draft = {
@@ -291,13 +343,15 @@ export function mountHub(host, board, time) {
       draftStatus.textContent = tr("This draft has invalid or duplicate team picks.");
       return;
     }
-    const custom = picks.some((id, i) => id !== recommended[i]);
-    const different = picks.some((id, i) => id !== draft.picks[i]);
+    const currentDraft = preview ? ownPicks : picks;
+    const custom = currentDraft.some((id, i) => id !== recommended[i]);
+    const different = currentDraft.some((id, i) => id !== draft.picks[i]);
     if (
       custom && different &&
       !window.confirm(tr("Replace your current picks with this draft?"))
     ) return;
     picks = draft.picks;
+    if (preview) exitPreview();
     save();
     draftStatus.textContent = savedLocally
       ? tr("Draft imported and saved on this browser.")
@@ -350,6 +404,15 @@ export function mountHub(host, board, time) {
     dialog.showModal();
   }
   host.addEventListener("click", (event) => {
+    const jump = event.target.closest('a[href^="#"]');
+    if (preview && jump && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+      const target = document.getElementById(jump.hash.slice(1));
+      if (target) {
+        event.preventDefault();
+        target.focus({ preventScroll: true });
+        target.scrollIntoView();
+      }
+    }
     const btn = event.target.closest("button");
     if (!btn) return;
     if (btn.matches(".edit-picks")) {
@@ -363,6 +426,19 @@ export function mountHub(host, board, time) {
         btn.hasAttribute("data-pick") ? Number(btn.dataset.pick) : null,
       );
       dialog.close();
+    } else if (btn.matches(".share-picks")) {
+      void copyShare();
+    } else if (btn.matches(".take-picks")) {
+      if (savedLocally && ownPicks.some((id, i) => id !== picks[i])
+        && !window.confirm(tr("Replace your current picks with this draft?"))) return;
+      exitPreview();
+      save();
+      host.querySelector(".edit-picks").focus();
+    } else if (btn.matches(".leave-preview")) {
+      picks = ownPicks.slice();
+      exitPreview();
+      paint();
+      host.querySelector(".edit-picks").focus();
     } else if (btn.matches(".export-draft")) {
       exportDraft();
     } else if (btn.matches(".import-draft")) {

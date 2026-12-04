@@ -156,7 +156,7 @@ export async function matchDetail(root, id) {
   const description = [displayEvent(match).name, stage(match)].filter(Boolean).join(" · ");
   const isUpcoming = !match.winner && (!match.status || match.status === "upcoming");
   const isFinished = match.winner || match.status === "finished";
-  document.title = title + " · CSMPA";
+  if (document.body.dataset.matchId !== id) document.title = title + " · CSMPA";
   root.innerHTML = detailHeader(title, description) + matchSummary(match) +
     (isUpcoming
       ? detailNavigation() + `<div class="detail-grid">

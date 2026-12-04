@@ -1,4 +1,4 @@
-import { isChinese, t } from "./i18n.js";
+import { siteUrl, isChinese, t } from "./i18n.js";
 import {
   feed,
   escape as e,
@@ -218,7 +218,7 @@ export async function model(root) {
   const source = await feed("metrics");
   const data = source.data;
   const response = await fetch(
-    isChinese ? "./content/methodology.zh-CN.md" : "./content/methodology.md",
+    siteUrl(isChinese ? "content/methodology.zh-CN.md" : "content/methodology.md"),
     {
       headers: { Accept: "text/markdown" },
       cache: "no-cache",

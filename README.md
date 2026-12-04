@@ -5,14 +5,14 @@
 
 CSMPA predicts **Counter-Strike 2** matches at Majors and top international LANs using public HLTV data. The site publishes pre-match win probabilities, explains the model, and keeps a record of its predictions.
 
-**[Open the match desk](https://csmpa.cn/)** · **[Try Major Pick’Em](https://csmpa.cn/?view=pickem)** · [简体中文](https://csmpa.cn/?lang=zh-CN)
+**[Open the match desk](https://csmpa.cn/)** · **[Try Major Pick’Em](https://csmpa.cn/pickem/)** · [简体中文](https://csmpa.cn/zh/)
 
 ## Explore the site
 
 | View | What you can do |
 | --- | --- |
 | [Upcoming matches](https://csmpa.cn/) | Compare series win probabilities, likely maps, and lineups. |
-| [Major Pick’Em](https://csmpa.cn/?view=pickem) | Drag teams into your own picks and see the estimated chance of **five or more correct picks** as soon as you drop a team. Export or import a draft for the same stage. |
+| [Major Pick’Em](https://csmpa.cn/pickem/) | Drag teams into your own picks and see the estimated chance of **five or more correct picks**. Share your lineup as a link or export a draft. |
 | [Track record](https://csmpa.cn/?view=record) | Filter results by event, team, or prediction source. Find published pre-match forecasts and historical backtests. |
 | [Team rankings](https://csmpa.cn/?view=teams) | Compare team Elo histories, recent map performance, and player lineups. |
 | [Model](https://csmpa.cn/?view=model) and [Analysis](https://csmpa.cn/?view=analysis) | Compare against Elo and HLTV rank baselines. Explore calibration, map trends, and month-by-month results. |
@@ -34,7 +34,7 @@ Generate a full-model matrix for a future all-BO3 Swiss stage from its opening f
 python -m csmpa.major_matrix --db data/csmpa.db --stage stage.json --event-id <event_id> --out stage-with-matrix.json
 ```
 
-Install the generated manifest as `web/pickem/stage.json` before building the Pick’Em page. For a past stage, `--replay` uses its recorded `asOf` cutoff and labels the matrix as a reconstruction.
+Install the generated manifest as `web/pickem/stage.json` before building the Pick’Em page. Before replacing a published manifest, copy it into `web/pickem/archives/` so existing share links keep the same simulations. For a past stage, `--replay` uses its recorded `asOf` cutoff and labels the matrix as a reconstruction.
 
 <details>
 <summary>Event coverage and model inputs</summary>
@@ -83,6 +83,12 @@ python -m pytest
 The scraper is designed to run on the data collection machine. It caches pages in `data/cache/` and stores the database at `data/csmpa.db`. New clones can use the website immediately. Rebuilding the predictions requires populating the database first. The scheduled update entry point is [`scripts/daily_update.sh`](scripts/daily_update.sh). It also verifies past forecasts against GitHub Pages deployments. To perform that check in a manual export, pass `--sync-pages`.
 
 Fresh BO3 and BO5 match pages fetched before kickoff also append a roster observation to the local database. Each observation includes its timestamp, the listed players on each side, and any explicit substitution notes. The archive keeps empty and incomplete listings as observations of availability. It can be compared with the eventual lineup after the match and is independent of the forecast archive.
+
+### Production maintenance
+
+- The schedule shows the published export time. The hourly [schedule health check](https://github.com/David131131/CSMPA/actions/workflows/site-health.yml) fails if the public feed is more than six hours and thirty minutes old. Enable failed workflow notifications in [GitHub notification settings](https://github.com/settings/notifications) to receive alerts for runs assigned to your account.
+- The updater makes one consistent SQLite backup per UTC week in `data/backups/` before scraping. To run this step by hand, use `python -m csmpa.backup`. The copies are stored locally on the collection Mac.
+- The production build generates [sitemap.xml](https://csmpa.cn/sitemap.xml) for the English and Chinese landing pages, current events, recent matches, and archived Pick’Em stages. After verifying the production website in Search Console, submit `sitemap.xml` in its Sitemaps view. Keep the ownership file in `web/public/` so verification continues to work.
 
 ## Repository guide
 

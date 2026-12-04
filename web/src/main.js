@@ -24,7 +24,7 @@ const pages = [
 const repositoryUrl = "https://github.com/" + __GITHUB_REPOSITORY__;
 const names = new Map(pages);
 const params = new URLSearchParams(location.search);
-const requested = params.get("view");
+const requested = params.get("view") ?? document.body.dataset.view;
 const key = requested === "match" || names.has(requested) ? requested : "upcoming";
 const pageName = key === "match" ? t("Match details") : names.get(key);
 const activeView = key === "match" ? "upcoming" : key;
@@ -81,7 +81,7 @@ theme.onclick = () => {
   } catch {}
   setTheme();
 };
-document.title = pageName + " · CSMPA";
+if (params.has("view") || !document.body.dataset.view) document.title = pageName + " · CSMPA";
 main.dataset.view = key;
 main.innerHTML = `<div id="page"><p class="empty" role="status">${t("Loading {page}…", { page: pageName })}</p></div>`;
 const root = main.querySelector("#page");
@@ -89,7 +89,7 @@ async function render() {
   try {
     let mock = false;
     if (key === "upcoming") mock = await upcoming(root);
-    else if (key === "match") mock = await (await import("./match-detail.js")).matchDetail(root, params.get("id"));
+    else if (key === "match") mock = await (await import("./match-detail.js")).matchDetail(root, params.get("id") ?? document.body.dataset.matchId);
     else if (key === "pickem") await (await import("./pickem.js")).render(root);
     else if (key === "about") {
       root.innerHTML =

@@ -1,5 +1,6 @@
-import { locale, t as tr } from "./i18n.js";
-import original from "virtual:major-pickem";
+import { locale, siteUrl, t as tr } from "./i18n.js";
+import current from "virtual:major-pickem";
+import { boardKey } from "../pickem/identity.js";
 import { escape as e, pct, table, options } from "./ui.js";
 import "./pickem.css";
 import { mountHub } from "./pick-board.js";
@@ -11,14 +12,23 @@ const categories = [
 ];
 export async function render(root) {
   const url = new URL(location.href);
+  const key = document.body.dataset.board;
+  let original = current;
+  let archive;
+  if (key && key !== boardKey(current)) {
+    const response = await fetch(siteUrl(`boards/${encodeURIComponent(key)}.json`));
+    if (!response.ok) throw new Error("Pick’Em archive is unavailable.");
+    archive = await response.json();
+    original = archive.original;
+  }
   const isReplay = original.matrixMode === "replay";
   const selected = isReplay && url.searchParams.get("odds") === "matrix";
-  const board = selected ? (await import("virtual:major-pickem-matrix")).default : original;
+  const board = selected ? archive?.matrix ?? (await import("virtual:major-pickem-matrix")).default : original;
   if (selected) url.searchParams.delete("odds");
   else url.searchParams.set("odds", "matrix");
-  url.hash = "";
+  if (!url.hash.startsWith("#picks=")) url.hash = "";
   const switcher = isReplay
-    ? `<a class="pick-method-link" href="${e(url.pathname + url.search)}">${tr(selected ? "View original pre-stage odds" : "Try the full-model replay")}</a>`
+    ? `<a class="pick-method-link replay-link" href="${e(url.pathname + url.search + url.hash)}">${tr(selected ? "View original pre-stage odds" : "Try the full-model replay")}</a>`
     : "";
   const time = new Intl.DateTimeFormat(locale, {
     month: "short",
@@ -30,7 +40,7 @@ export async function render(root) {
   });
   const repository = "https://github.com/" + __GITHUB_REPOSITORY__;
   const source = board.usesMatrix
-    ? repository + "/blob/main/web/pickem/stage.json"
+    ? repository + (archive ? "/tree/main/web/pickem/archives" : "/blob/main/web/pickem/stage.json")
     : repository + "/blob/" + board.commit + "/web/data/upcoming.json";
   const method = board.usesMatrix
     ? tr("We simulated {runs} Swiss stages using a frozen set of probabilities for all {pairs} best-of-three matchups. Team strength stays fixed throughout each simulated stage.", {
@@ -56,7 +66,14 @@ export async function render(root) {
     <div class="pick-sources"><a href="${source}">${tr(board.usesMatrix ? "Matchup matrix data" : "Frozen CSMPA export")}</a><a href="https://github.com/ValveSoftware/counter-strike_rules_and_regs/blob/main/major-supplemental-rulebook.md">${tr("Valve Swiss rules")}</a><a href="https://www.pglesports.com/cs2/pgl-major-singapore-2026/">${tr("PGL event format")}</a><a href="https://blast.tv/major/pickems/">${tr("Pick’Em slots")}</a><a href="https://steamcommunity.com/market/search?appid=730&amp;q=Singapore+2026">${tr("Tournament sticker artwork")}</a></div></section>`;
   const hub = root.querySelector("#major-hub");
   mountHub(hub, board, time);
-  if (isReplay) hub.querySelector(".hub-actions").insertAdjacentHTML("beforeend", switcher);
+  if (isReplay) {
+    hub.querySelector(".hub-actions").insertAdjacentHTML("beforeend", switcher);
+    const replay = hub.querySelector(".replay-link");
+    replay.addEventListener("click", () => {
+      url.hash = location.hash.startsWith("#picks=") ? location.hash : "";
+      replay.href = url.href;
+    });
+  }
   if (selected) hub.querySelector(".board-toolbar").insertAdjacentHTML("afterend",
     `<p class="matrix-replay-note"><strong>${tr("Full-model replay")}</strong> · ${tr("Reconstructed after kickoff")}</p>`);
   const select = root.querySelector("#pick-sort");

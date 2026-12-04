@@ -1,4 +1,4 @@
-import { locale, t } from "./i18n.js";
+import { locale, siteUrl, t } from "./i18n.js";
 import calendar from "lucide/icons/calendar-days.svg?raw";
 import history from "lucide/icons/history.svg?raw";
 import model from "lucide/icons/cpu.svg?raw";
@@ -151,7 +151,7 @@ export function options(items) {
 export async function feed(file) {
   // Vite dev serves index.html for missing paths if the request accepts HTML.
   for (const folder of ["data", "mock"]) {
-    const r = await fetch("./" + folder + "/" + file + ".json", {
+    const r = await fetch(siteUrl(folder + "/" + file + ".json"), {
       headers: { Accept: "application/json" },
       cache: "no-cache",
     });
