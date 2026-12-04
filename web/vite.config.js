@@ -2,6 +2,7 @@ import { defineConfig } from "vite";
 import { cp, stat, readFile } from "node:fs/promises";
 import { forecast } from "./pickem/swiss.js";
 import { resolve } from "node:path";
+import { publishPages } from "./publish-pages.js";
 
 // Keep exports at their contract paths, including files added after the app was built.
 export default defineConfig({
@@ -50,6 +51,7 @@ export default defineConfig({
           }
           await cp(name, resolve(dir, name), { recursive: true });
         }
+        await publishPages(dir);
       },
     },
   ],

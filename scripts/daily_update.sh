@@ -5,6 +5,8 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 source .venv/bin/activate
 
+python -m csmpa.backup
+
 python -m csmpa.scraper upcoming
 python -m csmpa.scraper backfill          # picks up events that finished since the last run
 python -m csmpa.export --out web/data --sync-pages

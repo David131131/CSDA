@@ -378,5 +378,15 @@
   "Scheduled": "未开赛",
   "Completed": "已结束",
   "In progress": "比赛进行中",
-  "Awaiting result": "等待赛果"
+  "Awaiting result": "等待赛果",
+  "Event overview": "赛事总览",
+  "Share picks": "分享竞猜",
+  "Shared picks preview": "正在预览分享的竞猜",
+  "Shared picks": "分享的竞猜",
+  "Use these picks": "保存这份竞猜",
+  "Back to my picks": "返回我的竞猜",
+  "Pick’Em share link": "竞猜分享链接",
+  "This Pick’Em link is invalid.": "这个竞猜分享链接无效。",
+  "Pick’Em link copied.": "已复制竞猜链接。",
+  "Copy the selected link to share your picks.": "复制选中的链接即可分享竞猜。"
 }

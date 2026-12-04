@@ -152,6 +152,44 @@ test("dragging a placed sticker swaps the picks and keeps both teams", async ({
   await expect(pass).not.toHaveText(modelChance);
 });
 
+test("a shared board restores identical odds and preserves the recipient’s draft until accepted", async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "clipboard", {
+      value: { writeText: () => Promise.reject(new Error("Clipboard unavailable")) },
+    });
+  });
+  await page.goto("./pickem/");
+  const first = page.locator('.team-slot[data-slot="0"]');
+  const pass = page.locator(".pick-pass");
+  await first.click();
+  await page.getByRole("button", { name: "Clear slot" }).click();
+  await expect(page.locator(".pick-count")).toHaveText("9 / 10 picks");
+  const sharedChance = await pass.innerText();
+  await page.getByRole("button", { name: "Share picks" }).click();
+  const linkField = page.getByRole("textbox", { name: "Pick’Em share link" });
+  await expect(linkField).toBeVisible();
+  const share = await linkField.inputValue();
+  expect(share).toMatch(/\/pickem\/[^/]+\/#picks=1\.0\./);
+
+  await page.getByRole("button", { name: "Restore model picks" }).click();
+  await page.goto(share);
+  await expect(page.locator(".share-preview")).toBeVisible();
+  await expect(first).toHaveAccessibleName(/empty/);
+  await expect(pass).toHaveText(sharedChance);
+  await page.getByRole("button", { name: "Back to my picks" }).click();
+  await expect(page.locator(".pick-count")).toHaveText("10 / 10 picks");
+  await page.reload();
+  await expect(page.locator(".pick-count")).toHaveText("10 / 10 picks");
+
+  await page.goto(share);
+  page.once("dialog", async dialog => dialog.accept());
+  await page.getByRole("button", { name: "Use these picks" }).click();
+  await page.reload();
+  await expect(page.locator(".share-preview")).toBeHidden();
+  await expect(page.locator(".pick-count")).toHaveText("9 / 10 picks");
+  await expect(pass).toHaveText(sharedChance);
+});
+
 test("home entry opens the board and lets a keyboard user compare teams by slot", async ({
   page,
 }) => {

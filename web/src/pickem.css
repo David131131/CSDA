@@ -750,6 +750,14 @@
   gap: 8px;
   flex-wrap: wrap;
 }
+.share-status {
+  flex-basis: 100%;
+  color: var(--screen);
+  font-size: 0.85rem;
+}
+.share-status:empty {
+  display: none;
+}
 .hub-actions button,
 .hub-actions a {
   display: inline-flex;
@@ -1006,4 +1014,31 @@
   background: var(--soft);
   color: var(--ink);
   font-size: 0.85rem;
+}
+
+.share-preview {
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+}
+.share-preview[hidden],
+.share-url[hidden] {
+  display: none;
+}
+.share-preview span {
+  font-weight: 600;
+  margin-right: 10px;
+}
+.share-preview button,
+.share-url {
+  margin: 4px;
+  padding: 7px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+}
+.share-url {
+  width: min(100%, 60ch);
 }
