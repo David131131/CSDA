@@ -24,7 +24,7 @@
     {
      "map": "Nuke",
      "ct_share": 0.553,
-     "n": 801
+     "n": 802
     },
     {
      "map": "Train",
@@ -34,7 +34,7 @@
     {
      "map": "Mirage",
      "ct_share": 0.542,
-     "n": 900
+     "n": 901
     },
     {
      "map": "Cache",
@@ -44,7 +44,7 @@
     {
      "map": "Ancient",
      "ct_share": 0.509,
-     "n": 789
+     "n": 790
     },
     {
      "map": "Inferno",
@@ -54,7 +54,7 @@
     {
      "map": "Dust2",
      "ct_share": 0.501,
-     "n": 784
+     "n": 785
     },
     {
      "map": "Vertigo",
