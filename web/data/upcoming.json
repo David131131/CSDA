@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-05T02:27:22Z",
+ "generated_at": "2026-12-05T05:17:33Z",
  "model_version": "bo35-committee-v1-2026-12-05",
  "matches": [
   {
@@ -156,7 +156,7 @@
    "forecast_snapshot": {
     "match_id": 2400780,
     "revision": "bo35-committee-v1",
-    "made_at": 1796437642,
+    "made_at": 1796447853,
     "start_ts": 1796450400,
     "team1_id": 4411,
     "team2_id": 9565,
@@ -881,7 +881,7 @@
    "forecast_snapshot": {
     "match_id": 2400781,
     "revision": "bo35-committee-v1",
-    "made_at": 1796437642,
+    "made_at": 1796447853,
     "start_ts": 1796450400,
     "team1_id": 7969,
     "team2_id": 12468,
@@ -1607,7 +1607,7 @@
    "forecast_snapshot": {
     "match_id": 2400782,
     "revision": "bo35-committee-v1",
-    "made_at": 1796437642,
+    "made_at": 1796447853,
     "start_ts": 1796459400,
     "team1_id": 10621,
     "team2_id": 4494,
@@ -2326,7 +2326,7 @@
    "forecast_snapshot": {
     "match_id": 2400783,
     "revision": "bo35-committee-v1",
-    "made_at": 1796437642,
+    "made_at": 1796447853,
     "start_ts": 1796459400,
     "team1_id": 4608,
     "team2_id": 12394,
@@ -3054,7 +3054,7 @@
    "forecast_snapshot": {
     "match_id": 2400784,
     "revision": "bo35-committee-v1",
-    "made_at": 1796437642,
+    "made_at": 1796447853,
     "start_ts": 1796468400,
     "team1_id": 5995,
     "team2_id": 7020,
@@ -3780,7 +3780,7 @@
    "forecast_snapshot": {
     "match_id": 2400785,
     "revision": "bo35-committee-v1",
-    "made_at": 1796437642,
+    "made_at": 1796447853,
     "start_ts": 1796468400,
     "team1_id": 11861,
     "team2_id": 11283,
@@ -4355,54 +4355,6 @@
   }
  ],
  "schedule": [
-  {
-   "match_id": 2400764,
-   "start_time": "2026-12-03T04:00:00Z",
-   "event": {
-    "id": 8302,
-    "name": "PGL Major Singapore 2026",
-    "is_major": true
-   },
-   "team1": {
-    "id": 7020,
-    "name": "Spirit"
-   },
-   "team2": {
-    "id": 7969,
-    "name": "Nemiga"
-   },
-   "status": "finished",
-   "stage": "Best of 3 (LAN) * Swiss round 2 (teams with a 1-0 record)",
-   "best_of": 3,
-   "lan": true,
-   "p_team1": 0.6764108927487945,
-   "winner": "team1",
-   "score": "2-0"
-  },
-  {
-   "match_id": 2400765,
-   "start_time": "2026-12-03T04:00:00Z",
-   "event": {
-    "id": 8302,
-    "name": "PGL Major Singapore 2026",
-    "is_major": true
-   },
-   "team1": {
-    "id": 4494,
-    "name": "MOUZ"
-   },
-   "team2": {
-    "id": 8474,
-    "name": "100 Thieves"
-   },
-   "status": "finished",
-   "stage": "Best of 3 (LAN) * Swiss round 2 (teams with a 0-1 record)",
-   "best_of": 3,
-   "lan": true,
-   "p_team1": 0.8146787381912564,
-   "winner": "team1",
-   "score": "2-1"
-  },
   {
    "match_id": 2400766,
    "start_time": "2026-12-03T06:30:00Z",
