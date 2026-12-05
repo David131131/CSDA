@@ -1,6 +1,52 @@
 {
- "generated_at": "2026-12-05T08:23:19Z",
+ "generated_at": "2026-12-05T11:33:24Z",
  "matches": [
+  {
+   "match_id": 2400783,
+   "start_time": "2026-12-05T08:25:00Z",
+   "event": {
+    "id": 8302,
+    "name": "PGL Major Singapore 2026",
+    "is_major": true
+   },
+   "best_of": 3,
+   "team1": {
+    "id": 4608,
+    "name": "Natus Vincere"
+   },
+   "team2": {
+    "id": 12394,
+    "name": "BETBOOM"
+   },
+   "p_team1": 0.6272,
+   "winner": "team1",
+   "score": "2-0",
+   "correct": true,
+   "source": "live"
+  },
+  {
+   "match_id": 2400782,
+   "start_time": "2026-12-05T08:00:00Z",
+   "event": {
+    "id": 8302,
+    "name": "PGL Major Singapore 2026",
+    "is_major": true
+   },
+   "best_of": 3,
+   "team1": {
+    "id": 10621,
+    "name": "1win"
+   },
+   "team2": {
+    "id": 4494,
+    "name": "MOUZ"
+   },
+   "p_team1": 0.233,
+   "winner": "team1",
+   "score": "2-1",
+   "correct": false,
+   "source": "live"
+  },
   {
    "match_id": 2400780,
    "start_time": "2026-12-05T06:00:00Z",

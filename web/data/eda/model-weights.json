@@ -21,27 +21,27 @@
     },
     {
      "feature": "Supporting cast",
-     "weight": 0.265
+     "weight": 0.263
     },
     {
      "feature": "Player form",
-     "weight": 0.04
+     "weight": 0.046
     },
     {
      "feature": "Event form",
-     "weight": -0.029
-    },
-    {
-     "feature": "Maps last 7d",
-     "weight": -0.026
+     "weight": -0.028
     },
     {
      "feature": "Map strength",
-     "weight": -0.022
+     "weight": -0.021
+    },
+    {
+     "feature": "Maps last 7d",
+     "weight": -0.02
     },
     {
      "feature": "Experience",
-     "weight": 0.001
+     "weight": -0.007
     }
    ]
   }
